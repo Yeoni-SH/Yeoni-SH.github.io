@@ -1,0 +1,19 @@
+# 물류·관세 계산기 의견개진 중계 서버 (Cloudflare Worker)
+name = "calc-feedback-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+INBOX_REPO = "Yeoni-SH/calc-feedback-inbox"
+ALLOWED_ORIGINS = "https://yeoni-sh.github.io"
+BLOCK_WORDS = ""
+
+# IP당 분당 3회까지 (Workers Rate Limiting)
+[[ratelimits]]
+name = "FEEDBACK_LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
+# 비밀 변수는 여기에 쓰지 말고 아래 명령으로 등록:
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put TURNSTILE_SECRET

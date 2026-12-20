@@ -729,7 +729,7 @@
   .fb-card textarea::placeholder { color: var(--ink-3); }
   .fb-count { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
   .fb-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  @media (min-width: 640px) { .fb-actions { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 640px) { .fb-actions { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } }
   .fb-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     min-height: 44px; padding: 9px 10px; border-radius: 10px;
@@ -740,6 +740,12 @@
   }
   .fb-btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
   .fb-btn.gh { background: #24292F; color: #fff; border-color: #24292F; }
+  .fb-btn.send { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .fb-btn[hidden] { display: none; }
+  .fb-btn:disabled { opacity: .6; cursor: progress; }
+  .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .fb-turnstile { min-height: 0; }
+  .fb-turnstile:empty { display: none; }
   .fb-btn:active { filter: brightness(0.94); transform: translateY(1px); }
   .fb-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
   .fb-status { min-height: 18px; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
@@ -751,6 +757,7 @@
   @media (prefers-color-scheme: dark) {
     .fb-btn.primary { background: #2563EB; border-color: #2563EB; }
     .fb-btn.gh { background: #30363D; border-color: #4B5563; }
+    .fb-btn.send { background: #0F766E; border-color: #0F766E; }
     .fb-status.ok { color: var(--good); }
   }
   /* ---- PoC site (nav / related guides / footer) ---- */
@@ -2521,10 +2528,6 @@
   <div class="rg-grid" id="rg_grid"></div>
 </section>
 
-<div class="footer-cta">
-  <a class="cta-link" href="prompt:물류·관세 계산기 검수했어. 의견 말해줄게.">검수 의견 도도에게 바로 보내기</a>
-</div>
-
 <section class="fb-card" id="fb_card" aria-labelledby="fb_title">
   <details class="fb-details" id="fb_details" ontoggle="onFeedbackToggle()">
     <summary>
@@ -2568,7 +2571,10 @@
         </div>
         <textarea id="fb_msg" rows="5" maxlength="2000" placeholder="예: 3번 항공/LCL 탭에서 CBM을 0.5로 넣으면 총액이 표시되지 않습니다. / HS 0306.17(새우) 품목 추가 요청" data-i18n-placeholder="fb.msgPh" oninput="onFeedbackInput()"></textarea>
       </div>
+      <div class="fb-hp" aria-hidden="true"><label for="fb_website">Website</label><input id="fb_website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="fb-turnstile" id="fb_turnstile"></div>
       <div class="fb-actions">
+        <button type="button" class="fb-btn send" id="fb_send_btn" onclick="sendFeedbackRelay()" data-i18n="fb.btnSend" hidden>검토 후 등록하기</button>
         <a class="fb-btn primary" id="fb_mail_btn" href="mailto:seserea2@naver.com" onclick="return onFeedbackMailLinkClick(event)" data-i18n="fb.btnMail">메일로 보내기</a>
         <a class="fb-btn gh" id="fb_github_link" href="https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new" target="_blank" rel="noopener noreferrer" onclick="return onFeedbackGithubClick()" data-i18n="fb.btnGithub">GitHub 이슈로 남기기</a>
         <button type="button" class="fb-btn" id="fb_copy_btn" onclick="copyFeedbackText()" data-i18n="fb.btnCopy">내용 복사</button>
@@ -2593,7 +2599,7 @@
   <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 
 <div class="made-by">© Made by Yeoni</div>
@@ -2878,15 +2884,25 @@ const I18N = {
     'fb.msgPh': '예: 3번 항공/LCL 탭에서 CBM을 0.5로 넣으면 총액이 표시되지 않습니다. / HS 0306.17(새우) 품목 추가 요청',
     'fb.btnMail': '메일로 보내기',
     'fb.btnGithub': 'GitHub 이슈로 남기기',
+    'fb.btnSend': '검토 후 등록하기',
     'fb.btnCopy': '내용 복사',
     'fb.copyBoxAria': '복사할 의견 내용',
-    'fb.note': '작성 내용과 함께 유형·관련 탭·버전({v})·브라우저 정보가 자동으로 포함됩니다. 메일 앱이나 GitHub 이슈로만 전송되며 서버에 저장되지 않습니다.',
+    'fb.note': '작성 내용과 함께 유형·관련 탭·버전({v})·브라우저 정보가 자동으로 포함됩니다. GitHub 이슈 버튼은 GitHub 로그인이 필요합니다.',
     'fb.statusEmpty': '의견 내용을 먼저 입력해 주세요.',
     'fb.statusCopied': '내용이 클립보드에 복사되었습니다. 붙여넣어 보내 주세요.',
     'fb.statusCopyFail': '자동 복사가 안 되었습니다. 아래 내용을 길게 눌러 복사해 주세요.',
     'fb.statusMailReady': '메일 앱을 여는 중입니다…',
     'fb.statusMailFallback': '이 화면에서는 메일 앱을 바로 열 수 없습니다. 아래 내용을 복사해 seserea2@naver.com로 보내 주세요.',
-    'fb.statusGithubReady': 'GitHub 이슈 작성 화면을 여는 중입니다…',
+    'fb.statusGithubReady': 'GitHub 이슈 작성 화면을 여는 중입니다. GitHub 로그인이 필요합니다.',
+    'fb.statusGithubCut': '내용이 길어 GitHub 화면에는 앞부분만 담았습니다. [내용 복사]로 전체를 붙여넣어 주세요.',
+    'fb.statusSending': '보내는 중입니다…',
+    'fb.statusSent': '접수되었습니다. 운영자 검토 후 GitHub 공개 이슈로 게시됩니다. 감사합니다!',
+    'fb.statusTooShort': '내용을 {n}자 이상 적어 주세요.',
+    'fb.statusSpam': '같은 글자 반복이나 링크가 너무 많습니다. 내용을 다듬어 다시 보내 주세요.',
+    'fb.statusFiltered': '운영 기준에 맞지 않는 표현이 있어 게시되지 않습니다. 내용을 다듬어 다시 보내 주세요.',
+    'fb.statusBot': '자동 등록 방지 확인을 먼저 완료해 주세요.',
+    'fb.statusRate': '잠시 후 다시 시도해 주세요. (1분에 3건까지)',
+    'fb.statusFail': '전송하지 못했습니다. 메일 또는 GitHub 버튼으로 보내 주세요.',
     'fb.mailSubject': '[물류·관세 계산기 {v}] {type} · {tab}{summary}',
     'fb.bodyType': '유형',
     'fb.bodyTab': '관련 탭',
@@ -2896,6 +2912,7 @@ const I18N = {
     'fb.bodyFooter': '물류·관세 계산기 {v} 의견개진 코너에서 보냄',
     'fb.envLang': '언어',
     'fb.envScreen': '화면',
+    'fb.noteRelay': '[검토 후 등록하기]는 로그인 없이 보낼 수 있고, 운영자 승인 후 GitHub 공개 이슈로 게시됩니다. 이름·연락처 같은 개인정보는 적지 마세요.',
     "pat.A.name": "정방향 정렬",
     "pat.A.desc": "가로 {l} × 세로 {w} 동일 방향",
     "pat.B.name": "90° 회전 정렬",
@@ -4283,15 +4300,25 @@ const I18N = {
     'fb.msgPh': 'e.g. On tab 3 Air / LCL, no total appears when CBM is 0.5. / Please add HS 0306.17 (shrimp).',
     'fb.btnMail': 'Send by email',
     'fb.btnGithub': 'Open a GitHub issue',
+    'fb.btnSend': 'Submit for review',
     'fb.btnCopy': 'Copy message',
     'fb.copyBoxAria': 'Feedback text to copy',
-    'fb.note': 'Your message is sent with the type, related tab, version ({v}) and browser info. It goes only through your email app or GitHub — nothing is stored on a server.',
+    'fb.note': 'Your message is sent with the type, related tab, version ({v}) and browser info. The GitHub issue button requires a GitHub sign-in.',
     'fb.statusEmpty': 'Please enter your message first.',
     'fb.statusCopied': 'Copied to clipboard. Paste it into your email or issue.',
     'fb.statusCopyFail': 'Copy did not work automatically. Press and hold the text below to copy it.',
     'fb.statusMailReady': 'Opening your email app…',
     'fb.statusMailFallback': 'This screen cannot open a mail app directly. Copy the text below and send it to seserea2@naver.com.',
-    'fb.statusGithubReady': 'Opening the GitHub issue form…',
+    'fb.statusGithubReady': 'Opening the GitHub issue form. A GitHub sign-in is required.',
+    'fb.statusGithubCut': 'Your message is long, so only the first part was put in the GitHub form. Use [Copy message] to paste the full text.',
+    'fb.statusSending': 'Sending…',
+    'fb.statusSent': 'Received. It will be posted as a public GitHub issue after review. Thank you!',
+    'fb.statusTooShort': 'Please write at least {n} characters.',
+    'fb.statusSpam': 'Too many repeated characters or links. Please edit and send again.',
+    'fb.statusFiltered': 'Your message contains wording we cannot post. Please edit and send again.',
+    'fb.statusBot': 'Please complete the anti-bot check first.',
+    'fb.statusRate': 'Please try again shortly (up to 3 per minute).',
+    'fb.statusFail': 'Could not send. Please use the email or GitHub button instead.',
     'fb.mailSubject': '[Logistics Calculator {v}] {type} · {tab}{summary}',
     'fb.bodyType': 'Type',
     'fb.bodyTab': 'Related tab',
@@ -4301,6 +4328,7 @@ const I18N = {
     'fb.bodyFooter': 'Sent from the Logistics & Customs Calculator {v} feedback form',
     'fb.envLang': 'language',
     'fb.envScreen': 'viewport',
+    'fb.noteRelay': '[Submit for review] needs no sign-in. Messages are posted as public GitHub issues after review. Please do not include names or contact details.',
     "pat.A.name": "Aligned (front)",
     "pat.A.desc": "{l} across × {w} deep, same orientation",
     "pat.B.name": "Aligned (90° rotated)",
@@ -5804,6 +5832,17 @@ function setLang(lang) {
 const FB_MAIL_TO = 'seserea2@naver.com';
 const FB_GITHUB_NEW = 'https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new';
 const FB_MAX = 2000;
+/* 중계 서버(Cloudflare Worker) 주소와 Turnstile 사이트 키. 비어 있으면 [검토 후 등록하기] 버튼을 숨긴다.
+   GitHub 토큰은 절대 여기에 넣지 않는다 (feedback-relay/README.md 참고). */
+const FB_RELAY_URL = '';
+const FB_TURNSTILE_SITEKEY = '';
+const FB_MIN = 10;
+const FB_GH_URL_MAX = 6000; /* GitHub 새 이슈 주소 길이 상한 (긴 주소는 오류·잘림) */
+var fbGhCut = false;
+var fbSending = false;
+var fbTsToken = '';
+var fbTsWidget = null;
+var fbTsLoading = false;
 var fbTabTouched = false;
 var fbStatusKey = '';
 var fbStatusVars = null;
@@ -5863,7 +5902,18 @@ function feedbackMailURL() {
 }
 function feedbackGithubURL() {
   var msg = feedbackMessage();
-  return FB_GITHUB_NEW + '?title=' + encodeURIComponent(feedbackSubject(msg)) + '&body=' + encodeURIComponent(feedbackBody(msg));
+  var head = FB_GITHUB_NEW + '?title=' + encodeURIComponent(feedbackSubject(msg)) + '&body=';
+  var url = head + encodeURIComponent(feedbackBody(msg));
+  fbGhCut = false;
+  if (url.length <= FB_GH_URL_MAX) return url;
+  /* 너무 길면 본문을 줄여 담고, 전체는 [내용 복사]로 안내한다 */
+  var cut = msg;
+  while (cut.length > 0 && url.length > FB_GH_URL_MAX) {
+    cut = cut.slice(0, Math.floor(cut.length * 0.85));
+    url = head + encodeURIComponent(feedbackBody(cut.trim() + ' …'));
+  }
+  fbGhCut = true;
+  return url;
 }
 function updateFeedbackLinks() {
   var gh = $('fb_github_link'), cnt = $('fb_count');
@@ -5892,8 +5942,78 @@ function onFeedbackInput() {
 function onFeedbackGithubClick() {
   updateFeedbackLinks();
   if (!feedbackMessage()) { showFeedbackEmpty(); return false; }
-  setFeedbackStatus('fb.statusGithubReady', 'ok');
+  setFeedbackStatus(fbGhCut ? 'fb.statusGithubCut' : 'fb.statusGithubReady', fbGhCut ? '' : 'ok');
   return true;
+}
+/* ---- 중계 서버 전송: 화면 1차 필터 → Worker(봇 차단·횟수 제한·내용 필터) → 비공개 접수함 → 승인 시 공개 ---- */
+function feedbackRelayOn() { return !!FB_RELAY_URL; }
+function feedbackPrecheck(msg) {
+  if (msg.length < FB_MIN) return 'fb.statusTooShort';
+  if (/(.)\1{9,}/.test(msg)) return 'fb.statusSpam';
+  var links = msg.match(/(https?:\/\/|www\.)/gi);
+  if (links && links.length > 2) return 'fb.statusSpam';
+  return '';
+}
+function loadFeedbackTurnstile() {
+  if (!feedbackRelayOn() || !FB_TURNSTILE_SITEKEY || fbTsWidget !== null || fbTsLoading) return;
+  var render = function () {
+    try {
+      fbTsWidget = window.turnstile.render('#fb_turnstile', {
+        sitekey: FB_TURNSTILE_SITEKEY,
+        language: currentLang === 'en' ? 'en' : 'ko',
+        callback: function (tok) { fbTsToken = tok; if (fbStatusKey === 'fb.statusBot') setFeedbackStatus('', ''); },
+        'expired-callback': function () { fbTsToken = ''; },
+        'error-callback': function () { fbTsToken = ''; }
+      });
+    } catch (e) { fbTsWidget = null; }
+  };
+  if (window.turnstile) { render(); return; }
+  fbTsLoading = true;
+  var sc = document.createElement('script');
+  sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  sc.async = true;
+  sc.onload = function () { fbTsLoading = false; render(); };
+  sc.onerror = function () { fbTsLoading = false; };
+  document.head.appendChild(sc);
+}
+function resetFeedbackTurnstile() {
+  fbTsToken = '';
+  try { if (window.turnstile && fbTsWidget !== null) window.turnstile.reset(fbTsWidget); } catch (e) {}
+}
+function sendFeedbackRelay() {
+  if (!feedbackRelayOn() || fbSending) return;
+  var msg = feedbackMessage();
+  if (!msg) { showFeedbackEmpty(); return; }
+  var pre = feedbackPrecheck(msg);
+  if (pre) { setFeedbackStatus(pre, 'err', { n: FB_MIN }); return; }
+  if (FB_TURNSTILE_SITEKEY && !fbTsToken) { setFeedbackStatus('fb.statusBot', 'err'); loadFeedbackTurnstile(); return; }
+  var btn = $('fb_send_btn');
+  fbSending = true;
+  if (btn) btn.disabled = true;
+  setFeedbackStatus('fb.statusSending', '');
+  var payload = {
+    type: feedbackVal('fb_type'), tab: feedbackVal('fb_tab'), msg: msg,
+    version: APP_VERSION, env: feedbackEnvText(),
+    website: feedbackVal('fb_website'), turnstileToken: fbTsToken
+  };
+  var done = function () { fbSending = false; if (btn) btn.disabled = false; resetFeedbackTurnstile(); };
+  var errMap = { too_short: 'fb.statusTooShort', spam: 'fb.statusSpam', filtered: 'fb.statusFiltered', blocked_word: 'fb.statusFiltered', bot: 'fb.statusBot', rate: 'fb.statusRate' };
+  fetch(FB_RELAY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .then(function (res) {
+      done();
+      if (res && res.ok) {
+        var el = $('fb_msg');
+        if (el) el.value = '';
+        var box = $('fb_copybox');
+        if (box) box.hidden = true;
+        updateFeedbackLinks();
+        setFeedbackStatus('fb.statusSent', 'ok');
+      } else {
+        setFeedbackStatus(errMap[res && res.error] || 'fb.statusFail', 'err', { n: FB_MIN });
+      }
+    })
+    .catch(function () { done(); setFeedbackStatus('fb.statusFail', 'err'); });
 }
 function openFeedbackMail() {
   updateFeedbackLinks();
@@ -5940,11 +6060,14 @@ function onFeedbackToggle() {
     if (sel && tab && tab !== 'common' && sel.querySelector('option[value="' + tab + '"]')) sel.value = tab;
   }
   updateFeedbackLinks();
+  loadFeedbackTurnstile();
 }
 function refreshFeedbackUI() {
   if (!$('fb_card')) return;
   var note = $('fb_note');
-  if (note) note.textContent = t('fb.note', { v: APP_VERSION });
+  if (note) note.textContent = t('fb.note', { v: APP_VERSION }) + (feedbackRelayOn() ? ' ' + t('fb.noteRelay') : '');
+  var send = $('fb_send_btn');
+  if (send) send.hidden = !feedbackRelayOn();
   updateFeedbackLinks();
   var box = $('fb_copybox');
   if (box && !box.hidden && feedbackMessage()) box.value = feedbackBody(feedbackMessage());

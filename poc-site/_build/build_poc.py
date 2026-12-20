@@ -13,6 +13,11 @@ SRC_CALC = os.path.join(ROOT, 'mini-apps/logistics-calc/index.html')
 SRC_GUIDES = os.path.join(ROOT, 'calc-guides')
 OUT = os.path.join(ROOT, 'poc-site')
 
+# 의견개진 중계 서버 (feedback-relay/README.md 참고). Worker 배포 후 두 값을 채우고 다시 빌드한다.
+# 비어 있으면 [검토 후 등록하기] 버튼이 숨겨지고 메일·GitHub·복사 버튼만 보인다.
+FB_RELAY_URL = ''           # 예: 'https://calc-feedback-relay.<계정>.workers.dev'
+FB_TURNSTILE_SITEKEY = ''   # Cloudflare Turnstile 사이트 키(공개용). 비밀 키는 Worker에만 둔다.
+
 CALC_TAB_NAMES = {
     'pallet': ['1. 팔렛트', 'Pallet'],
     'container': ['2. 컨테이너', 'Container'],
@@ -248,7 +253,7 @@ MODALS = '''
   <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>'''
 
 
@@ -741,7 +746,7 @@ def build_about():
 
   <section class="about-card">
     <h2>개인정보처리방침</h2>
-    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</p>
+    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</p>
   </section>
 </div>
 {site_footer('about')}
@@ -943,7 +948,18 @@ def build_calc_index():
 
     out = src.replace('</style>', inject_css + '</style>', 1)
     out = out.replace('<body>\n', '<body>\n\n' + nav_html + '\n', 1)
-    out = out.replace('<div class="footer-cta">', related_html + '\n\n<div class="footer-cta">', 1)
+    # 피클 전용 'prompt:' 링크(검수 의견 도도에게 보내기)는 일반 브라우저에서 동작하지 않으므로 웹 빌드에서 뺀다
+    out, n_cta = re.subn(r'<div class="footer-cta">\s*<a class="cta-link" href="prompt:[^"]*">[^<]*</a>\s*</div>',
+                         related_html, out, count=1)
+    assert n_cta == 1
+    # 의견개진 중계 서버: 웹 빌드에만 주소·Turnstile 키를 넣는다 (미니앱 화면은 출처가 달라 사용하지 않음)
+    if FB_RELAY_URL:
+        relay_src = "const FB_RELAY_URL = '';"
+        assert out.count(relay_src) == 1
+        out = out.replace(relay_src, f"const FB_RELAY_URL = '{FB_RELAY_URL}';", 1)
+        ts_src = "const FB_TURNSTILE_SITEKEY = '';"
+        assert out.count(ts_src) == 1
+        out = out.replace(ts_src, f"const FB_TURNSTILE_SITEKEY = '{FB_TURNSTILE_SITEKEY}';", 1)
     out = out.replace('<div class="made-by">', footer_html + '\n\n<div class="made-by">', 1)
     # 웹 정적 환경에서는 메일 버튼을 실제 mailto 링크로 내보낸다(미니앱 화면은 mailto를 열지 못함)
     mail_btn = '<button type="button" class="fb-btn primary" id="fb_mail_btn" onclick="openFeedbackMail()" data-i18n="fb.btnMail">메일로 보내기</button>'

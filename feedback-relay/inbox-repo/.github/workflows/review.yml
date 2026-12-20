@@ -1,0 +1,77 @@
+# 의견 접수함(비공개 저장소)용 워크플로
+#  - `승인` 라벨  → 공개 저장소에 이슈로 게시 + 접수함 이슈에 링크 댓글 후 닫기
+#  - `비채택` 라벨 → 비채택 댓글 후 닫기 (공개되지 않음)
+# 필요한 비밀 변수: PUBLIC_REPO_TOKEN (공개 저장소 Issues: Read and write 만 가진 fine-grained 토큰)
+name: 의견 검토
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+
+env:
+  PUBLIC_REPO: Yeoni-SH/Yeoni-SH.github.io
+
+jobs:
+  approve:
+    if: github.event.label.name == '승인'
+    runs-on: ubuntu-latest
+    concurrency: review-${{ github.event.issue.number }}
+    steps:
+      - name: 공개 저장소에 이슈 게시
+        id: publish
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          script: |
+            const src = context.payload.issue;
+            if (src.body && src.body.includes('<!-- published:')) {
+              core.notice('이미 게시된 이슈입니다.');
+              return;
+            }
+            const [owner, repo] = process.env.PUBLIC_REPO.split('/');
+            const typeLabels = ['기능제안', '버그', '데이터요청', '기타'];
+            const labels = (src.labels || []).map(l => l.name).filter(n => typeLabels.includes(n));
+            const title = src.title.replace(/^\[필터\]\s*/, '');
+            const body = (src.body || '')
+              .replace(/\n---\n_계산기 의견개진 코너[^\n]*_\s*$/, '')
+              + '\n\n---\n_계산기 의견개진 코너로 접수되어 운영자 검토 후 게시된 의견입니다._';
+            const { data } = await github.rest.issues.create({ owner, repo, title, body, labels });
+            core.setOutput('url', data.html_url);
+      - name: 접수함 이슈 정리
+        if: steps.publish.outputs.url != ''
+        uses: actions/github-script@v7
+        env:
+          PUBLISHED_URL: ${{ steps.publish.outputs.url }}
+        with:
+          script: |
+            const n = context.payload.issue.number;
+            const url = process.env.PUBLISHED_URL;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: n, body: `승인 → 공개 이슈로 게시했습니다: ${url}` });
+            for (const name of ['검토대기', '비채택', '자동필터']) {
+              try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name }); } catch (e) {}
+            }
+            await github.rest.issues.update({
+              ...context.repo, issue_number: n, state: 'closed', state_reason: 'completed',
+              body: (context.payload.issue.body || '') + `\n\n<!-- published: ${url} -->`,
+            });
+
+  reject:
+    # 자동 필터가 이미 댓글을 단 글(자동필터 라벨)은 건너뛴다
+    if: >-
+      github.event.label.name == '비채택' &&
+      !contains(github.event.issue.labels.*.name, '자동필터')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const n = context.payload.issue.number;
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: n,
+              body: '비채택 처리했습니다. 이 의견은 공개 저장소에 게시하지 않고 접수함(비공개)에만 보관합니다.',
+            });
+            try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name: '검토대기' }); } catch (e) {}
+            await github.rest.issues.update({ ...context.repo, issue_number: n, state: 'closed', state_reason: 'not_planned' });
