@@ -50,6 +50,6 @@
 
 ## 4. 의견개진 중계 서버 (`feedback-relay/`)
 
-- 계산기 의견개진 코너 → Cloudflare Worker(필터) → 비공개 접수함 `calc-feedback-inbox`(`검토대기`) → `승인` 라벨 시 공개 저장소 이슈로 게시, `비채택`은 비공개 보관
+- 계산기 의견개진 코너 → Cloudflare Worker(필터) → 비공개 접수함 `calc-feedback-inbox`(`검토전` → `검토대기`) → `승인` 라벨 시 공개 저장소 이슈로 게시, `비채택`은 비공개 보관
 - 중계 주소·Turnstile 사이트 키는 `build_poc.py` 상단 `FB_RELAY_URL` / `FB_TURNSTILE_SITEKEY`에만 넣는다 (웹 빌드 전용). **GitHub 토큰은 절대 화면 코드에 넣지 않는다.**
 - 설치·운영 절차: `feedback-relay/README.md`

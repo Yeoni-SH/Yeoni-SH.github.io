@@ -1,4 +1,6 @@
 # 의견 접수함(비공개 저장소)용 워크플로
+# 단계: `검토전`(필터 통과 직후) → `검토대기`(읽음·판단 보류) → `승인` / `비채택`
+#  - `검토대기` 라벨 → `검토전` 라벨 자동 제거
 #  - `승인` 라벨  → 공개 저장소에 이슈로 게시 + 접수함 이슈에 링크 댓글 후 닫기
 #  - `비채택` 라벨 → 비채택 댓글 후 닫기 (공개되지 않음)
 # 필요한 비밀 변수: PUBLIC_REPO_TOKEN (공개 저장소 Issues: Read and write 만 가진 fine-grained 토큰)
@@ -15,6 +17,16 @@ env:
   PUBLIC_REPO: Yeoni-SH/Yeoni-SH.github.io
 
 jobs:
+  hold:
+    # 읽고 판단을 보류: `검토전` → `검토대기`
+    if: github.event.label.name == '검토대기'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: context.payload.issue.number, name: '검토전' }); } catch (e) {}
+
   approve:
     if: github.event.label.name == '승인'
     runs-on: ubuntu-latest
@@ -50,7 +62,7 @@ jobs:
             const n = context.payload.issue.number;
             const url = process.env.PUBLISHED_URL;
             await github.rest.issues.createComment({ ...context.repo, issue_number: n, body: `승인 → 공개 이슈로 게시했습니다: ${url}` });
-            for (const name of ['검토대기', '비채택', '자동필터']) {
+            for (const name of ['검토전', '검토대기', '비채택', '자동필터']) {
               try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name }); } catch (e) {}
             }
             await github.rest.issues.update({
@@ -73,5 +85,7 @@ jobs:
               ...context.repo, issue_number: n,
               body: '비채택 처리했습니다. 이 의견은 공개 저장소에 게시하지 않고 접수함(비공개)에만 보관합니다.',
             });
-            try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name: '검토대기' }); } catch (e) {}
+            for (const name of ['검토전', '검토대기']) {
+              try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name }); } catch (e) {}
+            }
             await github.rest.issues.update({ ...context.repo, issue_number: n, state: 'closed', state_reason: 'not_planned' });
