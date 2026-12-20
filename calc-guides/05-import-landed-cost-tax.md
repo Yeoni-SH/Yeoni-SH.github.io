@@ -4,6 +4,7 @@ description: "수입 도착원가를 CIF 과세가격·관세·수입 부가세�
 keywords: ["수입 원가 계산", "CIF 과세가격", "관세 계산", "수입 부가세", "매입세액 공제", "도착원가", "통관수수료", "수입 마진 계산"]
 calc_tabs: ["cost", "fta"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

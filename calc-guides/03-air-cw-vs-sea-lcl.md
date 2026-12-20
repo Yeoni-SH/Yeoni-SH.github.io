@@ -4,6 +4,7 @@ description: "항공 C/W(max 실중량, CBM×166.67)와 해상 LCL R/T(max CBM, 
 keywords: ["항공 부피중량", "C/W 계산", "항공 화물 계산", "해상 LCL W/M", "R/T 계산", "1CBM 166.67kg", "항공 해상 비교", "LCL 최소 1CBM"]
 calc_tabs: ["lcl"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

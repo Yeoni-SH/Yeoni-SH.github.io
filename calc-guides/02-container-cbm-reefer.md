@@ -4,6 +4,7 @@ description: "컨테이너 6종의 내경·이론 용적·최대 적재중량과
 keywords: ["컨테이너 내경", "40ft 하이큐브 적재량", "20ft 컨테이너 CBM", "리퍼 컨테이너 적재량", "냉기유로", "Red Line", "컨테이너 까대기", "40HQ CBM", "컨테이너 팔렛트 적재"]
 calc_tabs: ["container", "pallet"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

@@ -4,6 +4,7 @@ description: "수입원가(IMP-REQ)·수출원가(EXP-REQ) 필요정보 요청�
 keywords: ["포워더 견적 요청", "수입원가 자료 요청", "수출원가 견적 체크리스트", "포워더 견적서 체크", "인코텀즈 확인", "HS코드 요청", "패킹리스트 G/W N/W", "필요정보 요청서"]
 calc_tabs: ["cost", "export"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

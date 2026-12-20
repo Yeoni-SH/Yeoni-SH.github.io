@@ -4,6 +4,7 @@ description: "원산지결정 3기준(세번변경·가공공정·부가가치)�
 keywords: ["FTA 원산지결정", "세번변경기준 CTH", "CTSH CC 판정", "가공공정기준", "부가가치기준 RVC", "FTA 미소기준", "직접운송 원칙", "누적기준", "2027 협정세율", "FTA 관세율 비교"]
 calc_tabs: ["fta", "cost", "export"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

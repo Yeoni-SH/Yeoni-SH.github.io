@@ -4,6 +4,7 @@ description: "목재 팔렛트 ISPM-15(열처리 56℃·30분 이상, IPPC 마�
 keywords: ["ISPM-15", "목재 팔렛트 열처리", "IPPC 마크", "훈증 소독", "플라스틱 팔렛트 단점", "파렛트 수출", "목재 팔레트 검역", "수출용 팔렛트"]
 calc_tabs: ["pallet", "export", "cost"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

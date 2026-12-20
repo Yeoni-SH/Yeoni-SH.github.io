@@ -4,6 +4,7 @@ description: "감자핫도그·치즈볼·치즈스틱·떡볶이·즉석면 등
 keywords: ["HS코드 품목분류", "식품 HS코드", "육함량 20%", "감자핫도그 HS", "치즈볼 HS", "치즈스틱 HS", "떡볶이 HS", "라면 HS", "수입식품 품목분류", "김치 HS"]
 calc_tabs: ["cost", "export"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

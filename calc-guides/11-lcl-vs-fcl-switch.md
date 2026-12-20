@@ -4,6 +4,7 @@ description: "LCL R/T 원가와 컨테이너 1대 총비용을 비교해 20ft·4
 keywords: ["LCL FCL 전환", "LCL FCL 손익분기", "20ft 40ft 비교", "컨테이너 전환 시점", "LCL 비용 계산", "FCL 비용", "40HQ 적재량", "LCL FCL 차이"]
 calc_tabs: ["lcl", "container"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

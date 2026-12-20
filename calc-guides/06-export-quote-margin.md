@@ -4,6 +4,7 @@ description: "수출 원가에서 견적 단가를 뽑는 공식, 원가 가산�
 keywords: ["수출 견적 계산", "마진율 계산", "마크업 마진 차이", "수출 단가 산출", "CIF 보험료 계산", "영세율", "목표 단가 역산", "수출 마진"]
 calc_tabs: ["export"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

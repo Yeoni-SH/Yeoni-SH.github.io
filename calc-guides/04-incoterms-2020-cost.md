@@ -4,6 +4,7 @@ description: "EXW·FCA·FOB·CFR·CIF·DPU·DAP·DDP 8조건의 비용 귀속 �
 keywords: ["인코텀즈 2020", "EXW FOB CIF 차이", "DDP 원가", "인코텀즈 원가 계산", "포워더 견적 비교", "FCA FOB 차이", "DPU DAT", "수출 견적 조건"]
 calc_tabs: ["export", "import"]
 status: draft
+base_date: 2026-12-20
 updated: 2026-12-20
 ---
 

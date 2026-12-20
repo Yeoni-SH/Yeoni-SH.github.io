@@ -481,7 +481,12 @@ def build_article(num):
     calc_tabs = [('cost' if t == 'import' else t) for t in (meta.get('calc_tabs', []) or [])]
     cat_key = GUIDE_CAT[num]
     cat_label = {k: v for k, v, e in CATS}[cat_key]
+    # 기준일(base_date)은 고정, 이후 수정분은 갱신일(updated)로 따로 표시한다.
     updated = meta.get('updated', '')
+    base_date = meta.get('base_date', '') or updated
+    date_html = f'기준일 {base_date}'
+    if updated and updated > base_date:
+        date_html += f' · 갱신일 {updated}'
 
     lines = g['body'].split('\n')
     if lines and lines[0].startswith('# '):
@@ -569,7 +574,7 @@ def build_article(num):
     <div class="art-meta-row">
       <span class="chip chip-{cat_key}">{cat_label}</span>
       <span class="art-no">가이드 {num}</span>
-      <span class="art-date">기준일 {updated}</span>
+      <span class="art-date">{date_html}</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>{inline(title)}</h1>
