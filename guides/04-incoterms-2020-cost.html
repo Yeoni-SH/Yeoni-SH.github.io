@@ -13,7 +13,7 @@
     --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
     --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
     --radius:14px;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -35,7 +35,7 @@
   .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
     background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
   .sn-links { display:flex; gap:4px; flex-shrink:0; }
-  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
     padding:6px 11px; border-radius:999px; white-space:nowrap; }
   .sn-links a.active { background:var(--brand); color:#fff; }
   .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
@@ -45,10 +45,10 @@
   body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
   /* ---- footer ---- */
   .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
-  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
   .sf-in a { color:var(--ink-2); text-decoration:none; }
   .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
-  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
   /* ---- modal ---- */
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
     align-items:center; justify-content:center; padding:18px; }
@@ -56,12 +56,12 @@
   .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
-  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
     .sn-brand .k, .sn-brand .e { display:none; }
-    .sn-links a { padding:6px 8px; font-size:11.5px; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
   }
 
   .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
@@ -75,14 +75,14 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
-  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
-  .art-date { font-size:11.5px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
-  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { gap:5px; }
-  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
@@ -93,35 +93,35 @@
   .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
   .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
   .art-sec:last-child { border-bottom:none; }
-  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
   .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
-  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
   .art-body ul, .art-body ol { padding-left:20px; }
   .art-body li { margin-bottom:6px; }
-  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
-  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
   .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
-    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
   .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
   th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
   th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
   tr:last-child td { border-bottom:none; }
   td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
   /* FAQ */
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
-  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
   .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
-  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
   .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
     padding:13px 15px; margin:12px 0 16px; }
   .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
-    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
   /* ad slots */
   .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
@@ -130,13 +130,13 @@
   .ad-slot em { font-style:normal; font-size:11px; }
   body.no-ads .ad-slot { display:none; }
   /* related */
-  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
   .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
     text-decoration:none; display:flex; gap:9px; align-items:center; }
   .rel-card:hover { border-color:var(--brand-2); }
   .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
-  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
   .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
   @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
   /* prev/next */
@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-cost">원가/환율/HS</span>
       <span class="art-no">가이드 04</span>
-      <span class="art-date">기준일 2026-12-17</span>
+      <span class="art-date">기준일 2026-12-20</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법</h1>
@@ -182,15 +182,15 @@
 <ul><li>인코텀즈 2020에서 <strong>DAT는 DPU(Delivered at Place Unloaded)로 명칭이 바뀌었다.</strong> 계산기는 실무 관행을 따라 <code>DAT (터미널인도 · 현 DPU)</code>로 표기한다.</li><li>계산기는 실무 빈도가 높은 8조건을 다루며, 모든 운송방식 조건인 CPT·CIP와 해상 조건 FAS는 포함하지 않는다.</li></ul></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-같은-화물-같은-마진-원가-가산-20-에서-조건별-견적-단가"><h2>2) 같은 화물·같은 마진(원가 가산 20%)에서 조건별 견적 단가</h2><p>조건: 1,000 PCS, 매입·제조원가 8,500원/EA, 수출포장·라벨·자재비 250,000원, 국내 내륙운송 350,000원, 수출 통관수수료 0.15%(최소 2만 원 → 20,000원), THC·B/L 320,000원, 해상운임 USD 950(1,337.88원 적용 → 1,270,986원), 적하보험 0.35%, 도착지 비용 USD 400(535,152원), DDP 수입국 관세·세금 10%.</p>
-<div class="tbl-wrap"><table><thead><tr><th>조건</th><th>총원가(원)</th><th>견적 단가(원)</th><th>견적 단가(USD)</th><th>기준</th></tr></thead><tbody><tr><td>EXW</td><td>8,750,000</td><td>10,500</td><td>$7.97</td><td>공장 인도</td></tr><tr><td>FCA</td><td>9,120,000</td><td>10,944</td><td>$8.30</td><td>운송인 인도</td></tr><tr><td>FOB</td><td>9,440,000</td><td>11,328</td><td>$8.60</td><td>본선 인도</td></tr><tr><td>CFR</td><td>10,691,891</td><td>12,830</td><td>$9.74</td><td>운임 포함</td></tr><tr><td>CIF</td><td>10,741,478</td><td>12,880</td><td>$9.77</td><td>운임·보험 포함</td></tr><tr><td>DAP·DAT</td><td>11,271,035</td><td>13,515</td><td>$10.26</td><td>도착장소 인도</td></tr><tr><td>DDP</td><td>12,345,427</td><td>14,804</td><td>$11.23</td><td>관세지급 인도</td></tr></tbody></table></div>
-<p>EXW $7.97에서 DDP $11.23까지 <strong>같은 물건의 견적가가 41% 차이</strong>가 난다. 그래서 바이어가 "CIF $9.77"과 "DDP $11.23"을 같은 조건으로 비교하지 않도록, 견적서에 조건·장소·환율 기준일을 반드시 적는다.</p></section>
+<div class="tbl-wrap"><table><thead><tr><th>조건</th><th>총원가(원)</th><th>견적 단가(원)</th><th>견적 단가(USD)</th><th>기준</th></tr></thead><tbody><tr><td>EXW</td><td>8,750,000</td><td>10,500</td><td>$7.85</td><td>공장 인도</td></tr><tr><td>FCA</td><td>9,120,000</td><td>10,944</td><td>$8.18</td><td>운송인 인도</td></tr><tr><td>FOB</td><td>9,440,000</td><td>11,328</td><td>$8.47</td><td>본선 인도</td></tr><tr><td>CFR</td><td>10,710,986</td><td>12,853</td><td>$9.61</td><td>운임 포함</td></tr><tr><td>CIF</td><td>10,760,662</td><td>12,903</td><td>$9.64</td><td>운임·보험 포함</td></tr><tr><td>DAP·DAT</td><td>11,298,296</td><td>13,548</td><td>$10.13</td><td>도착장소 인도</td></tr><tr><td>DDP</td><td>12,374,610</td><td>14,839</td><td>$11.09</td><td>관세지급 인도</td></tr></tbody></table></div>
+<p>EXW $7.85에서 DDP $11.09까지 <strong>같은 물건의 견적가가 41% 차이</strong>가 난다. 그래서 바이어가 "CIF $9.64"과 "DDP $11.09"을 같은 조건으로 비교하지 않도록, 견적서에 조건·장소·환율 기준일을 반드시 적는다.</p></section>
 <section class="art-sec" id="sec-3-포워더-견적-비교법"><h2>3) 포워더 견적 비교법</h2><ol><li><strong>같은 인코텀즈·같은 항구·같은 기간</strong>으로 받는다. 조건이 다르면 비교 자체가 성립하지 않는다.</li><li>견적을 아래 항목으로 분해해 표로 만든다: 해상/항공운임(O/F·A/F), 유류할증(BAF/FSC), 성수기할증(PSS), 항구 THC, 서류비(DOC), B/L, CFS, 내륙 픽업/배송, 수출입 통관수수료, 검역·검사, 적하보험, 도착지 THC·DO, 무료 보관일(Free time), Demurrage/Detention.</li><li><strong>견적 유효기간과 적용 환율 기준일</strong>을 확인한다. 해상운임은 주 단위로 변하고, 환율도 매주 갱신된다(10편 참고).</li><li>총액(All-in)으로 비교하되, 부대비가 어느 쪽에 붙어 있는지 확인한다. 예: 'THC 포함'과 'THC 별도'는 같은 견적이 아니다.</li></ol></section>
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>컨테이너 화물에 FOB를 쓰는 관행</strong> — FOB는 본선 적재 기준이라 컨테이너 터미널에서 발생하는 비용 귀속이 애매해진다. 인코텀즈 2020도 컨테이너 화물에는 FCA를 권장한다.</li><li><strong>EXW는 수출자에게 오히려 불리할 수 있다</strong> — 수출 통관 의무가 수입자에게 넘어가 통관이 지연될 수 있어, 실무에서는 FCA를 선호한다.</li><li><strong>DDP의 함정</strong> — 수입자(통관 명의)가 누구인지, 수입국 VAT를 환급받을 수 있는지에 따라 실제 원가가 달라진다. 계산기 9번 탭의 DDP는 '수입국 관세·세금율'을 직접 넣는 참고 계산이다.</li><li><strong>CIF는 도착항까지 비용 기준이지 도착지 통관·내륙까지가 아니다</strong> — CIF 조건의 최소 담보는 ICC(C)이며 실무에서는 ICC(A)를 추가하는 경우가 많다.</li><li><strong>인코텀즈 2020을 쓰는지 확인</strong> — 구버전(2010) 표기와 섞이면 DAT/DPU 같은 용어에서 분쟁이 난다.</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>9. 수출원가 탭</strong>: 인코텀즈를 고르면 그 조건에 필요한 입력칸과 결과행만 표시된다. 결과 하단에 EXW~CIF 조건별 비교 단가가 같은 마진 기준으로 나란히 나온다.</li><li><strong>8. 수입원가 탭</strong>: FOB·CFR·CIF·EXW 조건별로 운임·보험료 가산 방식을 선택해 CIF 과세가격을 계산한다.</li></ul>
 <div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=export">▶ 9. 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 8. 수입원가 탭에서 바로 해보기</a></div></section>
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. FOB와 FCA는 무엇이 다른가요?</summary><div class="faq-a">FCA는 수출통관을 마친 물품을 지정 장소에서 운송인에게 인도하는 시점이고, FOB는 선적항에서 선박에 본선 적재하는 시점이다. 컨테이너 화물은 터미널 반입~본선 적재 사이 비용 귀속이 모호해 FCA가 권장된다.</div></details>
-<details class="faq"><summary>Q. CIF 조건에서 보험료는 어떻게 계산하나요?</summary><div class="faq-a">계산기는 <code>(매출가 + 보험료) × 110% × 요율</code>이 성립하도록 보험료를 역산한다. 요율 0.35%, 최저금(해상 20,000원 / 항공 5,000원) 기준이며 기본 예시에서 49,587원이 나온다.</div></details>
+<details class="faq"><summary>Q. CIF 조건에서 보험료는 어떻게 계산하나요?</summary><div class="faq-a">계산기는 <code>(매출가 + 보험료) × 110% × 요율</code>이 성립하도록 보험료를 역산한다. 요율 0.35%, 최저금(해상 20,000원 / 항공 5,000원) 기준이며 기본 예시에서 49,676원이 나온다.</div></details>
 <details class="faq"><summary>Q. DDP 견적에서 수입국 세율은 어디서 구하나요?</summary><div class="faq-a">수입국 HS 코드 기준 관세율과 VAT/GST를 확인해야 한다. 계산기 9번 탭의 HS 프리셋은 한국 수입 기준 기본세율·부가세율이며, DDP 참고세율은 품목별 기본값(예: 식품 5%, 의류 10%)으로 채워져 있으니 수입국 기준으로 수정해 쓴다.</div></details></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>

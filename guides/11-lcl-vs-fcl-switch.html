@@ -13,7 +13,7 @@
     --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
     --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
     --radius:14px;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -35,7 +35,7 @@
   .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
     background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
   .sn-links { display:flex; gap:4px; flex-shrink:0; }
-  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
     padding:6px 11px; border-radius:999px; white-space:nowrap; }
   .sn-links a.active { background:var(--brand); color:#fff; }
   .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
@@ -45,10 +45,10 @@
   body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
   /* ---- footer ---- */
   .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
-  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
   .sf-in a { color:var(--ink-2); text-decoration:none; }
   .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
-  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
   /* ---- modal ---- */
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
     align-items:center; justify-content:center; padding:18px; }
@@ -56,12 +56,12 @@
   .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
-  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
     .sn-brand .k, .sn-brand .e { display:none; }
-    .sn-links a { padding:6px 8px; font-size:11.5px; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
   }
 
   .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
@@ -75,14 +75,14 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
-  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
-  .art-date { font-size:11.5px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
-  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { gap:5px; }
-  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
@@ -93,35 +93,35 @@
   .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
   .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
   .art-sec:last-child { border-bottom:none; }
-  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
   .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
-  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
   .art-body ul, .art-body ol { padding-left:20px; }
   .art-body li { margin-bottom:6px; }
-  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
-  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
   .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
-    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
   .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
   th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
   th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
   tr:last-child td { border-bottom:none; }
   td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
   /* FAQ */
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
-  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
   .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
-  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
   .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
     padding:13px 15px; margin:12px 0 16px; }
   .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
-    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
   /* ad slots */
   .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
@@ -130,13 +130,13 @@
   .ad-slot em { font-style:normal; font-size:11px; }
   body.no-ads .ad-slot { display:none; }
   /* related */
-  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
   .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
     text-decoration:none; display:flex; gap:9px; align-items:center; }
   .rel-card:hover { border-color:var(--brand-2); }
   .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
-  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
   .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
   @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
   /* prev/next */
@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-loading">적재/컨테이너</span>
       <span class="art-no">가이드 11</span>
-      <span class="art-date">기준일 2026-12-17</span>
+      <span class="art-date">기준일 2026-12-20</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점</h1>
@@ -183,20 +183,20 @@ FCL 총비용 = 해상운임 + 양항 THC·DOC + 내륙운송 + 통관 등 All-i
 
 손익분기 CBM = (FCL 총비용 − LCL 고정 부대비) ÷ (LCL의 CBM당 총원가)</code></pre>
 <p>계산기 3번 탭의 예시 단가(LCL 운임 $45/CBM, 고정 180,000원, CBM당 부대비 45,000원, 환율 1,337.88)로 계산하면 <strong>CBM당 총원가 105,205원</strong>, 고정비 180,000원이다. 즉 <code>LCL(cbm) = 105,205 × cbm + 180,000</code>.</p>
-<div class="tbl-wrap"><table><thead><tr><th>물량(CBM)</th><th>LCL 총비용</th></tr></thead><tbody><tr><td>10</td><td>1,223,001원</td></tr><tr><td>20</td><td>2,266,002원</td></tr><tr><td>24</td><td>2,683,202원</td></tr><tr><td>27</td><td>2,996,103원</td></tr><tr><td>30</td><td>3,309,003원</td></tr><tr><td>36.6</td><td>3,997,384원</td></tr><tr><td>41.4</td><td>4,498,024원</td></tr><tr><td>60</td><td>6,438,006원</td></tr><tr><td>76.3</td><td>8,138,098원</td></tr></tbody></table></div></section>
+<div class="tbl-wrap"><table><thead><tr><th>물량(CBM)</th><th>LCL 총비용</th></tr></thead><tbody><tr><td>10</td><td>1,232,046원</td></tr><tr><td>20</td><td>2,284,092원</td></tr><tr><td>24</td><td>2,704,910원</td></tr><tr><td>26.8</td><td>2,999,483원</td></tr><tr><td>30</td><td>3,336,138원</td></tr><tr><td>36.3</td><td>3,998,927원</td></tr><tr><td>41.1</td><td>4,503,909원</td></tr><tr><td>60</td><td>6,492,276원</td></tr><tr><td>76.3</td><td>8,207,111원</td></tr></tbody></table></div></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-fcl-총비용에-따른-손익분기-가정-예시"><h2>2) FCL 총비용에 따른 손익분기 (가정 예시)</h2><p>아래 FCL 총비용은 <strong>계산 예시를 위한 가정값</strong>이다. 실제 포워더 견적의 All-in 금액으로 바꿔 같은 식에 넣는다.</p>
-<div class="tbl-wrap"><table><thead><tr><th>컨테이너</th><th>이론 용적</th><th>가정 FCL 총비용</th><th>손익분기 CBM</th><th>이론 용적 대비</th></tr></thead><tbody><tr><td>20ft Dry</td><td>33.2 CBM</td><td>3,000,000원</td><td><strong>27.0 CBM</strong></td><td>81%</td></tr><tr><td>40ft Dry</td><td>67.7 CBM</td><td>4,000,000원</td><td><strong>36.6 CBM</strong></td><td>54%</td></tr><tr><td>40ft HQ</td><td>76.3 CBM</td><td>4,500,000원</td><td><strong>41.4 CBM</strong></td><td>54%</td></tr></tbody></table></div>
-<p>계산 예: 20ft <code>(3,000,000 − 180,000) ÷ 104,300 = 27.04 CBM</code>. 이 물량을 넘으면 LCL보다 FCL이 싸진다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>컨테이너</th><th>이론 용적</th><th>가정 FCL 총비용</th><th>손익분기 CBM</th><th>이론 용적 대비</th></tr></thead><tbody><tr><td>20ft Dry</td><td>33.2 CBM</td><td>3,000,000원</td><td><strong>26.8 CBM</strong></td><td>81%</td></tr><tr><td>40ft Dry</td><td>67.7 CBM</td><td>4,000,000원</td><td><strong>36.3 CBM</strong></td><td>54%</td></tr><tr><td>40ft HQ</td><td>76.3 CBM</td><td>4,500,000원</td><td><strong>41.1 CBM</strong></td><td>54%</td></tr></tbody></table></div>
+<p>계산 예: 20ft <code>(3,000,000 − 180,000) ÷ 105,205 = 26.80 CBM</code>. 이 물량을 넘으면 LCL보다 FCL이 싸진다.</p>
 <ul><li>40ft와 40HQ는 해상운임이 비슷한 경우가 많다. 그렇다면 <strong>바닥 적재 수가 같고(팔렛트 20 PLT) 높이만 큰 40HQ</strong>가 유리하다.</li></ul></section>
 <section class="art-sec" id="sec-3-가장-중요한-함정-실제-적재량은-이론-용적이-아니다"><h2>3) 가장 중요한 함정 — 실제 적재량은 이론 용적이 아니다</h2><p>계산기 2번 탭에서 박스 40×30×25 cm·최대 적재고 160 cm 기준으로 확인한 실제 적재량이다.</p>
 <div class="tbl-wrap"><table><thead><tr><th>컨테이너</th><th>까대기(적재율 90%)</th><th>팔렛트(1100×1100, 총고 140 cm)</th></tr></thead><tbody><tr><td>20ft Dry</td><td>882 CTN = 26.46 CBM</td><td>10 PLT = 400 CTN = 12.0 CBM</td></tr><tr><td>40ft Dry</td><td>1,863 CTN = 55.89 CBM</td><td>20 PLT = 800 CTN = 24.0 CBM</td></tr><tr><td>40ft HQ</td><td>2,070 CTN = 62.10 CBM</td><td>20 PLT = 800 CTN = 24.0 CBM</td></tr></tbody></table></div>
-<ul><li><strong>팔렛트 적재는 용적을 크게 잡아먹는다.</strong> 40ft HQ에 팔렛트로 20 PLT(화물 24 CBM)만 들어가므로, 위 가정에서는 LCL 24 CBM(2,683,202원)이 FCL 4,500,000원보다 싸다. 손익분기 41.4 CBM에 도달하지 못한다.</li><li>팔렛트 규격을 1200×1000으로 바꾸면 20 PLT × 50 CTN = 1,000 CTN(30 CBM)으로 늘어난다. 팔렛트 총고를 134.9 cm 이하로 낮춰 2단 적재하면 40ft HQ에 <strong>40 PLT</strong>까지 들어간다(2편 참고).</li><li>까대기여도 계산기 적재량(40HQ 62.1 CBM)이 이론 용적 76.3 CBM의 81% 수준이다. 손익분기 판단은 견적 CBM이 아니라 <strong>실제 적재 가능 CBM</strong>으로 한다.</li></ul></section>
+<ul><li><strong>팔렛트 적재는 용적을 크게 잡아먹는다.</strong> 40ft HQ에 팔렛트로 20 PLT(화물 24 CBM)만 들어가므로, 위 가정에서는 LCL 24 CBM(2,704,910원)이 FCL 4,500,000원보다 싸다. 손익분기 41.1 CBM에 도달하지 못한다.</li><li>팔렛트 규격을 1200×1000으로 바꾸면 20 PLT × 50 CTN = 1,000 CTN(30 CBM)으로 늘어난다. 팔렛트 총고를 134.9 cm 이하로 낮춰 2단 적재하면 40ft HQ에 <strong>40 PLT</strong>까지 들어간다(2편 참고).</li><li>까대기여도 계산기 적재량(40HQ 62.1 CBM)이 이론 용적 76.3 CBM의 81% 수준이다. 손익분기 판단은 견적 CBM이 아니라 <strong>실제 적재 가능 CBM</strong>으로 한다.</li></ul></section>
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-무게와-화물-특성도-함께-본다"><h2>4) 무게와 화물 특성도 함께 본다</h2><ul><li><strong>중량</strong>: 20ft Dry 최대 28,200 kg, 40ft Dry 26,600 kg, 40ft HQ 26,500 kg, 40HQ Reefer 26,200 kg. 무거운 화물은 20ft가 유리하거나 40ft 적재 중량 한도에 먼저 걸린다(예: 20ft 28.2t &gt; 40ft 26.6t).</li><li><strong>리드타임·취급</strong>: LCL은 환적·CFS 혼적 작업으로 40ft 대비 보통 수일 더 걸리고 파손 위험도 크다. 납기·재고 비용이 크면 운임 차이보다 FCL이 나을 수 있다.</li><li><strong>부대비 누락</strong>: LCL은 도착지 CFS·THC·DOC가 별도로 청구되는 경우가 많고, FCL은 양항 THC·내륙운송·통관이 붙는다. 두 방식 모두 <strong>문전 기준 총액(All-in)</strong>으로 맞춰 비교한다.</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>2. 컨테이너 탭</strong>: 내 박스·팔렛트로 1대당 실제 적재량(CTN/PLT·CBM)을 먼저 구한다.</li><li><strong>3. 항공/LCL 탭</strong>: 총 CBM·중량을 넣어 LCL 총액을 확인한다(최소 1.0 R/T 체크). 두 값을 위 공식에 넣으면 전환 시점이 나온다.</li></ul>
 <div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=lcl">▶ 3. 항공/LCL 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=container">▶ 2. 컨테이너 탭에서 바로 해보기</a></div></section>
-<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. LCL로 20 CBM을 보내면 컨테이너로 바꾸는 게 낫나요?</summary><div class="faq-a">FCL 총비용이 4,500,000원이라면 LCL 20 CBM(2,266,002원)이 아직 싸다. 손익분기 41.4 CBM을 넘거나, FCL 견적이 2,266,002원 이하이면 FCL로 바꾼다.</div></details>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. LCL로 20 CBM을 보내면 컨테이너로 바꾸는 게 낫나요?</summary><div class="faq-a">FCL 총비용이 4,500,000원이라면 LCL 20 CBM(2,266,002원)이 아직 싸다. 손익분기 41.1 CBM을 넘거나, FCL 견적이 2,266,002원 이하이면 FCL로 바꾼다.</div></details>
 <details class="faq"><summary>Q. 40ft Dry와 40ft HQ 중 무엇을 고르나요?</summary><div class="faq-a">해상운임 차이가 거의 없다면 HQ(76.3 CBM)를 고른다. 바닥 팔렛트 수는 같은데 높이가 30.5 cm 커서 2단 적재·까대기 층수에 유리하다.</div></details>
 <details class="faq"><summary>Q. LCL과 FCL의 비교 범위는 어디까지인가요?</summary><div class="faq-a">운임만 비교하면 계속 LCL이 이기기 쉽다. 계산기 8·9번 탭에서 통관·내륙·보험까지 포함한 도착원가를, 5번 탭에서 국내 운송료를 함께 확인하는 것이 안전하다.</div></details></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>

@@ -12,7 +12,7 @@
     --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
     --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
     --radius:14px;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -34,7 +34,7 @@
   .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
     background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
   .sn-links { display:flex; gap:4px; flex-shrink:0; }
-  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
     padding:6px 11px; border-radius:999px; white-space:nowrap; }
   .sn-links a.active { background:var(--brand); color:#fff; }
   .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
@@ -44,10 +44,10 @@
   body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
   /* ---- footer ---- */
   .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
-  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
   .sf-in a { color:var(--ink-2); text-decoration:none; }
   .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
-  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
   /* ---- modal ---- */
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
     align-items:center; justify-content:center; padding:18px; }
@@ -55,24 +55,24 @@
   .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
-  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
     .sn-brand .k, .sn-brand .e { display:none; }
-    .sn-links a { padding:6px 8px; font-size:11.5px; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
   }
 
   .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
-  .about-card h2 { font-size:16.5px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
-  .about-card p, .about-card li { font-size:13.6px; color:var(--ink); }
+  .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
+  .about-card p, .about-card li { font-size:13px; color:var(--ink); }
   .about-card ul, .about-card ol { padding-left:20px; }
-  .about-card code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
-  .about-hero h1 { font-size:21px; margin:0 0 8px; letter-spacing:-.02em; }
-  .about-hero p { margin:0; color:var(--ink-2); font-size:13.5px; }
+  .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
+  .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
   .tbl-wrap { overflow-x:auto; margin:10px 0; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:460px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:460px; }
   th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
   th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
   tr:last-child td { border-bottom:none; }

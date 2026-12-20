@@ -13,7 +13,7 @@
     --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
     --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
     --radius:14px;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -35,7 +35,7 @@
   .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
     background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
   .sn-links { display:flex; gap:4px; flex-shrink:0; }
-  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
     padding:6px 11px; border-radius:999px; white-space:nowrap; }
   .sn-links a.active { background:var(--brand); color:#fff; }
   .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
@@ -45,10 +45,10 @@
   body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
   /* ---- footer ---- */
   .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
-  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
   .sf-in a { color:var(--ink-2); text-decoration:none; }
   .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
-  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
   /* ---- modal ---- */
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
     align-items:center; justify-content:center; padding:18px; }
@@ -56,12 +56,12 @@
   .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
-  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
     .sn-brand .k, .sn-brand .e { display:none; }
-    .sn-links a { padding:6px 8px; font-size:11.5px; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
   }
 
   .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
@@ -75,14 +75,14 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
-  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
-  .art-date { font-size:11.5px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
-  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { gap:5px; }
-  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
@@ -93,35 +93,35 @@
   .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
   .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
   .art-sec:last-child { border-bottom:none; }
-  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
   .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
-  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
   .art-body ul, .art-body ol { padding-left:20px; }
   .art-body li { margin-bottom:6px; }
-  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
-  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
   .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
-    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
   .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
   th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
   th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
   tr:last-child td { border-bottom:none; }
   td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
   /* FAQ */
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
-  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
   .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
-  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
   .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
     padding:13px 15px; margin:12px 0 16px; }
   .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
-    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
   /* ad slots */
   .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
@@ -130,13 +130,13 @@
   .ad-slot em { font-style:normal; font-size:11px; }
   body.no-ads .ad-slot { display:none; }
   /* related */
-  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
   .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
     text-decoration:none; display:flex; gap:9px; align-items:center; }
   .rel-card:hover { border-color:var(--brand-2); }
   .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
-  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
   .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
   @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
   /* prev/next */
@@ -217,7 +217,7 @@
 <p>계산기는 10단위 HSK 세부 품목별 세율이 다르면 <strong>범위</strong>로 표시하고 입력칸에는 상한(대표값)을 반영하며, <strong>미양허</strong> 품목은 "기본세율(MFN) 적용" 안내만 띄운다. 쿼터(TRQ)·복합세율·종량세는 추측하지 않고 "별표 원문 참조 — 직접 확인·입력"으로 표시한다.</p>
 <p><strong>관세 차이를 원가에 반영하는 공식</strong></p>
 <pre><code>연도 간 관세 차이 = CIF 과세가격 × (2026 실행세율 − 2027 예정세율)</code></pre>
-<ul><li>마른김 한-중미, CIF 12,321,243원 예시: 대표세율 10% → 8.3%면 12,321,243 × 1.7%p = <strong>약 209,400원</strong> 절감.</li><li>김스낵 RCEP(아세안·호주·뉴질랜드산), 같은 CIF: 5.3% → 4.8%면 12,321,243 × 0.5%p = <strong>약 61,600원</strong> 절감.</li><li>계산기 7번 탭에서 결정된 관세율은 <strong>8. 수입원가(관세율) · 9. 수출원가(바이어 관세율)</strong> 로 연동된다. "8·9번 관세율 자동 반영"을 켜 두면 원산지 판정·세율이 바뀔 때마다 원가가 함께 갱신된다.</li></ul>
+<ul><li>마른김 한-중미, CIF 12,509,178원 예시: 대표세율 10% → 8.3%면 12,509,178 × 1.7%p = <strong>약 212,700원</strong> 절감.</li><li>김스낵 RCEP(아세안·호주·뉴질랜드산), 같은 CIF: 5.3% → 4.8%면 12,509,178 × 0.5%p = <strong>약 62,500원</strong> 절감.</li><li>계산기 7번 탭에서 결정된 관세율은 <strong>8. 수입원가(관세율) · 9. 수출원가(바이어 관세율)</strong> 로 연동된다. "8·9번 관세율 자동 반영"을 켜 두면 원산지 판정·세율이 바뀔 때마다 원가가 함께 갱신된다.</li></ul>
 <p><strong>조달국 시나리오 예시 — 김스낵(기본세율 8%)</strong>: 한-미 0% · 한-중국 7.2% · 한-아세안 5% · RCEP 5.3%→4.8%(중국·일본산 미양허) · 한-EU 0%. 세율만 비교하면 미국·EU가 유리하지만, 실제로는 원산지 PSR(한-미 <code>CC</code>, 한-EU <code>CC</code>)과 직접운송·누적 가능성까지 함께 봐야 한다.</p></section>
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-실무-체크리스트-8단계"><h2>4) 실무 체크리스트 (8단계)</h2><ol><li><strong>HSK 10단위 확정</strong> — 6단위 PSR로 뼈대를 잡고, 10단위 HSK별 세율 차이(범위·미양허·복합세율)를 확인한다.</li><li><strong>협정·상대국 결정</strong> — 같은 품목·같은 원재료라도 협정별 PSR·보완규정이 다르다.</li><li><strong>비원산지 원재료 입력</strong> — HS 6단위·가액(또는 비중)을 행별로 넣어 CTC(CC/CTH/CTSH) 자동 판정.</li><li><strong>SP·WO·Other 확인</strong> — PSR에 있으면 체크. 체크하지 않으면 "확인 필요"로 남는다.</li><li><strong>RVC 입력</strong> — 기준가격(EXW/FOB)·VNM·VOM·OH·NC를 넣어 BD·BU·MaxNOM·NC 확인.</li><li><strong>보완적 규정</strong> — CTC 미충족분이 미소기준 이하인지, 직접운송 원칙(경유·환적 증빙)을 충족하는지 체크.</li><li><strong>2026 vs 2027 세율 비교</strong> — 2026 실행세율 반영 후 2027 예정세율·증감을 보고 계약·통관 시점별 원가를 비교한다.</li><li><strong>산출서 보관</strong> — 7번 탭의 PDF 산출서(원산지결정·관세환급 산출서, ORG-07)와 엑셀 시트(7_원산지결정)로 판정 근거·PSR·보완규정·세율 출처를 함께 남긴다.</li></ol></section>
