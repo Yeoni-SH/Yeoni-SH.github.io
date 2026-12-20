@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>수출용 목재 팔렛트 ISPM-15 훈증·열처리 규정과 플라스틱·종이 팔렛트 비교</title>
+<meta name="description" content="목재 팔렛트 ISPM-15(열처리 56℃·30분 이상, IPPC 마크) 요건과 반송·폐기 리스크, 플라스틱·종이 팔렛트 자중·허용하중 비교.">
+<meta name="keywords" content="ISPM-15, 목재 팔렛트 열처리, IPPC 마크, 훈증 소독, 플라스틱 팔렛트 단점, 파렛트 수출, 목재 팔레트 검역, 수출용 팔렛트">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:11.5px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:11.5px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { gap:5px; }
+  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/09-wood-pallet-ispm15.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>수출용 목재 팔렛트 ISPM-15 훈증·열처리 규정과 플라스틱·종이 팔렛트 비교</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">적재/컨테이너</span>
+      <span class="art-no">가이드 09</span>
+      <span class="art-date">기준일 2026-12-17</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>수출용 목재 팔렛트 ISPM-15 훈증·열처리 규정과 플라스틱·종이 팔렛트 비교</h1>
+    <p class="art-desc">목재 팔렛트 ISPM-15(열처리 56℃·30분 이상, IPPC 마크) 요건과 반송·폐기 리스크, 플라스틱·종이 팔렛트 자중·허용하중 비교.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#ISPM-15</span><span class="kw">#목재 팔렛트 열처리</span><span class="kw">#IPPC 마크</span><span class="kw">#훈증 소독</span><span class="kw">#플라스틱 팔렛트 단점</span><span class="kw">#파렛트 수출</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-ispm-15가-적용되는-것과-아닌-것">1) ISPM-15가 적용되는 것과 아닌 것</a></li><li><a href="#sec-2-재질별-자중-허용하중-비교-계산기-기준">2) 재질별 자중·허용하중 비교 (계산기 기준)</a></li><li><a href="#sec-3-비용-중량에-미치는-영향">3) 비용·중량에 미치는 영향</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-ispm-15가-적용되는-것과-아닌-것"><h2>1) ISPM-15가 적용되는 것과 아닌 것</h2><ul><li><strong>적용</strong>: 팔렛트, 더니지(고임목), 목재 상자·케이스 등 목재 포장재(가공목재 제외).</li><li><strong>적용 제외</strong>: 합판·OSB·MDF·파티클보드처럼 열과 압력으로 접착한 가공목재.</li><li><strong>필수 표시(IPPC 마크)</strong>: IPPC 심볼, ISO 국가 코드, 생산자(처리업체) 코드, 처리 코드(HT·MB·DH·SF). 목재는 수피를 제거(debarking)해야 한다.</li><li>대표 처리 방법은 <strong>HT(열처리)</strong>: 목재 중심부 온도 <strong>56℃ 이상을 30분 이상</strong> 유지. 그 밖에 MB(메틸브로마이드 훈증 — 국제적으로 규제 강화 추세), DH(유전가열), SF(불화설퍼릴 훈증)가 있다.</li><li>국내 반입 기준에서도 IPPC 마크가 없는 목재 포장재는 식물검역 대상으로 <strong>분리·폐기·반송</strong> 조치 대상이다(농림축산검역본부 고시 제2024-57호). 수출도 마찬가지로 상대국 검역에서 같은 조치를 받을 수 있다.</li><li>품목 HS는 <strong>목재 팔렛트 4415.20-0000(기본 8%)</strong>, <strong>플라스틱 팔렛트 3923.90-0000(기본 8%, ISPM-15 불필요)</strong>이다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-재질별-자중-허용하중-비교-계산기-기준"><h2>2) 재질별 자중·허용하중 비교 (계산기 기준)</h2><div class="tbl-wrap"><table><thead><tr><th>규격</th><th>플라스틱 렌탈</th><th>플라스틱 일회용</th><th>목재 렌탈</th><th>목재 일회용</th></tr></thead><tbody><tr><td>1100×1100×150</td><td>19.5 kg</td><td>10.5 kg</td><td>25 kg</td><td>18 kg</td></tr><tr><td>1200×1000×150</td><td>20.0 kg</td><td>10.5 kg</td><td>25 kg</td><td>18 kg</td></tr><tr><td>1219×1016×150 (48"×40")</td><td>23.8 kg</td><td>11.0 kg</td><td>29 kg</td><td>18 kg</td></tr><tr><td>1200×800×144 (EPAL)</td><td>14.5 kg</td><td>6.5 kg</td><td>25 kg</td><td>15 kg</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>재질·용도</th><th>허용하중(계산기 경고 기준)</th><th>유의사항</th></tr></thead><tbody><tr><td>플라스틱 일회용</td><td>800 kg</td><td>표준 자중 8~10.5 kg · 13 kg 이상이면 경고</td></tr><tr><td>플라스틱 렌탈</td><td>1,000 kg</td><td>표준 19.5~20 kg, 코스트코 23.8 kg · 24 kg 이상이면 경고</td></tr><tr><td>목재 일회용</td><td>1,000 kg</td><td>표준 17~20 kg</td></tr><tr><td>목재 렌탈</td><td>1,500 kg</td><td>표준 25~30 kg</td></tr></tbody></table></div>
+<ul><li><strong>플라스틱</strong>: 훈증 불필요, 위생적, 렌탈 풀 회수 용이. 단 허용하중이 낮고 랙 보관 시 크리프·고온 휨·냉동 충격에 약하며 표면이 미끄러워 랩핑·미끄럼방지 패드가 권장된다.</li><li><strong>목재</strong>: 고하중·마찰력이 우수하지만 습기·곰팡이·파편 주의가 필요하고 <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크가 필수</strong>다.</li><li><strong>종이·골판지 팔렛트</strong>: 훈증 규제에서 자유롭고 가볍지만 습기·하중에 약해 경량 일회용 수출에 적합하다. 수령국의 포장재 재활용 규정도 함께 확인한다.</li></ul></section>
+<section class="art-sec" id="sec-3-비용-중량에-미치는-영향"><h2>3) 비용·중량에 미치는 영향</h2><ul><li>자중은 화물 중량에 더해져 컨테이너 페이로드와 운송료에 영향을 준다. 예: 1200×1000 팔렛트 20 PLT면 플라스틱 렌탈 20 kg × 20 = <strong>400 kg</strong>, 목재 렌탈 25 kg × 20 = <strong>500 kg</strong>으로 100 kg 차이가 난다.</li><li>최대 적재고 160 cm 기준으로 40×30×25 박스 120 CTN을 실으면, 1100×1100 플라스틱 렌탈(19.5 kg)은 총 1,499 kg, 1219×1016 플라스틱 렌탈(23.8 kg)은 총 1,511 kg이다.</li><li>목재 팔렛트를 새로 구매해 수출하는 경우 그 단가를 9번 탭의 <strong>'수출포장·라벨·자재비'</strong>에 함께 넣으면 원가에 반영된다.</li><li>계산기에서 자중이 25 kg 이상이면 "인력 취급 주의(지게차 권장)·컨테이너 Payload 합산 유의" 경고가 뜬다.</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>IPPC 마크가 흐리거나 처리 코드가 빠진 팔렛트</strong> — 재사용 팔렛트에서 자주 발생한다. 선적 전 마크 4요소(심볼·국가·생산자·처리코드)를 육안 확인한다.</li><li><strong>수리한 목재 팔렛트</strong> — 보수 부위에도 규정에 맞는 처리 목재를 써야 마크가 유지된다. 못·파편·곰팡이도 검역 지적 대상이다.</li><li><strong>가공목재와 원목의 혼합</strong> — 합판 위에 원목 각재를 대는 등 혼합 포장은 원목 부분에 마크가 필요하다.</li><li><strong>처리 증명서 보관</strong> — 열처리 온도·시간 기록과 처리업체 증명은 클레임·검역 때 근거가 된다.</li><li><strong>렌탈 플라스틱의 회수 조건</strong> — 해외에서 회수할지(왕복 운임) 일회용으로 보낼지에 따라 총비용이 달라진다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>1. 팔렛트 탭</strong>: 팔렛트 재질(플라스틱/목재)과 용도(렌탈/일회용)를 고르면 규격별 표준 자중이 자동 입력되고, 재질별 유의사항 카드와 과적·자중 경고가 표시된다.</li><li><strong>8·9번 탭</strong>: HS 프리셋에서 '목재 팔렛트'(4415.20-0000)와 '플라스틱 팔렛트'(3923.90-0000)의 기본세율을 확인할 수 있다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=pallet">▶ 1. 팔렛트 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 9. 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 8. 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 열처리(HT)만 있으면 훈증(MB)은 안 해도 되나요?</summary><div class="faq-a">ISPM-15는 HT·MB·DH·SF 중 하나의 승인 처리를 요구한다. 실제로는 HT가 국제적으로 가장 널리 쓰인다. 처리 후 IPPC 마크를 표시해야 한다.</div></details>
+<details class="faq"><summary>Q. 플라스틱 팔렛트는 IPPC 마크가 필요 없나요?</summary><div class="faq-a">ISPM-15는 목재 포장재에만 적용되므로 플라스틱·종이 팔렛트는 마크·훈증이 필요 없다. 대신 허용하중·미끄럼·용적 효율을 확인한다.</div></details>
+<details class="faq"><summary>Q. 합판 팔렛트는요?</summary><div class="faq-a">열·압력으로 접착한 가공목재는 ISPM-15 적용 제외다. 다만 원목 각재가 덧대어져 있으면 그 부분은 제외되지 않는다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./01-pallet-loading-guide.html"><span class="rel-no">01</span><span class="rel-tit">팔렛트 적재 효율 높이는 법<b>Pallet loading guide</b></span></a><a class="rel-card" href="./07-safe-trucking-freight.html"><span class="rel-no">07</span><span class="rel-tit">화물자동차 안전운임(2026.11 고시) 산정 기준과 할증(제22조)·투도어 가산 정리<b>Safe trucking freight</b></span></a><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량<b>Container CBM & reefer</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./08-hsk-classification-food.html"><span>← 이전 글</span><b>식품·가공품 HS코드 품목분류 실무 포인트</b></a><a class="pn next" href="./10-customs-fx-vs-spot.html"><span>다음 글 →</span><b>관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

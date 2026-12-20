@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량 — 까대기 vs 팔렛트, 냉기유로 Red Line</title>
+<meta name="description" content="컨테이너 6종의 내경·이론 용적·최대 적재중량과 팔렛트 적재/까대기 적재량 차이, 리퍼 냉기유로(Red Line)를 실무 숫자로 정리.">
+<meta name="keywords" content="컨테이너 내경, 40ft 하이큐브 적재량, 20ft 컨테이너 CBM, 리퍼 컨테이너 적재량, 냉기유로, Red Line, 컨테이너 까대기, 40HQ CBM, 컨테이너 팔렛트 적재">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:11.5px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:11.5px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { gap:5px; }
+  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/02-container-cbm-reefer.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">적재/컨테이너</span>
+      <span class="art-no">가이드 02</span>
+      <span class="art-date">기준일 2026-12-17</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량 — 까대기 vs 팔렛트, 냉기유로 Red Line</h1>
+    <p class="art-desc">컨테이너 6종의 내경·이론 용적·최대 적재중량과 팔렛트 적재/까대기 적재량 차이, 리퍼 냉기유로(Red Line)를 실무 숫자로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#컨테이너 내경</span><span class="kw">#40ft 하이큐브 적재량</span><span class="kw">#20ft 컨테이너 CBM</span><span class="kw">#리퍼 컨테이너 적재량</span><span class="kw">#냉기유로</span><span class="kw">#Red Line</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-계산기가-쓰는-컨테이너-6종-내경-mm">계산기가 쓰는 컨테이너 6종 내경 (mm)</a></li><li><a href="#sec-리퍼-냉기유로-red-line-기본-12-cm-제외">리퍼 냉기유로(Red Line) — 기본 12 cm 제외</a></li><li><a href="#sec-팔렛트-적재-vs-까대기-같은-화물도-적재량이-이렇게-다르다">팔렛트 적재 vs 까대기 — 같은 화물도 적재량이 이렇게 다르다</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-계산기가-쓰는-컨테이너-6종-내경-mm"><h2>계산기가 쓰는 컨테이너 6종 내경 (mm)</h2><div class="tbl-wrap"><table><thead><tr><th>규격</th><th>내경 L×W×H</th><th>이론 용적</th><th>최대 적재중량</th></tr></thead><tbody><tr><td>20ft Dry</td><td>5898×2352×2393</td><td>33.2 CBM</td><td>28,200 kg</td></tr><tr><td>40ft Dry</td><td>12032×2352×2393</td><td>67.7 CBM</td><td>26,600 kg</td></tr><tr><td>40ft High Cube</td><td>12032×2352×2698</td><td>76.3 CBM</td><td>26,500 kg</td></tr><tr><td>20ft Reefer</td><td>5450×2280×2260</td><td>28.1 CBM</td><td>27,400 kg</td></tr><tr><td>40ft Reefer</td><td>11580×2290×2250</td><td>59.6 CBM</td><td>26,500 kg</td></tr><tr><td>40ft HQ Reefer</td><td>11580×2290×2540</td><td>67.3 CBM</td><td>26,200 kg</td></tr></tbody></table></div>
+<p>제조사·연식에 따라 수 cm 차이가 나므로 선사 컨테이너 스펙을 확인하는 것이 원칙이다. 특히 <strong>리퍼는 내벽 단열재 때문에 드라이보다 내경이 작고</strong>, 냉기 순환 통로(Red Line)를 제외한 높이가 유효 적재고다.</p></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-리퍼-냉기유로-red-line-기본-12-cm-제외"><h2>리퍼 냉기유로(Red Line) — 기본 12 cm 제외</h2><p>계산기 2번 탭에서 리퍼를 고르면 '냉기유로(Red Line) 제외 높이'가 나타난다(기본 12 cm, 0~35 cm 조정).</p>
+<div class="tbl-wrap"><table><thead><tr><th>규격</th><th>내경 높이</th><th>Red Line 12 cm 제외 유효 높이</th></tr></thead><tbody><tr><td>20ft Reefer</td><td>2260 mm</td><td>214.0 cm</td></tr><tr><td>40ft Reefer</td><td>2250 mm</td><td>213.0 cm</td></tr><tr><td>40ft HQ Reefer</td><td>2540 mm</td><td>242.0 cm</td></tr></tbody></table></div>
+<p>예를 들어 팔렛트 총고 215 cm(최대 적재고 215 cm, 40×30×25 박스 8층)로 계산하면 20ft Reefer 유효 높이 214.0 cm, 40ft Reefer 213.0 cm 모두에서 <strong>높이 초과</strong>로 적재 불가가 된다. 같은 조건에서 Red Line을 0으로 두면 20ft Reefer에 8 PLT가 들어간다. 냉동·냉장 화물은 팔렛트 높이를 213 cm 이하(40HQ 리퍼는 242 cm 이하)로 설계해야 한다.</p></section>
+<section class="art-sec" id="sec-팔렛트-적재-vs-까대기-같은-화물도-적재량이-이렇게-다르다"><h2>팔렛트 적재 vs 까대기 — 같은 화물도 적재량이 이렇게 다르다</h2><p>박스 40×30×25 cm·12 kg·120 CTN, 최대 적재고 160 cm 기준(팔렛트 총고 140 cm, 1100×1100×150 플라스틱 렌탈)이다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>컨테이너</th><th>팔렛트(1100×1100) 적재</th><th>까대기(인력 상차, 적재율 90%)</th></tr></thead><tbody><tr><td>20ft Dry</td><td>10 PLT/대 (바닥 10 × 1단)</td><td>882 CTN/대 (1단 109 × 9층 × 90%)</td></tr><tr><td>40ft Dry</td><td>20 PLT/대 (바닥 20 × 1단)</td><td>1,863 CTN/대 (1단 230 × 9층 × 90%)</td></tr><tr><td>40ft HQ</td><td>20 PLT/대 (바닥 20 × 1단)</td><td>2,070 CTN/대 (1단 230 × 10층 × 90%)</td></tr><tr><td>20ft Reefer</td><td>8 PLT/대</td><td>—</td></tr><tr><td>40ft Reefer</td><td>20 PLT/대</td><td>1,497 CTN/대 (1단 208 × 8층 × 90%)</td></tr><tr><td>40ft HQ Reefer</td><td>20 PLT/대</td><td>1,684 CTN/대 (1단 208 × 9층 × 90%)</td></tr></tbody></table></div>
+<ul><li>팔렛트 규격별 40ft HQ 적재: 1100×1100 <strong>20 PLT</strong>, 1200×1000 <strong>20 PLT</strong>, 1219×1016 <strong>20 PLT</strong>, 1200×800 <strong>23 PLT</strong>. 20ft Dry는 각각 10 / 9 / 9 / 11 PLT다.</li><li>팔렛트 적재 시 40ft HQ 20 PLT × 40 CTN = 800 CTN(화물 24 CBM)에 그치는 반면, 까대기로는 2,070 CTN(62.1 CBM)이 들어간다. 팔렛트 총고 140 cm가 컨테이너 높이의 절반만 쓰기 때문이다.</li><li>그래서 <strong>2단 적재</strong>가 가능한 높이(팔렛트 총고 ≤ 134.9 cm, 40ft HQ 269.8 cm의 절반)로 낮추면 40ft HQ에 20 PLT×2단 = <strong>40 PLT</strong>가 들어가고 상단 공간을 살릴 수 있다. 예: 박스 높이 20 cm·최대 적재고 130 cm → 총고 115 cm → 40ft HQ 40 PLT/대(중량한도 53 PLT).</li><li>팔렛트 사이 틈새 여유는 기본 <strong>10 mm</strong>로 계산된다(0~100 mm 조정). 팔렛트 1100×1100을 2352 mm 폭에 2개(2,220 mm)는 여유가 있고, 1200×1000은 10열×2행으로 바로 20 PLT, 1219×1016(48"×40")은 혼합 분할 배열을 써서 20 PLT가 나온다.</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>이론 CBM으로 수량을 확정하지 않는다</strong> — 용적 점유율 바는 실제 적재량 기준이다. 가로·세로·높이 중 어느 하나라도 막히면 그만큼 못 싣는다.</li><li><strong>중량 한도를 먼저 본다</strong> — 20ft Dry는 최대 28,200 kg으로 40ft(26,600 kg)보다 많이 싣는다. 무거운 화물은 20ft가 유리할 수 있다(7편 안전운임 25톤 예시 참고).</li><li><strong>까대기 적재율은 90%가 기본 예시값</strong> — 50~100% 범위에서 조정한다. 바닥 평평(기본)과 안쪽부터 최대 높이 중 적재 방식을 고르고, 최대 적재 층수를 직접 제한할 수도 있다.</li><li><strong>팔렛트 간격·박스 간격</strong> — 까대기는 박스 간격 0~2 cm, 회전 적재(핀휠/단일 방향) 설정이 있다.</li><li><strong>리퍼 Red Line은 선사·화물 종류에 따라 다르다</strong> — 냉기 순환을 위해 벽면과 천장을 띄우는 것이 원칙이라 12 cm를 기본값으로 두되, 선적 전 캐리어에 확인한다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>2. 컨테이너 탭</strong>: 컨테이너 규격 선택 → '팔렛트 적재(연동)' 또는 '까대기(인력 상차)' → 3D·평면 시뮬레이션과 1대 용적 점유율·중량 점유율 확인. 1번 탭 팔렛트 결과가 자동 연동된다.</li><li><strong>팔렛트 대수를 바꾸고 싶을 때</strong>: 1번 탭에서 박스·팔렛트 규격·최대 적재고를 조정하면 2번 탭 결과가 곧바로 갱신된다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=container">▶ 2. 컨테이너 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=pallet">▶ 1. 팔렛트 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 40ft Dry와 40ft HQ는 바닥이 같은가요?</summary><div class="faq-a">내경 L·W가 같아 바닥 적재 수(팔렛트 20 PLT)는 같다. 차이는 높이로 Dry 239.3 cm, HQ 269.8 cm이며 이론 용적이 67.7 → 76.3 CBM으로 늘어난다. 같은 운임이면 HQ가 유리하고, 2단 팔렛트 적재에서도 차이가 난다.</div></details>
+<details class="faq"><summary>Q. 리퍼 컨테이너에 드라이 화물을 실을 수 있나요?</summary><div class="faq-a">가능하지만 내경이 작아 용적이 손해다(40ft 기준 67.7 → 59.6 CBM). 온도 관리가 필요 없으면 드라이로 실는다.</div></details>
+<details class="faq"><summary>Q. 까대기 1대당 CTN 수는 어떻게 계산되나요?</summary><div class="faq-a">1단 수(컨테이너 바닥에 깔리는 박스 수) × 최대 층수(floor(유효 높이 ÷ 박스 높이)) × 적재율로 계산한다. 바닥 평평 모드에서는 실제로 깔린 층수만큼 3D에 표시된다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./01-pallet-loading-guide.html"><span class="rel-no">01</span><span class="rel-tit">팔렛트 적재 효율 높이는 법<b>Pallet loading guide</b></span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">11</span><span class="rel-tit">LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점<b>LCL to FCL switch</b></span></a><a class="rel-card" href="./03-air-cw-vs-sea-lcl.html"><span class="rel-no">03</span><span class="rel-tit">항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점<b>Air C/W vs sea LCL</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./01-pallet-loading-guide.html"><span>← 이전 글</span><b>팔렛트 적재 효율 높이는 법</b></a><a class="pn next" href="./03-air-cw-vs-sea-lcl.html"><span>다음 글 →</span><b>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

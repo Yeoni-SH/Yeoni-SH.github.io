@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>수입원가·관세·부가세 계산법 — CIF 과세가격 기준과 매입세액 공제 구분</title>
+<meta name="description" content="수입 도착원가를 CIF 과세가격·관세·수입 부가세·통관수수료·내륙비로 계산하는 공식과 실제 숫자 예시.">
+<meta name="keywords" content="수입 원가 계산, CIF 과세가격, 관세 계산, 수입 부가세, 매입세액 공제, 도착원가, 통관수수료, 수입 마진 계산">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:11.5px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:11.5px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { gap:5px; }
+  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/05-import-landed-cost-tax.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>수입원가·관세·부가세 계산법</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-cost">원가/환율/HS</span>
+      <span class="art-no">가이드 05</span>
+      <span class="art-date">기준일 2026-12-20</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>수입원가·관세·부가세 계산법 — CIF 과세가격 기준과 매입세액 공제 구분</h1>
+    <p class="art-desc">수입 도착원가를 CIF 과세가격·관세·수입 부가세·통관수수료·내륙비로 계산하는 공식과 실제 숫자 예시.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#수입 원가 계산</span><span class="kw">#CIF 과세가격</span><span class="kw">#관세 계산</span><span class="kw">#수입 부가세</span><span class="kw">#매입세액 공제</span><span class="kw">#도착원가</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-계산-공식">1) 계산 공식</a></li><li><a href="#sec-2-기본-예시로-따라-계산하기">2) 기본 예시로 따라 계산하기</a></li><li><a href="#sec-3-조건-품목에-따라-이렇게-달라진다">3) 조건·품목에 따라 이렇게 달라진다</a></li><li><a href="#sec-4-매입세액-공제-원가와-현금을-나눠-본다">4) 매입세액 공제 — 원가와 현금을 나눠 본다</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-계산-공식"><h2>1) 계산 공식</h2><pre><code>과세가격(CIF) = 상품가액 + 국제 운임 + 적하보험료
+  · FOB  → 상품가액 + 운임·보험료
+  · CFR  → 상품가액 + 보험료
+  · CIF  → 상품가액 그대로
+  · EXW  → 상품가액 + 픽업·운임·보험료
+관세 = CIF × 관세율
+수입 부가세 = (CIF + 관세) × 부가세율(10%, 면세 품목 0%)
+통관수수료(자동) = max(30,000원, CIF × 0.2%)   ← 100원 미만 절사
+총 입고원가(VAT 제외) = CIF + 관세 + 국내 내륙운송·부대비 + 통관수수료
+개당 도착원가 = 총 입고원가 ÷ 수량
+초기 필요 자금 = 총 입고원가 + 수입 부가세(선납)</code></pre>
+<ul><li>마진은 <strong>VAT 포함 판매가 ÷ 1.1 = 공급가</strong>로 바꾼 뒤, <code>공급가 − 개당 도착원가</code>로 계산한다. 마진율 = 마진 ÷ 공급가.</li><li>통관수수료 0.2%·최소 3만 원과 국내 내륙운송·부대비는 <strong>계산기 자동 계산의 기본 예시값(관행 기준)</strong>이다. 관세사·포워더 실제 견적으로 바꿔 넣는다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-기본-예시로-따라-계산하기"><h2>2) 기본 예시로 따라 계산하기</h2><p>조건: FOB, 개당 USD 8.5 × 1,000 PCS, 국제 운임·보험료 USD 850, 과세환율 1,337.88원/USD, 관세율 8%, 국내 내륙운송·부대비 350,000원, 목표 판매가 24,000원(VAT 포함).</p>
+<div class="tbl-wrap"><table><thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>상품가액</td><td>USD 8.50 × 1,000</td><td>USD 8,500</td></tr><tr><td>과세가격 CIF</td><td>(8,500 + 850) × 1,337.88</td><td>12,509,178원</td></tr><tr><td>관세 8%</td><td>12,321,243 × 0.08</td><td>985,699원</td></tr><tr><td>수입 부가세 10%</td><td>(12,321,243 + 985,699) × 0.10</td><td>1,330,694원</td></tr><tr><td>국내 내륙운송·부대비</td><td>입력값</td><td>350,000원</td></tr><tr><td>수입 통관수수료</td><td>0.2%(24,642원) &lt; 최소 3만 원</td><td>30,000원</td></tr><tr><td>총 입고원가(VAT 제외)</td><td>합계</td><td>13,686,942원</td></tr><tr><td>개당 도착원가</td><td>÷ 1,000</td><td>13,687원 (VAT 포함 15,018원)</td></tr><tr><td>초기 필요 자금</td><td>13,686,942 + 1,330,694</td><td>15,017,637원</td></tr><tr><td>예상 개당 순마진</td><td>24,000 ÷ 1.1 = 21,818 → 21,818 − 13,687</td><td>8,131원 (공급가 기준 37.3%)</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-3-조건-품목에-따라-이렇게-달라진다"><h2>3) 조건·품목에 따라 이렇게 달라진다</h2><div class="tbl-wrap"><table><thead><tr><th>바꿔 본 조건</th><th>CIF</th><th>관세</th><th>부가세</th><th>총 입고원가</th><th>개당 도착원가</th><th>마진(37.3% →)</th></tr></thead><tbody><tr><td>기본(FOB·8%)</td><td>12,321,243</td><td>985,699</td><td>1,330,694</td><td>13,686,942</td><td>13,687원</td><td>37.3%</td></tr><tr><td>CIF 조건(운임·보험 내재)</td><td>11,201,130</td><td>896,090</td><td>1,209,722</td><td>12,477,220</td><td>12,477원</td><td>42.8%</td></tr><tr><td>냉동만두 HS 1902.20-0000·5%</td><td>12,321,243</td><td>616,062</td><td>1,293,731</td><td>13,317,305</td><td>13,317원</td><td>39.0%</td></tr><tr><td>마른김 HS 1212.21-1010·20%·부가세 면세</td><td>12,321,243</td><td>2,464,249</td><td>0</td><td>15,165,492</td><td>15,165원</td><td>30.5%</td></tr></tbody></table></div>
+<ul><li><strong>CIF 조건</strong>에서는 운임·보험료가 이미 상품가액에 들어 있으니 계산기에서 운임 칸에 추가로 넣지 않는다. 같은 USD 850을 FOB에 더하느냐 마느냐로 개당 원가가 1,210원 차이 난다.</li><li><strong>관세율</strong>은 HS 프리셋 300품목에서 불러오면 자동 입력된다. 마른김처럼 <strong>미가공 식료품은 부가세 면세</strong>이고, 김치·조미김처럼 가공식품은 10% 과세다.</li><li><strong>면세 품목은 매입세액 공제도 없다</strong> — 부가세를 내지 않았으니 돌려받을 것도 없다. 그래서 마른김 예시는 VAT 포함 원가와 VAT 제외 원가가 같다(15,165원).</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-4-매입세액-공제-원가와-현금을-나눠-본다"><h2>4) 매입세액 공제 — 원가와 현금을 나눠 본다</h2><ul><li>과세사업자가 수입하면서 낸 부가세는 매입세액 공제로 돌려받는다. 따라서 <strong>도착원가·마진 계산에서는 제외</strong>한다(계산기의 '개당 도착원가(VAT 제외)').</li><li>다만 통관 시점에 현금으로 먼저 납부하므로 <strong>초기 필요 자금에는 포함</strong>한다(계산기의 '초기 필요 자금(선납 VAT 포함)').</li><li>부가세를 원가에 넣으면 개당 원가가 13,687원 → 15,018원으로 부풀어 마진을 과소평가한다. 반대로 초기 자금에서 빼면 통관 직후 현금 부족이 난다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>운임·보험료를 과세가격에서 빠뜨린다</strong> — FOB 인보이스 금액만 CIF로 착각하면 관세·부가세를 모두 과소 계산한다.</li><li><strong>운임을 원화로 잘못 더한다</strong> — 계산기는 운임·보험료를 USD로 받아 과세환율로 환산한다.</li><li><strong>HS 오분류</strong> — 같은 식품이라도 가공도·함량에 따라 세율이 5%에서 36%까지 갈린다(8편 참고).</li><li><strong>환율 기준일</strong> — 과세환율은 수입신고 시점의 관세청 고시환율이다. 견적 시점 환율과 다르면 원가가 흔들린다(10편 참고).</li><li><strong>통관수수료 최소금</strong> — 소액 통관은 0.2%보다 최소 3만 원이 크다. 계산기 자동 체크를 끄면 직접 입력할 수 있다.</li><li><strong>국내 운송비</strong> — 6번 안전운임 탭에서 계산한 값을 '안전운임 채택' 버튼으로 그대로 가져올 수 있다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>8. 수입원가 탭</strong>: HS 프리셋(카테고리 → 품목 드릴다운/검색) → 인코텀즈 → 단가·수량·운임·관세율·내륙비·판매가 입력 → 도착원가·마진 확인. 필요정보 요청서(IMP-REQ) PDF·엑셀도 출력된다.</li><li><strong>7. 원산지결정 탭</strong>: 같은 품목의 협정세율(2026 실행세율·2027 예정세율)과 원산지 충족 여부(세번변경·가공공정·부가가치·직접운송·미소기준)를 먼저 확인한 뒤, 결정된 관세율을 8·9번 탭으로 연동한다(13편 참고).</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 8. 수입원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=fta">▶ 7. 원산지결정 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 부가세를 원가에 넣어야 하나요?</summary><div class="faq-a">과세사업자라면 매입세액 공제 대상이므로 원가에서 뺀다. 계산기는 VAT 제외 원가와 VAT 포함 원가를 함께 보여주고, 초기 자금에는 VAT를 포함한다.</div></details>
+<details class="faq"><summary>Q. CIF와 FOB 중 어떤 조건으로 원가를 잡나요?</summary><div class="faq-a">관세는 어느 조건이든 CIF 과세가격 기준이다. FOB로 받으면 운임·보험료를 더해 CIF로 환산하고, CIF로 받으면 인보이스 금액이 곧 과세가격이 된다. 계산기 인코텀즈에서 조건을 고르면 된다.</div></details>
+<details class="faq"><summary>Q. 통관수수료 0.2%는 법으로 정해져 있나요?</summary><div class="faq-a">아니다. 관세사 수수료 관행을 기본값으로 넣은 것이다. 자동 계산을 끄고 실제 견적 금액을 직접 입력한다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법<b>Incoterms 2020 cost</b></span></a><a class="rel-card" href="./10-customs-fx-vs-spot.html"><span class="rel-no">10</span><span class="rel-tit">관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이<b>Customs FX vs spot</b></span></a><a class="rel-card" href="./13-origin-determination-fta.html"><span class="rel-no">13</span><span class="rel-tit">FTA 원산지결정 실무<b>FTA origin determination</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./04-incoterms-2020-cost.html"><span>← 이전 글</span><b>인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법</b></a><a class="pn next" href="./06-export-quote-margin.html"><span>다음 글 →</span><b>수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

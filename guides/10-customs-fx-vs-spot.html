@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이</title>
+<meta name="description" content="관세청 고시환율(2026-12-20~26 USD 1,337.88)과 은행 결제 환율, 사업계획 환율의 쓰임새 차이와 수입원가·수출견적에 미치는 영향을 숫자로 비교.">
+<meta name="keywords" content="관세청 고시환율, 관세환율, 과세환율, 환율 적용 기준, 사업계획 환율, 은행 환율 차이, 수입 원가 환율, 고시환율 조회, 운임 USD 환율">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:11.5px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:11.5px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { gap:5px; }
+  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/10-customs-fx-vs-spot.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-cost">원가/환율/HS</span>
+      <span class="art-no">가이드 10</span>
+      <span class="art-date">기준일 2026-12-17</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이</h1>
+    <p class="art-desc">관세청 고시환율(2026-12-20~26 USD 1,337.88)과 은행 결제 환율, 사업계획 환율의 쓰임새 차이와 수입원가·수출견적에 미치는 영향을 숫자로 비교.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#관세청 고시환율</span><span class="kw">#관세환율</span><span class="kw">#과세환율</span><span class="kw">#환율 적용 기준</span><span class="kw">#사업계획 환율</span><span class="kw">#은행 환율 차이</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-세-가지-환율의-쓰임새">1) 세 가지 환율의 쓰임새</a></li><li><a href="#sec-2-수입원가에-미치는-영향-기본-예시">2) 수입원가에 미치는 영향 (기본 예시)</a></li><li><a href="#sec-3-수출-견적에-미치는-영향">3) 수출 견적에 미치는 영향</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-세-가지-환율의-쓰임새"><h2>1) 세 가지 환율의 쓰임새</h2><div class="tbl-wrap"><table><thead><tr><th>환율</th><th>정해지는 방식</th><th>쓰는 곳</th><th>계산기 기본값</th></tr></thead><tbody><tr><td>관세청 고시환율(과세환율)</td><td>관세청장이 매주 일요일 고시, 일요일~다음 주 토요일 적용</td><td>수입신고 시 과세가격의 원화 환산(관세·부가세 기준), 계산기 수출 견적의 기본 환율</td><td>USD 1,337.88 · EUR 1,436.60 · JPY 827.09(100엔) · CNY 199.60</td></tr><tr><td>은행 환율</td><td>시장 환율에 은행 스프레드·수수료를 반영, 수시 변동</td><td>실제 대금 결제·송금(전신환 매도/매입)</td><td>—</td></tr><tr><td>사업계획 환율</td><td>기업이 예산·견적용으로 정한 고정 가정값</td><td>내부 원가 계획, 보수적 마진 검토</td><td>USD 1,400 · EUR 1,500 · JPY 920 · CNY 187</td></tr></tbody></table></div>
+<ul><li>계산기의 관세청 고시환율 기간은 <strong>2026-12-13 ~ 12-19</strong>이며, 매주 갱신된다.</li><li><strong>JPY는 100엔 단위</strong> 고시환율이다(818.98원/100엔). 1엔 환율로 착각하면 100배 오차가 난다.</li><li>국제운임(USD)을 결제통화와 무관하게 원화로 바꿀 때는 <strong>'운임 USD' 환율</strong>을 쓴다. 기본값은 <code>관세청 고시 USD + 2원, 소수점 절사</code> = <strong>1,319원</strong>이고, 어떤 모드에서도 직접 수정할 수 있다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-수입원가에-미치는-영향-기본-예시"><h2>2) 수입원가에 미치는 영향 (기본 예시)</h2><p>조건: FOB, USD 8.5 × 1,000 + 운임·보험 USD 850 → CIF USD 9,350, 관세율 8%, 국내 내륙 350,000원, 통관수수료 30,000원, 판매가 24,000원(VAT 포함).</p>
+<div class="tbl-wrap"><table><thead><tr><th>적용 환율</th><th>CIF</th><th>관세 8%</th><th>부가세 10%</th><th>총 입고원가</th><th>개당 도착원가</th><th>마진율</th></tr></thead><tbody><tr><td>관세청 고시 1,337.88</td><td>12,509,178원</td><td>1,000,734원</td><td>1,350,991원</td><td>13,859,912원</td><td>13,860원</td><td>36.5%</td></tr><tr><td>사업계획 1,400</td><td>13,090,000원</td><td>1,047,200원</td><td>1,413,720원</td><td>14,517,200원</td><td>14,517원</td><td>33.5%</td></tr><tr><td>(가정) 은행 1,335</td><td>12,482,250원</td><td>998,580원</td><td>1,348,083원</td><td>13,860,830원</td><td>13,861원</td><td>36.5%</td></tr></tbody></table></div>
+<ul><li>고시환율 → 사업계획 환율만 바꿔도 CIF 차이 <strong>768,757원</strong>, 개당 원가 830원, 마진율 3.8%p가 움직인다.</li><li>실제로 관세는 <strong>수입신고 시점에 적용되는 관세청 고시환율</strong>로 계산된다. 견적 시점의 은행 환율이 아니다.</li><li>은행 환율은 대금 결제(송금)에 적용되고, 고시환율과의 차이는 환차손익으로 남는다.</li></ul></section>
+<section class="art-sec" id="sec-3-수출-견적에-미치는-영향"><h2>3) 수출 견적에 미치는 영향</h2><ul><li>같은 FOB 원화 단가 11,328원(총 11,328,000원)이면, 고시환율(1,337.88)에서는 <strong>$8.47</strong>, 사업계획 환율(1,400)에서는 <strong>$8.09</strong>로 외화 견적가가 달라진다. 원화 기준 마진(16.7%)은 그대로다.</li><li>결제통화별 예시: EUR 1,428.70 → €7.93 / JPY 818.98(100엔) → ¥1,383 / CNY 197.52 → 위안화 견적.</li><li>바이어에게 보내는 견적서에는 <strong>적용 환율과 기준일, 견적 유효기간</strong>을 적는다. 환율이 오르면 같은 원화 단가의 달러 견적가는 내려가고, 원화 수취액은 유지된다.</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>은행 환율로 관세를 계산한다</strong> — 관세·부가세 과세가격은 고시환율 기준이다.</li><li><strong>지난주 고시환율을 그대로 쓴다</strong> — 고시환율은 매주 바뀐다. 계산기는 주간 갱신되지만, 견적서·인보이스에는 기준 주간을 적는다.</li><li><strong>JPY 100엔 단위를 놓친다</strong> — 818.98원/100엔이다.</li><li><strong>환율 모드를 혼동한다</strong> — 계산기는 관세청 고시·사업계획 모드에서 주 적용 환율을 잠그고, '직접입력'에서만 수정되게 한다. '운임 USD'만 예외적으로 항상 수정 가능하다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>3. 항공/LCL · 8. 수입원가 · 9. 수출원가 탭</strong>: 환율 바에서 '관세청 고시(1,337.88) / 사업계획(1,400) / 직접입력'을 눌러 같은 입력값으로 결과를 비교할 수 있다.</li><li><strong>5. 안전운임 탭</strong>의 결과를 8·9번 탭에 채택해도 환율은 각 탭의 모드를 따른다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 8. 수입원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 9. 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=lcl">▶ 3. 항공/LCL 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 관세청 고시환율은 언제 바뀌나요?</summary><div class="faq-a">매주 일요일자로 새로 고시되어 다음 주 토요일까지 적용된다. 계산기의 12-20~26 기간 값(USD 1,337.88)처럼 주간 단위로 갱신된다.</div></details>
+<details class="faq"><summary>Q. 사업계획 환율은 왜 높게 잡나요?</summary><div class="faq-a">미래 환율을 보수적으로 가정해 원가를 부풀려 보고, 실제 환율이 내려가도 마진이 무너지지 않게 하려는 것이다. 계산기 기본 사업계획 환율은 USD 1,400·EUR 1,500·JPY 920·CNY 187이다.</div></details>
+<details class="faq"><summary>Q. 운임 USD 환율을 고시 USD + 2원으로 두는 이유는 무엇인가요?</summary><div class="faq-a">운임은 실제로 USD로 결제되므로 고시환율보다 약간 보수적인 환율을 기본값으로 둔 것이다. 실제 적용 환율을 알면 언제든 직접 고칠 수 있다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./05-import-landed-cost-tax.html"><span class="rel-no">05</span><span class="rel-tit">수입원가·관세·부가세 계산법<b>Import landed cost & tax</b></span></a><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법<b>Incoterms 2020 cost</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./09-wood-pallet-ispm15.html"><span>← 이전 글</span><b>수출용 목재 팔렛트 ISPM-15 훈증·열처리 규정과 플라스틱·종이 팔렛트 비교</b></a><a class="pn next" href="./11-lcl-vs-fcl-switch.html"><span>다음 글 →</span><b>LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

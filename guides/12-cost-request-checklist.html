@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트</title>
+<meta name="description" content="수입원가(IMP-REQ)·수출원가(EXP-REQ) 필요정보 요청서 항목을 기준으로 공급사·포워더에게 받아야 할 정보와 빠뜨리기 쉬운 항목을 정리.">
+<meta name="keywords" content="포워더 견적 요청, 수입원가 자료 요청, 수출원가 견적 체크리스트, 포워더 견적서 체크, 인코텀즈 확인, HS코드 요청, 패킹리스트 G/W N/W, 필요정보 요청서">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:11.5px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:11.5px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { gap:5px; }
+  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/12-cost-request-checklist.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-cost">원가/환율/HS</span>
+      <span class="art-no">가이드 12</span>
+      <span class="art-date">기준일 2026-12-17</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트</h1>
+    <p class="art-desc">수입원가(IMP-REQ)·수출원가(EXP-REQ) 필요정보 요청서 항목을 기준으로 공급사·포워더에게 받아야 할 정보와 빠뜨리기 쉬운 항목을 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#포워더 견적 요청</span><span class="kw">#수입원가 자료 요청</span><span class="kw">#수출원가 견적 체크리스트</span><span class="kw">#포워더 견적서 체크</span><span class="kw">#인코텀즈 확인</span><span class="kw">#HS코드 요청</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-수입원가-요청서-imp-req-수출자-공급사에게">1) 수입원가 요청서(IMP-REQ) — 수출자·공급사에게</a></li><li><a href="#sec-2-수출원가-요청서-exp-req-포워더-바이어에게">2) 수출원가 요청서(EXP-REQ) — 포워더·바이어에게</a></li><li><a href="#sec-3-빠뜨리기-쉬운-항목-top-10">3) 빠뜨리기 쉬운 항목 TOP 10</a></li><li><a href="#sec-4-요청서를-주고받는-방법">4) 요청서를 주고받는 방법</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-수입원가-요청서-imp-req-수출자-공급사에게"><h2>1) 수입원가 요청서(IMP-REQ) — 수출자·공급사에게</h2><p><strong>1. 품목·거래 기본정보</strong></p>
+<ul><li>품명(국문/영문), HS Code(6~10단위, 모르면 영문 품목 설명)</li><li>원산지 / FTA 원산지증명서 발급 여부</li><li>결제통화(USD·EUR·JPY·CNY), 단가(통화·단위 포함 예: USD 8.50/PCS), 총 수량·단위</li><li>견적 기준 인코텀즈(EXW·FOB·CFR·CIF, Incoterms 2020)</li><li>MOQ, 결제조건(T/T·L/C·D/P, 선·후불 비율)</li></ul>
+<p><strong>2. 포장·물류 스펙</strong></p>
+<ul><li>박스(CTN) 외경 L×W×H(mm) — <strong>내경이 아닌 외경</strong></li><li>1박스 입수량(PCS/CTN), 총 박스 수(CTN)</li><li>박스 중량 G.W. / N.W.(kg) — 1박스 기준</li><li>팔렛트 적재 여부·규격(1200×1000 / 1219×1016(48"×40") / 미적재)</li><li>선적항(POL)·선적공항, 희망 운송수단(FCL 20FT·40FT / LCL / 항공)</li></ul>
+<p><strong>3. 운임·보험·부대비용</strong></p>
+<ul><li>출발지 내륙운송·수출통관비(EXW 조건일 때만)</li><li>해상·항공 운임(O/F·A/F) — 선적항~도착항, 통화 표기</li><li>현지 부대비용(THC·DOC·FSC 등)</li><li>적하보험료(CIF 조건이면 요율 또는 금액)</li><li>예상 리드타임(생산 착수~선적 완료), 견적 유효기간(적용 환율 기준일 포함)</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-수출원가-요청서-exp-req-포워더-바이어에게"><h2>2) 수출원가 요청서(EXP-REQ) — 포워더·바이어에게</h2><p><strong>1. 품목·도착지 조건</strong></p>
+<ul><li>품명, HS Code(수출국/수입국이 다르면 병기), 목표 인코텀즈(EXW~DDP)</li><li>도착항(POD)·도착공항, 최종 인도지 주소(DAT·DAP·DDP이면 상세 주소)</li><li>수입자(Importer of Record) — DDP면 VAT 환급 여부</li><li>결제통화, 수출 수량·단위</li></ul>
+<p><strong>2. 포장·적재</strong></p>
+<ul><li>박스 규격(mm, 외경), 박스 총중량 G.W.(kg, 1박스·총중량 구분)</li><li>총 수량·총 CBM, 팔렛트 작업·훈증(IPPC) — <strong>목재 팔렛트는 ISPM-15 필수</strong></li></ul>
+<p><strong>3. 운임·수입국 통관·세금</strong></p>
+<ul><li>국제 해상·항공 운임(USD), 도착지 부대비용(THC·DO·핸들링)</li><li>도착지 내륙운송료(DAT·DAP·DDP), 수입국 관세율(%, DDP 참고세율)</li><li>부가세·소비세율(VAT/GST), 통관수수료(현지 브로커)</li><li>특별 인증·검역 요건(FDA·CE·KC·검역 등), 예상 리드타임·견적 유효기간</li></ul></section>
+<section class="art-sec" id="sec-3-빠뜨리기-쉬운-항목-top-10"><h2>3) 빠뜨리기 쉬운 항목 TOP 10</h2><ol><li><strong>박스 외경 vs 내경</strong> — 외경을 받아야 적재 계산이 맞는다.</li><li><strong>G.W.와 N.W. 구분, 1박스 기준인지 총중량인지</strong> — 운임·안전운임·중량물 할증에 직결된다.</li><li><strong>1박스 입수량과 총 박스 수</strong> — 수량 단위(PCS/CTN)가 엇갈리면 원가가 10배 틀어진다.</li><li><strong>팔렛트 규격·재질·IPPC 마크</strong> — 수출은 ISPM-15 열처리·IPPC 표시, 미표시 시 반송·폐기 위험.</li><li><strong>인코텀즈 + 장소</strong> — 'FOB'만 적지 말고 'FOB Busan'처럼 장소까지, Incoterms 2020 명시.</li><li><strong>통화와 단위</strong> — 'USD 8.50/PCS'처럼 통화·단위를 붙여 쓴다.</li><li><strong>HS Code와 원산지/FTA 증명</strong> — 기본세율과 협정세율이 달라진다.</li><li><strong>운임 유효기간·환율 기준일·할증</strong> — BAF/FSC·PSS·GRI 같은 할증과 적용 기간을 확인한다.</li><li><strong>도착지 부대비와 DDP의 수입자 명의·VAT 환급</strong> — DDP 원가가 달라지는 핵심 변수다.</li><li><strong>검역·인증·식품 신고 요건</strong> — 식품은 식약처 수입신고, 축산물은 검역, 전기·전자는 KC·CE 등이 원가·일정에 붙는다.</li></ol></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-4-요청서를-주고받는-방법"><h2>4) 요청서를 주고받는 방법</h2><ul><li>계산기 <strong>8. 수입원가 / 9. 수출원가 탭</strong> 하단의 '필요정보 요청서'에서 회사명·담당자를 넣고 <strong>요청서 PDF·엑셀(.xls)</strong>을 저장해 보낸다. 문서코드는 IMP-REQ / EXP-REQ, 회신 기한은 발행일 기준 <strong>D+7(일주일 뒤)</strong>로 찍힌다.</li><li>요청서에는 계산기에 이미 입력된 값을 기준으로 상태가 자동 표시된다. <strong>[기입력·확인]</strong>은 "당사 파악값이 맞는지 확인, 다르면 정정", <strong>[미확인·기재]</strong>는 "회신란에 기재", <strong>[해당 없음]</strong>은 이번 조건에서 요청 대상이 아니므로(회색 음영) 기재를 생략해도 된다.</li><li>받은 회신은 8·9번 탭에 그대로 입력하고, 어떤 값이 바뀌었는지 날짜와 함께 남긴다. 견적서·패킹리스트를 함께 받으면 금액·중량·수량을 대조할 수 있다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>요청서만 보내고 원본 서류를 요청하지 않는다</strong> — 인보이스·패킹리스트·견적서 원본을 함께 받아야 단위 오류를 잡는다.</li><li><strong>운임만 받고 부대비가 빠진다</strong> — THC·DOC·CFS·도착지 비용·무료 보관일(Free time)까지 받아야 총액 비교가 된다.</li><li><strong>환율 기준일 없는 견적</strong> — 유효기간과 적용 환율 기준일이 없으면 며칠 뒤 원가가 달라진다.</li><li><strong>문의 항목이 매번 달라진다</strong> — 같은 요청서 양식으로 받아야 공급사·포워더 간 비교가 가능하다.</li></ul></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 요청서는 어디서 출력하나요?</summary><div class="faq-a">8. 수입원가 또는 9. 수출원가 탭 하단의 '필요정보 요청서' 영역에서 PDF 또는 엑셀(.xls)로 저장한다. 탭에 입력된 품명·HS코드·수량·인코텀즈가 [기입력] 값으로 자동 반영된다.</div></details>
+<details class="faq"><summary>Q. 회신 기한은 어떻게 되나요?</summary><div class="faq-a">발행일 기준 D+7(일주일 뒤)로 자동 표시된다. 서식은 왼쪽에 발신(회사명·담당자), 오른쪽에 수신(수출자·공급사 / 포워더·바이어)이 놓인다.</div></details>
+<details class="faq"><summary>Q. '해당 없음' 행도 채워야 하나요?</summary><div class="faq-a">아니다. 회색 음영으로 표시된 [해당 없음] 행은 이번 조건에서 요청 대상이 아니므로 기재를 생략해도 된다고 안내되어 있다.</div></details>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 8. 수입원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 9. 수출원가 탭에서 바로 해보기</a></div></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a><a class="rel-card" href="./07-safe-trucking-freight.html"><span class="rel-no">07</span><span class="rel-tit">화물자동차 안전운임(2026.11 고시) 산정 기준과 할증(제22조)·투도어 가산 정리<b>Safe trucking freight</b></span></a><a class="rel-card" href="./13-origin-determination-fta.html"><span class="rel-no">13</span><span class="rel-tit">FTA 원산지결정 실무<b>FTA origin determination</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./11-lcl-vs-fcl-switch.html"><span>← 이전 글</span><b>LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점</b></a><a class="pn next" href="./13-origin-determination-fta.html"><span>다음 글 →</span><b>FTA 원산지결정 실무</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>
