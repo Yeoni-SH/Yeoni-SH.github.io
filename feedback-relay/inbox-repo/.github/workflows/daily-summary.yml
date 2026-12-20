@@ -1,4 +1,4 @@
-# 의견 접수함 일일 요약 (매일 오전 9시 KST)
+# 의견 접수함 일일 요약 (매일 저녁 8시 KST)
 #  - `검토전` · `검토대기` 열린 이슈를 세어 "검토 현황" 이슈에 요약 댓글을 단다
 #  - 저장소 소유자를 멘션하므로 하루 한 번 요약 메일 1통이 온다
 #  - 둘 다 0건이면 댓글을 달지 않는다 (알림 없음)
@@ -6,7 +6,7 @@ name: 일일 검토 요약
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # 00:00 UTC = 09:00 KST
+    - cron: '0 11 * * *'  # 11:00 UTC = 20:00 KST
   workflow_dispatch: {}   # Actions 탭에서 수동 실행 가능
 
 permissions:
@@ -49,6 +49,6 @@ jobs:
             let summary = all.find(i => i.title === SUMMARY_TITLE);
             if (!summary) {
               summary = (await github.rest.issues.create({ ...context.repo, title: SUMMARY_TITLE, labels: ['요약'],
-                body: '매일 오전 9시(KST)에 검토전·검토대기 의견 수를 댓글로 요약합니다. 이 이슈는 닫지 마세요.' })).data;
+                body: '매일 저녁 8시(KST)에 검토전·검토대기 의견 수를 댓글로 요약합니다. 이 이슈는 닫지 마세요.' })).data;
             }
             await github.rest.issues.createComment({ ...context.repo, issue_number: summary.number, body });

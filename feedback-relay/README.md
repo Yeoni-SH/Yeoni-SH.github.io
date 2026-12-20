@@ -35,7 +35,7 @@ Cloudflare Worker "calc-feedback-relay" ─(2차 필터)
 | `worker.js` | Cloudflare Worker | 중계 서버 + 필터 |
 | `wrangler.toml` | Cloudflare Worker | 설정 (접수함 이름, 허용 출처, 분당 횟수 제한) |
 | `inbox-repo/.github/workflows/review.yml` | **접수함 저장소**에 복사 | 검토대기 / 승인 / 비채택 처리 |
-| `inbox-repo/.github/workflows/daily-summary.yml` | **접수함 저장소**에 복사 | 매일 오전 9시 "검토전 n건 · 검토대기 n건" 요약 |
+| `inbox-repo/.github/workflows/daily-summary.yml` | **접수함 저장소**에 복사 | 매일 저녁 8시 "검토전 n건 · 검토대기 n건" 요약 |
 
 ## 설치 순서 (상광 님이 하실 일, 약 20분)
 
@@ -85,7 +85,7 @@ FB_TURNSTILE_SITEKEY = '<3번의 사이트 키>'
 이 두 값은 Claude에게 알려 주시면 넣어서 PR로 올립니다. **토큰·비밀 키는 알려 주지 마세요.** 화면 코드에 들어가는 것은 주소와 공개용 사이트 키뿐입니다.
 
 ## 운영 팁
-- 알림: 개별 의견마다 메일이 오지 않도록, 매일 오전 9시(KST)에 **"📋 검토 현황" 이슈에 요약 댓글 1개**만 달립니다. 0건인 날은 알림이 없습니다. 요약 댓글은 상광 님 계정을 멘션하므로 메일이 옵니다. 접수함 저장소 오른쪽 위 **Watch → Participating and @mentions**로 두면 개별 접수 메일은 오지 않고 **요약 메일만** 받습니다.
+- 알림: 개별 의견마다 메일이 오지 않도록, 매일 저녁 8시(KST)에 **"📋 검토 현황" 이슈에 요약 댓글 1개**만 달립니다. 0건인 날은 알림이 없습니다. 요약 댓글은 상광 님 계정을 멘션하므로 메일이 옵니다. 접수함 저장소 오른쪽 위 **Watch → Participating and @mentions**로 두면 개별 접수 메일은 오지 않고 **요약 메일만** 받습니다.
 - 요약을 바로 보고 싶으면 접수함 → Actions → "일일 검토 요약" → Run workflow
 - 차단어 추가: `wrangler.toml`의 `BLOCK_WORDS`에 쉼표로 추가 후 `npx wrangler deploy`
 - 횟수 제한 변경: `wrangler.toml`의 `simple = { limit = 3, period = 60 }` (period는 10 또는 60초만 가능)
