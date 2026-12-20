@@ -93,7 +93,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-size: 14px;
+    font-family: var(--sans); font-size: 14.5px;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   body {
@@ -246,7 +246,7 @@
   }
   .field input:not([type="checkbox"]):not([type="radio"]), .field select {
     width: 100%; min-height: 39px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 13.5px;
+    background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 13px;
     font-variant-numeric: tabular-nums; outline: none; min-width: 0;
     transition: border-color .15s;
   }
@@ -476,7 +476,7 @@
     background: linear-gradient(180deg, var(--surface) 0%, var(--result-bg) 100%);
     box-shadow: var(--result-shadow-sm);
   }
-  .row.total span { color: var(--ink); font-weight: 700; font-size: 13.5px; }
+  .row.total span { color: var(--ink); font-weight: 700; font-size: 13px; }
   .row.total span:last-child { color: var(--result-ink); }
 
   .faq { margin-top: 12px; }
@@ -688,7 +688,7 @@
   .fta-rate-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .fta-rate-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; min-width: 0; }
   .fta-rate-cell .rl { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; line-height: 1.3; }
-  .fta-rate-cell .rv { font-size: 14px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.3; }
+  .fta-rate-cell .rv { font-size: 14.5px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.3; }
   .fta-rate-cell .rv.down { color: var(--good); }
   .fta-rate-cell .rv.up { color: var(--warn); }
   .fta-rate-note { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin-top: 6px; word-break: keep-all; overflow-wrap: anywhere; }
@@ -711,7 +711,7 @@
   .fb-details > summary::-webkit-details-marker { display: none; }
   .fb-details > summary:focus-visible { outline: 2px solid var(--brand-2); outline-offset: -2px; }
   .fb-summary-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .fb-title { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
+  .fb-title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
   .fb-subtitle { font-size: 12px; color: var(--ink-2); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
   .fb-chev { flex-shrink: 0; font-size: 13px; color: var(--ink-2); transition: transform .18s; }
   .fb-details[open] .fb-chev { transform: rotate(180deg); }
@@ -14601,14 +14601,14 @@ function showDownloadBar(dataUrl, blobUrl, filename) {
       const pBtn = document.createElement('button');
       pBtn.type = 'button';
       pBtn.textContent = isEn() ? 'Print / Save PDF' : '🖨️ 인쇄/PDF';
-      pBtn.style.cssText = 'background:#0D9488;color:#fff;border:0;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;font-family:inherit;font-size:12.5px;';
+      pBtn.style.cssText = 'background:#0D9488;color:#fff;border:0;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;font-family:inherit;font-size:13px;';
       pBtn.onclick = () => { try { window.print(); } catch (e) {} };
       bar.appendChild(pBtn);
     }
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'background:transparent;color:#94ACC5;border:0;font-size:15px;cursor:pointer;padding:2px 6px;';
+    closeBtn.style.cssText = 'background:transparent;color:#94ACC5;border:0;font-size:14.5px;cursor:pointer;padding:2px 6px;';
     closeBtn.onclick = () => { try { bar.remove(); } catch (e) {} };
     bar.appendChild(closeBtn);
     document.body.appendChild(bar);
@@ -16083,14 +16083,14 @@ function calcPalletMixed() {
         var z = zones[g.zi];
         return '<div style="display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line)">'
           + '<span style="min-width:44px;font-family:var(--mono);font-size:11px;font-weight:700;color:' + z.s.color.stroke + '">' + mixLayerRangeText(g) + '</span>'
-          + '<span style="font-size:11.5px;font-weight:700">' + z.s.label + '</span>'
-          + '<span style="font-size:10.5px;color:var(--ink-2)">' + mixDimTxt(z.s) + ' · ' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialLayer') : '') + '</span>'
+          + '<span style="font-size:12px;font-weight:700">' + z.s.label + '</span>'
+          + '<span style="font-size:11px;color:var(--ink-2)">' + mixDimTxt(z.s) + ' · ' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialLayer') : '') + '</span>'
           + '</div>';
       }).join('');
-      patList.innerHTML = '<div style="font-size:10.5px;color:var(--ink-2);padding:2px 0 4px;line-height:1.5">'
+      patList.innerHTML = '<div style="font-size:11px;color:var(--ink-2);padding:2px 0 4px;line-height:1.5">'
         + t('mix.listHead', { order: layerOrderText ? ' (' + layerOrderText + ')' : '', layers: first.layers.length, plts: fmt(plts) }) + '</div>'
         + rows
-        + '<div style="font-size:10px;color:var(--ink-2);padding-top:5px;line-height:1.45">'
+        + '<div style="font-size:11px;color:var(--ink-2);padding-top:5px;line-height:1.45">'
         + (leftover > 0 ? t('mix.leftoverLine', { n: fmt(leftover) }) : '')
         + t('mix.patOnlySize1') + '</div>';
     }

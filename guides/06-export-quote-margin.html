@@ -13,7 +13,7 @@
     --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
     --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
     --radius:14px;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -35,7 +35,7 @@
   .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
     background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
   .sn-links { display:flex; gap:4px; flex-shrink:0; }
-  .sn-links a { font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
     padding:6px 11px; border-radius:999px; white-space:nowrap; }
   .sn-links a.active { background:var(--brand); color:#fff; }
   .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
@@ -45,10 +45,10 @@
   body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
   /* ---- footer ---- */
   .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
-  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:12.5px; color:var(--ink-2); }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
   .sf-in a { color:var(--ink-2); text-decoration:none; }
   .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
-  .sf-copy { margin-top:7px; font-size:11.5px; color:var(--ink-3); }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
   /* ---- modal ---- */
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
     align-items:center; justify-content:center; padding:18px; }
@@ -56,12 +56,12 @@
   .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
-  .modal-card p { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
     .sn-brand .k, .sn-brand .e { display:none; }
-    .sn-links a { padding:6px 8px; font-size:11.5px; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
   }
 
   .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
@@ -75,14 +75,14 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
-  .art-no { font-size:11.5px; color:var(--ink-3); font-weight:700; }
-  .art-date { font-size:11.5px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:11.5px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
-  .art-head h1 { font-size:21px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { gap:5px; }
-  .art-desc { margin:0; font-size:13.5px; color:var(--ink-2); }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
@@ -93,35 +93,35 @@
   .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
   .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
   .art-sec:last-child { border-bottom:none; }
-  .art-sec h2 { font-size:16.5px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
   .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
-  .art-body p, .art-body li { font-size:13.8px; color:var(--ink); }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
   .art-body ul, .art-body ol { padding-left:20px; }
   .art-body li { margin-bottom:6px; }
-  .art-body code { font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
-  pre code { background:none; padding:0; font-size:12.5px; line-height:1.55; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
   .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
-    font-size:13.5px; color:var(--ink); margin:10px 0 14px; }
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
   .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-size:12.8px; min-width:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
   th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
   th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
   tr:last-child td { border-bottom:none; }
   td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
   /* FAQ */
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
-  .faq summary { cursor:pointer; font-weight:700; font-size:13.5px; padding:11px 14px; list-style:none; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
   .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
-  .faq-a { padding:0 14px 12px; font-size:13.3px; color:var(--ink-2); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
   .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
     padding:13px 15px; margin:12px 0 16px; }
   .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
-    font-size:12.8px; font-weight:700; padding:8px 14px; border-radius:999px; }
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
   /* ad slots */
   .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
@@ -130,13 +130,13 @@
   .ad-slot em { font-style:normal; font-size:11px; }
   body.no-ads .ad-slot { display:none; }
   /* related */
-  .rel-sec h2, .pn-nav h2 { font-size:15px; margin:22px 0 10px; }
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
   .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
     text-decoration:none; display:flex; gap:9px; align-items:center; }
   .rel-card:hover { border-color:var(--brand-2); }
   .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
-  .rel-tit { display:flex; flex-direction:column; font-size:12.8px; color:var(--ink); min-width:0; }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
   .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
   @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
   /* prev/next */
@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-cost">원가/환율/HS</span>
       <span class="art-no">가이드 06</span>
-      <span class="art-date">기준일 2026-12-17</span>
+      <span class="art-date">기준일 2026-12-20</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기</h1>
@@ -182,19 +182,19 @@
 <div class="tbl-wrap"><table><thead><tr><th>단계</th><th>계산</th><th>금액</th></tr></thead><tbody><tr><td>제품 매입·제조원가</td><td>8,500 × 1,000</td><td>8,500,000원</td></tr><tr><td>수출포장·라벨·자재비 (EXW~)</td><td>입력값</td><td>250,000원</td></tr><tr><td>국내 내륙운송 + 수출 통관수수료 (FCA~)</td><td>350,000 + 20,000</td><td>370,000원</td></tr><tr><td>항구 부대비 THC·B/L (FOB~)</td><td>입력값</td><td>320,000원</td></tr><tr><td><strong>FOB 총원가</strong></td><td>합계</td><td><strong>9,440,000원</strong></td></tr></tbody></table></div>
 <ul><li>수출 통관수수료 자동식은 <strong>FOB 판매가 × 0.15%, 최소 20,000원</strong>이다. 예시에서 0.15%는 16,992원이라 최소금 20,000원이 적용됐다.</li><li>수출 재화는 <strong>영세율(0%)</strong> 적용이라 제품 원가에서 VAT를 빼고 계산한다. 매입한 부가세는 환급받는다.</li><li>CFR~부터는 국제운임(USD), CIF~부터는 적하보험료가 더해진다. 적하보험은 <strong>CIF 매출가의 110% 부보 × 요율(0.35%)</strong>로 역산하며, 최저금은 해상 20,000원·항공 5,000원(또는 미적용)이다.</li></ul></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
-<section class="art-sec" id="sec-2-마진-방식-3가지-같은-원가-다른-견적가"><h2>2) 마진 방식 3가지 — 같은 원가, 다른 견적가</h2><div class="tbl-wrap"><table><thead><tr><th>방식</th><th>공식</th><th>20% 적용 결과(FOB)</th></tr></thead><tbody><tr><td>원가 가산율 Markup</td><td>판매가 = 원가 × (1 + m)</td><td>11,328,000원 → 11,328원/EA → <strong>$8.60</strong></td></tr><tr><td>매출 이익률 Margin</td><td>판매가 = 원가 ÷ (1 − m)</td><td>11,800,000원 → 11,800원/EA → <strong>$8.95</strong></td></tr><tr><td>목표 외화단가 역산 Target</td><td>목표 단가 × 수량으로 총매출 고정</td><td>$9.50 → 총 $9,500 → 12,519원/EA</td></tr></tbody></table></div>
-<ul><li>20% Markup의 결과: 예상 순이익 1,888,000원, <strong>매출 이익률 16.7%</strong>.</li><li>20% Margin의 결과: 예상 순이익 2,360,000원, <strong>매출 이익률 20.0% (원가 가산 25.0%)</strong>.</li><li>목표 $9.50의 결과: 총매출 $9,500(12,519,000원), 예상 순이익 3,078,910원(24.6%).</li></ul>
+<section class="art-sec" id="sec-2-마진-방식-3가지-같은-원가-다른-견적가"><h2>2) 마진 방식 3가지 — 같은 원가, 다른 견적가</h2><div class="tbl-wrap"><table><thead><tr><th>방식</th><th>공식</th><th>20% 적용 결과(FOB)</th></tr></thead><tbody><tr><td>원가 가산율 Markup</td><td>판매가 = 원가 × (1 + m)</td><td>11,328,000원 → 11,328원/EA → <strong>$8.47</strong></td></tr><tr><td>매출 이익률 Margin</td><td>판매가 = 원가 ÷ (1 − m)</td><td>11,800,000원 → 11,800원/EA → <strong>$8.82</strong></td></tr><tr><td>목표 외화단가 역산 Target</td><td>목표 단가 × 수량으로 총매출 고정</td><td>$9.50 → 총 $9,500 → 12,710원/EA</td></tr></tbody></table></div>
+<ul><li>20% Markup의 결과: 예상 순이익 1,888,000원, <strong>매출 이익률 16.7%</strong>.</li><li>20% Margin의 결과: 예상 순이익 2,360,000원, <strong>매출 이익률 20.0% (원가 가산 25.0%)</strong>.</li><li>목표 $9.50의 결과: 총매출 $9,500(12,709,860원), 예상 순이익 3,269,860원(25.7%).</li></ul>
 <p><strong>같은 숫자를 두고 서로 다른 마진율을 말하지 않도록</strong>, 공식은 아래 두 줄만 기억하면 된다.</p>
 <pre><code>매출 이익률(Margin) = 가산율 ÷ (1 + 가산율)
 원가 가산율(Markup) = 이익률 ÷ (1 − 이익률)</code></pre>
 <div class="tbl-wrap"><table><thead><tr><th>원가 가산율</th><th>매출 이익률</th></tr></thead><tbody><tr><td>10%</td><td>9.1%</td></tr><tr><td>20%</td><td>16.7%</td></tr><tr><td>25%</td><td>20.0%</td></tr><tr><td>33.3%</td><td>25.0%</td></tr><tr><td>50%</td><td>33.3%</td></tr></tbody></table></div></section>
-<section class="art-sec" id="sec-3-조건별-견적가-비교-원가-가산-20-공통"><h2>3) 조건별 견적가 비교 (원가 가산 20% 공통)</h2><p>같은 예시에서 인코텀즈만 바꾸면, EXW 10,500원 → FCA 10,944원 → FOB 11,328원 → CFR 12,830원 → CIF 12,880원 → DAP·DAT 13,515원 → DDP 14,804원이 된다(4편 참고). CIF 보험료가 DAT에서 52,032원으로 커지는 이유는 보험료 기준이 되는 CIF 매출가가 커지기 때문이다.</p>
-<ul><li>결제통화가 USD가 아니면 EUR·JPY·CNY 견적이 나온다. JPY는 100엔 단위 고시환율(818.98원)을 쓰므로 기본 예시에서 ¥1,383이 된다.</li><li>국제운임은 결제통화와 무관하게 USD로 입력해 USD 환율로 환산한다. 환율을 사업계획(USD 1,400)으로 바꾸면 원화 단가 11,328원은 그대로이고 외화 단가만 $8.60 → $8.09로 바뀐다.</li></ul></section>
+<section class="art-sec" id="sec-3-조건별-견적가-비교-원가-가산-20-공통"><h2>3) 조건별 견적가 비교 (원가 가산 20% 공통)</h2><p>같은 예시에서 인코텀즈만 바꾸면, EXW 10,500원 → FCA 10,944원 → FOB 11,328원 → CFR 12,853원 → CIF 12,903원 → DAP·DAT 13,548원 → DDP 14,839원이 된다(4편 참고). CIF 보험료가 DAT에서 52,158원으로 커지는 이유는 보험료 기준이 되는 CIF 매출가가 커지기 때문이다.</p>
+<ul><li>결제통화가 USD가 아니면 EUR·JPY·CNY 견적이 나온다. JPY는 100엔 단위 고시환율(827.09원)을 쓰므로 기본 예시에서 ¥1,370이 된다.</li><li>국제운임은 결제통화와 무관하게 USD로 입력해 USD 환율로 환산한다. 환율을 사업계획(USD 1,400)으로 바꾸면 원화 단가 11,328원은 그대로이고 외화 단가만 $8.47 → $8.09로 바뀐다.</li></ul></section>
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>Markup과 Margin을 섞어 쓴다</strong> — "20% 마진"인데 20%를 가산하면 실제로는 16.7%밖에 안 남는다. 20%를 남기려면 25%를 가산해야 한다.</li><li><strong>수출 VAT를 원가에 넣는다</strong> — 수출은 영세율이므로 원가는 VAT 제외 기준이다.</li><li><strong>최소금을 빼먹는다</strong> — 적하보험 최저 2만 원(해상), 통관수수료 최저 2만 원이 소액 주문에서 원가 비중을 키운다.</li><li><strong>수출자의 조건을 넘어 계산한다</strong> — FOB 조건에서 운임·보험을 원가에 넣으면 견적가가 과대해진다. 인코텀즈를 먼저 확정한다.</li><li><strong>환율 기준일과 견적 유효기간을 안 적는다</strong> — 환율이 바뀌면 같은 원가에서도 외화 단가는 매주 달라진다(10편 참고).</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>9. 수출원가 탭</strong>: HS 프리셋(선택) → 인코텀즈·통화·환율 → 매입·제조원가·수량·수출포장·라벨·자재비·내륙운송·통관수수료·THC·운임·보험료 입력 → 마진 방식과 목표값 선택 → 개당 견적단가·총 견적금액·예상 순이익·이익률 확인.</li><li>인코텀즈를 바꾸면 해당 조건 입력칸과 결과행만 남고, 하단에 EXW~CIF 비교 단가가 같은 마진 기준으로 표시된다.</li></ul>
 <div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=export">▶ 9. 수출원가 탭에서 바로 해보기</a></div></section>
-<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 20% 마진을 받으려면 견적가를 얼마로 해야 하나요?</summary><div class="faq-a">원가 ÷ (1 − 0.2) = 원가 ÷ 0.8이다. 예시 FOB 원가 9,440,000원이면 11,800,000원, 개당 11,800원($8.95)이다. 계산기 마진 계산 방식을 '매출 이익률(Margin)'로 바꾸면 자동으로 계산된다.</div></details>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 20% 마진을 받으려면 견적가를 얼마로 해야 하나요?</summary><div class="faq-a">원가 ÷ (1 − 0.2) = 원가 ÷ 0.8이다. 예시 FOB 원가 9,440,000원이면 11,800,000원, 개당 11,800원($8.82)이다. 계산기 마진 계산 방식을 '매출 이익률(Margin)'로 바꾸면 자동으로 계산된다.</div></details>
 <details class="faq"><summary>Q. 목표 외화단가 역산은 언제 쓰나요?</summary><div class="faq-a">바이어가 단가를 먼저 제시했을 때 쓴다. 목표 단가를 넣으면 총매출이 그 금액으로 고정되고, 예상 순이익·이익률이 얼마인지 나온다.</div></details>
 <details class="faq"><summary>Q. 적하보험 최저금은 얼마인가요?</summary><div class="faq-a">계산기 기본은 해상 컨테이너 20,000원, 항공 5,000원, 미적용(요율만) 중 선택이다. 요율만으로 계산한 보험료가 최저금보다 작으면 최저금이 적용된다.</div></details></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
