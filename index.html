@@ -1717,6 +1717,29 @@
             </div>
           </div>
 
+          <div style="margin-bottom:9px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+            <label class="chk-row" style="margin:0 0 6px;font-weight:700"><input type="checkbox" id="dm_ts_on" checked><span>터미널 경과보관료 포함</span></label>
+            <div id="dm_ts_body">
+              <div class="field-hint" id="dm_ts_src" style="margin:0 0 7px">-</div>
+              <div class="grid-2" style="margin-bottom:7px">
+                <div class="field"><label>터미널 Free Time (일)</label><input id="dm_ts_free" type="text" data-num="1" inputmode="numeric" value="4" min="0" step="1"></div>
+                <div class="field">
+                  <label>보관료 화물 구분</label>
+                  <select id="dm_ts_cargo">
+                    <option value="gp" selected>일반·냉동</option>
+                    <option value="dg">위험물 (DG)</option>
+                    <option value="oog">OOG (특수)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>장치일수 (일, 양하일 포함)</label><input id="dm_ts_days" type="text" data-num="1" inputmode="numeric" value="10" min="0" step="1"></div>
+                <div class="field"><label>일 보관료 (원/EA·일)</label><input id="dm_ts_rate" type="text" data-num="1" inputmode="numeric" value="0" min="0" step="100"></div>
+              </div>
+              <label class="chk-row chk-compact"><input type="checkbox" id="dm_ts_auto" checked><span>터미널 공표요율 자동 적용</span></label>
+            </div>
+          </div>
+
           <div class="field" style="margin-bottom:2px">
             <label>환율 (원/USD · 고시환율)</label>
             <div style="display:flex;gap:6px">
@@ -1746,6 +1769,8 @@
             <div class="row"><span data-i18n="dem.rowDem">컨테이너 체화료 (DEM)</span><span id="dm_dem">-</span></div>
             <div class="row"><span data-i18n="dem.rowDet">컨테이너 지체료 (DET)</span><span id="dm_det">-</span></div>
             <div class="row"><span>보세창고 보관료</span><span id="dm_wh">-</span></div>
+            <div class="row"><span>터미널 경과보관료</span><span id="dm_ts">-</span></div>
+            <div class="row"><span>터미널 무료 마감일 (양하일 포함)</span><span id="dm_ts_lfd">-</span></div>
             <div class="row"><span>DEM 구간별 산출</span><span id="dm_dem_detail">-</span></div>
             <div class="row"><span>DET 구간별 산출</span><span id="dm_det_detail">-</span></div>
             <div class="row"><span>과금 초과일수</span><span id="dm_days_info">-</span></div>
@@ -3374,6 +3399,26 @@ const I18N = {
     "dem.rowDem": "컨테이너 체화료 (DEM)",
     "dem.rowDet": "컨테이너 지체료 (DET)",
     "dem.rowWh": "보세창고 보관료",
+    "dem.tsOn": "터미널 경과보관료 포함",
+    "dem.tsFree": "터미널 Free Time (일)",
+    "dem.tsCargo": "보관료 화물 구분",
+    "dem.tsCargoGp": "일반·냉동",
+    "dem.tsCargoDg": "위험물 (DG)",
+    "dem.tsCargoOog": "OOG (특수)",
+    "dem.tsDays": "장치일수 (일, 양하일 포함)",
+    "dem.tsRate": "일 보관료 (원/EA·일)",
+    "dem.tsAuto": "터미널 공표요율 자동 적용",
+    "dem.rowTs": "터미널 경과보관료",
+    "dem.lfdSubTs": "터미널 보관료 기준 · Free Time {free}일 (양하일 포함)",
+    "dem.rowTsLfd": "터미널 무료 마감일 (양하일 포함)",
+    "dem.tsVal": "{u} · {v}원 (경과 {d}일 × {r}원{s} × {q}EA)",
+    "dem.tsSur": " · 할증 {p}%",
+    "dem.tsWithin": "0원 (Free Time 이내)",
+    "dem.tsSrcOfficial": "{t} · 터미널 공식 공지 ({eff} 시행) · 최종 경과일 요율 × 경과일수",
+    "dem.tsSrcSecondary": "{t} · 2차 자료 기준 ({eff} 시행) · 터미널 공지로 재확인 권장",
+    "dem.tsSrcFreeOnly": "{t} · Free Time만 공식 확인 ({eff} 시행) · 일 보관료는 요율표 보고 직접 입력",
+    "dem.tsSrcNone": "{t} · 2026 공표요율 미확인 → Free Time·일 보관료 직접 입력",
+    "dem.warnTsRate": "터미널 일 보관료가 0원 → 경과보관료 미산출 (요율표 확인 후 입력)",
     "dem.rowDemDetail": "DEM 구간별 산출",
     "dem.rowDetDetail": "DET 구간별 산출",
     "dem.rowDays": "과금 초과일수",
@@ -3390,7 +3435,7 @@ const I18N = {
     "dem.warnNoRet": "빈컨 반납 예정일 입력 시 DET 초과일수 자동 계산",
     "dem.warnWhMin": "최저보관료 {v}원 적용 (산출 {c}원)",
     "dem.warnQty": "수량(EA) 1 이상 입력",
-    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• 컨테이너 단위 DEM/DET만 계산 (선박 체선료 Laytime 제외)<br><br>• DEM = 체화료(반출 지연) · DET = 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time → 다음 날부터 DEM 과금<br><br>• 구간 요율: 1~5일차 → 6~10일차 → 11일차~ 순 누진<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율·종량율·최저보관료) 입력해 검산<br><br>• 요율 기본값은 예시 → 선사·창고 공지 요율로 수정",
+    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• 컨테이너 단위 DEM/DET만 계산 (선박 체선료 Laytime 제외)<br><br>• DEM = 체화료(반출 지연) · DET = 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time → 다음 날부터 DEM 과금<br><br>• 구간 요율: 1~5일차 → 6~10일차 → 11일차~ 순 누진<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율·종량율·최저보관료) 입력해 검산<br><br>• 터미널 경과보관료: 선사 DEM과 별도로 터미널이 수입자에게 직접 청구 (VAT 별도)<br><br>• 부산 HJNC·PNIT·BPT·HKTL은 2026 공지 기준 자동 적용, 그 외 터미널은 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시 → 선사·창고 공지 요율로 수정",
     "sur.freightType": "기본 운임 구분",
     "sur.typeOf": "O/F (해상운임)",
     "sur.typeAf": "A/F (항공운임)",
@@ -4779,6 +4824,26 @@ const I18N = {
     "dem.rowDem": "Container demurrage (DEM)",
     "dem.rowDet": "Container detention (DET)",
     "dem.rowWh": "Bonded warehouse storage",
+    "dem.tsOn": "Include terminal storage",
+    "dem.tsFree": "Terminal free time (days)",
+    "dem.tsCargo": "Storage cargo class",
+    "dem.tsCargoGp": "General / Reefer",
+    "dem.tsCargoDg": "Dangerous goods (DG)",
+    "dem.tsCargoOog": "OOG (special)",
+    "dem.tsDays": "Dwell days (incl. discharge day)",
+    "dem.tsRate": "Daily storage (KRW/EA·day)",
+    "dem.tsAuto": "Apply terminal published tariff",
+    "dem.rowTs": "Terminal storage",
+    "dem.lfdSubTs": "Terminal storage basis · free time {free} days (incl. discharge day)",
+    "dem.rowTsLfd": "Terminal last free day (incl. discharge day)",
+    "dem.tsVal": "{u} · KRW {v} ({d} over-days × KRW {r}{s} × {q} EA)",
+    "dem.tsSur": " · surcharge {p}%",
+    "dem.tsWithin": "KRW 0 (within free time)",
+    "dem.tsSrcOfficial": "{t} · official terminal notice (eff. {eff}) · last over-day rate × over-days",
+    "dem.tsSrcSecondary": "{t} · secondary source (eff. {eff}) · re-check terminal notice",
+    "dem.tsSrcFreeOnly": "{t} · free time officially confirmed (eff. {eff}) · enter daily rate from tariff",
+    "dem.tsSrcNone": "{t} · 2026 tariff not confirmed → enter free time and daily rate",
+    "dem.warnTsRate": "Terminal daily rate is 0 → storage not calculated (enter from tariff)",
     "dem.rowDemDetail": "DEM tier breakdown",
     "dem.rowDetDetail": "DET tier breakdown",
     "dem.rowDays": "Chargeable over-days",
@@ -4795,7 +4860,7 @@ const I18N = {
     "dem.warnNoRet": "Enter empty return date → DET over-days auto-calculated",
     "dem.warnWhMin": "Minimum storage charge KRW {v} applied (calculated KRW {c})",
     "dem.warnQty": "Enter quantity (EA) ≥ 1",
-    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• Container-level DEM/DET only (vessel laytime excluded)<br><br>• DEM = demurrage (late pickup) · DET = detention (late empty return)<br><br>• LFD = discharge date + free time → DEM from the next day<br><br>• Tier rates: days 1–5 → 6–10 → 11+ (progressive)<br><br>• Bonded storage: warehouse's own rates (ad valorem · per weight · minimum)<br><br>• Default rates are examples → replace with carrier / warehouse tariff",
+    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• Container-level DEM/DET only (vessel laytime excluded)<br><br>• DEM = demurrage (late pickup) · DET = detention (late empty return)<br><br>• LFD = discharge date + free time → DEM from the next day<br><br>• Tier rates: days 1–5 → 6–10 → 11+ (progressive)<br><br>• Bonded storage: warehouse's own rates (ad valorem · per weight · minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• Busan HJNC · PNIT · BPT · HKTL auto-applied from 2026 notices; other terminals → enter from tariff<br><br>• Default rates are examples → replace with carrier / warehouse tariff",
     "sur.freightType": "Base freight type",
     "sur.typeOf": "O/F (Ocean Freight)",
     "sur.typeAf": "A/F (Air Freight)",
@@ -9743,7 +9808,7 @@ function fmt2(n) {
 function fmtUsd(n) {
   const v = Number(n) || 0;
   const r = Math.round(v * 100) / 100;
-  return 'USD ' + r.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return 'USD ' + r.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function ftaPct(num, den) { return den > 0 ? (num / den) * 100 : 0; }
 function ftaPf(v) { return (Number.isFinite(v) ? v : 0).toFixed(1) + '%'; }
@@ -9871,8 +9936,55 @@ function calcDemurrage() {
     if (whDays > 0) whKrw = Math.max(whCalcKrw, whMin);
   }
   const whUsd = whKrw / fx;
-  const totUsd = demUsd + detUsd + whUsd;
-  const totKrw = totUsd * fx;
+
+  // 터미널 경과보관료 — 장치일수 = 양하일 포함 반출일까지 달력일, 경과일수 = 장치일수 − 터미널 Free Time
+  const tsOn = !!($('dm_ts_on') && $('dm_ts_on').checked);
+  const tsTid = $('dm_terminal') ? ($('dm_terminal').value || '') : '';
+  const tsRule = (typeof TERMINAL_STORAGE_2026 !== 'undefined' && TERMINAL_STORAGE_2026[tsTid]) || null;
+  const dmTypeVal = $('dm_type').value || '40d';
+  const ts40 = dmTypeVal.indexOf('40') === 0;
+  const tsCargo = $('dm_ts_cargo') ? $('dm_ts_cargo').value : 'gp';
+  const tsKind = tsCargo !== 'gp' ? tsCargo : (/rf|hr/.test(dmTypeVal) ? 'rf' : 'gp');
+  const tsAuto = !!tsRule && !!($('dm_ts_auto') && $('dm_ts_auto').checked);
+  let tsFree;
+  if (tsAuto) { tsFree = tsRule.free[tsKind] != null ? tsRule.free[tsKind] : tsRule.free.gp; setNumInput('dm_ts_free', tsFree); }
+  else tsFree = Math.max(0, Math.floor(nval('dm_ts_free') || 0));
+  const tsAutoStay = (mode === 'date' && arr !== null && gate !== null && gate >= arr);
+  let tsStay;
+  if (tsAutoStay) { tsStay = Math.round((gate - arr) / DM_DAY_MS) + 1; setNumInput('dm_ts_days', tsStay); }
+  else tsStay = Math.max(0, Math.floor(nval('dm_ts_days') || 0));
+  const tsOver = Math.max(0, tsStay - tsFree);
+  const tsRateAuto = tsAuto && Array.isArray(tsRule.bands);
+  let tsRate;
+  if (tsRateAuto) {
+    const b = tsRule.bands.find(function (x) { return Math.max(1, tsOver) <= x.upto; }) || tsRule.bands[tsRule.bands.length - 1];
+    tsRate = ts40 ? b.p40 : b.p20;
+    setNumInput('dm_ts_rate', tsRate);
+  } else {
+    // 자동 요율 터미널 → 수동 터미널로 바꾸면 이전 자동값이 남지 않도록 0으로 비운다
+    if (window._dmTsRateWasAuto) setNumInput('dm_ts_rate', 0);
+    tsRate = Math.max(0, nval('dm_ts_rate') || 0);
+  }
+  window._dmTsRateWasAuto = tsRateAuto;
+  const tsSurPct = tsAuto ? Math.round(((tsRule.sur && tsRule.sur[tsKind]) || 0) * 100) : 0;
+  const tsKrw = (tsOn && tsOver > 0) ? tsRate * tsOver * (1 + tsSurPct / 100) * qty : 0;
+  const tsUsd = tsKrw / fx;
+  [['dm_ts_free', tsAuto], ['dm_ts_days', tsAutoStay], ['dm_ts_rate', tsRateAuto]].forEach(function (pr) {
+    const el = $(pr[0]); if (!el) return;
+    el.readOnly = !!pr[1]; el.style.opacity = pr[1] ? '0.7' : '';
+  });
+  if ($('dm_ts_body')) $('dm_ts_body').style.display = tsOn ? '' : 'none';
+  if ($('dm_ts_auto')) $('dm_ts_auto').disabled = !tsRule;
+  if ($('dm_ts_src')) {
+    const tName = (TERMINAL_GATE_RULES[tsTid] && (isEn() ? TERMINAL_GATE_RULES[tsTid].labelEn : TERMINAL_GATE_RULES[tsTid].labelKo)) || tsTid;
+    const srcKey = !tsRule ? 'dem.tsSrcNone' : ('dem.tsSrc' + tsRule.src.charAt(0).toUpperCase() + tsRule.src.slice(1));
+    $('dm_ts_src').textContent = t(srcKey, { t: tName, eff: tsRule ? tsRule.eff : '-' });
+    $('dm_ts_src').style.color = !tsRule ? 'var(--warn)' : '';
+  }
+
+  const totUsd = demUsd + detUsd + whUsd + tsUsd;
+  // 화면 행(원 단위 반올림)의 합과 총액이 1원도 어긋나지 않게 항목별로 먼저 반올림해 더한다
+  const totKrw = Math.round(demUsd * fx) + Math.round(detUsd * fx) + Math.round(whKrw) + Math.round(tsKrw);
 
   // ===== 화면 반영 =====
   if ($('dm_terminal')) {
@@ -9888,9 +10000,12 @@ function calcDemurrage() {
       }
     }
   }
-  $('dm_lfd').textContent = lfd !== null ? dmFmt(lfd) : '-';
+  // 추가 과금 0원 마감일 = 선사 DEM 마감일과 터미널 무료 마감일 중 빠른 날
+  const tsLfd = (tsOn && arr !== null) ? dmAddDays(arr, Math.max(0, tsFree - 1)) : null;
+  const tsFirst = tsLfd !== null && lfd !== null && tsLfd < lfd;
+  $('dm_lfd').textContent = lfd !== null ? dmFmt(tsFirst ? tsLfd : lfd) : '-';
   $('dm_lfd_sub').textContent = lfd !== null
-    ? t('dem.lfdSubVal', { free: freeDem, cal: calBiz ? t('dem.calShortBiz') : t('dem.calShortCal') })
+    ? (tsFirst ? t('dem.lfdSubTs', { free: tsFree }) : t('dem.lfdSubVal', { free: freeDem, cal: calBiz ? t('dem.calShortBiz') : t('dem.calShortCal') }))
     : t('dem.lfdNoDate');
   $('dm_tot_usd').textContent = fmtUsd(totUsd);
   $('dm_tot_krw').textContent = t('dem.totKrwVal', { v: fmt(totKrw), fx: fmtInputVal(fx) });
@@ -9899,6 +10014,13 @@ function calcDemurrage() {
   $('dm_wh').textContent = whOn
     ? (whDays > 0 ? (fmtUsd(whUsd) + ' · ' + won(whKrw) + ' (' + t('dem.whDaysVal', { d: whDays }) + ')') : won(0))
     : t('dem.whOff');
+  if ($('dm_ts')) {
+    $('dm_ts').textContent = !tsOn ? t('dem.whOff')
+      : (tsOver > 0
+        ? t('dem.tsVal', { u: fmtUsd(tsUsd), v: fmt(tsKrw), d: tsOver, r: fmt(tsRate), s: tsSurPct > 0 ? t('dem.tsSur', { p: tsSurPct }) : '', q: fmt(qty) })
+        : t('dem.tsWithin'));
+  }
+  if ($('dm_ts_lfd')) $('dm_ts_lfd').textContent = tsLfd !== null ? dmFmt(tsLfd) : '-';
   $('dm_dem_detail').textContent = dmTierText(demT, demDays, qty, dr1, dr2, dr3);
   $('dm_det_detail').textContent = dmTierText(detT, detDays, qty, tr1, tr2, tr3);
   $('dm_days_info').textContent = t('dem.daysVal', { a: demDays, b: detDays });
@@ -9911,6 +10033,7 @@ function calcDemurrage() {
   if (mode === 'date' && (arr === null || gate === null)) warns.push(t('dem.warnNoDate'));
   if (mode === 'date' && gate !== null && ret === null) warns.push(t('dem.warnNoRet'));
   if (whOn && whDays > 0 && whCalcKrw < whMin) warns.push(t('dem.warnWhMin', { v: fmt(whMin), c: fmt(whCalcKrw) }));
+  if (tsOn && tsOver > 0 && !(tsRate > 0)) warns.push(t('dem.warnTsRate'));
   if (!(qty > 0)) warns.push(t('dem.warnQty'));
   const wEl = $('dm_warn');
   if (wEl) {
@@ -9936,6 +10059,7 @@ function resetDemurrage() {
   $('dm_det_r1').value = '45'; $('dm_det_r2').value = '70'; $('dm_det_r3').value = '100';
   $('dm_wh_on').checked = true; $('dm_wh_value').value = '50,000,000'; $('dm_wh_rate').value = '0.05';
   setNumInput('dm_wh_kg', 18000); setNumInput('dm_wh_unit', 12); $('dm_wh_days').value = '9'; $('dm_wh_min').value = '30,000';
+  if ($('dm_ts_on')) { $('dm_ts_on').checked = true; $('dm_ts_auto').checked = true; $('dm_ts_cargo').value = 'gp'; setNumInput('dm_ts_free', 4); setNumInput('dm_ts_days', 10); setNumInput('dm_ts_rate', 0); }
   setNumInput('dm_fx', CUSTOMS_FX.USD);
   saveInputs(); calcDemurrage();
 }
@@ -10035,7 +10159,7 @@ const TERMINAL_GATE_RULES = {
     official: false, sourceKey: 'eg.srcHktl', noteKey: 'eg.noteHktl', tickets: null
   },
   snct: {
-    labelKo: 'SNCT (신항·선광)', labelEn: 'SNCT (New Port · Sun Kwang)',
+    labelKo: 'SNCT (인천신항·선광)', labelEn: 'SNCT (Incheon New Port · Sun Kwang)',
     allowDays: 14, specialWeekdays: [], specialExtra: 0,
     exclSun: false, exclHol: false, noLimit: false, typeAllow: {},
     official: false, sourceKey: 'eg.srcIncheon', noteKey: 'eg.noteIncheon', tickets: null
@@ -10065,6 +10189,46 @@ const TERMINAL_GATE_RULES = {
     official: false, sourceKey: 'eg.srcCustom', noteKey: 'eg.noteCustom', custom: true, tickets: null
   }
 };
+/* 터미널 수입 경과보관료 (선사 DEM/DET와 별도 · 터미널이 수입자에게 직접 청구 · 원, VAT 별도)
+   free: 화물 구분별 무료장치일수(양하일 포함). bands: 경과일수 구간 {upto, p20, p40} — 최종 경과일이 속한 구간 요율 × 전체 경과일수.
+   sur: 할증 배수(1 = +100%). src: official(터미널 공지) · secondary(2차 자료) · freeOnly(Free Time만 공식 확인).
+   2026-12-21 교차검증. 미등재 터미널(PNC·HPNT·BNCT·BCT·DGT·인천)은 2026 공표요율 미확인 → 직접 입력. */
+const TERMINAL_STORAGE_2026 = {
+  hjnc: {
+    src: 'official', eff: '2026-04-01',
+    free: { gp: 4, rf: 3, dg: 3, oog: 3 },
+    bands: [
+      { upto: 2, p20: 8800, p40: 17600 }, { upto: 3, p20: 12800, p40: 25600 }, { upto: 4, p20: 18200, p40: 36400 },
+      { upto: 5, p20: 24400, p40: 48800 }, { upto: 14, p20: 30500, p40: 61000 }, { upto: Infinity, p20: 41700, p40: 83400 }
+    ],
+    sur: { rf: 1, dg: 1, oog: 2 }
+  },
+  pnit: {
+    src: 'freeOnly', eff: '2026-05-01',
+    free: { gp: 4, rf: 3, dg: 3, oog: 2 },
+    bands: null,
+    sur: { rf: 1, dg: 1, oog: 1 }
+  },
+  bpt: {
+    src: 'secondary', eff: '2026-01-01',
+    free: { gp: 4, rf: 4, dg: 4, oog: 4 },
+    bands: [
+      { upto: 5, p20: 29600, p40: 59200 }, { upto: 10, p20: 37000, p40: 74000 },
+      { upto: 20, p20: 44400, p40: 88800 }, { upto: Infinity, p20: 53300, p40: 106600 }
+    ],
+    sur: { dg: 1, oog: 1 }
+  },
+  hktl: {
+    src: 'secondary', eff: '2026-01-01',
+    free: { gp: 4, rf: 4, dg: 4, oog: 0 },
+    bands: [
+      { upto: 5, p20: 29700, p40: 59400 }, { upto: 10, p20: 36900, p40: 73800 },
+      { upto: 20, p20: 44200, p40: 88400 }, { upto: Infinity, p20: 53100, p40: 106200 }
+    ],
+    sur: { dg: 1, oog: 1 }
+  }
+};
+
 const EG_TERMINAL_GROUPS = [
   { key: 'eg.grpBusanNew', ids: ['pnc', 'pnit', 'hjnc', 'hpnt', 'bnct', 'bct', 'dgt'] },
   { key: 'eg.grpBusanOld', ids: ['bpt', 'hktl'] },
@@ -14252,6 +14416,8 @@ function getTabReportData(tab, opts) {
             [t('dem.rowDem'), txt('dm_dem')],
             [t('dem.rowDet'), txt('dm_det')],
             [t('dem.rowWh'), txt('dm_wh')],
+            [t('dem.rowTs'), txt('dm_ts')],
+            [t('dem.rowTsLfd'), txt('dm_ts_lfd')],
             [t('dem.rowLfdDet'), txt('dm_lfd_det')],
             [t('dem.rowTotal'), txt('dm_tot_row')]
           ]
@@ -14347,6 +14513,7 @@ function getTabReportData(tab, opts) {
               [t('dem.rowDays'), txt('dm_days_info')],
               [t('dem.rowDem') + ' / ' + t('dem.rowDet'), `${txt('dm_dem')} / ${txt('dm_det')}`],
               [t('dem.rowWh'), txt('dm_wh')],
+              [t('dem.rowTs'), txt('dm_ts')],
               [t('dem.rowTotal'), txt('dm_tot_row')]
             ]
           },
