@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-cost">원가/환율/HS</span>
       <span class="art-no">가이드 10</span>
-      <span class="art-date">기준일 2026-12-20</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-21</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이</h1>
@@ -182,7 +182,7 @@
 <ul><li>계산기의 관세청 고시환율 기간은 <strong>2026-12-20 ~ 12-26</strong>이며, 매주 갱신된다.</li><li><strong>JPY는 100엔 단위</strong> 고시환율이다(827.09원/100엔). 1엔 환율로 착각하면 100배 오차가 난다.</li><li>국제운임(USD)을 결제통화와 무관하게 원화로 바꿀 때는 <strong>'운임 USD' 환율</strong>을 쓴다. 기본값은 <code>관세청 고시 USD + 2원, 소수점 절사</code> = <strong>1,339원</strong>이고, 어떤 모드에서도 직접 수정할 수 있다.</li></ul></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-수입원가에-미치는-영향-기본-예시"><h2>2) 수입원가에 미치는 영향 (기본 예시)</h2><p>조건: FOB, USD 8.5 × 1,000 + 운임·보험 USD 850 → CIF USD 9,350, 관세율 8%, 국내 내륙 350,000원, 통관수수료 30,000원, 판매가 24,000원(VAT 포함).</p>
-<div class="tbl-wrap"><table><thead><tr><th>적용 환율</th><th>CIF</th><th>관세 8%</th><th>부가세 10%</th><th>총 입고원가</th><th>개당 도착원가</th><th>마진율</th></tr></thead><tbody><tr><td>관세청 고시 1,337.88</td><td>12,509,178원</td><td>1,000,734원</td><td>1,350,991원</td><td>13,889,912원</td><td>13,890원</td><td>36.3%</td></tr><tr><td>사업계획 1,400</td><td>13,090,000원</td><td>1,047,200원</td><td>1,413,720원</td><td>14,517,200원</td><td>14,517원</td><td>33.5%</td></tr><tr><td>(가정) 은행 1,335</td><td>12,482,250원</td><td>998,580원</td><td>1,348,083원</td><td>13,860,830원</td><td>13,861원</td><td>36.5%</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>적용 환율</th><th>CIF</th><th>관세 8%</th><th>부가세 10%</th><th>총 입고원가</th><th>개당 도착원가</th><th>마진율</th></tr></thead><tbody><tr><td>관세청 고시 1,337.88</td><td>12,509,178원</td><td>1,000,730원</td><td>1,350,990원</td><td>13,889,908원</td><td>13,890원</td><td>36.3%</td></tr><tr><td>사업계획 1,400</td><td>13,090,000원</td><td>1,047,200원</td><td>1,413,720원</td><td>14,517,200원</td><td>14,517원</td><td>33.5%</td></tr><tr><td>(가정) 은행 1,335</td><td>12,482,250원</td><td>998,580원</td><td>1,348,080원</td><td>13,860,830원</td><td>13,861원</td><td>36.5%</td></tr></tbody></table></div>
 <ul><li>고시환율 → 사업계획 환율만 바꿔도 CIF 차이 <strong>580,822원</strong>, 개당 원가 627원, 마진율 2.9%p가 움직인다.</li><li>실제로 관세는 <strong>수입신고 시점에 적용되는 관세청 고시환율</strong>로 계산된다. 견적 시점의 은행 환율이 아니다.</li><li>은행 환율은 대금 결제(송금)에 적용되고, 고시환율과의 차이는 환차손익으로 남는다.</li></ul></section>
 <section class="art-sec" id="sec-3-수출-견적에-미치는-영향"><h2>3) 수출 견적에 미치는 영향</h2><ul><li>같은 FOB 원화 단가 11,328원(총 11,328,000원)이면, 고시환율(1,337.88)에서는 <strong>$8.47</strong>, 사업계획 환율(1,400)에서는 <strong>$8.09</strong>로 외화 견적가가 달라진다. 원화 기준 마진(16.7%)은 그대로다.</li><li>결제통화별 예시: EUR 1,436.60 → €7.89 / JPY 827.09(100엔) → ¥1,370 / CNY 199.60 → 위안화 견적.</li><li>바이어에게 보내는 견적서에는 <strong>적용 환율과 기준일, 견적 유효기간</strong>을 적는다. 환율이 오르면 같은 원화 단가의 달러 견적가는 내려가고, 원화 수취액은 유지된다.</li></ul></section>
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
