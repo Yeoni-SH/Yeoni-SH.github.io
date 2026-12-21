@@ -373,7 +373,7 @@
   }
   .sim-3d-btn:active { opacity: 1; transform: scale(0.95); }
   .sim-3d-hint {
-    position: absolute; bottom: 5px; left: 8px; font-size: 11px; color: var(--ink-2);
+    position: absolute; bottom: 5px; left: 8px; font-size: 12px; color: var(--ink-2);
     pointer-events: none; opacity: 0.82;
   }
   .sim-legend {
@@ -622,7 +622,7 @@
   .fta-psr-item { margin-top: 6px; padding: 8px 9px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); }
   .fta-psr-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
   .fta-psr-code { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--brand); background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 2px 7px; overflow-wrap: anywhere; }
-  .fta-psr-meta { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .fta-psr-meta { font-size: 12px; color: var(--ink-3); font-weight: 600; }
   .fta-psr-gloss { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin-bottom: 4px; word-break: keep-all; overflow-wrap: anywhere; }
   .fta-psr-text { font-size: 13px; color: var(--ink); line-height: 1.5; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
   .fta-psr-en { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-2); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
@@ -687,7 +687,7 @@
   .fta-rate-box { margin-bottom: 9px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
   .fta-rate-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .fta-rate-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; min-width: 0; }
-  .fta-rate-cell .rl { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; line-height: 1.3; }
+  .fta-rate-cell .rl { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; line-height: 1.3; }
   .fta-rate-cell .rv { font-size: 14.5px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.3; }
   .fta-rate-cell .rv.down { color: var(--good); }
   .fta-rate-cell .rv.up { color: var(--warn); }
@@ -2011,7 +2011,7 @@
       <details id="fta_req_box" class="fta-comp" style="margin-top:8px">
         <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--brand);list-style:none;display:flex;align-items:center;justify-content:space-between">
           <span>📋 BOM 미제공 시 · 공급사용 최소 자료 요청서</span>
-          <span style="font-size:11px;color:var(--ink-2);font-weight:600">열기 ▾</span>
+          <span style="font-size:12px;color:var(--ink-2);font-weight:600">열기 ▾</span>
         </summary>
         <div style="margin-top:8px">
           <div class="fta-kv" style="margin-bottom:6px">배합비·마진 등 영업비밀은 제외하고, 원산지 판정에 꼭 필요한 항목만 요청하는 문구입니다.</div>
@@ -6121,7 +6121,7 @@ function defaultPalletTare() {
 
 bindSeg('p_mat_grp', v => {
   palletMat = v;
-  $('p_tare').value = defaultPalletTare();
+  setNumInput('p_tare', defaultPalletTare());
   scheduleAll();
 });
 bindSeg('p_use_grp', v => {
@@ -6136,7 +6136,7 @@ bindSeg('p_double_grp', v => {
   scheduleAll();
 });
 $('p_spec').addEventListener('change', () => {
-  $('p_tare').value = defaultPalletTare();
+  setNumInput('p_tare', defaultPalletTare());
   saveInputs();
   scheduleAll();
 });
@@ -6447,7 +6447,7 @@ function calcPallet() {
   if (allPatterns.length > 0 && patterns70.length === 0) {
     currentPatterns = [allPatterns[0]];
     const topEff = ((allPatterns[0].count * Lmm * Wmm) / (pL * pW)) * 100;
-    fallback70Notice = `<div style="font-size:11px;color:var(--warn);margin-bottom:4px;">${t('pallet.fallback70', { eff: topEff.toFixed(0) })}</div>`;
+    fallback70Notice = `<div style="font-size:12px;color:var(--warn);margin-bottom:4px;">${t('pallet.fallback70', { eff: topEff.toFixed(0) })}</div>`;
   } else {
     currentPatterns = patterns70;
   }
@@ -6893,8 +6893,8 @@ function drawPallet2DSvg(d) {
 function syncPalletToMix1() {
   const ps = palletState;
   if (!ps || !ps.L) return;
-  $('m1_l').value = ps.L; $('m1_w').value = ps.W; $('m1_h').value = ps.H;
-  $('m1_kg').value = ps.kg; $('m1_qty').value = ps.qty;
+  setNumInput('m1_l', ps.L); setNumInput('m1_w', ps.W); setNumInput('m1_h', ps.H);
+  setNumInput('m1_kg', ps.kg); setNumInput('m1_qty', ps.qty);
   saveInputs();
   calcContainer();
 }
@@ -7578,20 +7578,21 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
 }
 
 function resetPallet() {
-  $('p_l').value = 40; $('p_w').value = 30; $('p_h').value = 25;
-  $('p_kg').value = 12; $('p_qty').value = 120; $('p_maxh').value = 160;
+  // 단위 연동 입력칸(cm·kg)은 setNumInput으로 SI 값을 넣어야 영문(인치·파운드) 모드에서도 표시·계산이 일치한다
+  setNumInput('p_l', 40); setNumInput('p_w', 30); setNumInput('p_h', 25);
+  setNumInput('p_kg', 12); setNumInput('p_qty', 120); setNumInput('p_maxh', 160);
   palletMat = 'plastic'; palletUse = 'rental';
   palletDoubleStack = 'no';
   $('p_spec').value = '1100,1100,15';
-  $('p_tare').value = defaultPalletTare();
+  setNumInput('p_tare', defaultPalletTare());
   if ($('c_stack')) $('c_stack').value = '1';
   if ($('c_loose_stack')) $('c_loose_stack').value = 'flat';
   if ($('c_loose_max_tiers')) $('c_loose_max_tiers').value = '';
   selectedPatternIdx = 0;
   if ($('p2_on')) $('p2_on').checked = false;
   if ($('p3_on')) $('p3_on').checked = false;
-  if ($('p2_l')) { $('p2_l').value = 50; $('p2_w').value = 40; $('p2_h').value = 30; $('p2_kg').value = 15; $('p2_qty').value = 80; }
-  if ($('p3_l')) { $('p3_l').value = 30; $('p3_w').value = 25; $('p3_h').value = 20; $('p3_kg').value = 8; $('p3_qty').value = 150; }
+  if ($('p2_l')) { setNumInput('p2_l', 50); setNumInput('p2_w', 40); setNumInput('p2_h', 30); setNumInput('p2_kg', 15); setNumInput('p2_qty', 80); }
+  if ($('p3_l')) { setNumInput('p3_l', 30); setNumInput('p3_w', 25); setNumInput('p3_h', 20); setNumInput('p3_kg', 8); setNumInput('p3_qty', 150); }
   if (typeof applyPalletMixUI === 'function') applyPalletMixUI();
   syncSegUI();
   saveInputs();
@@ -7601,10 +7602,10 @@ function resetPallet() {
 function resetCost() {
   $('m_inc').value = 'FOB'; fxModes.cost = 'customs'; setNumInput('m_fx', CUSTOMS_FX.USD); syncFxBarUI();
   setNumInput('m_price', 8.5); setNumInput('m_qty', 1000);
-  $('m_frt').value = 850; $('m_duty').value = 8;
+  setNumInput('m_frt', 850); setNumInput('m_duty', 8);
   if ($('m_cont_frt')) $('m_cont_frt').value = '';
   if (typeof onDutyManualEdit === 'function') onDutyManualEdit();
-  $('m_local').value = 350000; $('m_sell').value = 24000;
+  setNumInput('m_local', 350000); setNumInput('m_sell', 24000);
   if ($('m_hs_search')) $('m_hs_search').value = '';
   if ($('m_hs_info')) $('m_hs_info').innerHTML = '';
   if ($('m_hs_cat')) $('m_hs_cat').value = '';
@@ -7761,7 +7762,8 @@ function calcCost() {
   const unitEx = totEx / qty;
   const unitIn = (totEx + vatAmt) / qty;
 
-  const sellEx = sell / 1.1;
+  // 판매가(VAT 포함)에서 국내 판매 부가세를 뺀다. 면세 품목(부가세 0%)은 판매가 그대로가 공급가액이다.
+  const sellEx = sell / (1 + vatRate);
   const margin = sellEx - unitEx;
   const marginPct = sellEx > 0 ? (margin / sellEx) * 100 : 0;
 
@@ -7915,21 +7917,21 @@ function resetExport() {
   $('e_cur').value = 'USD';
   usdFxTouched = false;
   fxModes.export = 'customs'; setNumInput('e_fx', CUSTOMS_FX.USD); syncFxBarUI();
-  $('e_unit_krw').value = 8500;
+  setNumInput('e_unit_krw', 8500);
   setNumInput('e_qty', 1000);
-  $('e_pack_krw').value = 250000;
-  $('e_inland_krw').value = 350000;
-  $('e_customs_krw').value = 55000;
-  $('e_thc_krw').value = 320000;
-  $('e_frt').value = 950;
+  setNumInput('e_pack_krw', 250000);
+  setNumInput('e_inland_krw', 350000);
+  setNumInput('e_customs_krw', 55000);
+  setNumInput('e_thc_krw', 320000);
+  setNumInput('e_frt', 950);
   if ($('e_cont_frt')) $('e_cont_frt').value = '';
-  $('e_ins_rate').value = 0.35;
-  $('e_dest').value = 400;
-  $('e_dest_tax').value = 10;
-  if ($('e_duty')) $('e_duty').value = 8;
+  setNumInput('e_ins_rate', 0.35);
+  setNumInput('e_dest', 400);
+  setNumInput('e_dest_tax', 10);
+  if ($('e_duty')) setNumInput('e_duty', 8);
   if (typeof onDutyManualEdit === 'function') onDutyManualEdit();
   $('e_margin_mode').value = 'markup';
-  $('e_margin_val').value = 20;
+  setNumInput('e_margin_val', 20);
   if ($('e_hs_search')) $('e_hs_search').value = '';
   if ($('e_hs_info')) $('e_hs_info').innerHTML = '';
   if ($('e_hs_cat')) $('e_hs_cat').value = '';
@@ -8040,6 +8042,15 @@ function calcExport() {
       fobSellKrw = Math.max(cFob, targetTotKrw - (useCfr ? frtKrw : 0) - (useDap ? destKrw : 0));
     }
 
+    // DDP 수입국 관세·세금의 과세 기준 = 바이어 수입신고 가격(판매 CIF). 내 원가 CIF(cCfr+보험료)가 아니다.
+    // 9번 하단 '바이어 관세' 행(cifSellKrw)과 같은 규칙으로 판매 CIF를 구한다.
+    function cifSaleKrw() {
+      let sb = mode === 'markup' ? cCfr * (1 + mVal / 100) : cCfr / (1 - Math.min(0.99, mVal / 100));
+      if (!(useCif && insRate > 0)) return sb;
+      const sw = sb / Math.max(0.1, 1 - 1.1 * insRate);
+      return (sw - sb) < insMinKrw ? sb + insMinKrw : sw;
+    }
+
     let sellBeforeIns = baseCostKrw;
     if (mode === 'markup') {
       sellBeforeIns = baseCostKrw * (1 + mVal / 100);
@@ -8050,7 +8061,8 @@ function calcExport() {
       const targetTotKrw = mVal * qty * fxUnit;
       const rawIns = (useCif && insRate > 0) ? targetTotKrw * 1.1 * insRate : 0;
       const insKrw = (useCif && insRate > 0) ? Math.max(insMinKrw, rawIns) : 0;
-      const ddpTaxKrw = useDdp ? (cCfr + insKrw) * destTaxRate : 0;
+      // 목표단가(DDP 총액) = 판매 CIF + 도착지 비용 + 판매 CIF × 세율 → 판매 CIF = (목표총액 − 도착지 비용) ÷ (1 + 세율)
+      const ddpTaxKrw = useDdp ? Math.max(0, targetTotKrw - destKrw) / (1 + destTaxRate) * destTaxRate : 0;
       const totCost = baseCostKrw + insKrw + ddpTaxKrw;
       return { sellTot: targetTotKrw, fobSellKrw, insKrw, ddpTaxKrw, totCost, cExw, cFca, cFob, cCfr };
     }
@@ -8062,8 +8074,7 @@ function calcExport() {
       insKrw = insMinKrw;
       sellWithIns = sellBeforeIns + insMinKrw;
     }
-    const ddpTaxBase = cCfr + insKrw;
-    const ddpTaxKrw = useDdp ? ddpTaxBase * destTaxRate : 0;
+    const ddpTaxKrw = useDdp ? cifSaleKrw() * destTaxRate : 0;
     const sellTot = mode === 'markup'
       ? sellWithIns + ddpTaxKrw * (1 + mVal / 100)
       : (mode === 'margin' ? sellWithIns + ddpTaxKrw / (1 - Math.min(0.99, mVal / 100)) : sellWithIns);
@@ -16082,15 +16093,15 @@ function calcPalletMixed() {
       var rows = groups.map(function (g) {
         var z = zones[g.zi];
         return '<div style="display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line)">'
-          + '<span style="min-width:44px;font-family:var(--mono);font-size:11px;font-weight:700;color:' + z.s.color.stroke + '">' + mixLayerRangeText(g) + '</span>'
+          + '<span style="min-width:44px;font-family:var(--mono);font-size:12px;font-weight:700;color:' + z.s.color.stroke + '">' + mixLayerRangeText(g) + '</span>'
           + '<span style="font-size:12px;font-weight:700">' + z.s.label + '</span>'
-          + '<span style="font-size:11px;color:var(--ink-2)">' + mixDimTxt(z.s) + ' · ' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialLayer') : '') + '</span>'
+          + '<span style="font-size:12px;color:var(--ink-2)">' + mixDimTxt(z.s) + ' · ' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialLayer') : '') + '</span>'
           + '</div>';
       }).join('');
-      patList.innerHTML = '<div style="font-size:11px;color:var(--ink-2);padding:2px 0 4px;line-height:1.5">'
+      patList.innerHTML = '<div style="font-size:12px;color:var(--ink-2);padding:2px 0 4px;line-height:1.5">'
         + t('mix.listHead', { order: layerOrderText ? ' (' + layerOrderText + ')' : '', layers: first.layers.length, plts: fmt(plts) }) + '</div>'
         + rows
-        + '<div style="font-size:11px;color:var(--ink-2);padding-top:5px;line-height:1.45">'
+        + '<div style="font-size:12px;color:var(--ink-2);padding-top:5px;line-height:1.45">'
         + (leftover > 0 ? t('mix.leftoverLine', { n: fmt(leftover) }) : '')
         + t('mix.patOnlySize1') + '</div>';
     }
