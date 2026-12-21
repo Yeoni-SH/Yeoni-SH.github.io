@@ -7831,16 +7831,19 @@ function calcCost() {
 
   const goodsUsd = price * qty;
   const cifUsd = inc === 'CIF' ? goodsUsd : goodsUsd + frt;
-  const cifKrw = cifUsd * fx;
+  // 세액 끝수 처리(실제 수입신고 고지액 기준): 과세가격 원화환산은 원 미만 절사,
+  // 관세·부가세는 국고금관리법 제47조에 따라 세목별 10원 미만 절사
+  const cifKrw = Math.floor(cifUsd * fx + 1e-6);
   const isCustomsAuto = $('m_customs_auto') ? $('m_customs_auto').checked : false;
   let customsAmt = Math.max(0, nval('m_customs_krw') || 0);
   if (isCustomsAuto) {
     customsAmt = Math.max(30000, Math.floor((cifKrw * 0.002) / 100) * 100);
     setNumInput('m_customs_krw', customsAmt);
   }
-  const dutyAmt = cifKrw * dutyRate;
+  const floor10 = v => Math.floor(v / 10 + 1e-9) * 10;
+  const dutyAmt = floor10(cifKrw * dutyRate);
   const vatRate = (typeof window._mVatRate === 'number' ? window._mVatRate : 0.1);
-  const vatAmt = (cifKrw + dutyAmt) * vatRate;
+  const vatAmt = floor10((cifKrw + dutyAmt) * vatRate);
 
   const totEx = cifKrw + dutyAmt + local + customsAmt;
   const unitEx = totEx / qty;
