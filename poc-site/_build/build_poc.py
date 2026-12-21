@@ -15,8 +15,8 @@ OUT = os.path.join(ROOT, 'poc-site')
 
 # 의견개진 중계 서버 (feedback-relay/README.md 참고). Worker 배포 후 두 값을 채우고 다시 빌드한다.
 # 비어 있으면 [검토 후 등록하기] 버튼이 숨겨지고 메일·GitHub·복사 버튼만 보인다.
-FB_RELAY_URL = ''           # 예: 'https://calc-feedback-relay.<계정>.workers.dev'
-FB_TURNSTILE_SITEKEY = ''   # Cloudflare Turnstile 사이트 키(공개용). 비밀 키는 Worker에만 둔다.
+FB_RELAY_URL = 'https://calc-feedback-relay.seserea2.workers.dev'
+FB_TURNSTILE_SITEKEY = '0x4AAAAAAG5k5XAKPuly-QZa'   # Turnstile 사이트 키(공개용). 비밀 키는 Worker에만 둔다.
 
 CALC_TAB_NAMES = {
     'pallet': ['1. 팔렛트', 'Pallet'],

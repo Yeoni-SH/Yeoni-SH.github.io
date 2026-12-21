@@ -5834,8 +5834,8 @@ const FB_GITHUB_NEW = 'https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new
 const FB_MAX = 2000;
 /* 중계 서버(Cloudflare Worker) 주소와 Turnstile 사이트 키. 비어 있으면 [검토 후 등록하기] 버튼을 숨긴다.
    GitHub 토큰은 절대 여기에 넣지 않는다 (feedback-relay/README.md 참고). */
-const FB_RELAY_URL = '';
-const FB_TURNSTILE_SITEKEY = '';
+const FB_RELAY_URL = 'https://calc-feedback-relay.seserea2.workers.dev';
+const FB_TURNSTILE_SITEKEY = '0x4AAAAAAG5k5XAKPuly-QZa';
 const FB_MIN = 10;
 const FB_GH_URL_MAX = 6000; /* GitHub 새 이슈 주소 길이 상한 (긴 주소는 오류·잘림) */
 var fbGhCut = false;
