@@ -7720,7 +7720,7 @@ function calcContainer() {
     }
   }
   window._lastContainerInfo = lastContainerInfo;
-  try { updateContainerLinkInfo(); } catch (e) {}
+  try { updateContainerLinkInfo(); updateFreightLinkInfo(); } catch (e) {}
   if (typeof syncCargoToFreight === 'function') syncCargoToFreight(true);
 }
 
@@ -9032,18 +9032,28 @@ function calcFreight() {
     ? `${origin} ${arrow} ${reg[0]} ${reg[1]} (${size}FT · ${tripShort}${is2Door ? ' · 투도어' : ''}) <strong>${fmt(finalEx)}원</strong> (기본 ${fmt(baseVal)} + 부대 ${fmt(surTotalEx)})`
     : '해당 구간 요율 없음 (5. 안전운임 확인)';
   window._lastFreightSummary = fSummary;
-  if ($('m_freight_sync_txt')) $('m_freight_sync_txt').innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${fSummary}`;
-  if ($('e_freight_sync_txt')) $('e_freight_sync_txt').innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${fSummary}`;
-  if (window._calcReady && !window._suppressAutoSync && finalEx > 0) {
-    if ($('m_auto_freight') && $('m_auto_freight').checked) {
-      setNumInput('m_local', Math.round(finalEx));
-      calcCost();
-    }
-    if ($('e_auto_freight') && $('e_auto_freight').checked) {
-      setNumInput('e_inland_krw', Math.round(finalEx));
-      calcExport();
-    }
-  }
+  updateFreightLinkInfo();
+}
+
+/* 원가 탭에 넘기는 내륙운송비 = 5번 탭 1대 운임 × 2번 탭 필요 컨테이너 대수 (적재 결과가 없으면 1대) */
+function freightContCount() {
+  return containerInfoValid() ? Math.max(1, window._lastContainerInfo.contCount) : 1;
+}
+function linkedInlandFreight() {
+  return Math.round((window._lastFreightEx || 0) * freightContCount());
+}
+/* 5번 운임이나 2번 대수가 바뀔 때마다 배너와 자동 연동값을 함께 갱신한다 */
+function updateFreightLinkInfo() {
+  const total = linkedInlandFreight();
+  if (!(total > 0)) return;
+  const n = freightContCount();
+  const txt = window._lastFreightSummary + (n > 1 ? ` × ${fmt(n)}대 = <strong>${fmt(total)}원</strong>` : '');
+  ['m_freight_sync_txt', 'e_freight_sync_txt'].forEach(id => {
+    if ($(id)) $(id).innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${txt}`;
+  });
+  if (!window._calcReady || window._suppressAutoSync) return;
+  if ($('m_auto_freight') && $('m_auto_freight').checked) { setNumInput('m_local', total); calcCost(); }
+  if ($('e_auto_freight') && $('e_auto_freight').checked) { setNumInput('e_inland_krw', total); calcExport(); }
 }
 
 /* 초기화 후 자동 연동 체크를 처음 상태(2번·5번 켬, 3번 끔)로 되돌리고 연동값을 다시 채운다 */
@@ -9054,13 +9064,13 @@ function restoreAutoLinks(scope) {
   set(p + '_auto_lcl', false);
   set(p + '_auto_freight', true);
   if (containerInfoValid()) setNumInput(p + '_qty', Math.round(window._lastContainerInfo.totalQty));
-  if (window._lastFreightEx > 0) setNumInput(scope === 'cost' ? 'm_local' : 'e_inland_krw', Math.round(window._lastFreightEx));
+  if (window._lastFreightEx > 0) setNumInput(scope === 'cost' ? 'm_local' : 'e_inland_krw', linkedInlandFreight());
   updateContainerFreightHint(scope);
 }
 
 function adoptFreightToCost() {
   if (typeof window._lastFreightEx === 'number' && window._lastFreightEx > 0) {
-    setNumInput('m_local', window._lastFreightEx);
+    setNumInput('m_local', linkedInlandFreight());
     saveInputs();
     calcCost();
   }
@@ -9068,7 +9078,7 @@ function adoptFreightToCost() {
 
 function adoptFreightToExport() {
   if (typeof window._lastFreightEx === 'number' && window._lastFreightEx > 0) {
-    setNumInput('e_inland_krw', window._lastFreightEx);
+    setNumInput('e_inland_krw', linkedInlandFreight());
     saveInputs();
     calcExport();
   }
@@ -14479,8 +14489,8 @@ window._calcReady = true;
   ['e_auto_cont', adoptContainerToExport],
   ['m_auto_lcl', adoptLclToCost],
   ['e_auto_lcl', adoptLclToExport],
-  ['m_auto_freight', () => { const f = window._lastFreightEx || 0; if ($('m_auto_freight').checked && f > 0) { setNumInput('m_local', Math.round(f)); calcCost(); } }],
-  ['e_auto_freight', () => { const f = window._lastFreightEx || 0; if ($('e_auto_freight').checked && f > 0) { setNumInput('e_inland_krw', Math.round(f)); calcExport(); } }]
+  ['m_auto_freight', () => { const f = linkedInlandFreight(); if ($('m_auto_freight').checked && f > 0) { setNumInput('m_local', f); calcCost(); } }],
+  ['e_auto_freight', () => { const f = linkedInlandFreight(); if ($('e_auto_freight').checked && f > 0) { setNumInput('e_inland_krw', f); calcExport(); } }]
 ].forEach(([id, fn]) => {
   const el = $(id);
   if (el) el.addEventListener('change', () => { saveInputs(); if (el.checked && typeof fn === 'function') fn(); });
