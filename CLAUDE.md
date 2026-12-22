@@ -45,3 +45,11 @@
 5. **표기 통일 & 트리밍**: 불필요·혼선 구문 지속 정리, 간결한 개조식 유지, `390px` 모바일 뷰포트 가로 넘침/잘림 금지.
 6. **원본 기준 주의**: `build_poc.py`는 `ROOT = '/workspace'` 경로를 기본으로 사용하므로 로컬/다른 환경에서 돌릴 때는 `ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))`로 일반화하면 어디서나 바로 빌드됩니다.
 7. **기준일 · 갱신일 구분**: 가이드 기준일은 `2026-12-20` 고정(`calc-guides/*.md` 앞머리 `base_date`). 이후 내용을 고치면 `base_date`는 두고 `updated`만 수정일로 바꾼다. 빌드 시 `기준일 2026-12-20 · 갱신일 YYYY-MM-DD`로 따로 표시된다(`updated`가 기준일보다 늦을 때만).
+
+---
+
+## 4. 의견개진 중계 서버 (`feedback-relay/`)
+
+- 계산기 의견개진 코너 → Cloudflare Worker(필터) → 비공개 접수함 `calc-feedback-inbox`(`검토전` → `검토대기`) → `승인` 라벨 시 공개 저장소 이슈로 게시, `비채택`은 비공개 보관
+- 중계 주소·Turnstile 사이트 키는 `build_poc.py` 상단 `FB_RELAY_URL` / `FB_TURNSTILE_SITEKEY`에만 넣는다 (웹 빌드 전용). **GitHub 토큰은 절대 화면 코드에 넣지 않는다.**
+- 설치·운영 절차: `feedback-relay/README.md`

@@ -1,0 +1,54 @@
+# 의견 접수함 일일 요약 (매일 저녁 8시 KST)
+#  - `검토전` · `검토대기` 열린 이슈를 세어 "검토 현황" 이슈에 요약 댓글을 단다
+#  - 저장소 소유자를 멘션하므로 하루 한 번 요약 메일 1통이 온다
+#  - 둘 다 0건이면 댓글을 달지 않는다 (알림 없음)
+name: 일일 검토 요약
+
+on:
+  schedule:
+    - cron: '0 11 * * *'  # 11:00 UTC = 20:00 KST
+  workflow_dispatch: {}   # Actions 탭에서 수동 실행 가능
+
+permissions:
+  issues: write
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const SUMMARY_TITLE = '📋 검토 현황 (일일 요약)';
+            const list = async (label) => github.paginate(github.rest.issues.listForRepo,
+              { ...context.repo, state: 'open', labels: label, per_page: 100 });
+            const fresh = await list('검토전');
+            const hold = (await list('검토대기')).filter(i => !fresh.some(f => f.number === i.number));
+            if (fresh.length === 0 && hold.length === 0) { core.notice('검토할 의견 없음'); return; }
+
+            const now = Date.now();
+            const days = (i) => Math.floor((now - new Date(i.created_at).getTime()) / 86400000);
+            const line = (i) => `- #${i.number} ${i.title} · ${days(i)}일 경과`;
+            const kst = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+            const body = [
+              `### ${kst} 검토 현황: 검토전 ${fresh.length}건 · 검토대기 ${hold.length}건`,
+              `@${context.repo.owner} 오늘의 검토 요약입니다.`,
+              '',
+              `**검토전 (아직 안 읽음) ${fresh.length}건**`,
+              ...(fresh.length ? fresh.map(line) : ['- 없음']),
+              '',
+              `**검토대기 (판단 보류) ${hold.length}건**`,
+              ...(hold.length ? hold.map(line) : ['- 없음']),
+              '',
+              '_라벨: 읽고 보류 → `검토대기` · 게시 → `승인` · 미게시 → `비채택`_',
+            ].join('\n');
+
+            // 요약용 이슈 1개를 계속 재사용한다 (없으면 만든다)
+            const all = await github.paginate(github.rest.issues.listForRepo,
+              { ...context.repo, state: 'open', labels: '요약', per_page: 100 });
+            let summary = all.find(i => i.title === SUMMARY_TITLE);
+            if (!summary) {
+              summary = (await github.rest.issues.create({ ...context.repo, title: SUMMARY_TITLE, labels: ['요약'],
+                body: '매일 저녁 8시(KST)에 검토전·검토대기 의견 수를 댓글로 요약합니다. 이 이슈는 닫지 마세요.' })).data;
+            }
+            await github.rest.issues.createComment({ ...context.repo, issue_number: summary.number, body });
