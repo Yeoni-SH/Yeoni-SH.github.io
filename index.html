@@ -498,7 +498,6 @@
   .faq summary { font-size: 13px; font-weight: 600; cursor: pointer; }
   .faq p { font-size: 13px; color: var(--ink-2); margin: 8px 0 2px; line-height: 1.55; }
 
-  .footer-cta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
   .made-by {
     margin-top: 10px; text-align: right;
     font-size: 12px; color: var(--ink-2); opacity: 0.75;
@@ -553,15 +552,10 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    header .badge, .tabs, .export-bar, .footer-cta, .fb-card, .made-by, .reset-btn, .sim-3d-ctrl, .seg-group, .pattern-wrap { display: none !important; }
+    header .badge, .tabs, .export-bar, .fb-card, .made-by, .reset-btn, .sim-3d-ctrl, .seg-group, .pattern-wrap { display: none !important; }
     .panel { display: none !important; }
     .panel.active { display: block !important; }
     .card { border: 1px solid #ccc; break-inside: avoid; }
-  }
-  .cta-link {
-    flex: 1; min-width: 200px; text-align: center; text-decoration: none;
-    background: var(--brand); color: #fff; font-weight: 600; font-size: 13px;
-    padding: 11px 14px; border-radius: 11px;
   }
   .reset-btn {
     border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
@@ -2574,10 +2568,6 @@
   <div class="rg-grid" id="rg_grid"></div>
 </section>
 
-<div class="footer-cta">
-  <a class="cta-link" href="prompt:물류·관세 계산기 검수했어. 의견 말해줄게.">검수 의견 도도에게 바로 보내기</a>
-</div>
-
 <section class="fb-card" id="fb_card" aria-labelledby="fb_title">
   <details class="fb-details" id="fb_details" ontoggle="onFeedbackToggle()">
     <summary>
@@ -2954,7 +2944,6 @@ const I18N = {
     'doc.reqDescDefault': '품목·포장·운임 정보를 요청하는 양식입니다. 발신은 위 회사명·담당자.',
     'doc.reqPdf': '📋 요청서 PDF 저장',
     'doc.reqXls': '📋 요청서 엑셀(.xls)',
-    'footer.cta': '검수 의견 도도에게 바로 보내기',
     'fb.title': '의견개진 코너',
     'fb.subtitle': '개선 제안 · 오류 제보 · HS·운임·FTA 데이터 요청을 보내 주세요',
     'fb.typeLabel': '의견 유형',
@@ -4416,7 +4405,6 @@ const I18N = {
     'doc.reqDescDefault': 'Use this form to request item, packing and freight details. Sender is the company/contact above.',
     'doc.reqPdf': '📋 Request form PDF',
     'doc.reqXls': '📋 Request form Excel (.xls)',
-    'footer.cta': 'Send feedback to Dodo',
     'fb.title': 'Feedback',
     'fb.subtitle': 'Send feature ideas, bug reports, or HS / freight / FTA data requests',
     'fb.typeLabel': 'Feedback type',
@@ -17064,15 +17052,15 @@ try { initFeedback(); } catch (e) { console.error('initFeedback', e); }
 "13":{t:"FTA 원산지결정 실무", e:"FTA origin determination"}
   };
   var LC_TAB_GUIDES = {
-    pallet: ['01', '09', '02'],
-    container: ['02', '11', '01'],
-    lcl: ['03', '11', '02'],
-    vgm: ['02', '11', '07'],
-    freight: ['07', '12', '09'],
-    surcharge: ['12', '04', '06'],
-    fta: ['13', '05', '08'],
-    cost: ['05', '13', '10'],
-    export: ['06', '04', '10']
+    pallet: ['01', '02', '09'],
+    container: ['01', '02', '11'],
+    lcl: ['02', '03', '11'],
+    vgm: ['02', '07', '11'],
+    freight: ['07', '09', '12'],
+    surcharge: ['04', '06', '12'],
+    fta: ['05', '08', '13'],
+    cost: ['05', '10', '13'],
+    export: ['04', '06', '10']
   };
   var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta' };
   var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], cost: ['8. 수입원가', 'Import Cost'], export: ['9. 수출원가', 'Export Price'] };
@@ -17084,7 +17072,8 @@ try { initFeedback(); } catch (e) { console.error('initFeedback', e); }
     var en = (typeof isEn === 'function') && isEn();
     var label = (LC_TAB_LABEL[tab] || [tab, tab])[en ? 1 : 0];
     var html = '';
-    (LC_TAB_GUIDES[tab] || []).forEach(function (no) {
+    /* 카드는 항상 가이드 번호 오름차순으로 표시한다 */
+    (LC_TAB_GUIDES[tab] || []).slice().sort().forEach(function (no) {
       var g = LC_GUIDES[no];
       if (!g) return;
       html += '<a class="rg-card" href="guides/' + LC_SLUGS[no] + '.html">' +

@@ -57,15 +57,15 @@ RELATED = {
     '13': ['05', '08', '12'],
 }
 TAB_GUIDES = {
-    'pallet': ['01', '09', '02'],
-    'container': ['02', '11', '01'],
-    'lcl': ['03', '11', '02'],
-    'vgm': ['02', '11', '07'],
-    'freight': ['07', '12', '09'],
-    'surcharge': ['12', '04', '06'],
-    'fta': ['13', '05', '08'],
-    'cost': ['05', '13', '10'],
-    'export': ['06', '04', '10'],
+    'pallet': ['01', '02', '09'],
+    'container': ['01', '02', '11'],
+    'lcl': ['02', '03', '11'],
+    'vgm': ['02', '07', '11'],
+    'freight': ['07', '09', '12'],
+    'surcharge': ['04', '06', '12'],
+    'fta': ['05', '08', '13'],
+    'cost': ['05', '10', '13'],
+    'export': ['04', '06', '10'],
 }
 
 GUIDES = {}  # num -> dict(slug, meta, body)
@@ -839,15 +839,15 @@ def build_calc_index():
 {guide_meta_js}
   }};
   var LC_TAB_GUIDES = {{
-    pallet: ['01', '09', '02'],
-    container: ['02', '11', '01'],
-    lcl: ['03', '11', '02'],
-    vgm: ['02', '11', '07'],
-    freight: ['07', '12', '09'],
-    surcharge: ['12', '04', '06'],
-    fta: ['13', '05', '08'],
-    cost: ['05', '13', '10'],
-    export: ['06', '04', '10']
+    pallet: ['01', '02', '09'],
+    container: ['01', '02', '11'],
+    lcl: ['02', '03', '11'],
+    vgm: ['02', '07', '11'],
+    freight: ['07', '09', '12'],
+    surcharge: ['04', '06', '12'],
+    fta: ['05', '08', '13'],
+    cost: ['05', '10', '13'],
+    export: ['04', '06', '10']
   }};
   var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}' }};
   var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], cost: ['8. 수입원가', 'Import Cost'], export: ['9. 수출원가', 'Export Price'] }};
@@ -859,7 +859,8 @@ def build_calc_index():
     var en = (typeof isEn === 'function') && isEn();
     var label = (LC_TAB_LABEL[tab] || [tab, tab])[en ? 1 : 0];
     var html = '';
-    (LC_TAB_GUIDES[tab] || []).forEach(function (no) {{
+    /* 카드는 항상 가이드 번호 오름차순으로 표시한다 */
+    (LC_TAB_GUIDES[tab] || []).slice().sort().forEach(function (no) {{
       var g = LC_GUIDES[no];
       if (!g) return;
       html += '<a class="rg-card" href="guides/' + LC_SLUGS[no] + '.html">' +
@@ -943,7 +944,9 @@ def build_calc_index():
 
     out = src.replace('</style>', inject_css + '</style>', 1)
     out = out.replace('<body>\n', '<body>\n\n' + nav_html + '\n', 1)
-    out = out.replace('<div class="footer-cta">', related_html + '\n\n<div class="footer-cta">', 1)
+    fb_card = '<section class="fb-card" id="fb_card"'
+    assert out.count(fb_card) == 1
+    out = out.replace(fb_card, related_html + '\n\n' + fb_card, 1)
     out = out.replace('<div class="made-by">', footer_html + '\n\n<div class="made-by">', 1)
     # 웹 정적 환경에서는 메일 버튼을 실제 mailto 링크로 내보낸다(미니앱 화면은 mailto를 열지 못함)
     mail_btn = '<button type="button" class="fb-btn primary" id="fb_mail_btn" onclick="openFeedbackMail()" data-i18n="fb.btnMail">메일로 보내기</button>'
