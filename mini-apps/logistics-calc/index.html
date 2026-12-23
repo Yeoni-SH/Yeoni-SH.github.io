@@ -1140,6 +1140,12 @@
         <input id="c_reefer_red" type="text" data-num="1" inputmode="decimal" value="12" min="0" max="35" step="1">
       </div>
 
+      <div class="field" style="margin-bottom:9px">
+        <label for="c_truck">트랙터 + 샤시 공차 (kg)</label>
+        <input id="c_truck" type="text" data-num="1" inputmode="decimal" value="14,500" min="0" step="100">
+        <div class="field-hint" id="c_truck_hint">-</div>
+      </div>
+
       <div class="rows" id="c_spec_rows"></div>
     </div>
 
@@ -1195,7 +1201,7 @@
       <div id="c_plan_box" style="display:none">
         <div class="sec-lbl">규격별 필요 대수 비교</div>
         <div id="c_plan_tbl"></div>
-        <div class="notice" data-i18n-html="cont.planNoticeHtml"><b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시와 고박재 중량은 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.</div>
+        <div class="notice" data-i18n-html="cont.planNoticeHtml"><b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시 중량은 2번·4번 탭 공통, 고박재는 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.</div>
       </div>
       <div id="c_max_box" style="display:none">
         <div class="sec-lbl">규격별 최대 적재 비교</div>
@@ -2680,11 +2686,12 @@ const I18N = {
     "cont.planBest": "최소 대수",
     "cont.byRoad": "과적 주의",
     "cont.evenPart": " · 1대당 {n} {unit}씩",
+    "cont.truckHint": "배차 차량마다 다르므로 실제 공차로 수정 (4번 탭과 연동). 과적 없는 1대 화물: 약 {v} 이하 (팔렛트 포함)",
     "cont.wtRoadSplit": "하거나 {m}대로 분산",
     "cont.wtRoadPlt": ". 1대 {k} PLT를 유지하려면 팔렛트당 {cut} CTN 줄여 {box} CTN",
     "cont.tipPallet": "<br>→ 팔렛트당 {cut} CTN 줄여 {box} CTN씩 1대에 {k} PLT를 실으면 {from}대 → {m}대",
     "cont.vMixMulti": "{name} {n}대 필요 (혼적 {k}종 · 1대 균등 {loaded} CTN · 길이 {pct}%)",
-    "cont.planNoticeHtml": "<b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시와 고박재 중량은 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.",
+    "cont.planNoticeHtml": "<b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시 중량은 2번·4번 탭 공통, 고박재는 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.",
     "cont.maxColSpec": "규격",
     "cont.maxColQty": "최대 CTN",
     "cont.maxColWt": "화물 중량",
@@ -4165,11 +4172,12 @@ const I18N = {
     "cont.planBest": "Fewest",
     "cont.byRoad": "overweight",
     "cont.evenPart": " · {n} {unit} each",
+    "cont.truckHint": "Varies by truck, so enter the actual tare (linked with the VGM tab). Cargo per container without road overweight: about {v} or less (incl. pallets)",
     "cont.wtRoadSplit": ", or split into {m} containers",
     "cont.wtRoadPlt": ". To keep {k} PLT per container, cut {cut} CTN per pallet to {box} CTN",
     "cont.tipPallet": "<br>→ Cut {cut} CTN per pallet ({box} CTN × {k} PLT per container) to go from {from} to {m} containers",
     "cont.vMixMulti": "{name} × {n} needed ({k} types · {loaded} CTN each · {pct}% length)",
-    "cont.planNoticeHtml": "<b>How containers and weight are worked out</b><br>• Per-container limit: space or max payload (less dunnage), whichever comes first. With several containers, the load is split evenly.<br><br>• Road overweight: gross vehicle weight over 80,000 lb (40 t in KO). Shown as a warning; the load is not reduced.<br><br>• Tractor/chassis and dunnage weights come from the VGM tab. Check axle loads separately.<br><br>• Fewest compares within the same type (dry or reefer).",
+    "cont.planNoticeHtml": "<b>How containers and weight are worked out</b><br>• Per-container limit: space or max payload (less dunnage), whichever comes first. With several containers, the load is split evenly.<br><br>• Road overweight: gross vehicle weight over 80,000 lb (40 t in KO). Shown as a warning; the load is not reduced.<br><br>• Tractor/chassis tare is shared by this tab and the VGM tab; dunnage comes from the VGM tab. Check axle loads separately.<br><br>• Fewest compares within the same type (dry or reefer).",
     "cont.maxColSpec": "Type",
     "cont.maxColQty": "Max CTN",
     "cont.maxColWt": "Cargo wt",
@@ -5814,7 +5822,7 @@ const UNIT_INPUT_MAP = {
   l_cbm: 'cbm',
   a_rate: 'perKg', a_surch: 'perKg', a_var: 'perKg',
   l_lcl_rate: 'perCbm', l_lcl_var: 'perCbm',
-  vg_tare: 'kg', vg_payload: 'kg', vg_cargo: 'kg', vg_pack: 'kg', vg_dunnage: 'kg', vg_truck: 'kg',
+  vg_tare: 'kg', vg_payload: 'kg', vg_cargo: 'kg', vg_pack: 'kg', vg_dunnage: 'kg', vg_truck: 'kg', c_truck: 'kg',
   dm_wh_kg: 'kg', dm_wh_unit: 'perKg'
 };
 function siToImpVal(kind, v) {
@@ -7164,6 +7172,18 @@ function roadCargoLimit(key) {
   return { base, limit, cargo: Math.max(0, limit - base) };
 }
 
+/* 2번 탭의 트랙터·샤시 공차 칸은 4번 탭 vg_truck과 같은 값을 보여준다. 입력 중인 칸은 덮어쓰지 않는다 */
+function syncTruckInput() {
+  const src = $('vg_truck'), dst = $('c_truck');
+  if (!src || !dst) return;
+  if (document.activeElement !== dst) {
+    dst.value = fmtInputVal(src.value);
+    if (src.dataset.siVal !== undefined) dst.dataset.siVal = src.dataset.siVal;
+    else delete dst.dataset.siVal;
+  }
+  $('c_truck_hint').textContent = t('cont.truckHint', { v: uKg(roadCargoLimit($('c_type').value).cargo) });
+}
+
 /* ---------- 규격별 적재 계획: 필요 대수 · 균등 적재 · 제한 요인 ---------- */
 /* kg는 1대에 실리는 중량(팔렛트 자중 포함), per는 대수대로 고르게 나눈 1대분 */
 function planPallet(spec, ps) {
@@ -7486,6 +7506,7 @@ function calcContainer() {
   const ps = palletState;
   const spec = CONT_SPECS[$('c_type').value];
   $('c_opt_reefer').style.display = spec.reefer ? 'flex' : 'none';
+  syncTruckInput();
   if ($('m2_fields')) $('m2_fields').style.display = $('m2_on').checked ? 'block' : 'none';
   if ($('m3_fields')) $('m3_fields').style.display = $('m3_on').checked ? 'block' : 'none';
   // 이전 버전은 까대기에서 연동이 동작하지 않았으므로, 그때 따로 넣어 둔 박스 1 값은 연동을 풀어 보존한다
@@ -14395,6 +14416,11 @@ document.querySelectorAll('#panel-freight input, #panel-freight select').forEach
   });
 });
 
+// lb·inch 화면에서 직접 입력하면 캐시된 SI 값을 지운다. 각 탭의 계산 리스너보다 먼저 실행되도록 캡처 단계에서 처리
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el && el.id && UNIT_INPUT_MAP[el.id] && el.dataset) delete el.dataset.siVal;
+}, true);
 document.addEventListener('input', (e) => {
   const el = e.target;
   if (!el || !el.matches || !el.matches('input[data-num="1"]')) return;
@@ -14482,6 +14508,7 @@ document.querySelectorAll('#panel-container input, #panel-container select').for
   el.addEventListener('input', () => {
     // 박스 1을 직접 고치면 팔렛트 연동을 풀어 입력값을 지킨다
     if (/^m1_(l|w|h|kg|qty)$/.test(el.id) && $('m1_sync')) $('m1_sync').checked = false;
+    if (el.id === 'c_truck') { setNumInput('vg_truck', nval('c_truck')); calcVgm(); }
     saveInputs(); calcContainer();
   });
   el.addEventListener('change', () => { saveInputs(); calcContainer(); });
