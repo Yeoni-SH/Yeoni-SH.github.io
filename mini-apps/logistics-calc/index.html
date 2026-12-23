@@ -165,8 +165,6 @@
   .tab-btn.active { background: var(--brand); color: #fff; font-weight: 700; }
   .tab-btn.tab-final { font-weight: 800; color: var(--brand); background: rgba(15, 76, 129, 0.06); }
   .tab-btn.tab-final.active { background: var(--brand); color: #fff; font-weight: 800; }
-  .tab-btn[data-tab="cost"] { box-shadow: inset 2px 0 0 rgba(15, 76, 129, 0.25); }
-  .tab-btn[data-tab="cost"].active { box-shadow: none; }
 
   .panel { display: none; }
   .panel.active { display: block; }
@@ -409,7 +407,8 @@
   .weight-alert.bad {
     background: rgba(220, 38, 38, 0.12); border-left-color: var(--bad);
   }
-  .weight-alert strong { display: block; margin-bottom: 2px; font-size: 13px; }
+  .weight-alert strong { font-size: 13px; }
+  .weight-alert > strong:first-child { display: block; margin-bottom: 2px; }
 
   .fx-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
@@ -479,7 +478,7 @@
     padding: 8px 0; border-bottom: 1px dashed var(--line);
   }
   .row:last-child { border-bottom: 0; }
-  .row span:first-child { color: var(--ink-2); word-break: keep-all; flex-shrink: 0; }
+  .row span:first-child { color: var(--ink-2); word-break: keep-all; flex: 0 0 auto; max-width: 62%; }
   .row span:last-child { font-family: var(--mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; word-break: keep-all; min-width: 0; overflow-wrap: anywhere; }
   .row.total {
     margin-top: 3px; padding: 9px 11px;
@@ -576,6 +575,14 @@
     .grid-3.inc-grid { grid-template-columns: 1fr 1fr; }
     .grid-3.inc-grid > :last-child { grid-column: 1 / -1; }
     .tier-grid, .twodoor-grid { grid-template-columns: 1fr; }
+    .sync-banner { flex-wrap: wrap; }
+    .sync-banner > div:first-child { flex: 1 1 100%; min-width: 0; }
+    .sim-3d-hint { position: static; margin: 2px 0 0 2px; }
+    .sim-svg text[font-size^="1"] { font-size: 14px; }
+    .sim-svg text[font-size^="9"] { font-size: 12px; }
+    #p_svg_2d text[font-size^="1"] { font-size: 12px; }
+    #p_svg_2d text[font-size^="9"] { font-size: 10px; }
+    body.lang-en .site-nav .sn-brand .e { display: none; }
   }
   @media (max-width: 430px) {
     .field > label { white-space: normal; line-height: 1.3; }
@@ -970,12 +977,7 @@
   <div class="faq">
     <details>
       <summary>실무 가이드: 적재 패턴·재질별 유의사항</summary>
-      <p data-i18n-html="pallet.faqBody">
-        · <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>
-        · <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>
-        · <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>
-        · <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의
-      </p>
+      <p data-i18n-html="pallet.faqBody">· <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>· <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>· <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의</p>
     </details>
   </div>
 </section>
@@ -1280,11 +1282,7 @@
         <div class="row"><span>항공 총액 구성</span><span id="a_comp">-</span></div>
         <div class="row"><span>LCL 총액 구성</span><span id="l_comp">-</span></div>
       </div>
-      <div class="mat-notice" style="border-left-color:var(--brand-2);margin-top:12px" data-i18n-html="lcl.chargeNote">
-        <strong>청구 기준 안내</strong>
-        항공 = <b>max(실중량, CBM × 166.67kg)</b> 1kg 올림(C/W) · LCL = <b>max(CBM, 실중량 t)</b> W/M(R/T) 과금.<br>
-        운임·부대비만 비교하며 관세·부가세·보험료는 제외입니다.
-      </div>
+      <div class="mat-notice" style="border-left-color:var(--brand-2);margin-top:12px" data-i18n-html="lcl.chargeNote"><strong>청구 기준 안내</strong> 항공 = <b>max(실중량, CBM × 166.67kg)</b> 1kg 올림(C/W) · LCL = <b>max(CBM, 실중량 t)</b> W/M(R/T) 과금.<br><br>운임·부대비만 비교하며 관세·부가세·보험료는 제외입니다.</div>
     </div>
   </div>
 </section>
@@ -1367,7 +1365,7 @@
         <div class="row total"><span>도로 과적 판정</span><span id="vg_row_road">-</span></div>
       </div>
       <div class="warn" id="vg_warn" style="display:none;margin-top:8px"></div>
-      <div class="notice" id="vg_notice" data-i18n-html="vg.noticeHtml" style="margin-top:10px"><b>VGM · 과적 체크 안내</b><br>• SOLAS Method 2: 화물 순중량 + 팔렛트·포장재 + 고박재 + 컨테이너 검인 Tare (CSC plate) = VGM 총중량.<br><br>• Max Gross = Tare + Max Payload. VGM이 Max Gross를 넘거나, 화물 + 포장재 + 고박재가 Max Payload를 넘으면 적재 불가.<br><br>• 국내 도로법 운행제한: 총중량 40톤 (40,000 kg) 초과 차량 운행 제한 (축하중·축간거리 별도). 영문 (EN) 모드에서는 US DOT 80,000 lb 기준으로 판정합니다.<br><br>• Tare·Max Payload 기본값은 일반 컨테이너 표준값 (예시)이며, 실제 컨테이너 CSC plate 값으로 수정하세요.</div>
+      <div class="notice" id="vg_notice" data-i18n-html="vg.noticeHtml" style="margin-top:10px"><b>VGM · 과적 체크 안내</b><br>• VGM 총중량 (SOLAS Method 2) = 화물 순중량 + 팔렛트·포장재 + 고박재 + 컨테이너 Tare.<br><br>• Max Gross = Tare + Max Payload. VGM이 Max Gross를 넘거나 화물·포장재·고박재 합계가 Max Payload를 넘으면 적재 불가.<br><br>• 도로법 운행제한: 차량 총중량 40톤 초과 시 제한 (축하중·축간거리 별도). EN 모드는 US DOT 80,000 lb 기준.<br><br>• Tare·Max Payload는 표준 예시값 → 실제 컨테이너 CSC plate 값으로 수정.</div>
     </div>
   </div>
 </section>
@@ -1431,7 +1429,7 @@
               <button type="button" class="mini-btn" onclick="syncCargoToFreight(false)" style="font-size:12px;padding:2px 7px">1·2번 중량</button>
             </div>
             <input id="f_ton" type="text" data-num="1" inputmode="numeric" value="18,000" min="0" max="40000" step="100">
-            <label class="chk-row chk-compact"><input type="checkbox" id="f_auto_sync_wt" checked><span>1·2번 중량 자동 연동</span></label>
+            <label class="chk-row chk-compact"><input type="checkbox" id="f_auto_sync_wt" checked><span>1·2번 중량·규격 자동 연동</span></label>
             <div id="f_sync_info" class="field-hint"></div>
           </div>
         </div>
@@ -1738,7 +1736,7 @@
             <div class="row total"><span>총 예상 과금 (USD · 원)</span><span id="dm_tot_row">-</span></div>
           </div>
           <div class="warn" id="dm_warn" style="display:none;margin-top:8px"></div>
-          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• 컨테이너 단위 DEM/DET만 계산 (선박 체선료 Laytime 제외)<br><br>• DEM = 체화료(반출 지연) · DET = 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time → 다음 날부터 DEM 과금<br><br>• 구간 요율: 1~5일차 → 6~10일차 → 11일차~ 순 누진<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율·종량율·최저보관료) 입력해 검산<br><br>• 요율 기본값은 예시 → 선사·창고 공지 요율로 수정</div>
+          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• 컨테이너 단위 DEM/DET만 계산 (선박 체선료 Laytime 제외)<br><br>• DEM = 체화료(반출 지연) · DET = 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time → 다음 날부터 DEM 과금<br><br>• 구간 요율: 1~5일차 → 6~10일차 → 11일차~ 순 누진<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율·종량율·최저보관료) 입력해 검산<br><br>• 터미널 경과보관료: 선사 DEM과 별도로 터미널이 수입자에게 직접 청구 (VAT 별도)<br><br>• 부산 HJNC·PNIT·BPT·HKTL은 2026 공지 기준 자동 적용, 그 외 터미널은 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시 → 선사·창고 공지 요율로 수정</div>
         </div>
       </div>
   </div>
@@ -1865,8 +1863,8 @@
               </div>
               <div class="field">
                 <label for="eg_det_fx" data-i18n="eg.detFx">환율 (원/USD)</label>
-                <div style="display:flex;gap:6px">
-                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1;min-width:0">
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
                   <button type="button" class="mini-btn" onclick="egApplyCustomsFx()" data-i18n="eg.fxBtn">고시환율</button>
                 </div>
               </div>
@@ -1927,15 +1925,15 @@
         <div class="field-hint" id="fta_rule_desc">-</div>
       </div>
       <div class="field" style="margin-bottom:9px">
-        <label>HS 6단위 코드 · 품목 (8·9번 연동 → FTAPASS PSR)</label>
+        <label>HS 6단위 코드 · 품목 (수입·수출원가 연동 → FTAPASS PSR)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
           <input id="fta_hs6" type="text" inputmode="numeric" placeholder="HS 6단위 (예: 2008.99)" data-i18n-placeholder="ph.ftaHs6" aria-label="HS 6단위 코드" data-i18n-aria="aria.ftaHs6" style="flex:1 1 110px;min-width:0" oninput="onFtaHsTyping()" onchange="onFtaHsCommit()">
           <input id="fta_hs_search" type="text" list="hs_preset_list" placeholder="300품목 검색 (예: 김스낵)" data-i18n-placeholder="ph.ftaHsSearch" aria-label="품목 검색" data-i18n-aria="aria.ftaHsSearch" style="flex:1 1 130px;min-width:0" onchange="applyFtaHsPreset(true)">
           <button type="button" class="mini-btn" onclick="applyFtaHsPreset(false)">적용</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="mini-btn" onclick="applyImpHsToFta()">8번 수입 HS 불러오기</button>
-          <button type="button" class="mini-btn" onclick="applyExpHsToFta()">9번 수출 HS 불러오기</button>
+          <button type="button" class="mini-btn" onclick="applyImpHsToFta()">수입원가 HS 불러오기</button>
+          <button type="button" class="mini-btn" onclick="applyExpHsToFta()">수출원가 HS 불러오기</button>
         </div>
         <div class="field-hint" id="fta_hs_link_info" style="margin-top:5px">-</div>
       </div>
@@ -2006,10 +2004,10 @@
 
         <div class="grid-2" style="margin-bottom:9px">
           <div class="field"><label>기준가격 (원, 총액)</label><input id="fta_base" type="text" data-num="1" inputmode="numeric" value="18,000,000" min="0" step="10000"></div>
-          <div class="field" style="display:flex;align-items:flex-end"><label class="chk-row chk-compact" style="margin:0;width:100%;height:38px;background:var(--surface)"><input type="checkbox" id="fta_rvc_pct_mode" onchange="onFtaPctModeChange()"><span>BOM 없이 간편 비율(%) 계산</span></label></div>
+          <div class="field" style="display:flex;align-items:flex-end"><label class="chk-row chk-compact" style="margin:0;width:100%;min-height:38px;background:var(--surface)"><input type="checkbox" id="fta_rvc_pct_mode" onchange="onFtaPctModeChange()"><span data-i18n="fta.pctMode">BOM 없이 비율(%)로 간편 계산</span></label></div>
         </div>
         <div id="fta_rvc_pct_wrap" style="display:none;margin-bottom:9px">
-          <div class="field"><label>비원산지(수입·미상) 원재료 비율 (VNM / 기준가격, %)</label><input id="fta_vnm_pct" type="text" data-num="1" inputmode="decimal" value="35" min="0" max="100" step="0.5" oninput="calcFta()"></div>
+          <div class="field"><label for="fta_vnm_pct" data-i18n="fta.pctLbl">비원산지(수입·미상) 원재료 비율 (VNM / 기준가격, %)</label><input id="fta_vnm_pct" type="text" data-num="1" inputmode="decimal" value="35" min="0" max="100" step="0.5" oninput="calcFta()"></div>
           <div class="field-hint" id="fta_vnm_pct_hint" style="margin-top:4px">-</div>
         </div>
         <div id="fta_rvc_detail_wrap">
@@ -2023,10 +2021,10 @@
         <div class="sync-banner" id="fta_link_banner" style="flex-direction:column;align-items:stretch;gap:7px">
           <div id="fta_link_info" style="font-size:12px;line-height:1.45">-</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="mini-btn" onclick="applyImpToFta()">8번 수입원가 → VNM 연동</button>
-            <button type="button" class="mini-btn" onclick="applyExpToFta()">9번 수출원가 → 기준가격·수량 연동</button>
+            <button type="button" class="mini-btn" onclick="applyImpToFta()">수입원가 → VNM 연동</button>
+            <button type="button" class="mini-btn" onclick="applyExpToFta()">수출원가 → 기준가격·수량 연동</button>
           </div>
-          <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_auto_link"><span>연동 유지 (8·9번 변경·협정 변경 시 자동 갱신)</span></label>
+          <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_auto_link"><span>연동 유지 (원가 탭·협정 변경 시 자동 갱신)</span></label>
         </div>
       </div>
 
@@ -2043,13 +2041,13 @@
       </div>
 
       <div id="fta_comp_box" class="fta-comp" aria-live="polite" style="margin-top:8px">
-        <div class="fta-sec-h"><span data-i18n="fta.compTitle2">보완적 기준 (누적 · 미소기준)</span><span class="fta-sec-tag" id="fta_comp_eif">-</span></div>
+        <div class="fta-sec-h"><span data-i18n="fta.compTitle2">협정별 보완적 규정 (누적 · 미소기준)</span><span class="fta-sec-tag" id="fta_comp_eif">-</span></div>
         <div class="fta-comp-item first">
-          <div class="fta-comp-title"><span data-i18n="fta.compCumul">누적기준</span><span class="fta-pill" id="fta_comp_cumul_pill">-</span></div>
+          <div class="fta-comp-title"><span data-i18n="fta.compCumul">누적기준 (누적가공)</span><span class="fta-pill" id="fta_comp_cumul_pill">-</span></div>
           <div class="fta-kv" id="fta_comp_cumul_txt">-</div>
         </div>
         <div class="fta-comp-item">
-          <div class="fta-comp-title"><span data-i18n="fta.compDeMin">미소기준 (De Minimis)</span></div>
+          <div class="fta-comp-title"><span data-i18n="fta.compDeMin">미소기준 (최소허용기준, De Minimis)</span></div>
           <div class="fta-kv" id="fta_comp_dm_txt">-</div>
         </div>
         <div class="fta-psr-src"><span id="fta_comp_src">-</span></div>
@@ -2057,14 +2055,14 @@
 
       <details id="fta_req_box" class="fta-comp" style="margin-top:8px">
         <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--brand);list-style:none;display:flex;align-items:center;justify-content:space-between">
-          <span>📋 BOM 미제공 시 · 공급사용 최소 자료 요청서</span>
-          <span style="font-size:12px;color:var(--ink-2);font-weight:600">열기 ▾</span>
+          <span data-i18n="fta.reqTitle">📋 BOM 미제공 시 공급사 자료 요청서</span>
+          <span style="font-size:12px;color:var(--ink-2);font-weight:600" data-i18n="fta.reqOpen">열기 ▾</span>
         </summary>
         <div style="margin-top:8px">
-          <div class="fta-kv" style="margin-bottom:6px">배합비·마진 등 영업비밀은 제외하고, 원산지 판정에 꼭 필요한 항목만 요청하는 문구입니다.</div>
+          <div class="fta-kv" style="margin-bottom:6px" data-i18n="fta.reqDesc">배합비·마진 등 영업비밀은 빼고, 원산지 판정에 필요한 항목만 요청하는 문구입니다.</div>
           <textarea id="fta_req_txt" readonly rows="7" style="width:100%;font-family:var(--sans);font-size:12px;line-height:1.5;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical"></textarea>
           <div style="display:flex;gap:6px;margin-top:6px">
-            <button type="button" class="mini-btn" id="fta_req_copy_btn" onclick="selectFtaRequestText()">문구 전체 선택</button>
+            <button type="button" class="mini-btn" id="fta_req_copy_btn" onclick="selectFtaRequestText()" data-i18n="fta.reqSelect">문구 전체 선택</button>
           </div>
         </div>
       </details>
@@ -2112,7 +2110,7 @@
           <div class="field" style="margin:0"><label>기본 관세율 (MFN, % · HS 품목 연동)</label><input id="fta_mfn_rate" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
         </div>
         <div class="fta-badge" id="fta_duty_decided" style="margin:0;font-size:12px;min-height:34px">-</div>
-        <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>수입·수출원가 관세율 자동 반영 (m_duty · e_duty)</span></label>
+        <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>수입·수출원가 관세율 자동 반영</span></label>
         <div class="field-hint" id="fta_duty_hint" style="margin:0">-</div>
       </div>
     </div>
@@ -2147,7 +2145,7 @@
         <div class="row" id="fta_r_bu_row"><span>RVC — 집적법 (Build-up, BU)</span><span id="fta_r_bu">-</span></div>
         <div class="row" id="fta_r_nc_row" style="display:none"><span>RVC — 순원가법 (Net Cost, NC)</span><span id="fta_r_nc">-</span></div>
         <div class="row total"><span>종합 판정</span><span id="fta_r_verdict">-</span></div>
-        <div class="row"><span id="fta_r_duty_lbl">결정 관세율 (8·9번 반영)</span><span id="fta_r_duty">-</span></div>
+        <div class="row"><span id="fta_r_duty_lbl">결정 관세율 (수입·수출원가 반영)</span><span id="fta_r_duty">-</span></div>
       </div>
       <div class="rows" id="fta_rf_res_rows" style="display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">
         <div class="row"><span>환급 방식</span><span id="fta_rf_mode_val">-</span></div>
@@ -2184,7 +2182,7 @@
         <div id="m_lcl_sync_txt" style="font-size:12px;line-height:1.45">3번 항공/LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="m_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>자동</span></label>
-          <button type="button" class="mini-btn" onclick="adoptLclToCost()">3번 운임 채택</button>
+          <button type="button" class="mini-btn" onclick="adoptLclToCost()" data-i18n="cont.lclAdopt">3번 운임 채택</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:9px">
@@ -2237,7 +2235,7 @@
           <label>수입 통관수수료 (원)</label>
           <input id="m_customs_krw" type="text" data-num="1" inputmode="numeric" value="30,000" min="0" step="100">
         </div>
-        <label class="chk-row" style="margin-bottom:0;height:38px">
+        <label class="chk-row" style="margin-bottom:0;min-height:38px">
           <input id="m_customs_auto" type="checkbox" checked>
           <span>자동 (0.2% · 최소 3만원)</span>
         </label>
@@ -2303,7 +2301,7 @@
         <div id="e_lcl_sync_txt" style="font-size:12px;line-height:1.45">3번 항공/LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="e_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>자동</span></label>
-          <button type="button" class="mini-btn" onclick="adoptLclToExport()">3번 운임 채택</button>
+          <button type="button" class="mini-btn" onclick="adoptLclToExport()" data-i18n="cont.lclAdopt">3번 운임 채택</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:9px">
@@ -2373,7 +2371,7 @@
 
       <div class="grid-2" id="e_customs_wrap" style="margin-bottom:9px;align-items:end">
         <div class="field"><label>수출 통관수수료 (원, 총액)</label><input id="e_customs_krw" type="text" data-num="1" inputmode="numeric" value="55,000" min="0" step="100"></div>
-        <label class="chk-row" style="margin-bottom:0;height:38px">
+        <label class="chk-row" style="margin-bottom:0;min-height:38px">
           <input id="e_customs_auto" type="checkbox" checked>
           <span>자동 (0.15% · 최소 2만원)</span>
         </label>
@@ -2463,12 +2461,7 @@
         <div class="row"><span>DDP 참고 단가 (관세·도착비 포함, EA)</span><span id="e_ddp_ref">-</span></div>
       </div>
 
-      <div class="info-box" style="margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px" data-i18n-html="export.checkNote">
-        <b style="color:var(--ink)">수출 실무 체크</b><br>
-        • 수출재화는 영세율 → 매입·제조원가는 <b>VAT 제외</b>로 입력.<br>
-        • 적하보험료는 CIF 가액의 110% 부보 기준으로 산출.<br>
-        • DDP는 현지 통관 명의·수입국 VAT 환급 여부를 먼저 확인.
-      </div>
+      <div class="info-box" style="margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px" data-i18n-html="export.checkNote"><b style="color:var(--ink)">수출 실무 체크</b><br>• 수출재화는 영세율 → 매입·제조원가는 <b>VAT 제외</b>로 입력.<br><br>• 적하보험료는 CIF 가액의 110% 부보 기준으로 산출.<br><br>• DDP는 현지 통관 명의·수입국 VAT 환급 여부를 먼저 확인.</div>
     </div>
   </div>
 </section>
@@ -2689,10 +2682,10 @@ const I18N = {
     "cont.vMaxInput": "박스 가로·세로·높이를 입력하세요",
     "cont.simMax": "{name} 까대기 최대 적재",
     "cont.metaMax": "{n} CTN · {tiers}층",
-    "cont.wtFirst": "<strong>중량 제한 우선</strong> · 공간상 {space} {unit}까지 가능하나 최대 적재중량 {max}에 먼저 도달 → 1대 {cap} {unit}까지만 적재. 공간대로 실으면 <strong>{over} 초과</strong>",
+    "cont.wtFirst": "<strong>중량 제한 우선</strong> · 공간상 {space} {unit} 가능하나 최대 적재중량 {max}에 먼저 도달 → 1대 {cap} {unit}까지. 공간대로 실으면 <strong>{over} 초과</strong>",
     "cont.wtFirstMix": "<strong>중량 제한 우선</strong> · 혼적 화물이 최대 적재중량 {max}에 먼저 도달해 일부 박스 미적재. 전량 적재 시 <strong>{over} 초과</strong>",
     "cont.wtUnit": "<strong>중량 초과</strong> · 1{unit} 중량이 최대 적재중량 {max}보다 무거워 적재 불가",
-    "cont.wtRoad": "<strong>도로 과적 주의</strong> · 차량 총중량 {gvw} (화물 + 컨테이너 + 트랙터·샤시) → 허용 {limit} 대비 {over} 초과. 화물 약 {cargo} 이하 (약 {n} {unit})로 조정 필요",
+    "cont.wtRoad": "<strong>도로 과적 주의</strong> · 차량 총중량 {gvw} (화물+컨테이너+트랙터·샤시) → 허용 {limit}보다 {over} 초과. 화물 {cargo} (약 {n} {unit}) 이하로 조정",
     "cont.wtNoKg": "박스 중량 미입력 · 중량 한도 미반영 (공간 기준 수량)",
     "cont.maxNoticeHtml": "<b>최대 적재 산출 기준</b><br>• 적재율 100% 이론값. 박스 배부름·작업 공간·고박 여유에 따라 실제 수량은 줄어듦.<br><br>• 반영 제약: 컨테이너 내경 · 리퍼 레드라인 · 최대 층수 · 박스 간격 · 회전 · 눕히기 가능 여부 · 최대 적재중량.<br><br>• 리퍼 레드라인 제외 높이는 장비별 상이 (통상 약 10~16cm, 일부 그 이상) → 부킹 장비의 적재선 확인.<br><br>• 바닥 배열은 작업 가능한 구획 배열 기준 (박스를 섞어 끼우는 복잡한 배열은 제외).",
     "report.maxBasis": "최대 적재 (1대 만재 · 적재율 100%)",
@@ -2768,7 +2761,7 @@ const I18N = {
     'lcl.lclPer': 'LCL 단가 (R/T·kg 환산)',
     'lcl.airComp': '항공 총액 구성',
     'lcl.lclComp': 'LCL 총액 구성',
-    'lcl.chargeNote': '<strong>청구 기준 안내</strong> 항공 = <b>max(실중량, CBM × 166.67kg)</b> 1kg 올림(C/W) · LCL = <b>max(CBM, 실중량 t)</b> W/M(R/T) 과금.<br>운임·부대비만 비교하며 관세·부가세·보험료는 제외입니다.',
+    'lcl.chargeNote': '<strong>청구 기준 안내</strong> 항공 = <b>max(실중량, CBM × 166.67kg)</b> 1kg 올림(C/W) · LCL = <b>max(CBM, 실중량 t)</b> W/M(R/T) 과금.<br><br>운임·부대비만 비교하며 관세·부가세·보험료는 제외입니다.',
 
     /* ---------- Import Cost tab ---------- */
     'cost.condTitle': '수입 원가·관세 조건',
@@ -2933,7 +2926,7 @@ const I18N = {
     "pallet.labelWoodOnce": "목재 일회용 ~1,000kg",
     "pallet.labelWoodRental": "목재 렌탈 1,200~1,500kg",
     "pallet.alertOverWt": "· <strong>1PLT 적재중량 초과 위험 ({kg}kg)</strong>: {label} 한도 근접·초과 → 단수 축소·팔렛트 교체 검토",
-    "pallet.alertGapBad": "· <strong>적재 간극 과다 (최대 {gap}cm · 면적효율 {eff}%)</strong>: <strong>2단 적재 시 상단 하중으로 찌부러짐·편하중</strong> 위험 → 상판 패드·보강재(에어백) 삽입 또는 밀착·교차 적재 권장",
+    "pallet.alertGapBad": "· <strong>적재 간극 과다 (최대 {gap}cm · 면적효율 {eff}%)</strong>: 2단 적재 시 상단 하중으로 찌부러짐·편하중 위험 → 상판 패드·에어백 보강 또는 밀착·교차 적재 권장",
     "pallet.alertGapWide": "· <strong>적재 간극 넓음 (최대 {gap}cm)</strong>: 흔들림 방지용 랩핑·코너보호대 보강 권장 (2단 적재 시 찌부러짐 주의)",
     "pallet.matPlasticModeRental": "렌탈 · 표준 19.5~20kg / 코스트코 23.8kg",
     "pallet.matPlasticModeOnce": "일회용 · 표준 8~10.5kg",
@@ -2950,7 +2943,8 @@ const I18N = {
     "cont.psDouble": "이단적재 가능",
     "cont.psSingle": "1단 전용",
     "cont.syncPallet": "<strong>팔렛트 연동:</strong> {info}",
-    "cont.syncLoose": "<strong>까대기 모드:</strong> 팔렛트 연동 없음 · 혼적 박스 최대 3종",
+    "cont.syncLoose": "<strong>까대기 모드:</strong> 박스 직접 입력 · 혼적 최대 3종",
+    "cont.syncLooseLinked": "<strong>까대기 모드:</strong> 박스 1 = 팔렛트 탭 박스 자동 연동 · 혼적 최대 3종",
     "cont.specInternal": "컨테이너 내경 (L×W×H)",
     "cont.usableH": "유효 적재 높이",
     "cont.reeferExcl": " (냉기라인 제외)",
@@ -3104,7 +3098,7 @@ const I18N = {
     "mix.size1": "사이즈 1",
     "mix.size2": "사이즈 2",
     "mix.size3": "사이즈 3",
-    "mix.noteActive": "혼적 {n}종을 바닥 면적·중량 큰 순으로 아래층부터 자동 적층합니다 ({order}). 패턴 선택은 사이즈 1 단독에서만 적용됩니다.",
+    "mix.noteActive": "혼적 {n}종을 바닥 면적·중량이 큰 순으로 아래부터 적층 ({order}) · 패턴 선택은 사이즈 1 단독일 때만 적용",
     "mix.layerTitle": "층별 적재 구성 (대표 1PLT)",
     "mix.unfitBig": "{label}는 팔렛트 바닥({L}×{W}mm)보다 큽니다",
     "mix.unfitTall": "{label}(높이 {H}cm)는 최대 적재고({maxH}cm)를 넘습니다",
@@ -3604,6 +3598,7 @@ const I18N = {
     "sur.chassis": "Chassis Fee (샤시 사용료)",
     "sur.gri": "GRI (일반 운임 인상분)",
     "cont.linkAdopt": "2번 컨테이너 적재량 불러오기",
+    "cont.lclAdopt": "3번 운임 채택",
     "cont.linkAdoptDm": "2번 컨테이너 조건 불러오기",
     "cont.viewEdit": "조회·변경",
     "cont.linkInfo": "2번 컨테이너: {spec} × {n}대 · 총 {tot} CTN · 최대 {cap} {unit}/대",
@@ -3622,20 +3617,20 @@ const I18N = {
     "sur.pcOff": "×1",
     "sur.pcTitle": "컨테이너 단위 부대비용 (× 컨테이너 대수)",
     "sur.pcHint": "각 항목의 ×1/×대 버튼으로 컨테이너 단위 부대비용(× 컨테이너 대수)을 켜고 끌 수 있습니다.",
-    "fta.dutyTitle": "결정 관세율 (8·9번 자동 반영)",
+    "fta.dutyTitle": "결정 관세율 (수입·수출원가 자동 반영)",
     "fta.prefRate": "적용(협정) 관세율 (%)",
     "fta.mfnRate": "기본 관세율 (MFN, % · HS 품목 연동)",
-    "fta.dutyLink": "8·9번 관세율 자동 반영 (m_duty · e_duty)",
+    "fta.dutyLink": "수입·수출원가 관세율 자동 반영",
     "fta.dutyDecidedPass": "{agr} 적격 → 협정세율 {rate}% 적용",
     "fta.dutyDecidedFail": "{agr} 미충족 → MFN {rate}% 적용",
     "fta.dutyVal": "{rate}% · {src}",
     "fta.dutySrcPref": "협정세율 (원산지 충족)",
     "fta.dutySrcMfn": "기본세율 MFN (원산지 미충족)",
-    "fta.dutyHint": "협정세율: 품목·협정별 관세율표(FTA-PASS·관세청 FTA포털) 확인 후 입력 · 미입력 시 0% · 기본 관세율(MFN)은 HS 품목 선택 시 자동 반영",
+    "fta.dutyHint": "협정세율은 관세율표(FTA-PASS·관세청 FTA포털) 확인 후 입력 (미입력 시 0%) · MFN은 HS 품목 선택 시 자동",
     "fta.dutyHintHs": "HS '{name}' 기본 관세율 {duty}% 자동 반영 · 협정세율은 관세율표 확인 후 입력 (기본 0%)",
     "fta.rowPref": "적용(협정) 관세율",
     "fta.rowMfn": "기본 관세율 (MFN)",
-    "fta.rowDuty": "결정 관세율 (8·9번 반영)",
+    "fta.rowDuty": "결정 관세율 (수입·수출원가 반영)",
     "fta.verdictPassShort": "적격",
     "fta.verdictFailShort": "미충족",
     "fta.badgeNone": "7. 원산지결정: -",
@@ -3675,21 +3670,21 @@ const I18N = {
     "fta.vnm": "비역내산 재료비 (VNM, 원)",
     "fta.vom": "역내산 재료비 (VOM, 원)",
     "fta.oh": "직접노무비 + 제조간접비 + 이윤 (원)",
-    "fta.btnImp": "8번 수입원가 → VNM 연동",
-    "fta.btnExp": "9번 수출원가 → 기준가격·수량 연동",
-    "fta.autoLink": "연동 유지 (8·9번 변경·협정 변경 시 자동 갱신)",
-    "fta.linkInfoVal": "8번 수입원가 품목대금 {imp} · 9번 수출원가 {exp}",
-    "fta.hsLbl": "HS 6단위 코드 · 품목 (8·9번 연동 → FTAPASS PSR)",
+    "fta.btnImp": "수입원가 → VNM 연동",
+    "fta.btnExp": "수출원가 → 기준가격·수량 연동",
+    "fta.autoLink": "연동 유지 (원가 탭·협정 변경 시 자동 갱신)",
+    "fta.linkInfoVal": "수입원가 품목대금 {imp} · 수출원가 {exp}",
+    "fta.hsLbl": "HS 6단위 코드 · 품목 (수입·수출원가 연동 → FTAPASS PSR)",
     "ph.ftaHs6": "HS 6단위 (예: 2008.99)",
     "ph.ftaHsSearch": "300품목 검색 (예: 김스낵)",
-    "fta.btnImpHs": "8번 수입 HS 불러오기",
-    "fta.btnExpHs": "9번 수출 HS 불러오기",
-    "fta.hsLinkNone": "HS 6단위 입력 또는 8·9번 품목 불러오기",
-    "fta.hsLinkManual": "7번 직접 입력 · HS {hs} — 8·9번 자동 연동 해제됨",
-    "fta.hsLinkCost": "8번 수입원가 '{name}' → HS {hs} 자동 연동",
-    "fta.hsLinkExport": "9번 수출원가 '{name}' → HS {hs} 자동 연동",
-    "fta.hsLinkCostNone": "8번 수입원가 탭에서 품목 먼저 선택",
-    "fta.hsLinkExportNone": "9번 수출원가 탭에서 품목 먼저 선택",
+    "fta.btnImpHs": "수입원가 HS 불러오기",
+    "fta.btnExpHs": "수출원가 HS 불러오기",
+    "fta.hsLinkNone": "HS 6단위 입력 또는 수입·수출원가 품목 불러오기",
+    "fta.hsLinkManual": "직접 입력 · HS {hs} (자동 연동 해제됨)",
+    "fta.hsLinkCost": "수입원가 '{name}' → HS {hs} 자동 연동",
+    "fta.hsLinkExport": "수출원가 '{name}' → HS {hs} 자동 연동",
+    "fta.hsLinkCostNone": "수입원가 탭에서 품목 먼저 선택",
+    "fta.hsLinkExportNone": "수출원가 탭에서 품목 먼저 선택",
     "fta.hsNoMatch": "일치 품목 없음 — 품목명·HS 코드 확인 또는 HS 6단위 직접 입력",
     "fta.psrBadgeFound": "FTAPASS 확인",
     "fta.psrBadgeMissing": "FTAPASS 미수록",
@@ -3698,7 +3693,7 @@ const I18N = {
     "fta.psrBadgeEmpty": "HS 미입력",
     "fta.psrTitleFound": "{agr} · HS {hs} · FTAPASS 등재 기준",
     "fta.psrTitleMissing": "{agr} · HS {hs}",
-    "fta.psrMsgEmpty": "HS 6단위 입력 또는 8·9번 품목 선택 시 협정별 PSR 바로 표시",
+    "fta.psrMsgEmpty": "HS 6단위 입력 또는 수입·수출원가 품목 선택 시 협정별 PSR 바로 표시",
     "fta.psrMsgNeed6": "'{q}' — 6단위 HS 코드(예: 2008.99) 입력",
     "fta.psrMsgNoDb": "HS {hs}: 내장 FTAPASS DB(300품목 · HS6 {n}개) 미수록 → FTAPASS 원산지결정기준에서 직접 조회",
     "fta.psrMsgMissing": "FTAPASS에 {agr} · HS {hs} 6단위 PSR 미등재 → 제{ch}류·제{hd}호 기준 또는 {agr} 협정문 별표를 FTAPASS에서 확인",
@@ -3762,10 +3757,10 @@ const I18N = {
     "fta.verdictFail2": "원산지 기준 미충족 — BD {p} (기준 {thr}%) · BU {q} (기준 {thr2}%)",
     "fta.rfSimpleVal": "{q} EA × {r}원 = {t}원",
     "fta.rfIndivVal": "({paid}원 − {excl}원) × {ratio}% = {t}원",
-    "fta.warnExw": "EXW 기준 협정(역외가공·MC): 기준가격은 9번 수출원가 EXW 판매가로 연동",
+    "fta.warnExw": "EXW 기준 협정(역외가공·MC): 기준가격은 수출원가 EXW 판매가로 연동",
     "fta.warnBdOnly": "이 협정은 공제법(BD)만 표시 · 집적법(BU) 기준은 품목별 PSR 확인",
     "fta.warnUsmca": "USMCA 기본 기준치: TV 60% / NC 50% (자동차·부품 등 품목별 상이 — PSR에 맞춰 수정)",
-    "fta.warnNcLink": "NC 연동 시 9번 탭 수출자 총 부담원가를 순원가로 사용 · 판촉·로열티 등 차감 후 실제 순원가로 수정",
+    "fta.warnNcLink": "NC 연동값은 수출원가의 총 부담원가 → 판촉비·로열티 등을 뺀 실제 순원가로 수정",
     "fta.warnVnmGtBase": "VNM > 기준가격 — 입력값 확인",
     "fta.noticeHtml": "<b>원산지결정 체크</b><br>• PSR이 「또는(or)」 대안이면 선택 기준(또는 결합기준) 입력만 판정 반영 · 비원산지 원재료 HS 6단위 입력 시 CC·CTH·CTSH 자동 판정<br><br>• 보완적 규정(직접운송·누적·미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 기준 · 직접운송 확인·미소기준 특례 체크는 최종 판정 반영<br><br>• 2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본(2026-12-20 조회) · 10단위 HSK·쿼터·복합세율은 범위 또는 「별표 참조」<br><br>• 기준가격: 한-EU·영·EFTA·튀르키예·캐나다·이스라엘 EXW(공장도가격) · 한-미·중·아세안·RCEP 등 FOB(조정가치)",
     "fta.agr.eu": "한-EU FTA",
@@ -3856,13 +3851,13 @@ const I18N = {
     "vg.limitNoteKr": "국내 도로법 운행제한: 차량 총중량 40톤 (40,000 kg) 초과 금지 — 축하중·축간거리 제한은 별도 확인",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "1·2번 탭에서 불러오거나 직접 입력하세요",
-    "vg.syncInfoPal": "1번 탭 팔렛트 순수 내품중량 {v} 연동 (팔렛트 자중 제외)",
-    "vg.syncInfoCont": "2번 탭 컨테이너 1대당 내품중량 {v} 연동 (자중 제외)",
+    "vg.syncInfoPal": "1번 탭 연동: 내품 {v} · 팔렛트 자중 {p}",
+    "vg.syncInfoCont": "2번 탭 1대분 연동: {type} · 내품 {v} · 팔렛트 자중 {p}",
     "vg.warnPayload": "Max Payload 초과: 화물+포장재+고박재가 Max Payload보다 {o} 많습니다 — 적재 중량 조정 필요",
     "vg.warnRoad": "도로 과적: 차량 총중량이 허용 총중량을 {o} 초과합니다 — 분할 운송 등 검토",
     "vg.warnSpec": "Tare·Max Payload를 입력하세요",
     "vg.warnCargo": "화물 순중량을 입력하거나 1·2번 탭에서 연동하세요",
-    "vg.noticeHtml": "<b>VGM · 과적 체크 안내</b><br>• SOLAS Method 2: 화물 순중량 + 팔렛트·포장재 + 고박재 + 컨테이너 검인 Tare (CSC plate) = VGM 총중량.<br><br>• Max Gross = Tare + Max Payload. VGM이 Max Gross를 넘거나, 화물 + 포장재 + 고박재가 Max Payload를 넘으면 적재 불가.<br><br>• 국내 도로법 운행제한: 총중량 40톤 (40,000 kg) 초과 차량 운행 제한 (축하중·축간거리 별도). 영문 (EN) 모드에서는 US DOT 80,000 lb 기준으로 판정합니다.<br><br>• Tare·Max Payload 기본값은 일반 컨테이너 표준값 (예시)이며, 실제 컨테이너 CSC plate 값으로 수정하세요.",
+    "vg.noticeHtml": "<b>VGM · 과적 체크 안내</b><br>• VGM 총중량 (SOLAS Method 2) = 화물 순중량 + 팔렛트·포장재 + 고박재 + 컨테이너 Tare.<br><br>• Max Gross = Tare + Max Payload. VGM이 Max Gross를 넘거나 화물·포장재·고박재 합계가 Max Payload를 넘으면 적재 불가.<br><br>• 도로법 운행제한: 차량 총중량 40톤 초과 시 제한 (축하중·축간거리 별도). EN 모드는 US DOT 80,000 lb 기준.<br><br>• Tare·Max Payload는 표준 예시값 → 실제 컨테이너 CSC plate 값으로 수정.",
     "report.vgmTitle": "VGM (총중량 검증) · 과적 체크 산출서",
     "report.vgmSheet": "4_VGM",
     "report.secVgmCond": "1. 컨테이너·화물 조건",
@@ -3878,7 +3873,7 @@ const I18N = {
     "sur.noteRep2": "총 물류비 = 기본 운임 + 부대비용. 부대비용 비중 = 부대비용 ÷ 기본 운임 × 100. CBM·EA당 단가는 총 물류비 기준.",
     "fta.noteRep1": "PSR 원문 + CTC·SP·RVC 동시 판정 · PSR 미등재 HS·협정(USMCA 등)은 입력 기준가격·VNM·VOM의 RVC로만 판정",
     "fta.noteRep2": "기준가격: 한-EU·영·EFTA·튀르키예·캐나다·이스라엘 EXW / 한-미·중·아세안·RCEP 등 FOB · 기준치는 대표값(품목별 PSR에 맞춰 수정)",
-    "fta.noteRep3": "관세환급: 원산지결정과 별개 · 간이정액 = 환급률 × 수출수량 · 개별환급 = (납부세액 − 불인정 세액) × 수출 대응 사용비율 · USMCA RVC = (TV−VNM)÷TV 또는 (NC−VNM)÷NC (기본 TV 60% / NC 50%)",
+    "fta.noteRep3": "USMCA RVC = (TV−VNM)÷TV 또는 (NC−VNM)÷NC (기본 TV 60% / NC 50%)",
     "fta.noteRep4": "PSR: 관세청 FTA-PASS 원산지결정기준(2026-12-20 조회) · 참고자료(법적 책임 없음) → 최종 판정 전 FTAPASS·협정문 별표 재확인 · 기준연도 협정별 상이(한-EU HS2007 · 한-미 HS2012 · RCEP HS2022 등)",
     "fta.noteRep5": "2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본(국가법령정보센터, 2026-12-20 조회) 추출 · 한-EU·한-영은 관세연도(7.1~익년 6.30), RCEP·인도네시아·이스라엘·캄보디아는 발효 후 연차, 중미·RCEP은 당사국별 시트 반영 · 10단위 HSK·쿼터·복합세율은 범위·미양허 또는 「별표 참조」",
     "fta.noteRep6": "보완적 규정(직접운송·누적·미소기준): 관세청 FTA 포털 «FTA 한눈에 보기»(2026-12-20 조회) 기준 · 법적 최종 판정은 협정문·관세청 안내 재확인",
@@ -3903,6 +3898,12 @@ const I18N = {
     "fta.optTitle": "원산지결정 기준 선택 (PSR의 「또는」 대안)",
     "fta.optTitleN": "원산지결정 기준 선택 — {n}개 대안 중 1개 (선택한 기준만 검토)",
     "fta.optNote": "선택한 기준의 입력·검토 영역만 표시 · 판정·관세율 연동·산출서도 해당 기준 적용",
+    "fta.pctMode": "BOM 없이 비율(%)로 간편 계산",
+    "fta.pctLbl": "비원산지(수입·미상) 원재료 비율 (VNM / 기준가격, %)",
+    "fta.reqTitle": "📋 BOM 미제공 시 공급사 자료 요청서",
+    "fta.reqOpen": "열기 ▾",
+    "fta.reqDesc": "배합비·마진 등 영업비밀은 빼고, 원산지 판정에 필요한 항목만 요청하는 문구입니다.",
+    "fta.reqSelect": "문구 전체 선택",
     "fta.catCtc": "세번변경기준",
     "fta.catRvc": "부가가치기준",
     "fta.catSp": "가공공정기준",
@@ -3956,7 +3957,7 @@ const I18N = {
     "fta.compDmAgi": "농수산물(HS 01~24류)",
     "fta.compDmTex": "섬유류(HS 50~63류·중량)",
     "fta.compSrc": "출처: {name} ({url}) · {date} 조회",
-    "fta.compUsmcaNa": "USMCA: 한국 체결 협정 아님 → 관세청 FTA 포털 보완적 규정(직접운송·누적·미소기준) 안내 대상 외 · USMCA 협정문 제4장·Annex 4-B 확인",
+    "fta.compUsmcaNa": "USMCA: 한국 체결 협정이 아니어서 관세청 보완적 규정 안내 없음 → USMCA 협정문 제4장·Annex 4-B 확인",
     "fta.ctcTitle": "세번변경기준 (CTC) — 비원산지 원재료 검토",
     "fta.ctcHint": "비원산지 원재료 HS 6단위 입력 → 완제품 HS와 비교해 CC·CTH·CTSH 충족 자동 판정",
     "fta.ctcAdd": "＋ 원재료 추가",
@@ -4115,7 +4116,7 @@ const I18N = {
     'pallet.simTitle': 'Load simulation',
     'pallet.viewBoth': '3D+Plan',
     'pallet.view3d': '3D only',
-    'pallet.view2d': 'Plan/Front',
+    'pallet.view2d': 'Plan / Front',
     'pallet.dragHint': 'Drag to rotate · pinch/wheel to zoom',
     'pallet.legendFront': 'Front',
     'pallet.legendRot': '90° rotated',
@@ -4232,7 +4233,7 @@ const I18N = {
     'lcl.lclPer': 'LCL unit rate (per R/T·kg)',
     'lcl.airComp': 'Air total breakdown',
     'lcl.lclComp': 'LCL total breakdown',
-    'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual kg, CBM × 166.67kg)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br>Compares freight and charges only; duty, VAT and insurance are excluded.',
+    'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual kg, CBM × 166.67kg)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br><br>Compares freight and charges only; duty, VAT and insurance are excluded.',
 
     'cost.condTitle': 'Import cost & duty conditions',
     'cost.hsLabel': 'HS preset (6-digit · enter duty/VAT manually)',
@@ -4394,7 +4395,7 @@ const I18N = {
     "pallet.labelWoodOnce": "wood one-way up to 1,000kg",
     "pallet.labelWoodRental": "wood rental 1,200–1,500kg",
     "pallet.alertOverWt": "· <strong>1-PLT load over limit ({kg}kg)</strong>: near/over {label} limit → reduce tiers or change pallet",
-    "pallet.alertGapBad": "· <strong>Excess gaps (max {gap}cm · area eff. {eff}%)</strong>: <strong>top load may crush boxes and cause uneven load in 2 tiers</strong> → add top pads/dunnage (airbags) or pack tight/cross-stack",
+    "pallet.alertGapBad": "· <strong>Excess gaps (max {gap}cm · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
     "pallet.alertGapWide": "· <strong>Wide gaps (max {gap}cm)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)",
     "pallet.matPlasticModeRental": "Rental · standard 19.5–20kg / Costco 23.8kg",
     "pallet.matPlasticModeOnce": "One-way · standard 8–10.5kg",
@@ -4411,7 +4412,8 @@ const I18N = {
     "cont.psDouble": "Double-stack OK",
     "cont.psSingle": "1-tier only",
     "cont.syncPallet": "<strong>Pallet link:</strong> {info}",
-    "cont.syncLoose": "<strong>Loose mode:</strong> no pallet link · up to 3 mixed box sizes",
+    "cont.syncLoose": "<strong>Loose mode:</strong> boxes entered manually · up to 3 mixed sizes",
+    "cont.syncLooseLinked": "<strong>Loose mode:</strong> box 1 linked to the pallet tab · up to 3 mixed sizes",
     "cont.specInternal": "Container internal (L×W×H)",
     "cont.usableH": "Usable height",
     "cont.reeferExcl": " (excl. red line)",
@@ -4565,7 +4567,7 @@ const I18N = {
     "mix.size1": "Size 1",
     "mix.size2": "Size 2",
     "mix.size3": "Size 3",
-    "mix.noteActive": "Auto-stacks {n} mixed sizes from the bottom, largest floor area and weight first ({order}). Pattern selection applies to size 1 alone only.",
+    "mix.noteActive": "Stacks {n} mixed sizes from the bottom, largest floor area and weight first ({order}) · pattern selection applies to size 1 alone",
     "mix.layerTitle": "Layer composition (representative 1 PLT)",
     "mix.unfitBig": "{label} is larger than the pallet floor ({L}×{W}mm)",
     "mix.unfitTall": "{label} (height {H}cm) exceeds max load height ({maxH}cm)",
@@ -5065,6 +5067,7 @@ const I18N = {
     "sur.chassis": "Chassis Fee",
     "sur.gri": "GRI (General Rate Increase)",
     "cont.linkAdopt": "Load Tab 2 container load",
+    "cont.lclAdopt": "Use Tab 3 freight",
     "cont.linkAdoptDm": "Load Tab 2 container",
     "cont.viewEdit": "View / edit",
     "cont.linkInfo": "Tab 2 container: {spec} × {n} · {tot} CTN total · max {cap} {unit}/cont",
@@ -5083,20 +5086,20 @@ const I18N = {
     "sur.pcOff": "×1",
     "sur.pcTitle": "Per-container surcharge (× container count)",
     "sur.pcHint": "Use the ×1/×CT button on each row to apply the container count to per-container surcharges.",
-    "fta.dutyTitle": "Determined duty rate (applied to Tabs 8·9)",
+    "fta.dutyTitle": "Determined duty rate (applied to cost tabs)",
     "fta.prefRate": "Preferential (agreement) rate (%)",
     "fta.mfnRate": "MFN base rate (% · linked to HS item)",
-    "fta.dutyLink": "Auto-apply to Tabs 8·9 duty (m_duty · e_duty)",
+    "fta.dutyLink": "Auto-apply to Import Cost · Export Price",
     "fta.dutyDecidedPass": "{agr} qualified → {rate}% preferential duty applied",
     "fta.dutyDecidedFail": "{agr} not qualified → MFN {rate}% duty applied",
     "fta.dutyVal": "{rate}% · {src}",
     "fta.dutySrcPref": "Preferential (origin met)",
     "fta.dutySrcMfn": "MFN base (origin not met)",
-    "fta.dutyHint": "Preferential rate: check the item/agreement tariff schedule (FTA-PASS · Korea Customs FTA portal) · 0% if blank · MFN rate auto-filled on HS item selection",
+    "fta.dutyHint": "Preferential rate: enter from the tariff schedule (FTA-PASS · Korea Customs FTA portal), 0% if blank · MFN auto-filled by HS item",
     "fta.dutyHintHs": "HS '{name}' MFN {duty}% linked · enter the preferential rate from the tariff schedule (default 0%)",
     "fta.rowPref": "Preferential rate",
     "fta.rowMfn": "MFN base rate",
-    "fta.rowDuty": "Determined duty rate (applied to Tabs 8·9)",
+    "fta.rowDuty": "Determined duty rate (applied to cost tabs)",
     "fta.verdictPassShort": "Qualified",
     "fta.verdictFailShort": "Not qualified",
     "fta.badgeNone": "7. Origin: -",
@@ -5110,7 +5113,7 @@ const I18N = {
     "export.buyerBoxTitle": "Buyer-country duty · DDP reference (FTA rate)",
     "export.ddpRefRow": "DDP reference price (incl. duty & destination, per EA)",
     "report.ftaDutyRow": "Tab 7 Origin duty rate · link",
-    "fta.title": "Origin determination & duty drawback",
+    "fta.title": "Origin determination inputs",
     "fta.agr": "Agreement (price basis auto)",
     "fta.basisLbl": "Price basis",
     "fta.basisExw": "EXW (ex-works price)",
@@ -5136,21 +5139,21 @@ const I18N = {
     "fta.vnm": "Non-originating materials (VNM, KRW)",
     "fta.vom": "Originating materials (VOM, KRW)",
     "fta.oh": "Direct labor + overhead + profit (KRW)",
-    "fta.btnImp": "Tab 8 Import Cost → VNM",
-    "fta.btnExp": "Tab 9 Export Price → basis price & qty",
-    "fta.autoLink": "Keep linked (auto-update on tabs 8·9 or agreement change)",
-    "fta.linkInfoVal": "Tab 8 Import Cost goods {imp} · Tab 9 Export Price {exp}",
-    "fta.hsLbl": "HS 6-digit code · item (linked from tabs 8·9 → FTAPASS PSR)",
+    "fta.btnImp": "Import Cost → VNM",
+    "fta.btnExp": "Export Price → basis price & qty",
+    "fta.autoLink": "Keep linked (auto-update on cost tab or agreement change)",
+    "fta.linkInfoVal": "Import Cost goods {imp} · Export Price {exp}",
+    "fta.hsLbl": "HS 6-digit code · item (linked from cost tabs → FTAPASS PSR)",
     "ph.ftaHs6": "HS 6-digit (e.g. 2008.99)",
     "ph.ftaHsSearch": "Search 300 items (e.g. kimchi)",
-    "fta.btnImpHs": "Load tab 8 import HS",
-    "fta.btnExpHs": "Load tab 9 export HS",
-    "fta.hsLinkNone": "Enter an HS 6-digit code or load an item from tabs 8·9",
-    "fta.hsLinkManual": "Entered on tab 7 · HS {hs} — auto-link from tabs 8·9 released",
-    "fta.hsLinkCost": "Tab 8 Import Cost '{name}' → HS {hs} linked",
-    "fta.hsLinkExport": "Tab 9 Export Price '{name}' → HS {hs} linked",
-    "fta.hsLinkCostNone": "Select an item on tab 8 Import Cost first",
-    "fta.hsLinkExportNone": "Select an item on tab 9 Export Price first",
+    "fta.btnImpHs": "Load Import Cost HS",
+    "fta.btnExpHs": "Load Export Price HS",
+    "fta.hsLinkNone": "Enter an HS 6-digit code or load an item from a cost tab",
+    "fta.hsLinkManual": "Entered manually · HS {hs} (auto-link released)",
+    "fta.hsLinkCost": "Import Cost '{name}' → HS {hs} linked",
+    "fta.hsLinkExport": "Export Price '{name}' → HS {hs} linked",
+    "fta.hsLinkCostNone": "Select an item on the Import Cost tab first",
+    "fta.hsLinkExportNone": "Select an item on the Export Price tab first",
     "fta.hsNoMatch": "No matching item — check the name / HS code or type the HS 6-digit code",
     "fta.psrBadgeFound": "FTAPASS verified",
     "fta.psrBadgeMissing": "Not listed in FTAPASS",
@@ -5159,7 +5162,7 @@ const I18N = {
     "fta.psrBadgeEmpty": "No HS code",
     "fta.psrTitleFound": "{agr} · HS {hs} · FTAPASS rule",
     "fta.psrTitleMissing": "{agr} · HS {hs}",
-    "fta.psrMsgEmpty": "Enter an HS 6-digit code or load an item from tabs 8·9 → PSR shown for the agreement",
+    "fta.psrMsgEmpty": "Enter an HS 6-digit code or load an item from a cost tab → PSR shown for the agreement",
     "fta.psrMsgNeed6": "'{q}' — enter a 6-digit HS code (e.g. 2008.99)",
     "fta.psrMsgNoDb": "HS {hs}: not in the built-in FTAPASS DB (300 items · {n} HS6) → look it up on FTAPASS",
     "fta.psrMsgMissing": "No 6-digit PSR for {agr} · HS {hs} on FTAPASS → check the chapter ({ch}) / heading ({hd}) rule or the {agr} annex on FTAPASS",
@@ -5195,7 +5198,7 @@ const I18N = {
     "fta.rfPaid": "Tax paid on imported materials (duty + excise + VAT, KRW)",
     "fta.rfExcl": "Non-refundable amount (KRW)",
     "fta.rfRatio": "Share used in exported goods (%)",
-    "fta.resTitle": "Origin Determination & Drawback Result",
+    "fta.resTitle": "Origin Determination Result",
     "fta.kpiVerdict": "Origin verdict",
     "fta.kpiRefund": "Estimated drawback",
     "fta.kpiPass": "Meets",
@@ -5223,12 +5226,12 @@ const I18N = {
     "fta.verdictFail2": "Origin fails — BD {p} (threshold {thr}%) · BU {q} (threshold {thr2}%)",
     "fta.rfSimpleVal": "{q} EA × ₩{r} = ₩{t}",
     "fta.rfIndivVal": "(₩{paid} − ₩{excl}) × {ratio}% = ₩{t}",
-    "fta.warnExw": "EXW-basis agreement (MaxNOM/MC): basis price links to the EXW selling price from Tab 9",
+    "fta.warnExw": "EXW-basis agreement (MaxNOM/MC): basis price links to the EXW price on Export Price",
     "fta.warnBdOnly": "This agreement shows the build-down (BD) test only · check the PSR for build-up",
     "fta.warnUsmca": "USMCA defaults: TV 60% / NC 50% (varies by product, e.g. vehicles — edit per PSR)",
-    "fta.warnNcLink": "In NC mode the link uses Tab 9 total exporter cost as net cost · adjust to actual net cost after deductions",
+    "fta.warnNcLink": "NC links to total exporter cost on Export Price → adjust to actual net cost after deductions",
     "fta.warnVnmGtBase": "VNM exceeds the basis price — check the inputs",
-    "fta.noticeHtml": "<b>Origin &amp; drawback checks</b><br>• If the PSR offers or-alternatives, only the selected rule (or combination) feeds the verdict · enter each non-originating material HS 6-digit to auto-test CC · CTH · CTSH<br><br>• Complementary rules (direct transport · cumulation · de minimis): Korea Customs FTA Portal «FTA at a glance» · direct-transport & de minimis checkboxes feed the final verdict<br><br>• 2026 current & 2027 scheduled preferential rates: FTA Special Act Enforcement Decree annex Excel (retrieved 2026-12-20) · HSK sub-items, quotas & compound rates shown as ranges or «see annex»<br><br>• Basis price: Korea–EU · UK · EFTA · Türkiye · Canada · Israel use EXW · Korea–US · China · ASEAN · RCEP, etc. use FOB (adjusted value)<br><br>• Duty drawback is separate from FTA origin: flat-rate = rate × export quantity · individual = (tax paid on imported materials − non-refundable) × share used in exports",
+    "fta.noticeHtml": "<b>Origin checks</b><br>• If the PSR offers or-alternatives, only the selected rule (or combination) feeds the verdict · enter each non-originating material HS 6-digit to auto-test CC · CTH · CTSH<br><br>• Complementary rules (direct transport · cumulation · de minimis): Korea Customs FTA Portal «FTA at a glance» · direct-transport & de minimis checkboxes feed the final verdict<br><br>• 2026 current & 2027 scheduled preferential rates: FTA Special Act Enforcement Decree annex Excel (retrieved 2026-12-20) · HSK sub-items, quotas & compound rates shown as ranges or «see annex»<br><br>• Basis price: Korea–EU · UK · EFTA · Türkiye · Canada · Israel use EXW · Korea–US · China · ASEAN · RCEP, etc. use FOB (adjusted value)",
     "fta.agr.eu": "Korea–EU FTA",
     "fta.agr.uk": "Korea–UK FTA",
     "fta.agr.efta": "Korea–EFTA FTA",
@@ -5269,7 +5272,7 @@ const I18N = {
     "report.secSurCond": "1. Quote basis",
     "report.surFxRow": "Applied FX (customs)",
     "report.surQtyRow": "Volume (EA / CBM)",
-    "report.ftaTitle": "Origin Determination & Duty Drawback Report",
+    "report.ftaTitle": "Origin Determination Report",
     "report.ftaSheet": "7_Origin",
     "report.secFtaCond": "1. Origin assessment (CTC · SP · RVC)",
     "report.secFtaRefund": "4. Duty drawback estimate",
@@ -5317,13 +5320,13 @@ const I18N = {
     "vg.limitNoteKr": "KR Road Act: gross vehicle weight limit 40 t (40,000 kg) — check axle and wheelbase limits separately",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "Load from tab 1·2 or enter directly",
-    "vg.syncInfoPal": "Linked from Tab 1 pallet net cargo weight {v} (pallet tare excluded)",
-    "vg.syncInfoCont": "Linked from Tab 2 container net cargo per container {v} (tare excluded)",
+    "vg.syncInfoPal": "Linked from Tab 1: cargo {v} · pallet tare {p}",
+    "vg.syncInfoCont": "Linked from Tab 2 (per container): {type} · cargo {v} · pallet tare {p}",
     "vg.warnPayload": "Over max payload by {o} — reduce cargo weight",
     "vg.warnRoad": "Road overweight by {o} — consider splitting the load",
     "vg.warnSpec": "Enter tare and max payload",
     "vg.warnCargo": "Enter net cargo weight or load it from tab 1·2",
-    "vg.noticeHtml": "<b>VGM &amp; overload checks</b><br>• SOLAS Method 2: net cargo + pallet/packaging + dunnage + container tare (CSC plate) = verified gross mass (VGM).<br><br>• Max gross = tare + max payload. Loading is not allowed if VGM exceeds max gross or cargo + packing + dunnage exceeds max payload.<br><br>• KO mode checks the Korean Road Act limit of 40 t (40,000 kg) gross vehicle weight (axle/wheelbase limits separately). EN mode applies the US DOT Federal limit of 80,000 lb.<br><br>• Default tare / max payload are typical plate values (examples) — edit them to match the actual container CSC plate.",
+    "vg.noticeHtml": "<b>VGM &amp; overload checks</b><br>• VGM (SOLAS Method 2) = net cargo + pallet/packaging + dunnage + container tare.<br><br>• Max gross = tare + max payload. Loading is not allowed if VGM exceeds max gross or cargo + packing + dunnage exceeds max payload.<br><br>• KO mode checks the Korean Road Act limit of 40 t gross vehicle weight (axle/wheelbase limits separately). EN mode applies the US DOT limit of 80,000 lb.<br><br>• Tare / max payload are typical examples → edit to match the container CSC plate.",
     "report.vgmTitle": "VGM & Road Overload Check Report",
     "report.vgmSheet": "4_VGM",
     "report.secVgmCond": "1. Container & cargo basis",
@@ -5339,7 +5342,7 @@ const I18N = {
     "sur.noteRep2": "Total = base freight + surcharges. Ratio = surcharges ÷ base freight × 100. Per-CBM / per-EA costs use the total logistics cost.",
     "fta.noteRep1": "PSR text + CTC · SP · RVC assessed together · where no PSR is listed (USMCA, etc.) only the RVC from the basis price and VNM/VOM entered applies",
     "fta.noteRep2": "Basis price: Korea–EU · UK · EFTA · Türkiye · Canada · Israel EXW / Korea–US · China · ASEAN · RCEP, etc. FOB · thresholds are typical values (edit per PSR)",
-    "fta.noteRep3": "Duty drawback: separate from origin · flat rate = rate × export qty · individual = (tax paid − non-refundable) × share used in exports · USMCA RVC = (TV − VNM) ÷ TV or (NC − VNM) ÷ NC (defaults TV 60% / NC 50%)",
+    "fta.noteRep3": "USMCA RVC = (TV − VNM) ÷ TV or (NC − VNM) ÷ NC (defaults TV 60% / NC 50%)",
     "fta.noteRep4": "PSR: Korea Customs FTA-PASS rules of origin (retrieved 2026-12-20) · reference only (no legal liability) → reconfirm on FTAPASS & the agreement annex before a final decision · HS year differs by agreement (Korea–EU HS2007 · Korea–US HS2012 · RCEP HS2022, etc.)",
     "fta.noteRep5": "2026 current & 2027 scheduled preferential rates: extracted from the FTA Special Act Enforcement Decree annex Excel (National Law Information Center, retrieved 2026-12-20) · Korea–EU · UK use tariff years (Jul 1–Jun 30), RCEP · Indonesia · Israel · Cambodia use years after entry into force, Central America & RCEP reflect per-party sheets · HSK sub-items, quotas & compound rates shown as ranges, «not conceded» or «see annex»",
     "fta.noteRep6": "Complementary rules (direct transport · cumulation · de minimis): Korea Customs FTA Portal «FTA at a glance» (retrieved 2026-12-20) · confirm the agreement text & Korea Customs guidance for a final decision",
@@ -5364,6 +5367,12 @@ const I18N = {
     "fta.optTitle": "Choose the rule of origin (PSR or-alternatives)",
     "fta.optTitleN": "Choose the rule of origin — 1 of {n} alternatives (only the selected rule is checked)",
     "fta.optNote": "Only inputs for the selected rule are shown · verdict, duty link & report follow it",
+    "fta.pctMode": "Quick % method (no BOM)",
+    "fta.pctLbl": "Non-originating material share (VNM / basis price, %)",
+    "fta.reqTitle": "📋 Supplier data request (no BOM)",
+    "fta.reqOpen": "Open ▾",
+    "fta.reqDesc": "Asks only for what the origin test needs, leaving out recipes, margins and other trade secrets.",
+    "fta.reqSelect": "Select all text",
     "fta.catCtc": "Tariff shift",
     "fta.catRvc": "Value added",
     "fta.catSp": "Specific process",
@@ -5561,7 +5570,7 @@ const I18N_EN_IMP = {
   'lcl.lclVar': 'Per-ft³ charges (KRW, CFS/THC)',
   'lcl.airPer': 'Air unit rate (per lb · ft³)',
   'lcl.lclPer': 'LCL unit rate (per R/T · lb)',
-  'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br>Compares freight and charges only; duty, VAT and insurance are excluded.',
+  'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br><br>Compares freight and charges only; duty, VAT and insurance are excluded.',
   'report.totalCargoCbm': 'Total cargo volume (ft³ / CBM)',
   'report.airFixRow': 'Air fixed / per-lb charges',
   'report.lclVarRow': 'LCL per-ft³ charges',
@@ -5611,13 +5620,13 @@ const I18N_EN_IMP = {
   'pallet.alertTarePlasticRental': '· <strong>Tare {tare}lb</strong>: heavy-duty spec above standard rental (19.5–20 kg, Costco 23.8 kg)',
   'pallet.alertTwoTier': '· <strong>Bottom-tier load exceeded ({kg}lb)</strong>: over bottom limit ({limit}lb) → use 1 tier or lighten the top',
   'pallet.alertOverWt': '· <strong>1-PLT load over limit ({kg}lb)</strong>: near/over {label} limit → reduce tiers or change pallet',
-  'pallet.alertGapBad': '· <strong>Excess gaps (max {gap} in · area eff. {eff}%)</strong>: <strong>top load may crush boxes and cause uneven load in 2 tiers</strong> → add top pads/dunnage (airbags) or pack tight/cross-stack',
+  'pallet.alertGapBad': "· <strong>Excess gaps (max {gap} in · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
   'pallet.alertGapWide': '· <strong>Wide gaps (max {gap} in)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)',
   'dem.whKg': 'Total weight (lb)',
   'dem.whUnit': 'Per-weight rate (KRW/lb/day)',
   'sur.cbm': 'Total volume (ft³)',
   'report.surQtyRow': 'Volume (EA / ft³)',
-  'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> · LCL = <b>max(volume, weight in metric tons)</b> W/M (R/T; 1 R/T = 1 CBM or 1 t).<br>Compares freight and charges only; duty, VAT and insurance are excluded.'
+  'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> · LCL = <b>max(volume, weight in metric tons)</b> W/M (R/T; 1 R/T = 1 CBM or 1 t).<br><br>Compares freight and charges only; duty, VAT and insurance are excluded.'
 };
 
 /* key lookup + {var} interpolation */
@@ -6118,7 +6127,7 @@ var _hsSel = { cost: '', export: '' };
 const STATE_KEY = 'logistics_calc_v4_inputs';
 function saveInputs() {
   try {
-    const data = { palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxRates, usdFxTouched, inputs: {} };
+    const data = { m1LinkV: 2, customsFxUsd: CUSTOMS_FX.USD, palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxRates, usdFxTouched, inputs: {} };
     document.querySelectorAll('input, select').forEach(el => {
       if (!el.id) return;
       data.inputs[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -6147,6 +6156,9 @@ function loadInputs() {
     const raw = localStorage.getItem(STATE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
+    window._m1LegacyCheck = data.m1LinkV !== 2 && data.contMode === 'loose';
+    window._savedCustomsFxUsd = Number(data.customsFxUsd) || 0;
+    window._hadSavedInputs = true;
     if (data.palletMat) palletMat = data.palletMat;
     if (data.palletUse) palletUse = data.palletUse;
     if (data.palletDoubleStack) palletDoubleStack = data.palletDoubleStack;
@@ -6251,6 +6263,7 @@ function setTab(name) {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
   try { sessionStorage.setItem('lc_tab_v4', name); } catch (e) {}
   if (typeof syncRequestBar === 'function') syncRequestBar();
+  if (window._calcReady) onFeedbackToggle();
 }
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 setTab(savedTab);
@@ -7057,10 +7070,12 @@ function syncPalletToMix1() {
   const ps = palletState;
   if (!ps || !ps.L) return;
   setNumInput('m1_l', ps.L); setNumInput('m1_w', ps.W); setNumInput('m1_h', ps.H);
-  setNumInput('m1_kg', ps.kg); setNumInput('m1_qty', ps.qty);
+  setNumInput('m1_kg', ps.kg); setNumInput('m1_qty', palletBox1Qty(ps));
   saveInputs();
   calcContainer();
 }
+/* 혼적 팔렛트의 qty는 전 사이즈 합계이므로, 박스 1에는 사이즈 1의 수량만 넘긴다 */
+function palletBox1Qty(ps) { return ps.qty1 !== undefined ? ps.qty1 : ps.qty; }
 
 // 박스 1종을 1대에 가득 실을 때의 최대 수량.
 // 같은 방향으로 깐 층을 높이 방향으로 조합한다: 세움(H) + (눕히기 허용 시) 옆으로 눕힘 2방향.
@@ -7231,17 +7246,19 @@ function calcContainer() {
   $('c_opt_reefer').style.display = spec.reefer ? 'flex' : 'none';
   if ($('m2_fields')) $('m2_fields').style.display = $('m2_on').checked ? 'block' : 'none';
   if ($('m3_fields')) $('m3_fields').style.display = $('m3_on').checked ? 'block' : 'none';
-  const m1Linked = !!(contMode === 'pallet' && $('m1_sync') && $('m1_sync').checked && ps.L);
+  // 이전 버전은 까대기에서 연동이 동작하지 않았으므로, 그때 따로 넣어 둔 박스 1 값은 연동을 풀어 보존한다
+  if (window._m1LegacyCheck && ps.L) {
+    window._m1LegacyCheck = false;
+    const same = [['m1_l', ps.L], ['m1_w', ps.W], ['m1_h', ps.H], ['m1_kg', ps.kg], ['m1_qty', palletBox1Qty(ps)]]
+      .every(([id, v]) => Math.abs(nval(id) - v) < 0.05);
+    if (!same && $('m1_sync')) $('m1_sync').checked = false;
+  }
+  // 최대 적재 모드는 박스를 자유롭게 바꿔 보는 용도라 연동하지 않는다
+  const m1Linked = !!(!(contMode === 'loose' && looseCalc === 'max') && $('m1_sync') && $('m1_sync').checked && ps.L);
   if (m1Linked) {
     setNumInput('m1_l', ps.L); setNumInput('m1_w', ps.W); setNumInput('m1_h', ps.H);
-    setNumInput('m1_kg', ps.kg); setNumInput('m1_qty', ps.qty);
+    setNumInput('m1_kg', ps.kg); setNumInput('m1_qty', palletBox1Qty(ps));
   }
-  ['m1_l', 'm1_w', 'm1_h', 'm1_kg', 'm1_qty'].forEach(id => {
-    const el = $(id);
-    if (!el) return;
-    el.readOnly = m1Linked;
-    el.style.opacity = m1Linked ? '0.6' : '1';
-  });
 
   const isMaxMode = applyLooseCalcUI();
   $('c_kpi1').classList.remove('over');
@@ -7253,12 +7270,12 @@ function calcContainer() {
   const psInfo = t('cont.psInfo', { L: isImp() ? (ps.pL / IN_MM).toFixed(1) : fmt(ps.pL), W: isImp() ? (ps.pW / IN_MM).toFixed(1) : fmt(ps.pW), h: isImp() ? ((ps.actualH || 0) / IN_CM).toFixed(1) : (ps.actualH || 0).toFixed(0), dbl: palletDoubleStack === 'yes' ? t('cont.psDouble') : t('cont.psSingle'), plts: fmt(ps.plts), qty: fmt(ps.qty) });
   $('c_sync_text').innerHTML = contMode === 'pallet'
     ? t('cont.syncPallet', { info: psInfo })
-    : t(isMaxMode ? 'cont.syncMax' : 'cont.syncLoose');
+    : t(isMaxMode ? 'cont.syncMax' : (m1Linked ? 'cont.syncLooseLinked' : 'cont.syncLoose'));
   $('c_max_wt_lbl').textContent = uTon(spec.maxKg);
 
   $('c_spec_rows').innerHTML = `
-    <div class="row"><span>${t('cont.specInternal')}</span><span>${isImp() ? `${(spec.L/IN_MM).toFixed(1)}×${(spec.W/IN_MM).toFixed(1)}×${(spec.H/IN_MM).toFixed(1)} in` : `${spec.L}×${spec.W}×${spec.H} mm`}</span></div>
-    <div class="row"><span>${t('cont.usableH')}${spec.reefer ? t('cont.reeferExcl') : ''}</span><span>${isImp() ? `${(usableH/IN_MM).toFixed(1)} in (${(usableH/10).toFixed(1)} cm)` : `${usableH} mm (${(usableH/10).toFixed(1)} cm)`}</span></div>
+    <div class="row"><span>${t('cont.specInternal')}</span><span>${isImp() ? `${(spec.L/IN_MM).toFixed(1)}×${(spec.W/IN_MM).toFixed(1)}×${(spec.H/IN_MM).toFixed(1)} in` : `${fmt(spec.L)}×${fmt(spec.W)}×${fmt(spec.H)} mm`}</span></div>
+    <div class="row"><span>${t('cont.usableH')}${spec.reefer ? t('cont.reeferExcl') : ''}</span><span>${isImp() ? `${(usableH/IN_MM).toFixed(1)} in (${(usableH/10).toFixed(1)} cm)` : `${fmt(usableH)} mm (${(usableH/10).toFixed(1)} cm)`}</span></div>
     <div class="row"><span>${t('cont.theory')}</span><span>${uCbm(spec.rawCbm, 1)} / ${uKg(spec.maxKg)}</span></div>
   `;
 
@@ -7333,6 +7350,7 @@ function calcContainer() {
       totalKg: Math.round(ps.cargoKg || 0),
       mode: 'pallet',
       contCount: needCont,
+      packKg: (needCont > 1 ? capPlt : ps.plts) * (ps.tare || 0),   // 1대에 실린 팔렛트 자중 (VGM 연동용)
       size: spec.name.includes('20') ? '20' : '40'
     };
     lastContainerInfo = {
@@ -7618,7 +7636,7 @@ function calcContainer() {
     }
   }
   window._lastContainerInfo = lastContainerInfo;
-  try { updateContainerLinkInfo(); } catch (e) {}
+  try { updateContainerLinkInfo(); updateFreightLinkInfo(); } catch (e) {}
   if (typeof syncCargoToFreight === 'function') syncCargoToFreight(true);
 }
 
@@ -7861,7 +7879,7 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
         html += `<text x="${zx + zw/2}" y="${oy + ch/2 + 11}" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="#fff">${z.loaded}CTN</text>`;
       }
     });
-    html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgMixCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : spec.L, W: isImp() ? (spec.W / IN_MM).toFixed(1) : spec.W, k: zones.length })}</text>`;
+    html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgMixCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), k: zones.length })}</text>`;
     if (looseOpt.note) {
       html += `<text x="260" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
     }
@@ -7934,7 +7952,7 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
       : (topLayerCount > 0
         ? t('cont.svgCapLooseUp', { floor: fmt(perFloor), tiers: (looseOpt.usedTiers || 0) })
         : t('cont.svgCapLoose', { active: fmt(floorActiveCount), floor: fmt(perFloor) })));
-  html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : spec.L, W: isImp() ? (spec.W / IN_MM).toFixed(1) : spec.W, cap: capLabel })}</text>`;
+  html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), cap: capLabel })}</text>`;
   if (looseOpt.note) {
     html += `<text x="260" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
   }
@@ -7978,6 +7996,7 @@ function resetCost() {
   syncHsItems('cost', '');
   window._mVatRate = 0.1;
   if ($('m_customs_auto')) $('m_customs_auto').checked = true;
+  restoreAutoLinks('cost');
   saveInputs();
   calcCost();
 }
@@ -8098,6 +8117,7 @@ function calcCost() {
   const inc = $('m_inc').value;
   if ($('m_frt_wrap')) $('m_frt_wrap').style.display = inc === 'CIF' ? 'none' : '';
   if ($('m_cont_frt_row')) $('m_cont_frt_row').style.display = (inc === 'FOB' || inc === 'EXW') ? '' : 'none';
+  if ($('m_lcl_banner')) $('m_lcl_banner').style.display = contFrtAllowed('cost') ? '' : 'none';
   $('m_frt_lbl').textContent = inc === 'CIF'
     ? t('cost.frtCif')
     : (inc === 'CFR' ? t('cost.frtCfr') : t('cost.frtOther'));
@@ -8307,6 +8327,7 @@ function resetExport() {
   syncHsItems('export', '');
   if ($('e_ins_min')) $('e_ins_min').value = '20000';
   if ($('e_customs_auto')) $('e_customs_auto').checked = true;
+  restoreAutoLinks('export');
   saveInputs();
   calcExport();
 }
@@ -8319,6 +8340,7 @@ function calcExport() {
   const fxInput = Math.max(100, nval('e_fx') || (CUSTOMS_FX[cur] || CUSTOMS_FX.USD));
   const fxUnit = cur === 'JPY' ? fxInput / 100 : fxInput;
 
+  if ($('e_lcl_banner')) $('e_lcl_banner').style.display = contFrtAllowed('export') ? '' : 'none';
   $('e_fx_lbl').textContent = t('export.fxLbl', { cur: cur });
   $('e_dest_lbl').textContent = inc === 'DAT'
     ? t('export.destDat', { cur: cur })
@@ -8326,7 +8348,7 @@ function calcExport() {
 
   // 국제운임은 USD 표기라서 결제통화와 무관하게 USD 환율로 환산한다.
   // '운임 USD' 환율은 어떤 환율 모드에서도 수정할 수 있고, 비워 두면 기본값(관세청 고시 USD + 2원 절사)을 쓴다.
-  const usdFxInput = Math.max(1, nval('e_usd_fx') || 0);
+  const usdFxInput = Math.max(0, nval('e_usd_fx') || 0);
   let usdFx;
   if (cur === 'USD') usdFx = fxInput;
   else usdFx = usdFxInput > 0 ? usdFxInput : usdFreightFxDefault();
@@ -8654,8 +8676,9 @@ function resetFreight() {
   setNumInput('f_2door_amt', 100000);
   if ($('f_etc_wait')) setNumInput('f_etc_wait', 0);
   if ($('f_etc_other')) setNumInput('f_etc_other', 0);
-  saveInputs();
+  window._fSizeSynced = '';
   syncCargoToFreight(true);
+  saveInputs();
   calcFreight();
 }
 
@@ -8671,6 +8694,12 @@ function syncCargoToFreight(isAuto) {
   } else if (palletState && palletState.cargoKg > 0) {
     kg = Math.round(palletState.cargoKg);
     srcLabel = `1번 탭 내품중량(팔렛트 자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`;
+  }
+  // 컨테이너 규격(20FT/40FT)도 2번 탭을 따라간다. 같은 규격이면 5번에서 직접 고른 값을 건드리지 않는다.
+  if (lastContainerWeight && lastContainerWeight.size && $('f_size')) {
+    const sz = lastContainerWeight.size;
+    if (!isAuto || (window._fSizeSynced !== undefined && window._fSizeSynced !== sz)) $('f_size').value = sz;
+    window._fSizeSynced = sz;
   }
   if (kg > 0) {
     setNumInput('f_ton', kg);
@@ -8919,23 +8948,45 @@ function calcFreight() {
     ? `${origin} ${arrow} ${reg[0]} ${reg[1]} (${size}FT · ${tripShort}${is2Door ? ' · 투도어' : ''}) <strong>${fmt(finalEx)}원</strong> (기본 ${fmt(baseVal)} + 부대 ${fmt(surTotalEx)})`
     : '해당 구간 요율 없음 (5. 안전운임 확인)';
   window._lastFreightSummary = fSummary;
-  if ($('m_freight_sync_txt')) $('m_freight_sync_txt').innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${fSummary}`;
-  if ($('e_freight_sync_txt')) $('e_freight_sync_txt').innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${fSummary}`;
-  if (window._calcReady && !window._suppressAutoSync && finalEx > 0) {
-    if ($('m_auto_freight') && $('m_auto_freight').checked) {
-      setNumInput('m_local', Math.round(finalEx));
-      calcCost();
-    }
-    if ($('e_auto_freight') && $('e_auto_freight').checked) {
-      setNumInput('e_inland_krw', Math.round(finalEx));
-      calcExport();
-    }
-  }
+  updateFreightLinkInfo();
+}
+
+/* 원가 탭에 넘기는 내륙운송비 = 5번 탭 1대 운임 × 2번 탭 필요 컨테이너 대수 (적재 결과가 없으면 1대) */
+function freightContCount() {
+  return containerInfoValid() ? Math.max(1, window._lastContainerInfo.contCount) : 1;
+}
+function linkedInlandFreight() {
+  return Math.round((window._lastFreightEx || 0) * freightContCount());
+}
+/* 5번 운임이나 2번 대수가 바뀔 때마다 배너와 자동 연동값을 함께 갱신한다 */
+function updateFreightLinkInfo() {
+  const total = linkedInlandFreight();
+  if (!(total > 0)) return;
+  const n = freightContCount();
+  const txt = window._lastFreightSummary + (n > 1 ? ` × ${fmt(n)}대 = <strong>${fmt(total)}원</strong>` : '');
+  ['m_freight_sync_txt', 'e_freight_sync_txt'].forEach(id => {
+    if ($(id)) $(id).innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${txt}`;
+  });
+  if (!window._calcReady || window._suppressAutoSync) return;
+  if ($('m_auto_freight') && $('m_auto_freight').checked) { setNumInput('m_local', total); calcCost(); }
+  if ($('e_auto_freight') && $('e_auto_freight').checked) { setNumInput('e_inland_krw', total); calcExport(); }
+}
+
+/* 초기화 후 자동 연동 체크를 처음 상태(2번·5번 켬, 3번 끔)로 되돌리고 연동값을 다시 채운다 */
+function restoreAutoLinks(scope) {
+  const p = scope === 'cost' ? 'm' : 'e';
+  const set = (id, on) => { const el = $(id); if (el) el.checked = on; };
+  set(p + '_auto_cont', true);
+  set(p + '_auto_lcl', false);
+  set(p + '_auto_freight', true);
+  if (containerInfoValid()) setNumInput(p + '_qty', Math.round(window._lastContainerInfo.totalQty));
+  if (window._lastFreightEx > 0) setNumInput(scope === 'cost' ? 'm_local' : 'e_inland_krw', linkedInlandFreight());
+  updateContainerFreightHint(scope);
 }
 
 function adoptFreightToCost() {
   if (typeof window._lastFreightEx === 'number' && window._lastFreightEx > 0) {
-    setNumInput('m_local', window._lastFreightEx);
+    setNumInput('m_local', linkedInlandFreight());
     saveInputs();
     calcCost();
   }
@@ -8943,7 +8994,7 @@ function adoptFreightToCost() {
 
 function adoptFreightToExport() {
   if (typeof window._lastFreightEx === 'number' && window._lastFreightEx > 0) {
-    setNumInput('e_inland_krw', window._lastFreightEx);
+    setNumInput('e_inland_krw', linkedInlandFreight());
     saveInputs();
     calcExport();
   }
@@ -9034,45 +9085,28 @@ function updateLclLinkInfo() {
   if ($('m_lcl_sync_txt')) $('m_lcl_sync_txt').textContent = txt;
   if ($('e_lcl_sync_txt')) $('e_lcl_sync_txt').textContent = txt;
   if (window._calcReady && !window._suppressAutoSync && info && info.bestUsd > 0) {
-    if ($('m_auto_lcl') && $('m_auto_lcl').checked && $('m_inc') && $('m_inc').value !== 'CIF') {
-      setNumInput('m_frt', info.bestUsd);
-      calcCost();
-    }
-    if ($('e_auto_lcl') && $('e_auto_lcl').checked) {
-      const eInc = $('e_inc') ? $('e_inc').value : 'FOB';
-      if (eInc === 'CFR' || eInc === 'CIF' || eInc === 'DAP' || eInc === 'DDP') {
-        const cur = $('e_cur') ? $('e_cur').value : 'USD';
-        const usdFx = window._lastExpUsdFx || 1350;
-        const cFx = nval('e_fx') || usdFx;
-        const converted = cur === 'USD' ? info.bestUsd : Math.round((info.bestUsd * usdFx / cFx) * 100) / 100;
-        setNumInput('e_frt', converted);
-        calcExport();
-      }
-    }
+    if ($('m_auto_lcl') && $('m_auto_lcl').checked) applyLclFreight('cost');
+    if ($('e_auto_lcl') && $('e_auto_lcl').checked) applyLclFreight('export');
   }
 }
-function adoptLclToCost() {
+/* 3번 탭 최적 운임(USD)을 본 운임 칸에 넣는다. 운임 칸은 결제통화와 무관하게 USD이고,
+   운임을 따로 더하지 않는 조건(수입 CFR·CIF / 수출 EXW~FOB)에서는 반영하지 않는다 */
+function applyLclFreight(scope) {
   const info = window._lastLclInfo;
-  if (!info || info.bestUsd <= 0) return;
-  if ($('m_inc') && $('m_inc').value === 'CIF') return;
-  setNumInput('m_frt', info.bestUsd);
-  saveInputs();
-  calcCost();
+  if (!info || info.bestUsd <= 0 || !contFrtAllowed(scope)) return false;
+  setNumInput(scope === 'cost' ? 'm_frt' : 'e_frt', info.bestUsd);
+  clearContFrtRate(scope);
+  if (scope === 'cost') calcCost(); else calcExport();
+  return true;
 }
-function adoptLclToExport() {
-  const info = window._lastLclInfo;
-  if (!info || info.bestUsd <= 0) return;
-  const cur = $('e_cur') ? $('e_cur').value : 'USD';
-  const usdFx = window._lastExpUsdFx || 1350;
-  const cFx = nval('e_fx') || usdFx;
-  const converted = cur === 'USD' ? info.bestUsd : Math.round((info.bestUsd * usdFx / cFx) * 100) / 100;
-  setNumInput('e_frt', converted);
-  saveInputs();
-  calcExport();
-}
+function adoptLclToCost() { if (applyLclFreight('cost')) saveInputs(); }
+function adoptLclToExport() { if (applyLclFreight('export')) saveInputs(); }
 function onContFrtInput(scope) {
   const s = contFreightState(scope);
   if (contFrtAllowed(scope) && s.rate > 0 && s.n > 0) {
+    // 컨테이너 운임을 쓰기로 했으므로 3번 탭 자동 반영은 끈다 (나중에 덮어쓰지 않게)
+    const autoLcl = $(scope === 'cost' ? 'm_auto_lcl' : 'e_auto_lcl');
+    if (autoLcl) autoLcl.checked = false;
     const total = Math.round(s.total * 100) / 100;
     if (scope === 'cost') setNumInput('m_frt', total);
     else setNumInput('e_frt', total);
@@ -9105,6 +9139,16 @@ function adoptContainerToDm() {
   if (info) {
     if ($('dm_type')) $('dm_type').value = contTypeToDm(info.sizeKey);
     if (info.contCount > 0) setNumInput('dm_qty', info.contCount);
+    // 수출 D&D 화면도 같은 규격·대수로 맞춘다 (DG·OOG를 골라 둔 상태는 유지)
+    if ($('eg_type')) {
+      const key = String(info.sizeKey || '');
+      const reefer = /^(20r|40r|40hr)$/.test(key);
+      if (reefer) $('eg_type').value = 'rf';
+      else if ($('eg_type').value === 'rf') $('eg_type').value = 'dry';
+      $('eg_size').value = key.indexOf('20') === 0 ? '20' : (key.indexOf('40h') === 0 ? '40hq' : '40');
+      if (info.contCount > 0) setNumInput('eg_qty', info.contCount);
+      onEgTypeSizeChange();
+    }
   }
   updateContainerLinkInfo();
   saveInputs();
@@ -13290,6 +13334,52 @@ function ftaHs6Fmt(d) { return d && d.length === 6 ? d.slice(0, 4) + '.' + d.sli
 function ftaCompRule(ag) { return (typeof FTA_COMP_RULES !== 'undefined' && ag) ? (FTA_COMP_RULES[ag.v] || null) : null; }
 function onFtaPrefRateInput() { ftaRateState.manual = true; }
 
+/* 관세청 원문(국문) 보완 규정을 EN 모드에서 영문으로 보여 준다. 긴 표현부터 바꾼다. */
+var FTA_COMP_EN = [
+  ["(EU 원산지 재료 포함 이 규정은 발효후 2년뒤 재검토 결과 '25년 말까지 인정)", " (incl. EU-origin materials; accepted until end-2025 after the 2-year review)"],
+  ['(발효일 이후 5년 이내 누적기준 확장 협의)', ' (expansion of cumulation to be discussed within 5 years of entry into force)'],
+  ['(15류로 분류되는 비원산지재료 일부는 최소허용수준 적용 제외)', '(some non-originating materials of Ch. 15 excluded)'],
+  ["발효일로부터 '25년말까지 EU경유시 직접운송 인정 합의", 'Transit via the EU accepted as direct transport until end-2025'],
+  ['(단순한 혼합을 초과하는 공정)', ' (processing beyond simple mixing)'],
+  ['(일부 예외 존재)', ' (some exceptions)'], ['(섬유 예외 존재)', ' (textile exceptions)'],
+  ['(중량 또는 가격기준)', '(by weight or value)'], ['(일부 가격기준)', ' (partly by value)'], ['(일부제외)', ' (some excluded)'], ['(국가별 상이)', '(varies by country)'],
+  ['경유국 관세당국 발행증명서', 'certificate from transit customs'], ['지리적·운송상 이유로 정당화', 'justified by geography/transport'],
+  ['하선·재선적·운송목적 분리', 'unloading / reloading / splitting for transport'],
+  ['경유국 거래 및 소비 금지', 'no trade or consumption in transit country'], ['경유국거래, 소비금지', 'no trade or consumption in transit country'],
+  ['지리적·운송상 이유', 'geographic/transport reasons'], ['파이프라인 운송', 'pipeline transport'], ['단일 탁송화물', 'single consignment'],
+  ['단일운송서류', 'single transport document'], ['통과선하증권', 'through B/L'], ['탁송품분리', 'splitting consignments'], ['운송목적분리', 'splitting for transport'],
+  ['운송 필요공정', 'operations needed for transport'], ['운송필요공정', 'operations needed for transport'], ['상품보존필요', 'preservation'], ['상품보존공정', 'preservation'],
+  ['운송상이유', 'transport reasons'], ['운송목적', 'transport purposes'], ['상품보존', 'preservation'], ['세관통제', 'customs control'],
+  ['상자포장', 'crating'], ['재라벨링', 'relabelling'], ['재포장', 'repacking'], ['포장', 'packing'], ['재선적', 'reloading'], ['하역', 'unloading'], ['하선', 'unloading'], ['보관', 'storage'],
+  ['양국누적', 'bilateral cumulation'], ['다국누적', 'regional cumulation'], ['다자누적', 'plurilateral cumulation'],
+  ['공장도가격', 'EXW price'], ['조정가치', 'adjusted value'], ['조정가격', 'adjusted value'], ['관세가격', 'customs value'],
+  ['충족하면 적용가능', 'met → applicable'], ['충족하면', 'met →'], ['적용제외', 'not applicable']
+];
+function ftaCompTxt(v) {
+  var s = String(v || '');
+  if (!isEn()) return s;
+  FTA_COMP_EN.forEach(function (p) { s = s.split(p[0]).join(p[1]); });
+  return s.replace(/(\d+)류?\s*~\s*(\d+)류/g, 'Ch. $1–$2').replace(/(\d+(?:~\d+)?%)\s*이하/g, '≤ $1')
+    .replace(/\s*&\s*/g, ' & ').replace(/\s*,\s*/g, ', ').replace(/\s{2,}/g, ' ').trim();
+}
+/* 협정세율 별표 메타(별표 번호·연차)와 당사국별 세율 문구의 EN 표기 */
+var FTA_RATE_EN = [
+  [/^자유무역협정의 이행을 위한.*$/, 'Enforcement Decree of the FTA Special Customs Act, annex (Korea Law Information Center)'],
+  [/별표 (\d+)의(\d+)/g, 'Annex $1-$2'], [/별표 (\d+)/g, 'Annex $1'], [/2026·2027 동일\(고정세율\)/g, 'same rate in 2026 and 2027'],
+  [/회원국별 고정세율\(공통·스위스·노르웨이·아이슬란드\)/g, 'fixed rates by member (common · Switzerland · Norway · Iceland)'],
+  [/관세연도 7\.1~익년 6\.30/g, 'tariff year Jul 1 – Jun 30'], [/연도별/g, 'by calendar year'], [/중미 5개국 시트/g, '5 Central American parties'], [/5개 당사국 시트/g, '5 parties'],
+  [/발효\(([\d.]+)\) 후 연차/g, 'years since entry into force ($1)'], [/(\d+)년차\((\d+)\)/g, 'year $1 ($2)'], [/(\d{4})년/g, '$1'],
+  [/코스타리카/g, 'Costa Rica'], [/엘살바도르/g, 'El Salvador'], [/온두라스/g, 'Honduras'], [/니카라과/g, 'Nicaragua'], [/파나마/g, 'Panama'],
+  [/아세안/g, 'ASEAN'], [/중국/g, 'China'], [/일본/g, 'Japan'], [/호주/g, 'Australia'], [/뉴질랜드/g, 'New Zealand'], [/스위스/g, 'Switzerland'], [/노르웨이/g, 'Norway'], [/아이슬란드/g, 'Iceland'], [/공통/g, 'common'],
+  [/미양허/g, 'no concession']
+];
+function ftaRateTxt(v) {
+  var s = String(v || '');
+  if (isEn()) FTA_RATE_EN.forEach(function (p) { s = s.replace(p[0], p[1]); });
+  return s;
+}
+function ftaCompSrcName() { return isEn() ? 'Korea Customs FTA Portal «FTA at a glance»' : FTA_COMP_SRC.name; }
+
 function ftaTransportDocs(txt) {
   var s = String(txt || '');
   var docs = [t('fta.docShip')];
@@ -13328,22 +13418,22 @@ function renderFtaComp() {
   }
   if (box) box.style.display = '';
   var coHs2 = (typeof FTA_CO_HS !== 'undefined' && ag) ? FTA_CO_HS[ag.v] : null;
-  if (eif) eif.textContent = t('fta.compEif', { v: r.eif }) + (coHs2 ? (' · ' + coHs2.hs + ' · ' + (isEn() ? coHs2.coEn : coHs2.co).split(' (')[0]) : '');
+  if (eif) eif.textContent = t('fta.compEif', { v: ftaCompTxt(r.eif) }) + (coHs2 ? (' · ' + coHs2.hs + ' · ' + (isEn() ? coHs2.coEn : coHs2.co).split(' (')[0]) : '');
   var on = r.direct === 'O';
   if (dpill) { dpill.textContent = on ? t('fta.compDirectOn') : t('fta.compDirectOff'); dpill.className = 'fta-pill ' + (on ? 'ok' : 'miss'); }
-  var sum = t(on ? 'fta.dtSumOn' : 'fta.dtSumOff', { transit: r.transport });
-  if (r.directNote) sum += ' · ' + t('fta.compDirectNote', { n: r.directNote });
+  var sum = t(on ? 'fta.dtSumOn' : 'fta.dtSumOff', { transit: ftaCompTxt(r.transport) });
+  if (r.directNote) sum += ' · ' + t('fta.compDirectNote', { n: ftaCompTxt(r.directNote) });
   if (dtxt) dtxt.textContent = sum;
-  if (tr) { tr.style.display = ''; tr.innerHTML = '<b>' + escHtmlTxt(t('fta.compTransit')) + '</b> ' + escHtmlTxt(r.transport); }
+  if (tr) { tr.style.display = ''; tr.innerHTML = '<b>' + escHtmlTxt(t('fta.compTransit')) + '</b> ' + escHtmlTxt(ftaCompTxt(r.transport)); }
   if (docs) { docs.style.display = ''; docs.innerHTML = '<b>' + escHtmlTxt(t('fta.compDocs')) + '</b> ' + escHtmlTxt(ftaTransportDocs(r.transport).join(' · ')); }
   var scope = r.scope;
   if (cpill) { cpill.textContent = ftaScopeShort(scope); cpill.className = 'fta-pill ok'; }
   var matTxt = r.material === 'O' ? t('fta.compCumulYes') : (r.material === 'X' ? t('fta.compCumulNo') : t('fta.compCumulNa'));
   var procTxt = r.process === 'O' ? t('fta.compCumulYes') : (r.process === 'X' ? t('fta.compCumulNo') : t('fta.compCumulNa'));
   var desc = scope.indexOf('다자') >= 0 ? t('fta.compCumulDescRcep') : (r.process === 'O' ? t('fta.compCumulDescY') : t('fta.compCumulDescN'));
-  if (ctxt) ctxt.textContent = t('fta.compCumulScope', { v: scope }) + ' · ' + t('fta.compCumulMat', { v: matTxt }) + ' · ' + t('fta.compCumulProc', { v: procTxt });
-  if (dmtxt) dmtxt.innerHTML = '<b>' + escHtmlTxt(t('fta.compDmGeneral')) + '</b> ' + escHtmlTxt(r.dmG) + ' · <b>' + escHtmlTxt(t('fta.compDmAgi')) + '</b> ' + escHtmlTxt(r.dmA) + '<br><b>' + escHtmlTxt(t('fta.compDmTex')) + '</b> ' + escHtmlTxt(r.dmT);
-  if (src) src.textContent = FTA_COMP_SRC.name + ' (' + FTA_COMP_SRC.retrieved + ')';
+  if (ctxt) ctxt.textContent = t('fta.compCumulScope', { v: ftaCompTxt(scope) }) + ' · ' + t('fta.compCumulMat', { v: matTxt }) + ' · ' + t('fta.compCumulProc', { v: procTxt });
+  if (dmtxt) dmtxt.innerHTML = '<b>' + escHtmlTxt(t('fta.compDmGeneral')) + '</b> ' + escHtmlTxt(ftaCompTxt(r.dmG)) + ' · <b>' + escHtmlTxt(t('fta.compDmAgi')) + '</b> ' + escHtmlTxt(ftaCompTxt(r.dmA)) + '<br><b>' + escHtmlTxt(t('fta.compDmTex')) + '</b> ' + escHtmlTxt(ftaCompTxt(r.dmT));
+  if (src) src.textContent = ftaCompSrcName() + ' (' + FTA_COMP_SRC.retrieved + ')';
 }
 
 /* ---------- 2026 실행세율 vs 2027 예정세율 (FTA관세특례법 시행령 별표) ---------- */
@@ -13436,14 +13526,14 @@ function renderFtaRateUI(rec) {
   var ag = getFtaAgr();
   var am = (meta && meta.agr) ? meta.agr[ag.v] : null;
   var annexEl = $('fta_rate_annex');
-  if (annexEl) annexEl.textContent = am ? (am.annex + ' · ' + am.label) : '-';
+  if (annexEl) annexEl.textContent = am ? ftaRateTxt(am.annex + ' · ' + am.label) : '-';
   var curEl = $('fta_rate_cur'), nextEl = $('fta_rate_next'), diffEl = $('fta_rate_diff');
   var noteEl = $('fta_rate_note'), partyEl = $('fta_rate_party'), srcEl = $('fta_rate_src');
   if (!rec || !rec.keys.length) {
     curEl.textContent = '-'; nextEl.textContent = '-'; diffEl.textContent = '-'; diffEl.className = 'rv';
     if (partyEl) partyEl.style.display = 'none';
     noteEl.textContent = t('fta.rateNoItem');
-    if (srcEl) srcEl.textContent = (am && meta) ? t('fta.rateSrc', { src: meta.source, annex: am.annex, date: meta.retrieved }) : '';
+    if (srcEl) srcEl.textContent = (am && meta) ? t('fta.rateSrc', { src: ftaRateTxt(meta.source), annex: ftaRateTxt(am.annex), date: meta.retrieved }) : '';
     return;
   }
   if (!am) {
@@ -13465,15 +13555,15 @@ function renderFtaRateUI(rec) {
   else if (ftaRateIsRange(rec.r26) || ftaRateIsRange(rec.r27)) notes.push(t('fta.rateRangeNote'));
   else if (s26.slice(-2) === '/x' || s27.slice(-2) === '/x') notes.push(t('fta.rateMixedNote'));
   if (am && /동일|고정/.test(am.label)) notes.push(t('fta.rateFixedNote'));
-  if (am && am.col26) notes.push(t('fta.rateColNote', { c26: am.col26, c27: am.col27 }));
+  if (am && am.col26) notes.push(t('fta.rateColNote', { c26: ftaRateTxt(am.col26), c27: ftaRateTxt(am.col27) }));
   if (rec.keys.length > 1) notes.push(t('fta.rateMultiHskNote', { n: rec.keys.length }));
   if (ftaRateState.manual) notes.push(t('fta.rateManualNote'));
   noteEl.textContent = notes.join(' ');
   if (partyEl) {
-    if (rec.party) { partyEl.style.display = ''; partyEl.textContent = t('fta.rateParty') + ': ' + rec.party; }
+    if (rec.party) { partyEl.style.display = ''; partyEl.textContent = t('fta.rateParty') + ': ' + ftaRateTxt(rec.party); }
     else partyEl.style.display = 'none';
   }
-  if (srcEl && meta) srcEl.textContent = t('fta.rateSrc', { src: meta.source, annex: am.annex, date: meta.retrieved });
+  if (srcEl && meta) srcEl.textContent = t('fta.rateSrc', { src: ftaRateTxt(meta.source), annex: ftaRateTxt(am.annex), date: meta.retrieved });
 }
 function applyFtaRateAuto(force) {
   if (!$('fta_pref_rate')) return;
@@ -13697,7 +13787,7 @@ function ftaEvalAll(ag, base, vnm, vom, oh, ncVal, rvcPass, rvcVerdict, rateRec)
   } else if (chN >= 1 && chN <= 24 && rule) {
     dmLine = t('fta.dmSpecial', { rule: rule.dmA });
   } else if (chN >= 50 && chN <= 63 && rule) {
-    dmLine = t('fta.dmSpecial', { rule: rule.dmT });
+    dmLine = t('fta.dmSpecial', { rule: ftaCompTxt(rule.dmT) });
   } else if (psrFound && ctcKeyOrder.length && ctx.dmPct != null) {
     var somePass = ctcKeyOrder.some(function (lv) { var c = ctx.ctc[lv]; return c.status === 'pass' || c.status === 'none'; });
     var someCheck = ctcKeyOrder.some(function (lv) { var c = ctx.ctc[lv]; return c.status === 'needHs' || c.status === 'needFin'; });
@@ -13941,18 +14031,24 @@ function applyVgmTypeDefaults() {
   setNumInput('vg_payload', sp.payload);
 }
 function onVgmTypeChange() {
+  window._vgSyncSrc = '';
   applyVgmTypeDefaults();
   saveInputs(); calcVgm();
 }
+/* 2번 탭 규격 코드 → VGM 규격 코드 */
+const CONT_TO_VGM = { '20d': '20d', '40d': '40d', '40hq': '40hc', '20r': '20rf', '40r': '40rf', '40hr': '40hcrf' };
+/* 화물 중량과 함께 팔렛트 자중(까대기는 0)을, 2번 탭에서는 컨테이너 규격(Tare·Max Payload)까지 가져온다 */
 function syncVgmCargo(which) {
-  if (which === 1) {
-    const kg = (palletState && palletState.cargoKg) ? Math.round(palletState.cargoKg) : 0;
-    if (kg > 0) { setNumInput('vg_cargo', kg); window._vgSyncSrc = 'pal'; }
-  } else {
-    let kg = 0;
-    if (lastContainerWeight && lastContainerWeight.firstContKg > 0) kg = Math.round(lastContainerWeight.firstContKg);
-    else if (palletState && palletState.cargoKg) kg = Math.round(palletState.cargoKg);
-    if (kg > 0) { setNumInput('vg_cargo', kg); window._vgSyncSrc = 'cont'; }
+  const lw = lastContainerWeight;
+  if (which !== 1 && lw && lw.firstContKg > 0) {
+    if ($('vg_type')) { $('vg_type').value = CONT_TO_VGM[$('c_type').value] || '40d'; applyVgmTypeDefaults(); }
+    setNumInput('vg_cargo', Math.round(lw.firstContKg));
+    setNumInput('vg_pack', Math.round((lw.packKg || 0) * 10) / 10);
+    window._vgSyncSrc = 'cont';
+  } else if (palletState && palletState.cargoKg > 0) {
+    setNumInput('vg_cargo', Math.round(palletState.cargoKg));
+    setNumInput('vg_pack', Math.round((palletState.plts || 0) * (palletState.tare || 0) * 10) / 10);
+    window._vgSyncSrc = 'pal';
   }
   saveInputs(); calcVgm();
 }
@@ -14025,8 +14121,8 @@ function calcVgm() {
   $('vg_row_road').style.color = roadOk ? 'var(--good)' : 'var(--bad)';
   $('vg_limit_info').textContent = isEn() ? t('vg.limitNoteUs') : t('vg.limitNoteKr');
   const src = window._vgSyncSrc || '';
-  $('vg_sync_info').textContent = src === 'pal' ? t('vg.syncInfoPal', { v: w1(cargo) })
-    : (src === 'cont' ? t('vg.syncInfoCont', { v: w1(cargo) }) : t('vg.syncInfoNone'));
+  $('vg_sync_info').textContent = src === 'pal' ? t('vg.syncInfoPal', { v: w1(cargo), p: w1(pack) })
+    : (src === 'cont' ? t('vg.syncInfoCont', { v: w1(cargo), p: w1(pack), type: $('vg_type').selectedOptions[0].textContent }) : t('vg.syncInfoNone'));
 
   const warns = [];
   if (!(payload > 0)) warns.push(t('vg.warnSpec'));
@@ -14102,6 +14198,7 @@ bindSeg('fta_rf_grp', function () { calcFta(); });
           if (el.id === 'fta_agr' || el.id === 'vg_type') return;
           if (el.id === 'eg_terminal' || el.id === 'eg_type' || el.id === 'eg_size' || el.id === 'eg_ticket_days') return;
           if (el.id === 'eg_ticket_rate') window._egRateTouched = true;
+          if (el.id === 'vg_cargo' || el.id === 'vg_pack') window._vgSyncSrc = '';
           saveInputs(); pair[1]();
         });
         el.addEventListener('change', function () {
@@ -14193,6 +14290,12 @@ try {
   if (fxModes.lcl === 'customs') setNumInput('l_fx', CUSTOMS_FX.USD);
   if (fxModes.cost === 'customs') setNumInput('m_fx', CUSTOMS_FX.USD);
   if (fxModes.export === 'customs') setNumInput('e_fx', CUSTOMS_FX[$('e_cur')?.value || 'USD'] || CUSTOMS_FX.USD);
+  // 6번 탭 환율: 지난 고시환율이 저장돼 있으면 이번 주 고시로 바꾸고, 직접 넣은 환율은 그대로 둔다
+  if (window._hadSavedInputs && window._savedCustomsFxUsd !== CUSTOMS_FX.USD) {
+    ['dm_fx', 'eg_det_fx'].forEach(id => {
+      if (!window._savedCustomsFxUsd || Math.abs(nval(id) - window._savedCustomsFxUsd) < 0.005) setNumInput(id, CUSTOMS_FX.USD);
+    });
+  }
 } catch (e) {}
 ['l_fx', 'm_fx', 'e_fx'].forEach(id => {
   const scope = id === 'l_fx' ? 'lcl' : (id === 'm_fx' ? 'cost' : 'export');
@@ -14225,7 +14328,11 @@ document.querySelectorAll('#panel-pallet input, #panel-pallet select').forEach(e
   el.addEventListener('change', () => { saveInputs(); scheduleAll(); });
 });
 document.querySelectorAll('#panel-container input, #panel-container select').forEach(el => {
-  el.addEventListener('input', () => { saveInputs(); calcContainer(); });
+  el.addEventListener('input', () => {
+    // 박스 1을 직접 고치면 팔렛트 연동을 풀어 입력값을 지킨다
+    if (/^m1_(l|w|h|kg|qty)$/.test(el.id) && $('m1_sync')) $('m1_sync').checked = false;
+    saveInputs(); calcContainer();
+  });
   el.addEventListener('change', () => { saveInputs(); calcContainer(); });
 });
 document.querySelectorAll('#panel-lcl input, #panel-lcl select').forEach(el => {
@@ -14243,6 +14350,7 @@ document.querySelectorAll('#panel-cost input, #panel-cost select').forEach(el =>
   el.addEventListener('change', () => {
     if (el.id === 'm_frt') clearContFrtRate('cost');
     if (el.id === 'm_inc' && !contFrtAllowed('cost')) clearContFrtRate('cost');
+    if (el.id === 'm_inc' && $('m_auto_lcl') && $('m_auto_lcl').checked) applyLclFreight('cost');
     saveInputs(); calcCost();
   });
 });
@@ -14258,6 +14366,7 @@ document.querySelectorAll('#panel-export input, #panel-export select').forEach(e
   el.addEventListener('change', () => {
     if (el.id === 'e_frt') clearContFrtRate('export');
     if (el.id === 'e_inc' && !contFrtAllowed('export')) clearContFrtRate('export');
+    if (el.id === 'e_inc' && $('e_auto_lcl') && $('e_auto_lcl').checked) applyLclFreight('export');
     saveInputs(); calcExport();
   });
 });
@@ -14296,8 +14405,8 @@ window._calcReady = true;
   ['e_auto_cont', adoptContainerToExport],
   ['m_auto_lcl', adoptLclToCost],
   ['e_auto_lcl', adoptLclToExport],
-  ['m_auto_freight', () => { const f = window._lastFreightEx || 0; if ($('m_auto_freight').checked && f > 0) { setNumInput('m_local', Math.round(f)); calcCost(); } }],
-  ['e_auto_freight', () => { const f = window._lastFreightEx || 0; if ($('e_auto_freight').checked && f > 0) { setNumInput('e_inland_krw', Math.round(f)); calcExport(); } }]
+  ['m_auto_freight', () => { const f = linkedInlandFreight(); if ($('m_auto_freight').checked && f > 0) { setNumInput('m_local', f); calcCost(); } }],
+  ['e_auto_freight', () => { const f = linkedInlandFreight(); if ($('e_auto_freight').checked && f > 0) { setNumInput('e_inland_krw', f); calcExport(); } }]
 ].forEach(([id, fn]) => {
   const el = $(id);
   if (el) el.addEventListener('change', () => { saveInputs(); if (el.checked && typeof fn === 'function') fn(); });
@@ -14870,30 +14979,30 @@ function getTabReportData(tab, opts) {
 
     const compRows = [];
     if (rule && !rule.na) {
-      let dLine = (rule.direct === 'O' ? t('fta.compDirectTxtOn') : t('fta.compDirectTxtOff')) + ' ' + t('fta.compTransit') + ': ' + rule.transport;
-      if (rule.directNote) dLine += ' · ' + t('fta.compDirectNote', { n: rule.directNote });
+      let dLine = (rule.direct === 'O' ? t('fta.compDirectTxtOn') : t('fta.compDirectTxtOff')) + ' ' + t('fta.compTransit') + ': ' + ftaCompTxt(rule.transport);
+      if (rule.directNote) dLine += ' · ' + t('fta.compDirectNote', { n: ftaCompTxt(rule.directNote) });
       compRows.push([t('fta.compDirect'), dLine]);
       compRows.push([t('fta.compDocs'), ftaTransportDocs(rule.transport).join(' · ')]);
       const matTxt = rule.material === 'O' ? t('fta.compCumulYes') : (rule.material === 'X' ? t('fta.compCumulNo') : t('fta.compCumulNa'));
       const procTxt = rule.process === 'O' ? t('fta.compCumulYes') : (rule.process === 'X' ? t('fta.compCumulNo') : t('fta.compCumulNa'));
-      compRows.push([t('fta.compCumul'), t('fta.compCumulScope', { v: rule.scope }) + ' · ' + t('fta.compCumulMat', { v: matTxt }) + ' · ' + t('fta.compCumulProc', { v: procTxt })]);
-      compRows.push([t('fta.compDeMin'), t('fta.compDmGeneral') + ' ' + rule.dmG + ' · ' + t('fta.compDmAgi') + ' ' + rule.dmA + ' · ' + t('fta.compDmTex') + ' ' + rule.dmT]);
-      compRows.push([t('fta.compSrcLbl'), t('fta.compSrc', { name: FTA_COMP_SRC.name, url: FTA_COMP_SRC.url, date: FTA_COMP_SRC.retrieved })]);
+      compRows.push([t('fta.compCumul'), t('fta.compCumulScope', { v: ftaCompTxt(rule.scope) }) + ' · ' + t('fta.compCumulMat', { v: matTxt }) + ' · ' + t('fta.compCumulProc', { v: procTxt })]);
+      compRows.push([t('fta.compDeMin'), t('fta.compDmGeneral') + ' ' + ftaCompTxt(rule.dmG) + ' · ' + t('fta.compDmAgi') + ' ' + ftaCompTxt(rule.dmA) + ' · ' + t('fta.compDmTex') + ' ' + ftaCompTxt(rule.dmT)]);
+      compRows.push([t('fta.compSrcLbl'), t('fta.compSrc', { name: ftaCompSrcName(), url: FTA_COMP_SRC.url, date: FTA_COMP_SRC.retrieved })]);
     } else {
       compRows.push([t('fta.compDirect'), t('fta.compUsmcaNa')]);
     }
     const rateRows = [];
     if (rateRec && rateRec.r26 != null) {
       const rdi = ftaRateDiffInfo(rateRec.r26, rateRec.r27);
-      rateRows.push([t('fta.rateCur') + (am ? ' (' + am.annex + ')' : ''), ftaRateFmtEnc(rateRec.r26)]);
+      rateRows.push([t('fta.rateCur') + (am ? ' (' + ftaRateTxt(am.annex) + ')' : ''), ftaRateFmtEnc(rateRec.r26)]);
       rateRows.push([t('fta.rateNext'), ftaRateFmtEnc(rateRec.r27)]);
       rateRows.push([t('fta.rateDiff'), rdi.text]);
-      if (am && am.col26) rateRows.push([t('fta.rateColRow'), am.col26 + ' / ' + am.col27]);
-      if (rateRec.party) rateRows.push([t('fta.rateParty'), rateRec.party]);
+      if (am && am.col26) rateRows.push([t('fta.rateColRow'), ftaRateTxt(am.col26 + ' / ' + am.col27)]);
+      if (rateRec.party) rateRows.push([t('fta.rateParty'), ftaRateTxt(rateRec.party)]);
     } else {
       rateRows.push([t('fta.rateCur'), t((rateRec && rateRec.keys && rateRec.keys.length) ? 'fta.rateUsmcaNa' : 'fta.rateNoItem')]);
     }
-    if (meta) rateRows.push([t('fta.rateSrcLbl'), t('fta.rateSrc', { src: meta.source, annex: (am ? am.annex : '-'), date: meta.retrieved })]);
+    if (meta) rateRows.push([t('fta.rateSrcLbl'), t('fta.rateSrc', { src: ftaRateTxt(meta.source), annex: (am ? ftaRateTxt(am.annex) : '-'), date: meta.retrieved })]);
 
     // 품목별 원산지결정기준 (FTAPASS PSR) — 내장 DB 조회 결과를 산출서에 포함
     const psrMeta = (typeof FTAPASS_PSR_META !== 'undefined') ? FTAPASS_PSR_META : { url: 'https://www.ftapass.or.kr/psr/view.do', retrieved: '', hs6Count: 0 };
@@ -14939,9 +15048,9 @@ function getTabReportData(tab, opts) {
 
     if (forPdf) {
       const compPdf = (rule && !rule.na) ? [
-        [t('fta.compDirect'), (rule.direct === 'O' ? t('fta.compDirectOn') : t('fta.compDirectOff')) + ' · ' + t('fta.compTransit') + ': ' + rule.transport],
-        [t('fta.compCumul'), t('fta.compCumulScope', { v: rule.scope })],
-        [t('fta.compDeMin'), t('fta.compDmGeneral') + ' ' + rule.dmG + ' · ' + t('fta.compDmAgi') + ' ' + rule.dmA + ' · ' + t('fta.compDmTex') + ' ' + rule.dmT]
+        [t('fta.compDirect'), (rule.direct === 'O' ? t('fta.compDirectOn') : t('fta.compDirectOff')) + ' · ' + t('fta.compTransit') + ': ' + ftaCompTxt(rule.transport)],
+        [t('fta.compCumul'), t('fta.compCumulScope', { v: ftaCompTxt(rule.scope) })],
+        [t('fta.compDeMin'), t('fta.compDmGeneral') + ' ' + ftaCompTxt(rule.dmG) + ' · ' + t('fta.compDmAgi') + ' ' + ftaCompTxt(rule.dmA) + ' · ' + t('fta.compDmTex') + ' ' + ftaCompTxt(rule.dmT)]
       ] : [[t('fta.compDirect'), t('fta.compUsmcaNa')]];
       let psrRowsPdf;
       if (psr.status === 'found') {
@@ -15069,7 +15178,7 @@ const DOC_META_MAP = {
   freight: { name: '안전운임 산출서', code: 'FRT', nameEn: 'Safe_Freight_Report' },
   surcharge: { name: 'D&D 산출서', code: 'DND', nameEn: 'DD_Report' },
   vgm: { name: 'VGM과적 산출서', code: 'VGM', nameEn: 'VGM_Overload_Report' },
-  fta: { name: '원산지결정·관세환급 산출서', code: 'ORG', nameEn: 'Origin_Determination_Drawback' }
+  fta: { name: '원산지결정 산출서', code: 'ORG', nameEn: 'Origin_Determination' }
 };
 
 function getTodayYmd() {
@@ -16694,6 +16803,7 @@ function calcPalletMixed() {
     Wmm: skus[0] ? skus[0].Wmm : 0,
     kg: skus[0] ? skus[0].kg : 0,
     qty: totalBoxes,
+    qty1: skus[0] ? skus[0].qty : 0,
     pL: pL, pW: pW, pH: pH,
     actualH: actualH, maxH: maxH, tare: tare,
     perLayer: baseQty, tiers: maxLayers, perPlt: firstBoxes,
@@ -16753,9 +16863,9 @@ function drawPalletMix2DSvg(layout, ps) {
     var bw = Math.max(2, r.w * scaleTop - 1.2), bh = Math.max(2, r.h * scaleTop - 1.2);
     html += '<rect x="' + (bx + 0.6).toFixed(1) + '" y="' + (by + 0.6).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + baseZone.s.color.fill + '" fill-opacity="0.9" stroke="' + baseZone.s.color.stroke + '" stroke-width="0.8"/>';
   });
-  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 13).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgPlanSub', { L: isImp() ? (pL / IN_MM).toFixed(1) : pL, W: isImp() ? (pW / IN_MM).toFixed(1) : pW, label: baseZone.s.label }) + '</text>';
+  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 14).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgPlanSub', { L: isImp() ? (pL / IN_MM).toFixed(1) : fmt(pL), W: isImp() ? (pW / IN_MM).toFixed(1) : fmt(pW), label: baseZone.s.label }) + '</text>';
   var oneLayerText = layout.activeZones.map(function (z) { return z.s.label.replace(isEn() ? 'Size ' : '사이즈 ', 'S') + ' ' + fmt(z.perLayer); }).join(' · ');
-  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 24).toFixed(1) + '" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgOneLayer', { list: oneLayerText }) + '</text>';
+  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 29).toFixed(1) + '" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgOneLayer', { list: oneLayerText }) + '</text>';
 
   // ---------------- 정면도: 아래층부터 사이즈별 수평 단(층)으로 적층
   var frontW = 145, frontMaxH = 148, fx = 236, baseY = 190;
@@ -16765,7 +16875,7 @@ function drawPalletMix2DSvg(layout, ps) {
 
   var maxLineY = baseY - maxH * scaleH;
   var limitHtml = '<line x1="' + (fx - 14).toFixed(1) + '" y1="' + maxLineY.toFixed(1) + '" x2="' + (fx + frontW + 2).toFixed(1) + '" y2="' + maxLineY.toFixed(1) + '" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>';
-  limitHtml += '<text x="' + (fx - 16).toFixed(1) + '" y="' + (maxLineY + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" font-family="var(--mono)" fill="var(--warn)">' + t('mix.svgMax', { h: isImp() ? (maxH / IN_CM).toFixed(1) : maxH }) + '</text>';
+  limitHtml += '<text x="' + (fx - 14).toFixed(1) + '" y="' + (maxLineY - 4).toFixed(1) + '" font-size="9" font-family="var(--mono)" fill="var(--warn)">' + t('mix.svgMax', { h: isImp() ? (maxH / IN_CM).toFixed(1) : maxH }) + '</text>';
 
   var pltHpx = Math.max(8, pH * scaleH);
   html += '<rect x="' + fx + '" y="' + (baseY - pltHpx).toFixed(1) + '" width="' + frontW + '" height="' + pltHpx.toFixed(1) + '" rx="2" fill="' + pltFill + '" stroke="' + pltStroke + '" stroke-width="1.5"/>';
@@ -16793,14 +16903,14 @@ function drawPalletMix2DSvg(layout, ps) {
     var yTop = baseY - pltHpx - ((g.z0 + g.h) / 10) * scaleH;
     var yBot = baseY - pltHpx - (g.z0 / 10) * scaleH;
     var mid = (yTop + yBot) / 2;
-    mid = Math.min(mid, prevLabelY - 10);
+    mid = Math.min(mid, prevLabelY - 24);
     mid = Math.max(mid, 30);
     prevLabelY = mid;
     html += '<line x1="' + (fx + frontW + 3).toFixed(1) + '" y1="' + yTop.toFixed(1) + '" x2="' + (fx + frontW + 3).toFixed(1) + '" y2="' + yBot.toFixed(1) + '" stroke="' + z.s.color.stroke + '" stroke-width="1.2"/>';
     html += '<line x1="' + (fx + frontW + 3).toFixed(1) + '" y1="' + yTop.toFixed(1) + '" x2="' + (fx + frontW + 6).toFixed(1) + '" y2="' + yTop.toFixed(1) + '" stroke="' + z.s.color.stroke + '" stroke-width="1.2"/>';
     html += '<line x1="' + (fx + frontW + 3).toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + (fx + frontW + 6).toFixed(1) + '" y2="' + yBot.toFixed(1) + '" stroke="' + z.s.color.stroke + '" stroke-width="1.2"/>';
-    html += '<text x="' + labelX.toFixed(1) + '" y="' + (mid - 2).toFixed(1) + '" font-size="8.6" font-weight="700" fill="' + z.s.color.stroke + '">' + mixLayerRangeText(g) + ' ' + z.s.label + '</text>';
-    html += '<text x="' + labelX.toFixed(1) + '" y="' + (mid + 8).toFixed(1) + '" font-size="8.2" font-family="var(--mono)" fill="var(--ink-2)">' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialSvg') : '') + '</text>';
+    html += '<text x="' + labelX.toFixed(1) + '" y="' + (mid - 2).toFixed(1) + '" font-size="10" font-weight="700" fill="' + z.s.color.stroke + '">' + mixLayerRangeText(g) + ' ' + z.s.label + '</text>';
+    html += '<text x="' + labelX.toFixed(1) + '" y="' + (mid + 10).toFixed(1) + '" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + fmt(g.qty) + ' CTN' + (g.partial ? t('mix.partialSvg') : '') + '</text>';
   });
 
   html += '<text x="' + (fx + frontW / 2).toFixed(1) + '" y="' + (baseY + 15) + '" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgTotal', { h: isImp() ? (ps.actualH / IN_CM).toFixed(1) : ps.actualH.toFixed(1), layers: first.layers.length, n: fmt(first.boxes) }) + '</text>';
