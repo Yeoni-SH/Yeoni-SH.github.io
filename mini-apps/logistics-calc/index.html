@@ -293,6 +293,9 @@
   .max-tbl th:first-child, .max-tbl td:first-child { text-align: left; word-break: keep-all; }
   .max-tbl tr:last-child td { border-bottom: 0; }
   .max-tbl tr.cur td { background: var(--surface-2); font-weight: 700; }
+  .plan-best { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--brand); color: #fff; white-space: nowrap; }
+  .plan-tbl th, .plan-tbl td { white-space: nowrap; }
+  .plan-tbl th:first-child, .plan-tbl td:first-child { white-space: normal; }
   .max-tbl .by-wt { color: var(--bad); font-weight: 700; }
   .warn {
     padding: 10px 12px; border-radius: 10px;
@@ -1189,6 +1192,11 @@
         </div>
         <svg id="c_svg" class="sim-svg" viewBox="0 0 520 185" role="img" aria-label="컨테이너 평면 적재 시뮬레이션" data-i18n-aria="aria.cont2d" style="margin-top:8px; border-top:1px dashed var(--line); padding-top:8px"></svg>
       </div>
+      <div id="c_plan_box" style="display:none">
+        <div class="sec-lbl">규격별 필요 대수 비교</div>
+        <div id="c_plan_tbl"></div>
+        <div class="notice" data-i18n-html="cont.planNoticeHtml"><b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시와 고박재 중량은 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.</div>
+      </div>
       <div id="c_max_box" style="display:none">
         <div class="sec-lbl">규격별 최대 적재 비교</div>
         <div id="c_max_tbl"></div>
@@ -1323,6 +1331,7 @@
           </span>
         </div>
         <input id="vg_cargo" type="text" data-num="1" inputmode="decimal" value="18,000" min="0" step="10">
+        <label class="chk-row chk-compact" style="margin:6px 0 0"><input type="checkbox" id="vg_auto" checked><span>2번 탭 1대분 자동 연동</span></label>
         <div class="field-hint" id="vg_sync_info">-</div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
@@ -2665,6 +2674,17 @@ const I18N = {
     "cont.kpiMaxQty": "1대 최대 박스 수",
     "cont.kpiMaxLoad": "만재 화물 중량",
     "cont.maxCompare": "규격별 최대 적재 비교",
+    "cont.planCompare": "규격별 필요 대수 비교",
+    "cont.planColNeed": "필요 대수",
+    "cont.planColPer": "1대당 적재",
+    "cont.planBest": "최소 대수",
+    "cont.byRoad": "과적 주의",
+    "cont.evenPart": " · 1대당 {n} {unit}씩",
+    "cont.wtRoadSplit": "하거나 {m}대로 분산",
+    "cont.wtRoadPlt": ". 1대 {k} PLT를 유지하려면 팔렛트당 {cut} CTN 줄여 {box} CTN",
+    "cont.tipPallet": "<br>→ 팔렛트당 {cut} CTN 줄여 {box} CTN씩 1대에 {k} PLT를 실으면 {from}대 → {m}대",
+    "cont.vMixMulti": "{name} {n}대 필요 (혼적 {k}종 · 1대 균등 {loaded} CTN · 길이 {pct}%)",
+    "cont.planNoticeHtml": "<b>대수·중량 산출 기준</b><br>• 1대 한도: 공간과 최대 적재중량(고박재 제외) 중 먼저 걸리는 쪽. 여러 대면 물량을 고르게 나눈 1대분으로 표시.<br><br>• 과적 주의: 차량 총중량 40톤 초과(EN은 80,000 lb). 적재량은 줄이지 않고 경고만 표시.<br><br>• 트랙터·샤시와 고박재 중량은 4번 VGM 탭 입력값 사용. 축하중은 차량마다 달라 별도 확인.<br><br>• 최소 대수는 같은 온도 조건(드라이·리퍼) 안에서 비교.",
     "cont.maxColSpec": "규격",
     "cont.maxColQty": "최대 CTN",
     "cont.maxColWt": "화물 중량",
@@ -2682,10 +2702,10 @@ const I18N = {
     "cont.vMaxInput": "박스 가로·세로·높이를 입력하세요",
     "cont.simMax": "{name} 까대기 최대 적재",
     "cont.metaMax": "{n} CTN · {tiers}층",
-    "cont.wtFirst": "<strong>중량 제한 우선</strong> · 공간상 {space} {unit} 가능하나 최대 적재중량 {max}에 먼저 도달 → 1대 {cap} {unit}까지. 공간대로 실으면 <strong>{over} 초과</strong>",
-    "cont.wtFirstMix": "<strong>중량 제한 우선</strong> · 혼적 화물이 최대 적재중량 {max}에 먼저 도달해 일부 박스 미적재. 전량 적재 시 <strong>{over} 초과</strong>",
+    "cont.wtFirst": "<strong>중량 제한 우선</strong> · 공간상 {space} {unit} 가능하나 적재 한도 {max}(고박재 제외)에 먼저 도달 → 1대 {cap} {unit}까지. 공간대로 실으면 <strong>{over} 초과</strong>",
+    "cont.wtFirstMix": "<strong>중량 제한 우선</strong> · 혼적 총중량 {kg}이 1대 적재 한도 {max}(고박재 제외)를 넘어 {n}대로 나눠 적재",
     "cont.wtUnit": "<strong>중량 초과</strong> · 1{unit} 중량이 최대 적재중량 {max}보다 무거워 적재 불가",
-    "cont.wtRoad": "<strong>도로 과적 주의</strong> · 차량 총중량 {gvw} (화물+컨테이너+트랙터·샤시) → 허용 {limit}보다 {over} 초과. 화물 {cargo} (약 {n} {unit}) 이하로 조정",
+    "cont.wtRoad": "<strong>도로 과적 주의</strong> · 차량 총중량 {gvw} (화물+고박재+컨테이너+트랙터·샤시) → 허용 {limit}보다 {over} 초과. 1대 화물을 {cargo} (약 {n} {unit}) 이하로 조정",
     "cont.wtNoKg": "박스 중량 미입력 · 중량 한도 미반영 (공간 기준 수량)",
     "cont.maxNoticeHtml": "<b>최대 적재 산출 기준</b><br>• 적재율 100% 이론값. 박스 배부름·작업 공간·고박 여유에 따라 실제 수량은 줄어듦.<br><br>• 반영 제약: 컨테이너 내경 · 리퍼 레드라인 · 최대 층수 · 박스 간격 · 회전 · 눕히기 가능 여부 · 최대 적재중량.<br><br>• 리퍼 레드라인 제외 높이는 장비별 상이 (통상 약 10~16cm, 일부 그 이상) → 부킹 장비의 적재선 확인.<br><br>• 바닥 배열은 작업 가능한 구획 배열 기준 (박스를 섞어 끼우는 복잡한 배열은 제외).",
     "report.maxBasis": "최대 적재 (1대 만재 · 적재율 100%)",
@@ -2959,7 +2979,7 @@ const I18N = {
     "cont.vNotFit": "규격·중량 한도 초과로 적재 불가",
     "cont.vNoPlt": "적재할 팔렛트가 없습니다 (1번 탭 수량 0)",
     "cont.vOne": "{name} 1대에 {plts} PLT 전량 적재 가능 (여유 {spare} PLT)",
-    "cont.vMulti": "{name} {n}대 필요 (1대 최대 {cap} PLT · 총중량 {wt}kg)",
+    "cont.vMulti": "{name} {n}대 필요 (1대 최대 {cap} PLT · 총중량 {wt})",
     "cont.simPallet": "{name} 팔렛트 적재",
     "cont.metaPallet": "바닥 {floor} PLT{extra}",
     "cont.metaTiers": " × {n}단",
@@ -3823,6 +3843,7 @@ const I18N = {
     "vg.cargo": "화물 순중량 (kg)",
     "vg.btnSync1": "1번 탭 팔렛트",
     "vg.btnSync2": "2번 탭 컨테이너",
+    "vg.autoLink": "2번 탭 1대분 자동 연동",
     "vg.pack": "팔렛트·포장재 중량 (kg)",
     "vg.dunnage": "고박재 (Dunnage) 중량 (kg)",
     "vg.roadBox": "도로 과적 체크 (차량 총중량)",
@@ -4138,6 +4159,17 @@ const I18N = {
     "cont.kpiMaxQty": "Max boxes per container",
     "cont.kpiMaxLoad": "Cargo weight at max load",
     "cont.maxCompare": "Max load by container type",
+    "cont.planCompare": "Containers needed by type",
+    "cont.planColNeed": "Needed",
+    "cont.planColPer": "Per cont.",
+    "cont.planBest": "Fewest",
+    "cont.byRoad": "overweight",
+    "cont.evenPart": " · {n} {unit} each",
+    "cont.wtRoadSplit": ", or split into {m} containers",
+    "cont.wtRoadPlt": ". To keep {k} PLT per container, cut {cut} CTN per pallet to {box} CTN",
+    "cont.tipPallet": "<br>→ Cut {cut} CTN per pallet ({box} CTN × {k} PLT per container) to go from {from} to {m} containers",
+    "cont.vMixMulti": "{name} × {n} needed ({k} types · {loaded} CTN each · {pct}% length)",
+    "cont.planNoticeHtml": "<b>How containers and weight are worked out</b><br>• Per-container limit: space or max payload (less dunnage), whichever comes first. With several containers, the load is split evenly.<br><br>• Road overweight: gross vehicle weight over 80,000 lb (40 t in KO). Shown as a warning; the load is not reduced.<br><br>• Tractor/chassis and dunnage weights come from the VGM tab. Check axle loads separately.<br><br>• Fewest compares within the same type (dry or reefer).",
     "cont.maxColSpec": "Type",
     "cont.maxColQty": "Max CTN",
     "cont.maxColWt": "Cargo wt",
@@ -4155,10 +4187,10 @@ const I18N = {
     "cont.vMaxInput": "Enter box length, width and height",
     "cont.simMax": "{name} max floor load",
     "cont.metaMax": "{n} CTN · {tiers} tiers",
-    "cont.wtFirst": "<strong>Weight limit reached first</strong> · space allows {space} {unit}, but max payload {max} caps one container at {cap} {unit}. Filling the space would be <strong>{over} over</strong>",
-    "cont.wtFirstMix": "<strong>Weight limit reached first</strong> · mixed cargo hits max payload {max}, so some boxes are left out. Loading all would be <strong>{over} over</strong>",
+    "cont.wtFirst": "<strong>Weight limit reached first</strong> · space allows {space} {unit}, but max payload less dunnage ({max}) caps one container at {cap} {unit}. Filling the space would be <strong>{over} over</strong>",
+    "cont.wtFirstMix": "<strong>Weight limit reached first</strong> · mixed cargo of {kg} exceeds max payload less dunnage ({max}), so it is split into {n} containers",
     "cont.wtUnit": "<strong>Overweight</strong> · one {unit} is heavier than max payload {max}; cannot load",
-    "cont.wtRoad": "<strong>Road overweight</strong> · gross vehicle weight {gvw} (cargo + container + tractor/chassis) is {over} over the {limit} limit. Keep cargo to about {cargo} (about {n} {unit})",
+    "cont.wtRoad": "<strong>Road overweight</strong> · gross vehicle weight {gvw} (cargo + dunnage + container + tractor/chassis) is {over} over the {limit} limit. Keep cargo to about {cargo} (about {n} {unit})",
     "cont.wtNoKg": "No box weight entered · weight limit not applied (space only)",
     "cont.maxNoticeHtml": "<b>Max load basis</b><br>• Theoretical value at 100% load rate. Bulging boxes, working space and lashing reduce the actual count.<br><br>• Limits applied: container interior · reefer red line · max tiers · box gap · rotation · laying on side · max payload.<br><br>• Reefer red line clearance varies by unit, from about 10 to over 16 cm → check the load line of the booked unit.<br><br>• Floor layout uses workable block patterns (complex interlocked patterns excluded).",
     "report.maxBasis": "Max load (one full container · 100% load rate)",
@@ -4428,7 +4460,7 @@ const I18N = {
     "cont.vNotFit": "Cannot load: exceeds size/weight limit",
     "cont.vNoPlt": "No pallet to load (Pallet tab qty is 0)",
     "cont.vOne": "{plts} PLT all fit in one {name} (spare {spare} PLT)",
-    "cont.vMulti": "{name} × {n} needed (max {cap} PLT/cont. · total {wt}kg)",
+    "cont.vMulti": "{name} × {n} needed (max {cap} PLT/cont. · total {wt})",
     "cont.simPallet": "{name} pallet load",
     "cont.metaPallet": "Floor {floor} PLT{extra}",
     "cont.metaTiers": " × {n} tiers",
@@ -5292,6 +5324,7 @@ const I18N = {
     "vg.cargo": "Net cargo weight (kg)",
     "vg.btnSync1": "Tab 1 pallet",
     "vg.btnSync2": "Tab 2 container",
+    "vg.autoLink": "Auto-link one container from Tab 2",
     "vg.pack": "Pallet & packaging weight (kg)",
     "vg.dunnage": "Dunnage weight (kg)",
     "vg.roadBox": "Road overload check (gross vehicle weight)",
@@ -5584,7 +5617,7 @@ const I18N_EN_IMP = {
   'pallet.svgTotalH': 'Total H {h}in ({tiers} tiers)',
   'cont.psInfo': '{L}×{W}in · height {h}in · {dbl} · total {plts} PLT ({qty} CTN)',
   'cont.vHeight': 'Pallet height {h}in exceeds usable height {usable}in',
-  'cont.vMulti': '{name} × {n} needed (max {cap} PLT/cont. · total {wt}lb)',
+  'cont.vMulti': '{name} × {n} needed (max {cap} PLT/cont. · total {wt})',
   'cont.noteHeight': 'Pallet height {h}in > usable height {usable}in — cannot load',
   'cont.gapPart': ' · gap {g}in',
   'cont.noteLooseH': 'Box height ({h}in) exceeds usable height ({usable}in) — cannot load',
@@ -6157,6 +6190,8 @@ function loadInputs() {
     if (!raw) return;
     const data = JSON.parse(raw);
     window._m1LegacyCheck = data.m1LinkV !== 2 && data.contMode === 'loose';
+    // 자동 연동이 없던 버전의 저장값은 직접 넣은 중량일 수 있어 연동을 끄고 보존한다
+    if (data.inputs && data.inputs.vg_auto === undefined && $('vg_auto')) $('vg_auto').checked = false;
     window._savedCustomsFxUsd = Number(data.customsFxUsd) || 0;
     window._hadSavedInputs = true;
     if (data.palletMat) palletMat = data.palletMat;
@@ -7088,7 +7123,7 @@ function calcMaxLoad(spec, box, opt) {
   const os = dirs.map(([a, b, h, lay]) => ({ pack: packFloor(spec.L, spec.W, a, b, opt.allowRot, opt.gapMm), a, b, h, lay }))
     .map(o => ({ ...o, max: o.h > 0 && o.pack.count > 0 ? Math.floor(usableH / o.h + eps) : 0 }));
   const lim = opt.limitTiers > 0 ? opt.limitTiers : Infinity;
-  const wtMax = box.kg > 0 ? Math.floor(spec.maxKg / box.kg + eps) : Infinity;
+  const wtMax = box.kg > 0 ? Math.floor(contPayload(spec) / box.kg + eps) : Infinity;
   const up = os[0];
   const upN = Math.min(up.max, lim);
   let best = { n: [upN, 0, 0], space: upN * up.pack.count, lay: 0 };
@@ -7120,20 +7155,227 @@ function calcMaxLoad(spec, box, opt) {
 }
 
 // 중량 제한·도로 과적 안내 (2번 탭 공통). road = { kg: 적재 화물중량, unitKg, unit }
+/* 1대에 실을 수 있는 화물 중량 = 최대 적재중량 − 고박재(4번 탭 입력값). 4번 VGM의 Max Payload 판정과 같은 기준이다 */
+function contPayload(spec) { return Math.max(0, spec.maxKg - Math.max(0, nval('vg_dunnage') || 0)); }
+/* 도로 총중량 한도 안에서 실을 수 있는 화물 중량 (컨테이너 Tare + 트랙터·샤시 + 고박재 제외) */
+function roadCargoLimit(key) {
+  const base = VGM_SPECS[CONT_TO_VGM[key]].tare + Math.max(0, nval('vg_truck') || 0) + Math.max(0, nval('vg_dunnage') || 0);
+  const limit = isEn() ? VGM_US_LIMIT_LB * LB_KG : VGM_KR_LIMIT_KG;
+  return { base, limit, cargo: Math.max(0, limit - base) };
+}
+
+/* ---------- 규격별 적재 계획: 필요 대수 · 균등 적재 · 제한 요인 ---------- */
+/* kg는 1대에 실리는 중량(팔렛트 자중 포함), per는 대수대로 고르게 나눈 1대분 */
+function planPallet(spec, ps) {
+  const gap = Math.max(0, nval('c_gap') || 0);
+  const usableH = contUsableH(spec);
+  const floorPack = packFloor(spec.L, spec.W, ps.pL + gap, ps.pW + gap, true);
+  const maxLayers = ps.actualH > 0 ? Math.floor(usableH / (ps.actualH * 10)) : 0;
+  const usedLayers = Math.min(nval('c_stack') || 1, maxLayers);
+  const space = floorPack.count * usedLayers;
+  const unitKg = ps.mix
+    ? ((ps.plts > 0 ? (ps.cargoKg / ps.plts) : 0) + ps.tare)
+    : (ps.perPlt * ps.kg + ps.tare);
+  const byWt = unitKg > 0 ? Math.floor(contPayload(spec) / unitKg + 1e-6) : space;
+  const cap = Math.min(space, byWt);
+  const need = cap > 0 && ps.plts > 0 ? Math.ceil(ps.plts / cap) : 0;
+  const per = need > 0 ? Math.ceil(ps.plts / need) : 0;
+  return { floorPack, maxLayers, usedLayers, space, byWt, cap, unitKg, need, per,
+    kg: need > 1 ? Math.min(per * unitKg, ps.totalKgWithPlt) : (need ? ps.totalKgWithPlt : 0), byWeight: byWt < space };
+}
+function contUsableH(spec) {
+  return Math.max(0, spec.H - (spec.reefer ? Math.max(0, nval('c_reefer_red') || 0) * 10 : 0));
+}
+function planLoose(spec, it, o) {
+  const Hmm = it.H * 10;
+  const floorPack = packFloor(spec.L, spec.W, it.L * 10, it.W * 10, o.allowRot, o.gapMm);
+  const maxTiers = Hmm > 0 ? Math.floor(contUsableH(spec) / Hmm) : 0;
+  const tiers = o.limitTiers > 0 ? Math.min(maxTiers, o.limitTiers) : maxTiers;
+  const space = Math.floor(floorPack.count * tiers * o.eff);
+  const byWt = it.kg > 0 ? Math.floor(contPayload(spec) / it.kg + 1e-6) : space;
+  const cap = Math.min(space, byWt);
+  const need = cap > 0 && it.qty > 0 ? Math.ceil(it.qty / cap) : 0;
+  const per = need > 0 ? Math.ceil(it.qty / need) : 0;
+  return { floorPack, maxTiers, tiers, space, byWt, cap, need, per, kg: per * it.kg, byWeight: byWt < space };
+}
+/* 혼적: 각 박스를 n대에 고르게 나눠 1대에 모두 실리는 가장 작은 n을 찾는다. 못 찾으면 need 0과 1대 최대 적재 결과 */
+function planMix(spec, items, o) {
+  const payload = contPayload(spec);
+  const totalKg = items.reduce((a, it) => a + it.qty * it.kg, 0);
+  const totalCbm = items.reduce((a, it) => a + it.qty * it.L * it.W * it.H / 1e6, 0);
+  const innerCbm = spec.L * spec.W * contUsableH(spec) / 1e9;
+  const byWt = payload > 0 ? Math.ceil(totalKg / payload - 1e-9) : 0;
+  const n0 = Math.max(1, byWt, innerCbm > 0 ? Math.ceil(totalCbm / innerCbm - 1e-9) : 1);
+  const share = n => items.map(it => ({ ...it, qty: Math.ceil(it.qty / n) }));
+  const fits = p => p.totalLoaded >= p.totalTarget;
+  const full = packMixOne(spec, items, o);
+  const possible = full.totalTarget > 0 && full.sku.every(s => s.it.qty <= 0 || (s.perSlice > 0 && s.it.kg <= payload));
+  for (let n = n0; possible && n <= n0 * 2 + 20; n++) {
+    const p = n === 1 ? full : packMixOne(spec, share(n), o);
+    if (!fits(p)) continue;
+    // 중량을 0으로 두면 한 대 덜 써도 실리는 경우 = 중량이 먼저 걸린 것
+    const byWeight = n > 1 && fits(packMixOne(spec, share(n - 1).map(it => ({ ...it, kg: 0 })), o));
+    return { ...p, need: n, kg: p.totalLoadedKg, byWeight };
+  }
+  return { ...full, need: 0, kg: full.totalLoadedKg, byWeight: false };
+}
+
+/* 혼적 1대 적재: 컨테이너 길이 방향으로 품목별 구역을 나눠 싣는다 */
+function packMixOne(spec, items, o) {
+  const { eff, gapMm, allowRot, limitTiers, stackMode } = o;
+  let curX = 0, remKg = contPayload(spec), totalLoaded = 0, totalTarget = 0, totalLoadedCbm = 0, totalLoadedKg = 0;
+  let zones = [];
+  const summaries = [];
+
+  // 1) 품목별 너비 방향 배열·층수(사용자 상한 반영) 사전 계산
+  const sku = [];
+  for (const it of items) {
+    totalTarget += it.qty;
+    const Lmm = it.L * 10, Wmm = it.W * 10, Hmm = it.H * 10;
+    const maxTiers = Hmm > 0 ? Math.floor(contUsableH(spec) / Hmm) : 0;
+    const tiers = limitTiers > 0 ? Math.min(maxTiers, limitTiers) : maxTiers;
+    // Choose orientation across width (spec.W) that maximizes boxes per unit length
+    const r1 = Math.floor((spec.W + gapMm) / (Wmm + gapMm)), l1 = Lmm + gapMm;
+    const r2 = allowRot ? Math.floor((spec.W + gapMm) / (Lmm + gapMm)) : 0, l2 = Wmm + gapMm;
+    const useRot = (r2 / Math.max(1, l2)) > (r1 / Math.max(1, l1));
+    const perRow = useRot ? r2 : r1;
+    const stepL = useRot ? l2 : l1;
+    const stepW = (useRot ? Lmm : Wmm) + gapMm;
+    sku.push({ it, Lmm, Wmm, Hmm, maxTiers, tiers, perRow, stepL, stepW, perSlice: perRow * tiers });
+  }
+
+  // 2) 바닥 평평 모드: 층수를 낮추고 길이를 넓혀 1대에 다 깔 수 있는 최저 층수(level) 탐색
+  let flatPlan = null;
+  if (stackMode === 'flat') {
+    let remKgF = contPayload(spec);
+    const caps = sku.map(s => {
+      const maxByWt = s.it.kg > 0 ? Math.floor(remKgF / s.it.kg) : s.it.qty;
+      const canLoad = Math.max(0, Math.min(s.it.qty, maxByWt));
+      remKgF = Math.max(0, remKgF - canLoad * s.it.kg);
+      return canLoad;
+    });
+    const availL = spec.L * eff;
+    const maxLevel = Math.max(0, ...sku.map(s => s.tiers));
+    for (let lv = 1; lv <= maxLevel; lv++) {
+      let totalLen = 0, ok = true;
+      for (let i = 0; i < sku.length; i++) {
+        const s = sku[i];
+        if (caps[i] <= 0) continue;
+        const tt = Math.min(lv, s.tiers);
+        if (tt <= 0 || s.perRow <= 0 || s.stepL <= 0) { ok = false; break; }
+        totalLen += Math.ceil(caps[i] / (s.perRow * tt)) * s.stepL;
+      }
+      if (ok && totalLen <= availL + 0.5) { flatPlan = { level: lv, caps, totalLen }; break; }
+    }
+  }
+
+  if (flatPlan) {
+    // 바닥 평평: 각 존을 낮은 층수로 바닥에 넓게 깔기
+    let curXf = 0;
+    for (let i = 0; i < sku.length; i++) {
+      const s = sku[i], it = s.it;
+      const canLoad = flatPlan.caps[i];
+      const usedTiers = s.tiers > 0 ? Math.min(flatPlan.level, s.tiers) : 0;
+      const slicesUsed = usedTiers > 0 ? Math.ceil(canLoad / (s.perRow * usedTiers)) : 0;
+      const zoneL = Math.max(0, Math.min(spec.L - curXf, slicesUsed * s.stepL));
+      totalLoaded += canLoad;
+      totalLoadedKg += canLoad * it.kg;
+      totalLoadedCbm += canLoad * (s.Lmm * s.Wmm * s.Hmm / 1e9);
+      zones.push({
+        id: it.id, name: it.name, x0: curXf, zoneL, stepL: s.stepL, stepW: s.stepW, boxHmm: s.Hmm,
+        perRow: s.perRow, tiers: usedTiers, maxTiers: s.tiers, loaded: canLoad, target: it.qty, cols: it.cols
+      });
+      summaries.push(t('cont.sumFlat', { name: it.name, loaded: fmt(canLoad), qty: fmt(it.qty), perRow: s.perRow, tiers: usedTiers, max: usedTiers < s.tiers ? t('cont.sumMax', { n: s.tiers }) : '' }));
+      curXf += zoneL;
+    }
+    curX = curXf;
+  } else {
+    // 안쪽부터 최대 높이(기존 방식) 또는 평평 배치 불가 시 폴백
+    for (const s of sku) {
+      const it = s.it;
+      const { Lmm, Wmm, Hmm, tiers, perRow, stepL, stepW, perSlice } = s;
+
+      const remL = Math.max(0, spec.L - curX);
+      // 적재율(eff)은 "쓸 수 있는 총 길이"(L×eff)에만 적용한다. 앞 존이 실제로 차지한 길이를 빼서 남은 여유를 구해야 한다.
+      const maxSlicesBySpace = stepL > 0 ? Math.floor(Math.max(0, spec.L * eff - curX) / stepL) : 0;
+      const maxBySpace = maxSlicesBySpace * perSlice;
+      const maxByWt = it.kg > 0 ? Math.floor(remKg / it.kg) : maxBySpace;
+      const canLoad = Math.max(0, Math.min(it.qty, maxBySpace, maxByWt));
+
+      const slicesUsed = perSlice > 0 ? Math.ceil(canLoad / perSlice) : 0;
+      // 구간 길이는 실제 박스가 차지하는 길이여야 2D·3D가 일치한다
+      const zoneL = Math.min(remL, slicesUsed * stepL);
+      totalLoaded += canLoad;
+      totalLoadedKg += canLoad * it.kg;
+      totalLoadedCbm += canLoad * (Lmm * Wmm * Hmm / 1e9);
+      remKg = Math.max(0, remKg - canLoad * it.kg);
+
+      zones.push({
+        id: it.id, name: it.name, x0: curX, zoneL, stepL, stepW, boxHmm: Hmm,
+        perRow, tiers, maxTiers: tiers, loaded: canLoad, target: it.qty, cols: it.cols
+      });
+      summaries.push(t('cont.sumFlat', { name: it.name, loaded: fmt(canLoad), qty: fmt(it.qty), perRow: perRow, tiers: tiers, max: '' }));
+      curX += zoneL;
+    }
+  }
+  return { sku, flatPlan, zones, summaries, curX, totalLoaded, totalTarget, totalLoadedKg };
+}
+
+/* 팔렛트가 중량에 먼저 걸릴 때: 팔렛트당 박스를 줄여 1대에 더 많은 박스를 싣는 조합을 찾는다 */
+function palletWeightTip(spec, ps, p) {
+  if (ps.mix || !p.byWeight || !(ps.kg > 0)) return '';
+  let best = { n: p.cap * ps.perPlt };
+  for (let k = p.cap + 1; k <= p.space; k++) {
+    const box = Math.floor((contPayload(spec) / k - ps.tare) / ps.kg + 1e-6);
+    if (box > 0 && k * box > best.n) best = { n: k * box, k, box };
+  }
+  // 박스를 줄여도 대수가 줄지 않으면 안내하지 않는다
+  const need = best.k ? Math.ceil(ps.qty / best.n) : p.need;
+  if (need >= p.need) return '';
+  return t('cont.tipPallet', { cut: fmt(ps.perPlt - best.box), box: fmt(best.box), k: best.k, m: fmt(need), from: fmt(p.need) });
+}
+
+let lastContPlans = null;
+/* 규격별 비교표. 드라이·리퍼는 서로 바꿔 실을 수 없으므로 추천은 지금 고른 온도 조건 안에서만 한다 */
+function renderContPlans(planFor, unit) {
+  const box = $('c_plan_box');
+  if (!box) return;
+  const curKey = $('c_type').value;
+  const all = planFor ? Object.keys(CONT_SPECS).map(key => {
+    const p = planFor(CONT_SPECS[key]);
+    return { key, spec: CONT_SPECS[key], need: p.need, per: p.per !== undefined ? p.per : p.totalLoaded, kg: p.kg, byWeight: p.byWeight, road: p.need > 0 && p.kg > roadCargoLimit(key).cargo + 0.5 };
+  }) : [];
+  const same = all.filter(x => x.need > 0 && !!x.spec.reefer === !!CONT_SPECS[curKey].reefer);
+  const best = same.sort((a, b) => a.need - b.need || a.road - b.road || a.spec.rawCbm - b.spec.rawCbm)[0];
+  box.style.display = best || all.some(x => x.need > 0) ? '' : 'none';
+  $('c_plan_tbl').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('cont.maxColSpec')}</th><th>${t('cont.planColNeed')}</th><th>${t('cont.planColPer')}</th><th>${t('cont.maxColBy')}</th></tr></thead><tbody>`
+    + all.map(x => `<tr class="${x.key === curKey ? 'cur' : ''}"><td>${x.spec.name}${x === best ? ` <span class="plan-best">${t('cont.planBest')}</span>` : ''}</td><td>${x.need > 0 ? t('cont.nCont', { n: fmt(x.need) }) : '-'}</td><td>${x.need > 0 ? `${fmt(x.per)} ${unit}<br>${uKg(x.kg)}` : '-'}</td><td class="${x.byWeight || x.road ? 'by-wt' : ''}">${contPlanLimitText(x).replace(' · ', '<br>')}</td></tr>`).join('')
+    + '</tbody></table>';
+  lastContPlans = { all, best, unit };
+}
+function contPlanLimitText(x) {
+  if (!(x.need > 0)) return t('cont.byNone');
+  return t(x.byWeight ? 'cont.byWeight' : 'cont.bySpace') + (x.road ? ' · ' + t('cont.byRoad') : '');
+}
+
 function contWeightAlert(items, road) {
   const el = $('c_wt_alert');
   if (!el) return;
   const list = items.slice();
   let bad = list.some(x => x.bad);
-  const sizeMap = { '20d': '20d', '40d': '40d', '40hq': '40hc', '20r': '20rf', '40r': '40rf', '40hr': '40hcrf' };
   if (road && road.kg > 0 && typeof VGM_SPECS !== 'undefined' && VGM_SPECS) {
-    const tareKg = VGM_SPECS[sizeMap[$('c_type').value]].tare;
-    const base = tareKg + Math.max(0, nval('vg_truck') || 0);
-    const limit = isEn() ? VGM_US_LIMIT_LB * LB_KG : VGM_KR_LIMIT_KG;
+    const { base, limit, cargo } = roadCargoLimit($('c_type').value);
     const gvw = road.kg + base;
     if (gvw > limit + 0.5) {
-      const cargo = Math.max(0, limit - base);
-      list.push({ html: t('cont.wtRoad', { gvw: uKg(gvw), limit: uKg(limit), over: uKg(gvw - limit), cargo: uKg(cargo), n: road.unitKg > 0 ? fmt(Math.floor(cargo / road.unitKg + 1e-6)) : '-', unit: road.unit }) });
+      const n = road.unitKg > 0 ? Math.floor(cargo / road.unitKg + 1e-6) : 0;
+      let html = t('cont.wtRoad', { gvw: uKg(gvw), limit: uKg(limit), over: uKg(gvw - limit), cargo: uKg(cargo), n: road.unitKg > 0 ? fmt(n) : '-', unit: road.unit });
+      // 전체 물량이 있으면 40톤 이내로 나눌 때의 대수, 팔렛트는 팔렛트당 줄일 박스 수까지 안내
+      if (road.total > 0 && n > 0) html += t('cont.wtRoadSplit', { m: fmt(Math.ceil(road.total / n)) });
+      if (road.plt) {
+        const box = Math.floor((cargo / road.plt.count - road.plt.tare) / road.plt.kg + 1e-6);
+        if (box > 0) html += t('cont.wtRoadPlt', { k: fmt(road.plt.count), cut: fmt(road.plt.perPlt - box), box: fmt(box) });
+      }
+      list.push({ html });
     }
   }
   el.style.display = list.length ? '' : 'none';
@@ -7200,7 +7442,7 @@ function calcContainerMax(spec) {
   const alerts = [];
   if (valid && r.space > 0 && r.byWeight) {
     alerts.push({ bad: true, html: r.max > 0
-      ? t('cont.wtFirst', { space: fmt(r.space), unit: 'CTN', max: uKg(spec.maxKg), cap: fmt(r.max), over: uKg(r.space * box.kg - spec.maxKg) })
+      ? t('cont.wtFirst', { space: fmt(r.space), unit: 'CTN', max: uKg(contPayload(spec)), cap: fmt(r.max), over: uKg(r.space * box.kg - contPayload(spec)) })
       : t('cont.wtUnit', { unit: 'CTN', max: uKg(spec.maxKg) }) });
   }
   if (valid && r.max > 0 && !(box.kg > 0)) alerts.push({ html: t('cont.wtNoKg') });
@@ -7280,28 +7522,17 @@ function calcContainer() {
   `;
 
   if (contMode === 'pallet') {
-    const gap = Math.max(0, nval('c_gap') || 0);
-    const stackOpt = nval('c_stack') || 1;
-    const pHm = ps.actualH * 10;
-    const floorPack = packFloor(spec.L, spec.W, ps.pL + gap, ps.pW + gap, true);
-    const maxLayers = pHm > 0 ? Math.floor(usableH / pHm) : 0;
-    const usedLayers = Math.min(stackOpt, maxLayers);
-    const pltPerContBySpace = floorPack.count * usedLayers;
-    const onePltWt = ps.mix
-      ? ((ps.plts > 0 ? (ps.cargoKg / ps.plts) : 0) + ps.tare)
-      : (ps.perPlt * ps.kg + ps.tare);
-    const maxPltByWt = onePltWt > 0 ? Math.floor(spec.maxKg / onePltWt) : pltPerContBySpace;
-    const capPlt = Math.min(pltPerContBySpace, maxPltByWt);
-
-    const needCont = capPlt > 0 && ps.plts > 0 ? Math.ceil(ps.plts / capPlt) : 0;
+    const plan = planPallet(spec, ps);
+    const { floorPack, maxLayers, usedLayers, space: pltPerContBySpace, unitKg: onePltWt, byWt: maxPltByWt, cap: capPlt, need: needCont } = plan;
+    // 여러 대면 첫 대를 가득 채우지 않고 고르게 나눈 1대분을 그린다.
     // 적재 자체가 불가한 경우(높이초과·중량초과)에는 가상 적재량을 보여주지 않고 0으로 그린다(2D·3D 공통)
-    const loadedInFirst = capPlt > 0 ? (needCont > 1 ? capPlt : ps.plts) : 0;
+    const loadedInFirst = plan.per;
     const pctSpace = pltPerContBySpace > 0 ? (loadedInFirst / pltPerContBySpace) * 100 : 0;
-    const firstContWt = needCont > 1 ? (capPlt * onePltWt) : ps.totalKgWithPlt;
+    const firstContWt = plan.kg;
     const pctWt = (firstContWt / spec.maxKg) * 100;
 
     $('c_cnt_need').textContent = maxLayers === 0 ? t('cont.overHeight') : (capPlt > 0 ? t('cont.nCont', { n: needCont }) : t('cont.notFit'));
-    $('c_cnt_sub').textContent = t('cont.needPltBasis', { n: ps.plts });
+    $('c_cnt_sub').textContent = t('cont.needPltBasis', { n: ps.plts }) + (needCont > 1 ? t('cont.evenPart', { n: fmt(plan.per), unit: 'PLT' }) : '');
     $('c_cap_unit').textContent = t('cont.capPlt', { n: capPlt });
     $('c_cap_sub').textContent = t('cont.capSubPallet', { floor: floorPack.count, layers: usedLayers, wt: maxPltByWt });
 
@@ -7319,7 +7550,7 @@ function calcContainer() {
       v.textContent = t('cont.vOne', { name: spec.name, plts: ps.plts, spare: capPlt - ps.plts });
       v.className = 'verdict';
     } else {
-      v.textContent = t('cont.vMulti', { name: spec.name, n: needCont, cap: capPlt, wt: fmt(ps.totalKgWithPlt) });
+      v.textContent = t('cont.vMulti', { name: spec.name, n: needCont, cap: capPlt, wt: uKg(ps.totalKgWithPlt) });
       v.className = 'verdict warn';
     }
 
@@ -7329,9 +7560,11 @@ function calcContainer() {
     $('c_kpi2').classList.toggle('over', wtFirst);
     if (wtFirst && loadedInFirst >= capPlt) $('c_wt_bar').className = 'bar-fill bad';
     contWeightAlert(!wtFirst ? [] : [{ bad: true, html: capPlt > 0
-      ? t('cont.wtFirst', { space: fmt(pltPerContBySpace), unit: 'PLT', max: uKg(spec.maxKg), cap: fmt(capPlt), over: uKg(pltPerContBySpace * onePltWt - spec.maxKg) })
-      : t('cont.wtUnit', { unit: 'PLT', max: uKg(spec.maxKg) }) }],
-    { kg: loadedInFirst > 0 ? firstContWt : 0, unitKg: onePltWt, unit: 'PLT' });
+      ? t('cont.wtFirst', { space: fmt(pltPerContBySpace), unit: 'PLT', max: uKg(contPayload(spec)), cap: fmt(capPlt), over: uKg(pltPerContBySpace * onePltWt - contPayload(spec)) }) + palletWeightTip(spec, ps, plan)
+      : t('cont.wtUnit', { unit: 'PLT', max: uKg(contPayload(spec)) }) }],
+    { kg: loadedInFirst > 0 ? firstContWt : 0, unitKg: onePltWt, unit: 'PLT', total: ps.plts,
+      plt: !ps.mix && ps.kg > 0 && loadedInFirst > 0 ? { count: loadedInFirst, tare: ps.tare, kg: ps.kg, perPlt: ps.perPlt } : null });
+    renderContPlans(s => planPallet(s, ps), 'PLT');
     $('c_sim_title').textContent = t('cont.simPallet', { name: spec.name });
     $('c_sim_meta').textContent = t('cont.metaPallet', { floor: floorPack.count, extra: usedLayers > 1 ? t('cont.metaTiers', { n: usedLayers }) : '' });
     const contNote = loadedInFirst <= 0
@@ -7343,14 +7576,13 @@ function calcContainer() {
       : '';
     drawContainer3DSvg({ mode: 'pallet', spec, usableH, floorPack, layers: usedLayers, loadedCount: loadedInFirst, pHmm: ps.pH * 10, unitHmm: ps.actualH * 10, note: contNote });
     drawContainerSvg(spec, floorPack, loadedInFirst, true, null, { stackMode: 'flat', tiers: usedLayers, usedTiers: usedLayers, note: contNote, blockMode: false, blockRot: false });
-    const avgPltCargoKg = ps.mix ? (ps.plts > 0 ? ps.cargoKg / ps.plts : 0) : (ps.perPlt * ps.kg);
-    const firstContCargoKg = needCont > 1 ? (capPlt * avgPltCargoKg) : (ps.cargoKg || 0);
+    const firstContCargoKg = Math.max(0, firstContWt - loadedInFirst * (ps.tare || 0));
     lastContainerWeight = {
       firstContKg: Math.round(firstContCargoKg),
       totalKg: Math.round(ps.cargoKg || 0),
       mode: 'pallet',
       contCount: needCont,
-      packKg: (needCont > 1 ? capPlt : ps.plts) * (ps.tare || 0),   // 1대에 실린 팔렛트 자중 (VGM 연동용)
+      packKg: loadedInFirst * (ps.tare || 0),   // 1대에 실린 팔렛트 자중 (VGM 연동용)
       size: spec.name.includes('20') ? '20' : '40'
     };
     lastContainerInfo = {
@@ -7360,6 +7592,7 @@ function calcContainer() {
       capQty: capPlt, capUnit: 'PLT'
     };
   } else if (isMaxMode) {
+    renderContPlans(null);
     calcContainerMax(spec);
   } else {
     const eff = Math.min(100, Math.max(30, nval('c_loose_eff') || 90)) / 100;
@@ -7368,6 +7601,7 @@ function calcContainer() {
     const allowRot = $('c_loose_rot').value === '1';
     const stackMode = ($('c_loose_stack') && $('c_loose_stack').value === 'wall') ? 'wall' : 'flat';
     const limitTiers = Math.max(0, Math.min(99, Math.floor(nval('c_loose_max_tiers') || 0)));
+    const looseOpt = { eff, gapMm: looseGapMm, allowRot, limitTiers, stackMode };
     const stackLbl = stackMode === 'flat' ? t('cont.stackFlatShort') : t('cont.stackWallShort');
     const setTierPlaceholder = (maxT) => {
       const el = $('c_loose_max_tiers');
@@ -7386,20 +7620,13 @@ function calcContainer() {
     if (!isMix && itemDefs.length === 1) {
       const it = itemDefs[0];
       const Lmm = it.L * 10, Wmm = it.W * 10, Hmm = it.H * 10;
-      const floorPack = packFloor(spec.L, spec.W, Lmm, Wmm, allowRot, looseGapMm);
       // 컨테이너 유효높이 기준 가능 층수 → 사용자 최대 층수 입력 시 그 값으로 제한
-      const maxPossibleTiers = Hmm > 0 ? Math.floor(usableH / Hmm) : 0;
-      const effTiers = limitTiers > 0 ? Math.min(maxPossibleTiers, limitTiers) : maxPossibleTiers;
+      const plan = planLoose(spec, it, looseOpt);
+      const { floorPack, maxTiers: maxPossibleTiers, tiers, space: effBoxes, byWt: maxByWt, cap: capBoxes, need: needCont } = plan;
+      const effTiers = tiers;
       setTierPlaceholder(maxPossibleTiers);
-      const tiers = effTiers;
-      const rawBoxes = floorPack.count * tiers;
-      const effBoxes = Math.floor(rawBoxes * eff);
-      const maxByWt = it.kg > 0 ? Math.floor(spec.maxKg / it.kg) : effBoxes;
-      const capBoxes = Math.min(effBoxes, maxByWt);
-
-      const needCont = capBoxes > 0 && it.qty > 0 ? Math.ceil(it.qty / capBoxes) : 0;
-      // 높이·중량·규격으로 한 칸도 못 넣는 경우 2D·3D 모두 빈 컨테이너로 그린다
-      const loadedInFirst = capBoxes > 0 ? (needCont > 1 ? capBoxes : it.qty) : 0;
+      // 여러 대면 고르게 나눈 1대분을 그린다. 한 칸도 못 넣는 경우 2D·3D 모두 빈 컨테이너로 그린다
+      const loadedInFirst = plan.per;
       const usedTiers = floorPack.count > 0 && effTiers > 0
         ? Math.max(0, Math.min(effTiers, Math.ceil(loadedInFirst / floorPack.count)))
         : 0;
@@ -7411,7 +7638,7 @@ function calcContainer() {
 
       const tierCapTxt = limitTiers > 0 && limitTiers < maxPossibleTiers ? t('cont.capTierLimit', { n: limitTiers }) : '';
       $('c_cnt_need').textContent = capBoxes > 0 ? t('cont.nCont', { n: needCont }) : t('cont.notFit');
-      $('c_cnt_sub').textContent = t('cont.needBoxBasis', { n: fmt(it.qty) });
+      $('c_cnt_sub').textContent = t('cont.needBoxBasis', { n: fmt(it.qty) }) + (needCont > 1 ? t('cont.evenPart', { n: fmt(plan.per), unit: 'CTN' }) : '');
       $('c_cap_unit').textContent = t('cont.capBox', { n: fmt(capBoxes) });
       $('c_cap_sub').textContent = t('cont.capSubLoose', { floor: fmt(floorPack.count), tiers: tiers, cap: tierCapTxt, eff: Math.round(eff*100), gap: looseGapCm > 0 ? t('cont.gapPart', { g: looseGapCm }) : '' });
 
@@ -7436,9 +7663,10 @@ function calcContainer() {
       $('c_kpi2').classList.toggle('over', wtFirst);
       if (wtFirst && loadedInFirst >= capBoxes) $('c_wt_bar').className = 'bar-fill bad';
       contWeightAlert(!wtFirst ? [] : [{ bad: true, html: capBoxes > 0
-        ? t('cont.wtFirst', { space: fmt(effBoxes), unit: 'CTN', max: uKg(spec.maxKg), cap: fmt(capBoxes), over: uKg(effBoxes * it.kg - spec.maxKg) })
-        : t('cont.wtUnit', { unit: 'CTN', max: uKg(spec.maxKg) }) }],
-      { kg: firstContWt, unitKg: it.kg, unit: 'CTN' });
+        ? t('cont.wtFirst', { space: fmt(effBoxes), unit: 'CTN', max: uKg(contPayload(spec)), cap: fmt(capBoxes), over: uKg(effBoxes * it.kg - contPayload(spec)) })
+        : t('cont.wtUnit', { unit: 'CTN', max: uKg(contPayload(spec)) }) }],
+      { kg: firstContWt, unitKg: it.kg, unit: 'CTN', total: it.qty });
+      renderContPlans(s => planLoose(s, it, looseOpt), 'CTN');
       $('c_sim_title').textContent = t('cont.simLoose', { name: spec.name });
       $('c_sim_meta').textContent = t('cont.metaLooseSingle', { floor: fmt(floorPack.count), tiersTxt: tiers > 0 ? t('cont.tiersRatio', { shown: shownTiers, tiers: tiers }) : t('cont.overHeight'), cap: tierCapTxt, stack: stackLbl, gap: looseGapCm > 0 ? t('cont.gapPart', { g: looseGapCm }) : '' });
       const contNote = loadedInFirst <= 0
@@ -7475,109 +7703,19 @@ function calcContainer() {
       };
     } else {
       // Multi-SKU (up to 3 box sizes) zone packing along container length
-      let curX = 0, remKg = spec.maxKg, totalLoaded = 0, totalTarget = 0, totalLoadedCbm = 0, totalLoadedKg = 0;
-      let zones = [];
-      const summaries = [];
-
-      // 1) 품목별 너비 방향 배열·층수(사용자 상한 반영) 사전 계산
-      const sku = [];
-      for (const it of itemDefs) {
-        totalTarget += it.qty;
-        const Lmm = it.L * 10, Wmm = it.W * 10, Hmm = it.H * 10;
-        const maxTiers = Hmm > 0 ? Math.floor(usableH / Hmm) : 0;
-        const tiers = limitTiers > 0 ? Math.min(maxTiers, limitTiers) : maxTiers;
-        // Choose orientation across width (spec.W) that maximizes boxes per unit length
-        const r1 = Math.floor((spec.W + looseGapMm) / (Wmm + looseGapMm)), l1 = Lmm + looseGapMm;
-        const r2 = allowRot ? Math.floor((spec.W + looseGapMm) / (Lmm + looseGapMm)) : 0, l2 = Wmm + looseGapMm;
-        const useRot = (r2 / Math.max(1, l2)) > (r1 / Math.max(1, l1));
-        const perRow = useRot ? r2 : r1;
-        const stepL = useRot ? l2 : l1;
-        const stepW = (useRot ? Lmm : Wmm) + looseGapMm;
-        sku.push({ it, Lmm, Wmm, Hmm, maxTiers, tiers, perRow, stepL, stepW, perSlice: perRow * tiers });
-      }
+      const mix = planMix(spec, itemDefs, looseOpt);
+      const { sku, flatPlan, zones, summaries, curX, totalLoaded, totalTarget, totalLoadedKg, need: needCont } = mix;
       setTierPlaceholder(Math.max(0, ...sku.map(s => s.maxTiers)));
-
-      // 2) 바닥 평평 모드: 층수를 낮추고 길이를 넓혀 1대에 다 깔 수 있는 최저 층수(level) 탐색
-      let flatPlan = null;
-      if (stackMode === 'flat') {
-        let remKgF = spec.maxKg;
-        const caps = sku.map(s => {
-          const maxByWt = s.it.kg > 0 ? Math.floor(remKgF / s.it.kg) : s.it.qty;
-          const canLoad = Math.max(0, Math.min(s.it.qty, maxByWt));
-          remKgF = Math.max(0, remKgF - canLoad * s.it.kg);
-          return canLoad;
-        });
-        const availL = spec.L * eff;
-        const maxLevel = Math.max(0, ...sku.map(s => s.tiers));
-        for (let lv = 1; lv <= maxLevel; lv++) {
-          let totalLen = 0, ok = true;
-          for (let i = 0; i < sku.length; i++) {
-            const s = sku[i];
-            if (caps[i] <= 0) continue;
-            const tt = Math.min(lv, s.tiers);
-            if (tt <= 0 || s.perRow <= 0 || s.stepL <= 0) { ok = false; break; }
-            totalLen += Math.ceil(caps[i] / (s.perRow * tt)) * s.stepL;
-          }
-          if (ok && totalLen <= availL + 0.5) { flatPlan = { level: lv, caps, totalLen }; break; }
-        }
-      }
-
-      if (flatPlan) {
-        // 바닥 평평: 각 존을 낮은 층수로 바닥에 넓게 깔기
-        let curXf = 0;
-        for (let i = 0; i < sku.length; i++) {
-          const s = sku[i], it = s.it;
-          const canLoad = flatPlan.caps[i];
-          const usedTiers = s.tiers > 0 ? Math.min(flatPlan.level, s.tiers) : 0;
-          const slicesUsed = usedTiers > 0 ? Math.ceil(canLoad / (s.perRow * usedTiers)) : 0;
-          const zoneL = Math.max(0, Math.min(spec.L - curXf, slicesUsed * s.stepL));
-          totalLoaded += canLoad;
-          totalLoadedKg += canLoad * it.kg;
-          totalLoadedCbm += canLoad * (s.Lmm * s.Wmm * s.Hmm / 1e9);
-          zones.push({
-            id: it.id, name: it.name, x0: curXf, zoneL, stepL: s.stepL, stepW: s.stepW, boxHmm: s.Hmm,
-            perRow: s.perRow, tiers: usedTiers, maxTiers: s.tiers, loaded: canLoad, target: it.qty, cols: it.cols
-          });
-          summaries.push(t('cont.sumFlat', { name: it.name, loaded: fmt(canLoad), qty: fmt(it.qty), perRow: s.perRow, tiers: usedTiers, max: usedTiers < s.tiers ? t('cont.sumMax', { n: s.tiers }) : '' }));
-          curXf += zoneL;
-        }
-        curX = curXf;
-      } else {
-        // 안쪽부터 최대 높이(기존 방식) 또는 평평 배치 불가 시 폴백
-        for (const s of sku) {
-          const it = s.it;
-          const { Lmm, Wmm, Hmm, tiers, perRow, stepL, stepW, perSlice } = s;
-
-          const remL = Math.max(0, spec.L - curX);
-          // 적재율(eff)은 "쓸 수 있는 총 길이"(L×eff)에만 적용한다. 앞 존이 실제로 차지한 길이를 빼서 남은 여유를 구해야 한다.
-          const maxSlicesBySpace = stepL > 0 ? Math.floor(Math.max(0, spec.L * eff - curX) / stepL) : 0;
-          const maxBySpace = maxSlicesBySpace * perSlice;
-          const maxByWt = it.kg > 0 ? Math.floor(remKg / it.kg) : maxBySpace;
-          const canLoad = Math.max(0, Math.min(it.qty, maxBySpace, maxByWt));
-
-          const slicesUsed = perSlice > 0 ? Math.ceil(canLoad / perSlice) : 0;
-          // 구간 길이는 실제 박스가 차지하는 길이여야 2D·3D가 일치한다
-          const zoneL = Math.min(remL, slicesUsed * stepL);
-          totalLoaded += canLoad;
-          totalLoadedKg += canLoad * it.kg;
-          totalLoadedCbm += canLoad * (Lmm * Wmm * Hmm / 1e9);
-          remKg = Math.max(0, remKg - canLoad * it.kg);
-
-          zones.push({
-            id: it.id, name: it.name, x0: curX, zoneL, stepL, stepW, boxHmm: Hmm,
-            perRow, tiers, maxTiers: tiers, loaded: canLoad, target: it.qty, cols: it.cols
-          });
-          summaries.push(t('cont.sumFlat', { name: it.name, loaded: fmt(canLoad), qty: fmt(it.qty), perRow: perRow, tiers: tiers, max: '' }));
-          curX += zoneL;
-        }
-      }
 
       const pctSpace = (curX / spec.L) * 100;
       const pctWt = (totalLoadedKg / spec.maxKg) * 100;
-      const allFit = totalLoaded >= totalTarget && totalTarget > 0;
+      const allFit = needCont > 0;
+      const orderQty = itemDefs.reduce((a, it) => a + it.qty, 0);
 
-      $('c_cnt_need').textContent = allFit ? t('cont.oneCont') : t('cont.overOne');
-      $('c_cnt_sub').textContent = t('cont.mixSub', { k: itemDefs.length, loaded: fmt(totalLoaded), target: fmt(totalTarget) });
+      $('c_cnt_need').textContent = needCont > 1 ? t('cont.nCont', { n: needCont }) : (allFit ? t('cont.oneCont') : t('cont.overOne'));
+      $('c_cnt_sub').textContent = needCont > 1
+        ? t('cont.needBoxBasis', { n: fmt(orderQty) }) + t('cont.evenPart', { n: fmt(totalLoaded), unit: 'CTN' })
+        : t('cont.mixSub', { k: itemDefs.length, loaded: fmt(totalLoaded), target: fmt(totalTarget) });
       $('c_cap_unit').textContent = `${fmt(totalLoaded)} CTN`;
       $('c_cap_sub').textContent = summaries.join(' · ');
 
@@ -7585,6 +7723,9 @@ function calcContainer() {
       if (totalLoaded === 0) {
         v.textContent = t('cont.vMixNone');
         v.className = 'verdict bad';
+      } else if (needCont > 1) {
+        v.textContent = t('cont.vMixMulti', { name: spec.name, n: needCont, k: itemDefs.length, loaded: fmt(totalLoaded), pct: pctSpace.toFixed(0) });
+        v.className = 'verdict warn';
       } else if (allFit) {
         v.textContent = t('cont.vMixOne', { name: spec.name, k: itemDefs.length, loaded: fmt(totalLoaded), pct: pctSpace.toFixed(0) });
         v.className = 'verdict';
@@ -7595,14 +7736,13 @@ function calcContainer() {
 
       setBar('c_vol', pctSpace);
       setBar('c_wt', pctWt);
-      // 혼적: 요청 전량의 중량이 한도를 넘으면 중량 때문에 일부가 빠진 것
+      // 혼적: 총중량만으로 이미 이 대수가 필요하면 중량이 먼저 걸린 것
       const mixKg = itemDefs.reduce((a, it) => a + it.qty * it.kg, 0);
-      const wtFirst = !allFit && mixKg > spec.maxKg && sku.some(s => s.it.kg > 0 && s.tiers > 0 && s.perRow > 0
-        && zones.some(z => z.id === s.it.id && z.loaded < s.it.qty) && spec.maxKg - totalLoadedKg < s.it.kg);
+      const wtFirst = mix.byWeight;
       $('c_kpi2').classList.toggle('over', wtFirst);
-      if (wtFirst) $('c_wt_bar').className = 'bar-fill bad';
-      contWeightAlert(!wtFirst ? [] : [{ bad: true, html: t('cont.wtFirstMix', { max: uKg(spec.maxKg), over: uKg(mixKg - spec.maxKg) }) }],
-        { kg: totalLoadedKg, unitKg: totalLoaded > 0 ? totalLoadedKg / totalLoaded : 0, unit: 'CTN' });
+      contWeightAlert(!wtFirst ? [] : [{ bad: true, html: t('cont.wtFirstMix', { max: uKg(contPayload(spec)), kg: uKg(mixKg), n: needCont }) }],
+        { kg: totalLoadedKg, unitKg: totalLoaded > 0 ? totalLoadedKg / totalLoaded : 0, unit: 'CTN', total: allFit ? orderQty : 0 });
+      renderContPlans(s => planMix(s, itemDefs, looseOpt), 'CTN');
       $('c_sim_title').textContent = t('cont.simMix', { name: spec.name, k: itemDefs.length });
       const mixStackNote = stackMode === 'flat'
         ? (flatPlan ? t('cont.flatLevel', { n: flatPlan.level }) : t('cont.flatNoPlan'))
@@ -7613,9 +7753,9 @@ function calcContainer() {
       drawContainerSvg(spec, null, 0, false, zones, { stackMode, note: contNote });
       lastContainerWeight = {
         firstContKg: Math.round(totalLoadedKg),
-        totalKg: Math.round(totalLoadedKg),
+        totalKg: Math.round(mixKg),
         mode: 'loose_mix',
-        contCount: allFit ? 1 : 2,
+        contCount: needCont,
         size: spec.name.includes('20') ? '20' : '40'
       };
       lastContLooseInfo = {
@@ -7625,18 +7765,18 @@ function calcContainer() {
         usedTiers: flatPlan ? flatPlan.level : Math.max(0, ...sku.map(s => s.tiers)),
         perLayer: 0
       };
-      const mixContCount = allFit ? 1 : Math.max(2, Math.ceil(totalTarget / Math.max(1, totalLoaded)));
       lastContainerInfo = {
         sizeKey: $('c_type').value, specName: spec.name, mode: 'loose_mix',
-        contCount: mixContCount,
-        totalQty: allFit ? totalLoaded : totalTarget,
-        perContQty: totalLoaded > 0 ? Math.min(totalLoaded, allFit ? totalLoaded : Math.ceil(totalTarget / mixContCount)) : 0,
+        contCount: needCont,
+        totalQty: orderQty,
+        perContQty: totalLoaded,
         capQty: totalLoaded, capUnit: 'CTN'
       };
     }
   }
   window._lastContainerInfo = lastContainerInfo;
   try { updateContainerLinkInfo(); updateFreightLinkInfo(); } catch (e) {}
+  if (window._calcReady && $('vg_auto') && $('vg_auto').checked) syncVgmCargo(2, true);
   if (typeof syncCargoToFreight === 'function') syncCargoToFreight(true);
 }
 
@@ -14031,17 +14171,25 @@ function applyVgmTypeDefaults() {
   setNumInput('vg_payload', sp.payload);
 }
 function onVgmTypeChange() {
-  window._vgSyncSrc = '';
+  releaseVgmLink();
   applyVgmTypeDefaults();
   saveInputs(); calcVgm();
+}
+function releaseVgmLink() {
+  window._vgSyncSrc = '';
+  if ($('vg_auto')) $('vg_auto').checked = false;
 }
 /* 2번 탭 규격 코드 → VGM 규격 코드 */
 const CONT_TO_VGM = { '20d': '20d', '40d': '40d', '40hq': '40hc', '20r': '20rf', '40r': '40rf', '40hr': '40hcrf' };
 /* 화물 중량과 함께 팔렛트 자중(까대기는 0)을, 2번 탭에서는 컨테이너 규격(Tare·Max Payload)까지 가져온다 */
-function syncVgmCargo(which) {
+function syncVgmCargo(which, auto) {
   const lw = lastContainerWeight;
+  if (auto && !(lw && lw.firstContKg > 0)) return;
+  if (!auto && $('vg_auto')) $('vg_auto').checked = which !== 1;
   if (which !== 1 && lw && lw.firstContKg > 0) {
-    if ($('vg_type')) { $('vg_type').value = CONT_TO_VGM[$('c_type').value] || '40d'; applyVgmTypeDefaults(); }
+    // 규격이 같으면 CSC plate에 맞춰 고친 Tare·Max Payload를 그대로 둔다
+    const vt = CONT_TO_VGM[$('c_type').value] || '40d';
+    if ($('vg_type') && $('vg_type').value !== vt) { $('vg_type').value = vt; applyVgmTypeDefaults(); }
     setNumInput('vg_cargo', Math.round(lw.firstContKg));
     setNumInput('vg_pack', Math.round((lw.packKg || 0) * 10) / 10);
     window._vgSyncSrc = 'cont';
@@ -14061,7 +14209,7 @@ function resetVgm() {
   setNumInput('vg_dunnage', VGM_DEFAULT_DUNNAGE_KG);
   setNumInput('vg_truck', isEn() ? Math.round(VGM_DEFAULT_TRUCK_US_LB * LB_KG * 100) / 100 : VGM_DEFAULT_TRUCK_KR_KG);
   window._vgSyncSrc = '';
-  saveInputs(); calcVgm();
+  syncVgmCargo(2);
 }
 function over2Row(id, on) {
   const row = $(id) && $(id).closest('.row');
@@ -14079,8 +14227,9 @@ function calcVgm() {
   const pack = Math.max(0, nval('vg_pack') || 0);
   const dunnage = Math.max(0, nval('vg_dunnage') || 0);
   const truck = Math.max(0, nval('vg_truck') || 0);
-  // 트랙터·샤시 공차는 2번 탭의 도로 과적 안내에도 쓰이므로 바뀌면 함께 갱신
-  if (window._vgTruckSeen !== truck) { window._vgTruckSeen = truck; try { calcContainer(); } catch (e) {} }
+  // 트랙터·샤시 공차와 고박재는 2번 탭의 적재 한도·과적 안내에도 쓰이므로 바뀌면 함께 갱신
+  const contKey = truck + '|' + dunnage;
+  if (window._vgContSeen !== contKey) { window._vgContSeen = contKey; try { calcContainer(); } catch (e) {} }
   const maxGross = tare + payload;
   const cargoTot = cargo + pack + dunnage;
   const vgm = tare + cargoTot;                       // SOLAS Method 2 VGM
@@ -14179,6 +14328,7 @@ function initNewTabs() {
   }
   syncFtaLinkInfo();
   calcDemurrage(); calcVgm(); calcFta();
+  if ($('vg_auto') && $('vg_auto').checked) syncVgmCargo(2, true);
 }
 
 bindSeg('dm_mode_grp', function () { syncDemUI(); calcDemurrage(); });
@@ -14198,7 +14348,7 @@ bindSeg('fta_rf_grp', function () { calcFta(); });
           if (el.id === 'fta_agr' || el.id === 'vg_type') return;
           if (el.id === 'eg_terminal' || el.id === 'eg_type' || el.id === 'eg_size' || el.id === 'eg_ticket_days') return;
           if (el.id === 'eg_ticket_rate') window._egRateTouched = true;
-          if (el.id === 'vg_cargo' || el.id === 'vg_pack') window._vgSyncSrc = '';
+          if (el.id === 'vg_cargo' || el.id === 'vg_pack') releaseVgmLink();
           saveInputs(); pair[1]();
         });
         el.addEventListener('change', function () {
@@ -14206,6 +14356,7 @@ bindSeg('fta_rf_grp', function () { calcFta(); });
           if (el.id === 'fta_auto_link') { if (el.checked) fillFtaFromTabs(); saveInputs(); calcFta(); return; }
           if (el.id === 'fta_duty_link') { onFtaDutyLinkChange(); saveInputs(); return; }
           if (el.id === 'vg_type') { onVgmTypeChange(); return; }
+          if (el.id === 'vg_auto') { if (el.checked) syncVgmCargo(2); else releaseVgmLink(); saveInputs(); calcVgm(); return; }
           if (el.id === 'eg_terminal') { onEgTerminalChange(); return; }
           if (el.id === 'eg_type' || el.id === 'eg_size') { onEgTypeSizeChange(); return; }
           if (el.id === 'eg_ticket_days') { onEgTicketDaysChange(); return; }
@@ -14581,6 +14732,11 @@ function getTabReportData(tab, opts) {
         ...(isMaxR && lastContMax.all.length ? [{
           heading: t('cont.maxCompare'),
           rows: lastContMax.all.map(x => [x.spec.name, `${fmt(x.r.max)} CTN${lastContMax.box.kg > 0 ? ' · ' + uKg(x.r.max * lastContMax.box.kg) : ''} · ${t(x.r.byWeight ? 'cont.byWeight' : x.r.max > 0 ? 'cont.bySpace' : 'cont.byNone')}`])
+        }] : []),
+        ...(!isMaxR && lastContPlans && lastContPlans.all.some(x => x.need > 0) ? [{
+          heading: t('cont.planCompare'),
+          rows: lastContPlans.all.map(x => [x.spec.name + (x === lastContPlans.best ? ' (' + t('cont.planBest') + ')' : ''),
+            x.need > 0 ? `${t('cont.nCont', { n: fmt(x.need) })} · ${fmt(x.per)} ${lastContPlans.unit} · ${uKg(x.kg)} · ${contPlanLimitText(x)}` : t('cont.byNone')])
         }] : [])
       ],
       notes: [t('report.noteReefer')],
