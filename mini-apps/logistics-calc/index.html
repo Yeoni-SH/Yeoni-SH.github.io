@@ -498,7 +498,6 @@
   .faq summary { font-size: 13px; font-weight: 600; cursor: pointer; }
   .faq p { font-size: 13px; color: var(--ink-2); margin: 8px 0 2px; line-height: 1.55; }
 
-  .footer-cta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
   .made-by {
     margin-top: 10px; text-align: right;
     font-size: 12px; color: var(--ink-2); opacity: 0.75;
@@ -553,15 +552,10 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    header .badge, .tabs, .export-bar, .footer-cta, .fb-card, .made-by, .reset-btn, .sim-3d-ctrl, .seg-group, .pattern-wrap { display: none !important; }
+    header .badge, .tabs, .export-bar, .fb-card, .made-by, .reset-btn, .sim-3d-ctrl, .seg-group, .pattern-wrap { display: none !important; }
     .panel { display: none !important; }
     .panel.active { display: block !important; }
     .card { border: 1px solid #ccc; break-inside: avoid; }
-  }
-  .cta-link {
-    flex: 1; min-width: 200px; text-align: center; text-decoration: none;
-    background: var(--brand); color: #fff; font-weight: 600; font-size: 13px;
-    padding: 11px 14px; border-radius: 11px;
   }
   .reset-btn {
     border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
@@ -2506,10 +2500,6 @@
 
 <datalist id="hs_preset_list"></datalist>
 
-<div class="footer-cta">
-  <a class="cta-link" href="prompt:물류·관세 계산기 검수했어. 의견 말해줄게.">검수 의견 도도에게 바로 보내기</a>
-</div>
-
 <section class="fb-card" id="fb_card" aria-labelledby="fb_title">
   <details class="fb-details" id="fb_details" ontoggle="onFeedbackToggle()">
     <summary>
@@ -2870,7 +2860,6 @@ const I18N = {
     'doc.reqDescDefault': '품목·포장·운임 정보를 요청하는 양식입니다. 발신은 위 회사명·담당자.',
     'doc.reqPdf': '📋 요청서 PDF 저장',
     'doc.reqXls': '📋 요청서 엑셀(.xls)',
-    'footer.cta': '검수 의견 도도에게 바로 보내기',
     'fb.title': '의견개진 코너',
     'fb.subtitle': '개선 제안 · 오류 제보 · HS·운임·FTA 데이터 요청을 보내 주세요',
     'fb.typeLabel': '의견 유형',
@@ -4332,7 +4321,6 @@ const I18N = {
     'doc.reqDescDefault': 'Use this form to request item, packing and freight details. Sender is the company/contact above.',
     'doc.reqPdf': '📋 Request form PDF',
     'doc.reqXls': '📋 Request form Excel (.xls)',
-    'footer.cta': 'Send feedback to Dodo',
     'fb.title': 'Feedback',
     'fb.subtitle': 'Send feature ideas, bug reports, or HS / freight / FTA data requests',
     'fb.typeLabel': 'Feedback type',
