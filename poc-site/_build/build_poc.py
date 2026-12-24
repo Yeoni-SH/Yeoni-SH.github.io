@@ -203,7 +203,8 @@ def convert_faq(lines):
 def site_nav(ctx):
     def cls(key):
         return ' active' if ctx == key else ''
-    pre = '../' if ctx in ('guides', 'about') else './'
+    # about.html은 index.html과 같은 폴더에 있으므로 하위 폴더인 guides만 '../'를 쓴다.
+    pre = '../' if ctx == 'guides' else './'
     return f'''<nav class="site-nav">
   <div class="site-nav-in">
     <a class="sn-brand" href="{pre}index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
@@ -253,7 +254,8 @@ MODALS = '''
 
 
 def site_footer(ctx):
-    pre = '../' if ctx in ('guides', 'about') else './'
+    # about.html은 index.html과 같은 폴더에 있으므로 하위 폴더인 guides만 '../'를 쓴다.
+    pre = '../' if ctx == 'guides' else './'
     footer = f'''<footer class="site-footer">
   <div class="sf-in">
     <a href="{pre}index.html">계산기</a> ·
