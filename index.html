@@ -15307,11 +15307,6 @@ function getTabReportData(tab, opts) {
     const psrRows = [[t('fta.psrRowStatus'), psrStatus]]
       .concat(psrExtra)
       .concat([[t('fta.psrRowSrc'), t('fta.psrSrc', { url: psrMeta.url, date: psrMeta.retrieved })]]);
-    const refundRows = [
-      [t('fta.rfMode'), txt('fta_rf_mode_val')],
-      [t('fta.rowRefundDetail'), txt('fta_r_refund_detail')],
-      [t('fta.kpiRefund'), txt('fta_r_refund')]
-    ];
 
     if (forPdf) {
       const compPdf = (rule && !rule.na) ? [
@@ -15336,8 +15331,7 @@ function getTabReportData(tab, opts) {
         docCode: 'ORG-07',
         tight: true,
         kpis: [
-          [t('fta.kpiVerdict'), txt('fta_kpi_verdict')],
-          [t('fta.kpiRefund'), txt('fta_kpi_refund')]
+          [t('fta.kpiVerdict'), txt('fta_kpi_verdict')]
         ],
         sections: [
           { heading: t('report.secFtaCond'), rows: [
