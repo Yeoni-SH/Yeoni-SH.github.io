@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-freight">운임/항공·LCL</span>
       <span class="art-no">가이드 03</span>
-      <span class="art-date">기준일 2026-12-20</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-25</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</h1>
@@ -193,7 +193,7 @@ LCL 총액 = R/T × LCL 운임 $/CBM × 환율
 <div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-손익분기점은-어디인가"><h2>4) 손익분기점은 어디인가</h2><p>예시 단가 기준으로 항공 1 kg당 원가는 <code>(4.8+1.2)×1,337.88 + 350 = 8,377.28원</code>, LCL 1 R/T당 원가는 <code>45×1,337.88 + 45,000 = 105,205원</code>이다.</p>
 <ul><li><strong>LCL 최소 1.0 R/T 구간(1 CBM 미만)</strong>: LCL은 고정비까지 285,205원이다. 항공 총액 <code>C/W×8,377.28 + 120,000</code>과 같아지는 청구중량은 <strong>약 19.7 kg</strong>이다. 즉 19 kg까지는 항공이 싸고, 20 kg부터는 LCL이 싸진다.</li><li><strong>1 CBM 이상</strong>: 부피중량만으로 항공은 <code>166.67 kg × 8,377.28원 = 약 1,396,213원/CBM</code>, LCL은 105,205원/CBM으로 <strong>약 13.3배</strong> 차이다. 예시 단가에서는 1 CBM을 넘으면 사실상 LCL이 유리하다.</li><li>항공이 유리해지는 건 <strong>① 아주 소량(수 kg~10여 kg) ② 고가·긴급 화물(재고 유지비·납기 지연 손실이 운임 차보다 큰 경우)</strong>이다. 운임만 비교하면 LCL이 이기지만, 항공 1~3일 vs LCL 2~5주의 리드타임 차이를 원가로 환산해 함께 판단한다.</li></ul></section>
-<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>실중량만 넣고 부피를 빼먹는다</strong> — 부피중량이 실중량보다 크면 C/W는 부피중량 기준이다. 12 CBM·1,200 kg은 2,000 kg으로 청구된다.</li><li><strong>kg 단가와 CBM 단가를 그대로 비교한다</strong> — 항공 총액 ÷ CBM과 LCL 총액 ÷ CBM으로 환산해 같은 단위에서 비교해야 한다(계산기 결과 하단에 '항공 단가(kg·CBM 환산)', 'LCL 단가(R/T·kg 환산)'가 표시된다).</li><li><strong>LCL 최소 과금을 빼먹는다</strong> — 0.3 CBM이라도 1.0 R/T로 청구된다.</li><li><strong>관세·부가세·보험료는 비교에서 제외된다</strong> — 계산기 3번 탭은 운임·부대비만 비교하므로, 통관 비용까지 포함한 총원가는 8·9번 탭에서 따로 계산한다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>실중량만 넣고 부피를 빼먹는다</strong> — 부피중량이 실중량보다 크면 C/W는 부피중량 기준이다. 12 CBM·1,200 kg은 2,000 kg으로 청구된다.</li><li><strong>kg 단가와 CBM 단가를 그대로 비교한다</strong> — 항공 총액 ÷ CBM과 LCL 총액 ÷ CBM으로 환산해 같은 단위에서 비교해야 한다(계산기 결과 하단에 '항공 단가(kg·CBM 환산)', 'LCL 단가(R/T·kg 환산)'가 표시된다).</li><li><strong>LCL 최소 과금을 빼먹는다</strong> — 0.3 CBM이라도 1.0 R/T로 청구된다.</li><li><strong>관세·부가세·보험료는 비교에서 제외된다</strong> — 계산기 3번 탭은 운임·부대비만 비교하므로, 통관 비용까지 포함한 총원가는 수입원가·수출원가 탭에서 따로 계산한다.</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>3. 항공/LCL 탭</strong>: 총 실중량·총 부피를 넣고(1번 탭 화물 불러오기 버튼으로 연동 가능) 항공·LCL 운임과 부대비를 입력하면 총액·차액·청구 기준이 자동 계산된다.</li><li>환율은 관세청 고시(1,337.88) / 사업계획(1,400) / 직접입력 중 선택한다.</li></ul>
 <div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=lcl">▶ 3. 항공/LCL 탭에서 바로 해보기</a></div></section>
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 1 CBM은 항공으로 몇 kg인가요?</summary><div class="faq-a">표준(1:6,000) 기준 166.67 kg이다. 계산기는 CBM × 166.67로 부피중량을 계산하고 1 kg 단위로 올림한다.</div></details>
