@@ -214,8 +214,11 @@
   }
   .mix-card-head {
     display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-size: 13px; font-weight: 700;
+    gap: 8px; min-height: 24px; font-size: 13px; font-weight: 700;
   }
+  .mix-card-head + .grid-3 { margin-top: 6px; }
+  .mix-card-head > span:first-child { flex-shrink: 0; }
+  .mix-card-head .mix-sub { text-align: right; }
   .mix-field { gap: 3px; }
   .mix-field > label { font-size: 12px; color: var(--ink-2); font-weight: 600; }
   .mix-field input:not([type="checkbox"]) { min-height: 35px; padding: 6px 8px; font-size: 13px; }
@@ -473,6 +476,17 @@
     overflow-wrap: anywhere;
   }
   .verdict.warn { border-left-color: var(--warn); }
+  .cmp-hero {
+    padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--good);
+    background: rgba(5, 150, 105, .08); overflow-wrap: anywhere; word-break: keep-all;
+  }
+  .cmp-hero-main { font-size: 18px; font-weight: 800; line-height: 1.35; color: var(--ink); letter-spacing: -0.02em; }
+  .cmp-hero-main b { color: var(--good); }
+  .cmp-hero-sub { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
+  .kpi.best { border-color: var(--good); }
+  .kpi.best .k-val { color: var(--good); }
+  .bar-fill.best { background: var(--good); }
+  .best-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; margin-left: 6px; border-radius: 6px; background: var(--good); color: var(--surface); }
   .verdict.bad { border-left-color: var(--bad); }
 
   .rows { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
@@ -911,8 +925,8 @@
             </div>
           </div>
           <div class="mix-card" style="border-left-color:#F59E0B;">
-            <label class="mix-card-head" style="margin-bottom:0; cursor:pointer; justify-content:flex-start; gap:8px;">
-              <span>사이즈2 (주황) 추가</span>
+            <label class="mix-card-head" style="cursor:pointer;">
+              <span>사이즈 2 (주황) 추가</span>
               <input id="p2_on" type="checkbox" style="width:15px;height:15px;margin:0;accent-color:var(--brand);">
             </label>
             <div id="p2_fields" style="display:none; margin-top:6px;">
@@ -928,8 +942,8 @@
             </div>
           </div>
           <div class="mix-card" style="border-left-color:#10B981;">
-            <label class="mix-card-head" style="margin-bottom:0; cursor:pointer; justify-content:flex-start; gap:8px;">
-              <span>사이즈3 (초록) 추가</span>
+            <label class="mix-card-head" style="cursor:pointer;">
+              <span>사이즈 3 (초록) 추가</span>
               <input id="p3_on" type="checkbox" style="width:15px;height:15px;margin:0;accent-color:var(--brand);">
             </label>
             <div id="p3_fields" style="display:none; margin-top:6px;">
@@ -1170,7 +1184,7 @@
             </div>
 
             <div class="mix-card" id="m2_card" style="border-left-color:#F59E0B;">
-              <label class="mix-card-head" style="margin-bottom:0; cursor:pointer; justify-content:flex-start;">
+              <label class="mix-card-head" style="cursor:pointer; justify-content:flex-start;">
                 <input id="m2_on" type="checkbox" style="width:15px;height:15px;margin:0;accent-color:var(--brand);"> 박스 2 추가 (주황)
               </label>
               <div id="m2_fields" style="display:none; margin-top:6px;">
@@ -1187,7 +1201,7 @@
             </div>
 
             <div class="mix-card" id="m3_card" style="border-left-color:#10B981;">
-              <label class="mix-card-head" style="margin-bottom:0; cursor:pointer; justify-content:flex-start;">
+              <label class="mix-card-head" style="cursor:pointer; justify-content:flex-start;">
                 <input id="m3_on" type="checkbox" style="width:15px;height:15px;margin:0;accent-color:var(--brand);"> 박스 3 추가 (초록)
               </label>
               <div id="m3_fields" style="display:none; margin-top:6px;">
@@ -1338,24 +1352,28 @@
         <span class="badge" style="align-self:center">관세·통관 제외</span>
       </div>
       <div class="verdict" id="l_verdict">-</div>
+      <div class="cmp-hero" id="l_hero" style="display:none">
+        <div class="cmp-hero-main" id="l_hero_main"></div>
+        <div class="cmp-hero-sub" id="l_hero_sub"></div>
+      </div>
       <div class="kpi-grid">
-        <div class="kpi">
+        <div class="kpi" id="a_kpi">
           <div class="k-label">✈️ 항공 예상 총액</div>
           <div class="k-val" id="a_tot">-</div>
           <div class="k-sub" id="a_sub">-</div>
         </div>
-        <div class="kpi">
+        <div class="kpi" id="l_kpi">
           <div class="k-label">🚢 해상 LCL 예상 총액</div>
           <div class="k-val" id="l_lcl_tot">-</div>
           <div class="k-sub" id="l_lcl_sub">-</div>
         </div>
       </div>
       <div class="bar-row">
-        <div class="bar-head"><span>✈️ 항공</span><span id="a_bar_lbl">-</span></div>
+        <div class="bar-head"><span><span>✈️ 항공</span><span class="best-tag" id="a_best" data-i18n="lcl.bestTag" style="display:none">최저가</span></span><span id="a_bar_lbl">-</span></div>
         <div class="bar-track"><div class="bar-fill" id="a_bar"></div></div>
       </div>
       <div class="bar-row">
-        <div class="bar-head"><span>🚢 해상 LCL</span><span id="l_bar_lbl">-</span></div>
+        <div class="bar-head"><span><span>🚢 해상 LCL</span><span class="best-tag" id="l_best" data-i18n="lcl.bestTag" style="display:none">최저가</span></span><span id="l_bar_lbl">-</span></div>
         <div class="bar-track"><div class="bar-fill" id="l_bar"></div></div>
       </div>
       <div class="rows" style="margin-top:12px">
@@ -2742,8 +2760,8 @@ const I18N = {
     'pallet.mixSizes': '혼적 사이즈 (최대 3종)',
     'pallet.size1': '사이즈 1 (기본 · 파랑)',
     'pallet.mix1Default': '위 박스 규격 그대로',
-    'pallet.addSize2': '사이즈2 (주황) 추가',
-    'pallet.addSize3': '사이즈3 (초록) 추가',
+    'pallet.addSize2': '사이즈 2 (주황) 추가',
+    'pallet.addSize3': '사이즈 3 (초록) 추가',
     'pallet.L': '가로 L (cm)',
     'pallet.W': '세로 W (cm)',
     'pallet.H': '높이 H (cm)',
@@ -3168,6 +3186,13 @@ const I18N = {
     "lcl.airName": "항공",
     "lcl.seaName": "해상 LCL",
     "lcl.diffVal": "{name} -{saving}원",
+    "lcl.heroMain": "{icon} {win}이 {lose}보다 <b>{pct}% 저렴</b>",
+    "lcl.heroSub": "{lose} 비용의 {frac} 수준 · {saving}원 절감",
+    "lcl.frac": "약 {n}/{d}",
+    "lcl.fracNear": "약 {p}%",
+    "lcl.barBase": "기준 100%",
+    "lcl.bestTag": "최저가",
+    "lcl.levelRow": "비용 수준",
     "cost.frtCif": "추가 가산액 (USD · CIF는 보통 0)",
     "cost.frtCfr": "해상 적하보험료 등 가산액 (USD)",
     "cost.frtOther": "국제 운임·보험료 (USD)",
@@ -3526,6 +3551,7 @@ const I18N = {
     "dem.tsSrcOfficial": "{t} · 터미널 공식 공지 ({eff} 시행) · 최종 경과일 요율 × 경과일수",
     "dem.tsSrcSecondary": "{t} · 2차 자료 기준 ({eff} 시행) · 터미널 공지로 재확인 권장",
     "dem.tsSrcFreeOnly": "{t} · Free Time만 공식 확인 ({eff} 시행) · 일 보관료는 요율표 보고 직접 입력",
+    "dem.warnTsExpired": "터미널 보관료: {until}까지 적용되는 요율로 계산 중 · 반출일 기준 새 요율 확인 필요",
     "dem.tsSrcNone": "{t} · 2026 공표요율 미확인 → Free Time·일 보관료 직접 입력",
     "dem.warnTsRate": "터미널 일 보관료가 0원 → 경과보관료 미산출 (요율표 확인 후 입력)",
     "dem.rowDemDetail": "DEM 구간별 산출",
@@ -4212,6 +4238,10 @@ const I18N = {
     "fta.rateCur": "2026 실행세율",
     "fta.rateNext": "2027 예정세율",
     "fta.rateDiff": "증감",
+    "fta.rateTitleNext": "2026 vs 2027 협정세율",
+    "fta.rateCurPast": "2026 세율 (종료)",
+    "fta.rateNextLive": "2027 실행세율",
+    "fta.rateApplyBtnNext": "2027 실행세율 반영",
     "fta.rateApplyBtn": "2026 실행세율 반영",
     "fta.rateNoItem": "300품목 프리셋 HSK(10단위) 선택·연동 시 2026 vs 2027 협정세율 표시 · 직접 입력 HS 6단위는 별표 확인",
     "fta.rateUsmcaNa": "USMCA: 한국 FTA 시행령 별표 대상 외 → 2026·2027 협정세율 미제공 · USMCA 양허표 확인",
@@ -4284,7 +4314,7 @@ const I18N = {
     'pallet.boxKg': 'Weight per box (kg)',
     'pallet.qty': 'Total qty (CTN)',
     'pallet.mixSizes': 'Mixed sizes (up to 3)',
-    'pallet.size1': 'Size 1 (base · blue)',
+    'pallet.size1': 'Size 1 (blue)',
     'pallet.mix1Default': 'Uses the box size above',
     'pallet.addSize2': 'Add size 2 (orange)',
     'pallet.addSize3': 'Add size 3 (green)',
@@ -4707,6 +4737,13 @@ const I18N = {
     "lcl.airName": "Air",
     "lcl.seaName": "Sea LCL",
     "lcl.diffVal": "{name} −KRW {saving}",
+    "lcl.heroMain": "{icon} {win} is <b>{pct}% cheaper</b> than {lose}",
+    "lcl.heroSub": "{frac} of the {lose} cost · saves KRW {saving}",
+    "lcl.frac": "About {n}/{d}",
+    "lcl.fracNear": "About {p}%",
+    "lcl.barBase": "Base 100%",
+    "lcl.bestTag": "Cheapest",
+    "lcl.levelRow": "Cost level",
     "cost.frtCif": "Additional amount (USD · usually 0 for CIF)",
     "cost.frtCfr": "Add-on e.g. marine insurance (USD)",
     "cost.frtOther": "Intl freight & insurance (USD)",
@@ -5065,6 +5102,7 @@ const I18N = {
     "dem.tsSrcOfficial": "{t} · official terminal notice (eff. {eff}) · last over-day rate × over-days",
     "dem.tsSrcSecondary": "{t} · secondary source (eff. {eff}) · re-check terminal notice",
     "dem.tsSrcFreeOnly": "{t} · free time officially confirmed (eff. {eff}) · enter daily rate from tariff",
+    "dem.warnTsExpired": "Terminal storage uses a tariff valid until {until} · check the new tariff for your gate-out date",
     "dem.tsSrcNone": "{t} · 2026 tariff not confirmed → enter free time and daily rate",
     "dem.warnTsRate": "Terminal daily rate is 0 → storage not calculated (enter from tariff)",
     "dem.rowDemDetail": "DEM tier breakdown",
@@ -5751,6 +5789,10 @@ const I18N = {
     "fta.rateCur": "2026 current rate",
     "fta.rateNext": "2027 scheduled rate",
     "fta.rateDiff": "Change",
+    "fta.rateTitleNext": "2026 vs 2027 preferential rate",
+    "fta.rateCurPast": "2026 rate (ended)",
+    "fta.rateNextLive": "2027 current rate",
+    "fta.rateApplyBtnNext": "Apply 2027 rate",
     "fta.rateApplyBtn": "Apply 2026 rate",
     "fta.rateNoItem": "Select or link a 300-item preset HSK (10 digits) → 2026 vs 2027 rates shown · for a typed HS 6-digit code, check the annex",
     "fta.rateUsmcaNa": "USMCA: not covered by the Korean FTA decree annexes → no 2026·2027 rates · check the USMCA schedule",
@@ -5916,6 +5958,8 @@ function t(key, vars) {
   return s;
 }
 function isEn() { return currentLang === 'en'; }
+/* 한국시간 기준 오늘 (YYYY-MM-DD) — 연도가 바뀌면 적용 세율·요율을 자동으로 넘기는 데 쓴다 */
+function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
 function won(n) { return isEn() ? '₩' + fmt(n) : fmt(n) + '원'; }
 function wonTxt(v) { return isEn() ? '₩' + v : v + '원'; }
 
@@ -6074,13 +6118,6 @@ function impToSiVal(kind, v) {
   if (kind === 'perKg') return v / LB_KG;
   if (kind === 'perCbm') return v / FT3_CBM;
   return v;
-}
-function clearUnitSiCache() {
-  if (typeof document === 'undefined') return;
-  Object.keys(UNIT_INPUT_MAP).forEach(function (id) {
-    const el = $(id);
-    if (el && el.dataset) delete el.dataset.siVal;
-  });
 }
 let _uiImpActive = false;
 function syncUnitInputs(targetImp) {
@@ -6400,10 +6437,12 @@ var _hsSel = { cost: '', export: '' };
 const STATE_KEY = 'logistics_calc_v4_inputs';
 function saveInputs() {
   try {
-    const data = { m1LinkV: 2, customsFxUsd: CUSTOMS_FX.USD, palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxRates, usdFxTouched, inputs: {} };
+    const data = { m1LinkV: 2, unitSi: true, customsFxUsd: CUSTOMS_FX.USD, palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxRates, usdFxTouched, inputs: {} };
     document.querySelectorAll('input, select').forEach(el => {
       if (!el.id) return;
       data.inputs[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+      // 인치·파운드 화면에서도 저장은 항상 cm·kg 기준으로 한다 (다른 탭·한국어 화면에서 단위가 섞이지 않게)
+      if (_uiImpActive && UNIT_INPUT_MAP[el.id] && el.value !== '') data.inputs[el.id] = fmtInputVal(parseFloat(nval(el.id).toFixed(4)));
     });
     if (typeof window._mVatRate === 'number') data.mVatRate = window._mVatRate;
     data.hsSel = { cost: _hsSel.cost || '', export: _hsSel.export || '' };
@@ -6453,7 +6492,10 @@ function loadInputs() {
     if (data.contView) contView = data.contView;
     if (typeof data.selectedPatternIdx === 'number') selectedPatternIdx = data.selectedPatternIdx;
     if (typeof data.mVatRate === 'number') window._mVatRate = data.mVatRate;
-    if (data.hsSel) _hsSel = { cost: data.hsSel.cost || '', export: data.hsSel.export || '' };
+    if (data.hsSel) {
+      _hsSel = { cost: data.hsSel.cost || '', export: data.hsSel.export || '' };
+      if (!_hsSel.cost) window._mVatRate = 0.1;   // 선택 품목이 없는데 면세로 저장된 상태를 바로잡는다
+    }
     else if (data.inputs && data.inputs.m_hs_search) {
       const hsQ = String(data.inputs.m_hs_search).trim().toLowerCase();
       const hp = hsQ ? (HS_PRESETS.find(x => x.name.toLowerCase().startsWith(hsQ)) || HS_PRESETS.find(x => x.name.toLowerCase().includes(hsQ))) : null;
@@ -6467,6 +6509,7 @@ function loadInputs() {
         const el = $(id);
         if (!el) return;
         if (el.type === 'checkbox') el.checked = !!val;
+        else if (!data.unitSi && isImp() && UNIT_INPUT_MAP[id] && val !== '') el.value = fmtInputVal(parseFloat(impToSiVal(UNIT_INPUT_MAP[id], parseNum(val)).toFixed(4)));   // 이전 버전은 화면 단위 그대로 저장했다
         else el.value = val;
       });
       window._savedHsDrill = {
@@ -7040,7 +7083,6 @@ function calcPallet() {
 function selectPattern(idx) {
   selectedPatternIdx = idx;
   saveInputs();
-  if (isImp()) { clearUnitSiCache(); _uiImpActive = false; syncUnitInputs(true); }
   calcAll();
 }
 
@@ -8408,6 +8450,26 @@ function syncCargoToCompare() {
   calcLcl();
 }
 
+/* 비용 비율을 읽기 쉬운 분수로: 0.18 → 약 1/6, 0.66 → 약 2/3. 95% 이상이면 '거의 같은' 수준 */
+function costFraction(r) {
+  if (r >= 0.95) return t('lcl.fracNear', { p: (r * 100).toFixed(1) });
+  let n = 1, d = Math.round(1 / r);
+  if (r > 0.1) {
+    let gap = Infinity;
+    for (let y = 2; y <= 10; y++) for (let x = 1; x < y; x++) {
+      // 분모가 작은 분수를 먼저 쓰고, 뚜렷하게(1%p 넘게) 더 가까울 때만 분모를 키운다
+      const g = Math.abs(x / y - r);
+      if (g < gap - 0.01) { gap = g; n = x; d = y; }
+    }
+  }
+  return t('lcl.frac', { n, d });
+}
+function lclBarText(own, other) {
+  if (!(own > 0)) return '-';
+  if (!(other > 0) || own >= other) return t('lcl.barBase');
+  return `${costFraction(own / other)} · ${(own / other * 100).toFixed(1)}%`;
+}
+
 function calcLcl() {
   const kg = Math.max(0, nval('l_kg'));
   const cbm = Math.max(0, nval('l_cbm'));
@@ -8470,12 +8532,12 @@ function calcLcl() {
   if ($('a_bar')) {
     $('a_bar').style.width = aPct.toFixed(1) + '%';
     $('a_bar').className = 'bar-fill' + (lclTot > 0 && airTot > lclTot ? ' warn' : '');
-    $('a_bar_lbl').textContent = maxTot > 0 ? `${aPct.toFixed(0)}%` : '-';
+    $('a_bar_lbl').textContent = lclBarText(airTot, lclTot);
   }
   if ($('l_bar')) {
     $('l_bar').style.width = lPct.toFixed(1) + '%';
     $('l_bar').className = 'bar-fill' + (airTot > 0 && lclTot > airTot ? ' warn' : '');
-    $('l_bar_lbl').textContent = maxTot > 0 ? `${lPct.toFixed(0)}%` : '-';
+    $('l_bar_lbl').textContent = lclBarText(lclTot, airTot);
   }
 
   // 판정
@@ -8496,6 +8558,22 @@ function calcLcl() {
     v.textContent = t('lcl.vCheaper', { icon: diff < 0 ? '✈️' : '🚢', name: cheaper, saving: fmt(saving), pct: pct.toFixed(1) });
     v.className = 'verdict';
     $('l_diff').textContent = t('lcl.diffVal', { name: cheaper, saving: fmt(saving) });
+  }
+  // 한눈 비교: 더 싼 쪽 · 몇 % 저렴 · 몇 분의 몇 수준
+  const comparable = airTot > 0 && lclTot > 0 && Math.abs(diff) >= 1;
+  const airWins = comparable && diff < 0, seaWins = comparable && diff > 0;
+  [['a', airWins], ['l', seaWins]].forEach(([p, win]) => {
+    $(p + '_kpi').classList.toggle('best', win);
+    $(p + '_best').style.display = win ? '' : 'none';
+    if (win) $(p + '_bar').className = 'bar-fill best';
+  });
+  $('l_hero').style.display = comparable ? '' : 'none';
+  v.style.display = comparable ? 'none' : '';
+  if (comparable) {
+    const lo = Math.min(airTot, lclTot);
+    const win = t(airWins ? 'lcl.airName' : 'lcl.seaName'), lose = t(airWins ? 'lcl.seaName' : 'lcl.airName');
+    $('l_hero_main').innerHTML = t('lcl.heroMain', { icon: airWins ? '✈️' : '🚢', win, lose, pct: ((1 - lo / maxTot) * 100).toFixed(1) });
+    $('l_hero_sub').textContent = t('lcl.heroSub', { lose, frac: costFraction(lo / maxTot), saving: fmt(maxTot - lo) });
   }
   const bestMode = (airTot > 0 && (lclTot <= 0 || airTot <= lclTot)) ? 'air' : 'lcl';
   const bestUsd = fx > 0 ? ((bestMode === 'air' ? airTot : lclTot) / fx) : 0;
@@ -8956,7 +9034,10 @@ function calcExport() {
     if (mode === 'target') {
       const m = profitMarkupPct / 100;
       const base = costKrw * (1 + m);
-      return withIns ? base / Math.max(0.1, 1 - 1.1 * insRate) : base;
+      if (!withIns || !(insRate > 0)) return base;
+      // 목표단가 모드의 가산율은 보험료까지 포함한 원가 기준이므로, 보험료(최저보험료 포함)에도 같은 가산율을 적용한다
+      const sw = base / Math.max(0.1, 1 - 1.1 * insRate * (1 + m));
+      return sw * 1.1 * insRate < insMinKrw ? (costKrw + insMinKrw) * (1 + m) : sw;
     }
     return solveSelling(costKrw, withIns, false).sellTot;
   }
@@ -9338,8 +9419,11 @@ function calcFreight() {
   if (freightTrip === 'oneway' && ($('f_s_reefer').checked || $('f_s_tank').checked)) {
     warns.push(isEn() ? 'Art. 9(b): Reefer/Tank special containers require round-trip tariff (no Uiwang ICD one-way exception).' : '제9조 나목: 냉동·냉장·탱크 등 특수컨테이너는 의왕ICD 편도 예외가 없어 왕복운임을 적용합니다.');
   }
-  if (freightTrip === 'oneway' && !['서울특별시', '인천광역시', '경기도'].includes(reg[0]) && !(reg[0] === '강원도' && (reg[1].includes('춘천') || reg[1].includes('홍천')))) {
+  if (freightTrip === 'oneway' && !['서울특별시', '인천광역시', '경기도'].includes(reg[0]) && !(reg[0].startsWith('강원') && (reg[1].includes('춘천') || reg[1].includes('홍천')))) {
     warns.push(isEn() ? 'Uiwang ICD one-way tariff applies only to Seoul/Incheon/Gyeonggi and Chuncheon/Hongcheon.' : '의왕ICD 편도운임은 수도권(서울·인천·경기) 및 춘천·홍천 화주 작업에 적용됩니다.');
+  }
+  if (kstToday() >= '2027-01-01') {
+    warns.push(isEn() ? 'The 2027 tariff (carrier fare +3.9% on average) is in force from 2027-01-01; the figures here are still the November 2026 tariff.' : '2027-01-01부터 2027년 고시운임(안전운송운임 평균 3.9%, 안전위탁운임 평균 2.7% 인상)이 시행됩니다. 현재 금액은 2026.11 고시 기준이므로 확정 견적 전에 새 고시를 확인하세요.');
   }
   if (warns.length) {
     $('f_warn_box').style.display = 'block';
@@ -9470,11 +9554,14 @@ function updateContainerLinkInfo() {
       setNumInput('m_qty', Math.round(info.totalQty));
       const sc = contFreightState('cost');
       if (contFrtAllowed('cost') && sc.rate > 0) setNumInput('m_frt', Math.round(sc.total * 100) / 100);
+      // 5번 내륙운임 연동이 꺼져 있어도 바뀐 수량·운임이 결과에 바로 반영되게 다시 계산한다
+      calcCost();
     }
     if ($('e_auto_cont') && $('e_auto_cont').checked && info.totalQty > 0) {
       setNumInput('e_qty', Math.round(info.totalQty));
       const se = contFreightState('export');
       if (contFrtAllowed('export') && se.rate > 0) setNumInput('e_frt', Math.round(se.total * 100) / 100);
+      calcExport();
     }
   }
   updateContainerFreightHint('cost');
@@ -10556,16 +10643,24 @@ function onHsCatChange(scope) {
   syncHsItems(scope, '');
   const itemEl = $(ids.item);
   if (itemEl) itemEl.value = '';
-  const infoEl = $(ids.info);
-  if (infoEl) infoEl.innerHTML = '';
+  clearHsItem(scope);
+}
+// 품목 선택이 풀리면 면세(부가세 0%)도 함께 풀어 기본 10%로 되돌린다
+function clearHsItem(scope) {
+  const ids = hsDrillIds(scope);
+  _hsSel[scope] = '';
+  if ($(ids.search)) $(ids.search).value = '';
+  if ($(ids.info)) $(ids.info).innerHTML = '';
+  if (scope === 'cost') window._mVatRate = 0.1;
+  if (typeof ftaOnHsCleared === 'function') { try { ftaOnHsCleared(scope); } catch (e) {} }
+  if (scope === 'cost') calcCost(); else calcExport();
   saveInputs();
-  if (scope === 'export') calcExport();   // 품목 연동 환급액이 이전 품목으로 남지 않게 다시 계산
 }
 
 function onHsItemChange(scope) {
   const ids = hsDrillIds(scope);
   const name = ($(ids.item) && $(ids.item).value) || '';
-  if (!name) return;
+  if (!name) { clearHsItem(scope); return; }
   const item = HS_PRESETS.find(p => p.name === name);
   if (item) applyHsItem(scope, item);
 }
@@ -10580,6 +10675,7 @@ function applyHsItem(scope, item) {
   if (typeof ftaOnHsChanged === 'function') { try { ftaOnHsChanged(scope, item); } catch (e) {} }
   if (isEn()) {
     // 글로벌 모드: HS 6자리만 참고하고 관세율·부가세는 직접 입력하도록 안내한다
+    if (scope === 'cost') window._mVatRate = 0.1;
     renderHsInfo(scope, item);
     saveInputs();
     if (scope === 'cost') calcCost(); else calcExport();
@@ -10635,7 +10731,7 @@ function applyHsPreset(scope, fromAuto) {
   const ids = hsDrillIds(scope);
   const q = (($(ids.search) && $(ids.search).value) || '').trim();
   if (!q) {
-    if (scope === 'cost' && !isEn()) window._mVatRate = 0.1;
+    if (scope === 'cost') window._mVatRate = 0.1;
     if ($(ids.info)) $(ids.info).innerHTML = '';
     if ($(ids.cat)) $(ids.cat).value = '';
     _hsSel[scope] = '';
@@ -10827,7 +10923,7 @@ function calcDemurrage() {
   // 터미널 경과보관료 — 장치일수 = 양하일 포함 반출일까지 달력일, 경과일수 = 장치일수 − 터미널 Free Time
   const tsOn = !!($('dm_ts_on') && $('dm_ts_on').checked);
   const tsTid = $('dm_terminal') ? ($('dm_terminal').value || '') : '';
-  const tsRule = (typeof TERMINAL_STORAGE_2026 !== 'undefined' && TERMINAL_STORAGE_2026[tsTid]) || null;
+  const tsRule = terminalStorageRule(tsTid, mode === 'date' ? gate : null);
   const dmTypeVal = $('dm_type').value || '40d';
   const ts40 = dmTypeVal.indexOf('40') === 0;
   const tsCargo = $('dm_ts_cargo') ? $('dm_ts_cargo').value : 'gp';
@@ -10921,6 +11017,7 @@ function calcDemurrage() {
   if (mode === 'date' && gate !== null && ret === null) warns.push(t('dem.warnNoRet'));
   if (whOn && whDays > 0 && whCalcKrw < whMin) warns.push(t('dem.warnWhMin', { v: fmt(whMin), c: fmt(whCalcKrw) }));
   if (tsOn && tsOver > 0 && !(tsRate > 0)) warns.push(t('dem.warnTsRate'));
+  if (tsOn && tsAuto && tsRule.expired) warns.push(t('dem.warnTsExpired', { until: tsRule.until }));
   if (!(qty > 0)) warns.push(t('dem.warnQty'));
   const wEl = $('dm_warn');
   if (wEl) {
@@ -11097,7 +11194,7 @@ const TERMINAL_STORAGE_2026 = {
     sur: { rf: 1, dg: 1, oog: 1 }
   },
   bpt: {
-    src: 'secondary', eff: '2026-01-01',
+    src: 'secondary', eff: '2026-01-01', until: '2026-12-31',
     free: { gp: 4, rf: 4, dg: 4, oog: 4 },
     bands: [
       { upto: 5, p20: 29600, p40: 59200 }, { upto: 10, p20: 37000, p40: 74000 },
@@ -11107,14 +11204,26 @@ const TERMINAL_STORAGE_2026 = {
   },
   hktl: {
     src: 'secondary', eff: '2026-01-01',
-    free: { gp: 4, rf: 4, dg: 4, oog: 0 },
+    free: { gp: 4, rf: 4, dg: 3, oog: 0 },
     bands: [
       { upto: 5, p20: 29700, p40: 59400 }, { upto: 10, p20: 36900, p40: 73800 },
       { upto: 20, p20: 44200, p40: 88400 }, { upto: Infinity, p20: 53100, p40: 106200 }
     ],
+    next: { eff: '2027-01-01', bands: [
+      { upto: 5, p20: 30900, p40: 61800 }, { upto: 10, p20: 38400, p40: 76800 },
+      { upto: 20, p20: 46000, p40: 92000 }, { upto: Infinity, p20: 55200, p40: 110400 }
+    ] },
     sur: { dg: 1, oog: 1 }
   }
 };
+/* 반출일(없으면 오늘)에 시행 중인 요율을 고른다. until이 지난 요율은 expired로 표시해 재확인을 안내한다 */
+function terminalStorageRule(tid, dateMs) {
+  const rule = TERMINAL_STORAGE_2026[tid];
+  if (!rule) return null;
+  const day = dateMs !== null ? dmYmd(dateMs) : kstToday();
+  if (rule.next && day >= rule.next.eff) return Object.assign({}, rule, rule.next);
+  return rule.until && day > rule.until ? Object.assign({}, rule, { expired: true }) : rule;
+}
 
 const EG_TERMINAL_GROUPS = [
   { key: 'eg.grpBusanNew', ids: ['pnc', 'pnit', 'hjnc', 'hpnt', 'bnct', 'bct', 'dgt'] },
@@ -14126,6 +14235,12 @@ function renderFtaRateUI(rec) {
   var am = (meta && meta.agr) ? meta.agr[ag.v] : null;
   var annexEl = $('fta_rate_annex');
   if (annexEl) annexEl.textContent = am ? ftaRateTxt(am.annex + ' · ' + am.label) : '-';
+  // 적용 연도가 넘어가면 '2026 세율(종료) / 2027 실행세율'로 이름표를 바꾼다
+  var useNext = ftaUseNextRate(ag);
+  [['fta.rateCur', 'fta.rateCurPast'], ['fta.rateNext', 'fta.rateNextLive'], ['fta.rateApplyBtn', 'fta.rateApplyBtnNext'], ['fta.rateTitle', 'fta.rateTitleNext']].forEach(function (k) {
+    var el = document.querySelector('#fta_rate_box [data-i18n="' + k[0] + '"]');
+    if (el) el.textContent = t(useNext ? k[1] : k[0]);
+  });
   var curEl = $('fta_rate_cur'), nextEl = $('fta_rate_next'), diffEl = $('fta_rate_diff');
   var noteEl = $('fta_rate_note'), partyEl = $('fta_rate_party'), srcEl = $('fta_rate_src');
   if (!rec || !rec.keys.length) {
@@ -14164,14 +14279,21 @@ function renderFtaRateUI(rec) {
   }
   if (srcEl && meta) srcEl.textContent = t('fta.rateSrc', { src: ftaRateTxt(meta.source), annex: ftaRateTxt(am.annex), date: meta.retrieved });
 }
+/* 협정세율 적용 연도: 관세연도(7.1~6.30) 협정은 2027-07-01, 나머지는 2027-01-01부터 다음 연도 열을 쓴다 */
+function ftaUseNextRate(ag) {
+  var am = (typeof FTA_RATE_META !== 'undefined' && FTA_RATE_META.agr && ag) ? FTA_RATE_META.agr[ag.v] : null;
+  var from = FTA_RATE_META.nextYear + (am && /\.7\.1/.test(am.col27 || '') ? '-07-01' : '-01-01');
+  return kstToday() >= from;
+}
 function applyFtaRateAuto(force) {
   if (!$('fta_pref_rate')) return;
   if (!force && ftaRateState.manual) return;
   var rec = null;
   try { rec = ftaRateRecord(); } catch (e) { return; }
-  if (!rec || rec.r26 == null) { if (force) { ftaRateState.manual = false; try { calcFta(); } catch (e) {} } return; }
-  var enc = rec.r26, fill = null;
-  var pp = ftaRatePart(enc);
+  var cur = rec ? (ftaUseNextRate(getFtaAgr()) ? rec.r27 : rec.r26) : null;
+  if (cur == null) { if (force) { ftaRateState.manual = false; try { calcFta(); } catch (e) {} } return; }
+  var fill = null;
+  var pp = ftaRatePart(cur);
   if (pp) fill = pp[1];
   if (fill === null || !isFinite(fill)) { if (force) { ftaRateState.manual = false; try { calcFta(); } catch (e) {} } return; }
   setNumInput('fta_pref_rate', fill);
@@ -14889,6 +15011,7 @@ document.addEventListener('focusout', (e) => {
 
 populateHsCatSelects();
 loadInputs();
+syncUnitInputs(isImp());   // 이 시점의 입력값은 cm·kg 기준이므로 인치·파운드 화면이면 여기서 환산한다
 restoreHsDrill();
 restoreHsInfoLang();
 populateHsPresetList();
@@ -15254,6 +15377,7 @@ function getTabReportData(tab, opts) {
             [t('report.airCostRow'), `${txt('a_tot')} (${txt('a_sub')})`],
             [t('report.seaCostRow'), `${txt('l_lcl_tot')} (${txt('l_lcl_sub')})`],
             [t('report.costDiff'), txt('l_diff')],
+            ...($('l_hero').style.display === 'none' ? [] : [[t('lcl.levelRow'), txt('l_hero_sub')]]),
             [t('lcl.airPer'), txt('a_per_kg')],
             [t('lcl.lclPer'), txt('l_per_cbm')],
             [t('report.airTotalBreak'), txt('a_comp')],
@@ -15618,8 +15742,8 @@ function getTabReportData(tab, opts) {
     const rateRows = [];
     if (rateRec && rateRec.r26 != null) {
       const rdi = ftaRateDiffInfo(rateRec.r26, rateRec.r27);
-      rateRows.push([t('fta.rateCur') + (am ? ' (' + ftaRateTxt(am.annex) + ')' : ''), ftaRateFmtEnc(rateRec.r26)]);
-      rateRows.push([t('fta.rateNext'), ftaRateFmtEnc(rateRec.r27)]);
+      rateRows.push([t(ftaUseNextRate(agv) ? 'fta.rateCurPast' : 'fta.rateCur') + (am ? ' (' + ftaRateTxt(am.annex) + ')' : ''), ftaRateFmtEnc(rateRec.r26)]);
+      rateRows.push([t(ftaUseNextRate(agv) ? 'fta.rateNextLive' : 'fta.rateNext'), ftaRateFmtEnc(rateRec.r27)]);
       rateRows.push([t('fta.rateDiff'), rdi.text]);
       if (am && am.col26) rateRows.push([t('fta.rateColRow'), ftaRateTxt(am.col26 + ' / ' + am.col27)]);
       if (rateRec.party) rateRows.push([t('fta.rateParty'), ftaRateTxt(rateRec.party)]);
@@ -17068,7 +17192,9 @@ function applyPalletMixUI() {
   });
   var d1 = $('p_mix1_desc');
   if (d1) {
-    d1.textContent = (val('p_l') || '-') + '×' + (val('p_w') || '-') + '×' + (val('p_h') || '-') + (isImp() ? 'in · ' : 'cm · ') + (val('p_qty') || '0') + ' CTN';
+    // 인치는 요약에서만 소수 1자리로 줄여 카드가 한 줄(다른 사이즈 카드와 같은 높이)로 유지되게 한다
+    const dim1 = (id) => { const v = val(id); return v ? (isImp() ? String(Math.round(parseFloat(v) * 10) / 10) : v) : '-'; };
+    d1.textContent = dim1('p_l') + '×' + dim1('p_w') + '×' + dim1('p_h') + (isImp() ? 'in · ' : 'cm · ') + (val('p_qty') || '0') + ' CTN';
   }
   var note = $('p_mix_note');
   if (note) {
