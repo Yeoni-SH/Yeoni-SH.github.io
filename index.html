@@ -400,7 +400,7 @@
   }
   .sim-3d-btn:active { opacity: 1; transform: scale(0.95); }
   .sim-3d-hint {
-    position: absolute; bottom: 5px; left: 8px; font-size: 12px; color: var(--ink-2);
+    margin: 2px 0 0 2px; font-size: 12px; color: var(--ink-2);
     pointer-events: none; opacity: 0.82;
   }
   .sim-legend {
@@ -606,7 +606,6 @@
     .tier-grid, .twodoor-grid { grid-template-columns: 1fr; }
     .sync-banner { flex-wrap: wrap; }
     .sync-banner > div:first-child { flex: 1 1 100%; min-width: 0; }
-    .sim-3d-hint { position: static; margin: 2px 0 0 2px; }
     .sim-svg text[font-size^="1"] { font-size: 14px; }
     .sim-svg text[font-size^="9"] { font-size: 12px; }
     #p_svg_2d text[font-size^="1"] { font-size: 12px; }
@@ -3130,6 +3129,7 @@ const I18N = {
     "pallet.svgPlan": "평면도 (1단 {n} CTN · 총 {tiers}층)",
     "pallet.svgFront": "정면도 ({tiers}층 · {h}cm)",
     "pallet.svgFrontMark": "▲ 정면",
+    "pallet.svg3dFront": "정면",
     "pallet.svgTotalH": "총고 {h}cm ({tiers}단)",
     "pallet.svgOverH": "높이 초과",
     "cont.psInfo": "{L}×{W}mm · 높이 {h}cm · {dbl} · 총 {plts} PLT ({qty} CTN)",
@@ -4701,6 +4701,7 @@ const I18N = {
     "pallet.svgPlan": "Plan view ({n} CTN/layer · {tiers} tiers)",
     "pallet.svgFront": "Front view ({tiers} tiers · {h}cm)",
     "pallet.svgFrontMark": "▲ Front",
+    "pallet.svg3dFront": "Front",
     "pallet.svgTotalH": "Total H {h}cm ({tiers} tiers)",
     "pallet.svgOverH": "Over height",
     "cont.psInfo": "{L}×{W}mm · height {h}cm · {dbl} · total {plts} PLT ({qty} CTN)",
@@ -7284,7 +7285,30 @@ function make3DProjector(bounds, cam, vw, vh, pad) {
     const depth = y1 * cosP - dz * sinP;
     return [sx, sy, depth];
   };
-  return { project, cosY, sinY, cosP, sinP };
+  return { project, cosY, sinY, cosP, sinP, scale };
+}
+
+// 팔레트 정면(y=0 변, 평면도의 ▲ 정면과 같은 쪽)을 가리키는 바닥 화살표. 화면을 돌리면 함께 돈다.
+function palletFrontArrow3D(pL, p3d) {
+  const u = 1 / p3d.scale;                       // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
+  const cx = pL * 0.3, tip = -5 * u, neck = -15 * u, tail = -29 * u;
+  const pts = [[0, tip], [7, neck], [2.5, neck], [2.5, tail], [-2.5, tail], [-2.5, neck], [-7, neck]]
+    .map(([dx, y]) => p3d.project(cx + dx * u, y, 0).slice(0, 2).map(v => v.toFixed(1)).join(',')).join(' ');
+  const [lx, ly] = p3d.project(cx, tail - 6 * u, 0);
+  const left = p3d.project(cx, tail, 0)[0] < p3d.project(cx, tip, 0)[0];
+  return `<g class="front-arrow"><polygon points="${pts}" fill="var(--warn)"/>`
+    + `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="700" fill="var(--warn)">${t('pallet.svg3dFront')}</text></g>`;
+}
+
+// 카메라는 항상 위에서 내려다보므로 아래층부터 층별로 그려야 앞뒤가 뒤바뀌지 않는다.
+// 정면이 뒤로 돌아가 화물에 가려지는 시점에서는 화살표를 숨긴다.
+function renderPalletScene3D(cuboids, pL, p3d, totalHmm) {
+  const layers = new Map();
+  cuboids.forEach(c => { const k = Math.round(c.z); layers.has(k) ? layers.get(k).push(c) : layers.set(k, [c]); });
+  const boxes = [...layers.keys()].sort((a, b) => a - b).map(k => renderCuboids3D(layers.get(k), p3d)).join('');
+  const { cosY, cosP, sinP, scale } = p3d;
+  const visible = cosY > 0.05 || (-cosY * 5 * sinP / scale > totalHmm * cosP);
+  return boxes + (visible ? palletFrontArrow3D(pL, p3d) : '');
 }
 
 function renderCuboids3D(cuboids, p3d) {
@@ -7381,7 +7405,7 @@ function renderPallet3D() {
   }
 
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
@@ -17956,7 +17980,7 @@ function renderPalletMix3D() {
   });
 
   var html = '<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svg3dTitle', { k: layout.activeZones.length, layers: first.layers.length }) + '</text>';
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
