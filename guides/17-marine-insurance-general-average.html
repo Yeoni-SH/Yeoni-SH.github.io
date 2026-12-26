@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>해상보험·공동해손 규범 요약 — 영국 해상보험법(MIA 1906)·협회적하약관(ICC)·요크-앤트워프 규칙</title>
+<meta name="description" content="적하보험의 바탕인 MIA 1906과 2015년 보험법, ICC(A)(B)(C) 담보 범위 비교, 공동해손을 정산하는 요크-앤트워프 규칙을 숫자 예시로 정리.">
+<meta name="keywords" content="해상보험법 MIA, 협회적하약관 ICC, ICC A B C 차이, 공동해손, 요크 앤트워프 규칙, 적하보험 담보범위, 추정전손 위부, 공동해손 분담금">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/17-marine-insurance-general-average.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>해상보험·공동해손 규범 요약</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">법령/무역규범</span>
+      <span class="art-no">가이드 17</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>해상보험·공동해손 규범 요약 — 영국 해상보험법(MIA 1906)·협회적하약관(ICC)·요크-앤트워프 규칙</h1>
+    <p class="art-desc">적하보험의 바탕인 MIA 1906과 2015년 보험법, ICC(A)(B)(C) 담보 범위 비교, 공동해손을 정산하는 요크-앤트워프 규칙을 숫자 예시로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#해상보험법 MIA</span><span class="kw">#협회적하약관 ICC</span><span class="kw">#ICC A B C 차이</span><span class="kw">#공동해손</span><span class="kw">#요크 앤트워프 규칙</span><span class="kw">#적하보험 담보범위</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-mia-1906-해상보험의-원칙">1) MIA 1906 — 해상보험의 원칙</a></li><li><a href="#sec-2-icc-a-b-c-무엇까지-보상하나">2) ICC(A)·(B)·(C) — 무엇까지 보상하나</a></li><li><a href="#sec-3-공동해손-모두를-살린-손해는-모두가-나눈다">3) 공동해손 — 모두를 살린 손해는 모두가 나눈다</a></li><li><a href="#sec-4-공동해손이-선언되면-할-일">4) 공동해손이 선언되면 할 일</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-mia-1906-해상보험의-원칙"><h2>1) MIA 1906 — 해상보험의 원칙</h2><div class="tbl-wrap"><table><thead><tr><th>원칙</th><th>내용</th><th>조문</th></tr></thead><tbody><tr><td>손해보상</td><td>보험자는 약정한 범위에서 해상 손해를 보상한다</td><td>제1조</td></tr><tr><td>피보험이익</td><td><strong>손해가 난 때</strong> 이익이 있어야 한다. 계약할 때는 없어도 된다</td><td>제5조·제6조</td></tr><tr><td>보험가액</td><td>적하는 원가 + 선적비용 + 보험비용</td><td>제16조</td></tr><tr><td>근인주의</td><td>담보위험이 가장 직접적인 원인일 때 보상. 고의·지연·고유의 하자는 면책</td><td>제55조</td></tr><tr><td>현실전손</td><td>멸실되거나 원래 종류의 물건이 아니게 됨, 또는 회복할 수 없게 빼앗김</td><td>제57조</td></tr><tr><td>추정전손</td><td>전손이 불가피해 보이거나 구하는 비용이 가액을 넘음. <strong>위부 통지</strong>가 필요</td><td>제60조~제62조</td></tr><tr><td>손해방지</td><td>피보험자는 손해를 막거나 줄일 조치를 해야 한다</td><td>제78조</td></tr><tr><td>대위</td><td>보험금을 지급한 보험자가 피보험자의 권리를 넘겨받는다</td><td>제79조</td></tr></tbody></table></div>
+<p><strong>2015년 보험법(Insurance Act 2015)으로 바뀐 점</strong> — 2016-08-12 이후 계약에 적용된다.</p>
+<ul><li>고지의무(MIA 제18조~제20조)가 폐지되고 <strong>공정한 위험 제시</strong> 의무로 바뀌었다.</li><li>고지를 잘못해도 무조건 취소되지 않는다. 고의나 무모한 경우가 아니면 보험료나 조건 차이에 맞춰 조정한다.</li><li>담보(warranty)를 어기면 책임이 영구히 사라지던 것이, <strong>위반한 동안만 정지</strong>되는 것으로 바뀌었다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-icc-a-b-c-무엇까지-보상하나"><h2>2) ICC(A)·(B)·(C) — 무엇까지 보상하나</h2><p>현재 널리 쓰는 약관은 2009-01-01 개정판이다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>(A)</th><th>(B)</th><th>(C)</th><th>사고 원인</th></tr></thead><tbody><tr><td>O</td><td>O</td><td>O</td><td>화재·폭발</td></tr><tr><td>O</td><td>O</td><td>O</td><td>선박 좌초·침몰·전복, 육상운송구 전복·탈선</td></tr><tr><td>O</td><td>O</td><td>O</td><td>충돌, 피난항 양하</td></tr><tr><td>O</td><td>O</td><td>O</td><td>공동해손 희생, 투하</td></tr><tr><td>O</td><td>O</td><td>X</td><td>지진·화산·낙뢰</td></tr><tr><td>O</td><td>O</td><td>X</td><td>갑판 유실, 해수·호수·강물 침입</td></tr><tr><td>O</td><td>O</td><td>X</td><td>선적·하역 중 추락한 포장 단위의 전손</td></tr><tr><td>O</td><td>X</td><td>X</td><td>빗물 피해, 도난, 파손, 일반 취급 부주의</td></tr><tr><td>O</td><td>X</td><td>X</td><td>제3자의 악의적 손상</td></tr></tbody></table></div>
+<ul><li>ICC(A)는 <strong>면책 사유가 아니면 모두 보상</strong>하고, (B)와 (C)는 <strong>적힌 위험만 보상</strong>한다. 공동해손 분담금과 구조비는 세 약관 모두 보상한다(제2조).</li></ul>
+<p><strong>(A)도 보상하지 않는 것</strong></p>
+<ul><li>피보험자의 고의, 통상적인 누손·감량·자연 소모</li><li>포장이나 컨테이너 적입의 부실(피보험자 측이 했거나 보험 개시 전에 한 경우)</li><li>물품 고유의 성질(부패·발열 등), 운송 지연</li><li>전쟁, 파업·테러. <strong>협회전쟁약관과 협회파업약관을 따로 붙여야</strong> 담보된다</li></ul>
+<p><strong>보험기간은 창고에서 창고까지다(제8조).</strong> 창고에서 싣기 위해 처음 움직일 때 시작하고, 아래 중 가장 먼저 오는 때 끝난다.</p>
+<ul><li>최종 목적지 창고에서 하역을 마친 때</li><li>통상 운송이 아닌 보관·분배를 위해 다른 창고에 하역을 마친 때</li><li>차량이나 컨테이너를 보관 용도로 쓰기로 한 때</li><li>최종 양륙항에서 하역을 마친 뒤 <strong>60일이 지난 때</strong></li></ul></section>
+<section class="art-sec" id="sec-3-공동해손-모두를-살린-손해는-모두가-나눈다"><h2>3) 공동해손 — 모두를 살린 손해는 모두가 나눈다</h2><p>배와 화물이 함께 위험할 때 일부를 일부러 희생하거나 비용을 써서 나머지를 살렸다면, 살아남은 이해관계자가 가액 비율로 나눈다. 내 화물이 멀쩡해도 분담금을 낸다.</p>
+<p><strong>요크-앤트워프 규칙(YAR)</strong>은 이 정산 방법을 통일한 규칙이다. 조약이 아니라서 B/L이나 용선계약에 적혀야 적용되고, <strong>몇 년판인지 계약서로 확인</strong>한다. 최신판은 2016년판이다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>규정</th><th>내용</th></tr></thead><tbody><tr><td>지상규정</td><td>합리적으로 발생한 희생과 비용만 인정한다</td></tr><tr><td>A조</td><td>공동 안전을 위해 <strong>고의로, 합리적으로</strong> 한 이례적 희생·비용일 때만 공동해손이다</td></tr><tr><td>C조</td><td>직접 결과만 인정. 체선료·시장 상실·지연 손해·환경오염 손해는 제외</td></tr><tr><td>D조</td><td>사고가 한쪽의 과실로 났어도 분담 청구는 가능. 과실 책임은 따로 묻는다</td></tr><tr><td>E조</td><td>청구하는 쪽이 증명. 항해 종료 후 12개월 안에 자료 제출</td></tr><tr><td>제6조</td><td>구조비는 일정한 경우에만 공동해손으로 재정산(2016년판)</td></tr><tr><td>제10조·제11조</td><td>피난항 입항비, 하역비, 머문 기간의 선원 임금·연료비 인정</td></tr><tr><td>제23조</td><td>정산서 발행 후 1년, 항해 종료 후 6년이 지나면 청구권 소멸(강행법이 달리 정하면 그에 따름)</td></tr></tbody></table></div>
+<ul><li>이자는 제21조가 정한다. 2016년판 원문은 산출이 끝난 LIBOR를 기준으로 하고 있어, 적용할 이자율을 계약서와 정산인에게 확인한다.</li><li>우리 상법도 제865조~제875조에 공동해손을 두고 있다. 분담 청구권은 계산이 끝난 날부터 1년이 지나면 소멸한다.</li></ul>
+<p><strong>숫자로 보는 분담금</strong></p>
+<div class="tbl-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>선박 가액</td><td>10,000,000,000원</td></tr><tr><td>전체 화물 가액</td><td>5,000,000,000원 (내 화물 100,000,000원 포함)</td></tr><tr><td>공동해손 손해·비용</td><td>300,000,000원</td></tr><tr><td>분담률</td><td>300,000,000 ÷ 15,000,000,000 = 2%</td></tr><tr><td><strong>내 분담금</strong></td><td>100,000,000 × 2% = <strong>2,000,000원</strong></td></tr></tbody></table></div>
+<p>이해를 돕기 위한 단순 예시다. 실제 정산은 항해가 끝난 때의 순가액을 쓰고 희생된 재산의 보상액도 더한다.</p></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-4-공동해손이-선언되면-할-일"><h2>4) 공동해손이 선언되면 할 일</h2><ol><li>보험사에 바로 알리고 보험증권·송장·B/L 사본을 보낸다.</li><li><strong>공동해손 맹약서(Average Bond)</strong>에 화주가 서명한다.</li><li>보험사에서 <strong>공동해손 보증장(Average Guarantee)</strong>을 받아 제출한다. 보험이 없으면 현금 공탁을 요구받는다.</li><li>담보를 내야 화물을 찾을 수 있다. 정산은 수년이 걸리기도 한다.</li></ol></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>CIF 기본 담보는 ICC(C)</strong> — 해수 침수와 도난이 빠진다. 식품·전자제품은 ICC(A)를 요구한다.</li><li><strong>적입 부실은 보상받지 못한다</strong> — 고박 사진과 적입 사진을 남긴다.</li><li><strong>창고 보관 중 60일을 넘긴다</strong> — D&amp;D나 통관 지연으로 길어지면 보험기간 연장을 미리 협의한다.</li><li><strong>보험 없이 FOB로 산다</strong> — 공동해손 때 현금 공탁을 해야 하고 화물 인수가 늦어진다.</li><li><strong>지연 손해는 보상되지 않는다</strong> — 납기 지연으로 판매 기회를 잃은 손해는 적하보험 대상이 아니다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수출원가 탭</strong>: CIF 조건에서 110% 부보와 요율 0.35%, 최저 보험료를 기준으로 보험료를 계산한다. 요율은 예시값이므로 담보 조건에 맞는 실제 견적으로 바꾼다.</li><li><strong>수입원가 탭</strong>: FOB·CFR 수입이면 직접 가입한 적하보험료를 과세가격에 더한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 왜 한국 회사끼리 가입한 보험에 영국법이 나오나요?</summary><div class="faq-a">적하보험 약관이 영국법과 관습을 따른다고 정하고 있기 때문이다. 증권의 준거법 문구가 어디까지 영국법을 따르는지 확인한다.</div></details>
+<details class="faq"><summary>Q. 단독해손과 공동해손은 어떻게 다른가요?</summary><div class="faq-a">단독해손은 우연한 사고로 내 화물만 입은 손해이고 주인이 부담한다. 공동해손은 모두를 살리려고 일부러 낸 손해이고 함께 나눈다.</div></details>
+<details class="faq"><summary>Q. 컨테이너선 화재에서 물을 뿌려 젖은 화물은 공동해손인가요?</summary><div class="faq-a">불을 끄려고 뿌린 물에 젖은 손해는 공동해손으로 인정된다. 연기나 열로 생긴 손해는 제외된다(YAR 제3조).</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./16-incoterms-cisg-rules.html"><span class="rel-no">16</span><span class="rel-tit">인코텀즈 2020 11개 조건·CISG 요약<b>Incoterms 2020 & CISG rules</b></span></a><a class="rel-card" href="./18-carriage-conventions-liability.html"><span class="rel-no">18</span><span class="rel-tit">국제운송 협약 요약<b>Carriage conventions & liability</b></span></a><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./16-incoterms-cisg-rules.html"><span>← 이전 글</span><b>인코텀즈 2020 11개 조건·CISG 요약</b></a><a class="pn next" href="./18-carriage-conventions-liability.html"><span>다음 글 →</span><b>국제운송 협약 요약</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

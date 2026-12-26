@@ -13,8 +13,8 @@
 - `mini-apps/logistics-calc/index.html` (~1.85MB, 단일 HTML 앱)
   - 계산기 본체 (HTML + CSS + JS + 데이터 + KO/EN `I18N` 사전 내장)
   - **절대 웹 배포본(`poc-site/index.html`)을 직접 수정하지 말고, 반드시 이 원본 파일을 수정한 뒤 `build_poc.py`로 빌드할 것**
-- `calc-guides/` (`01`~`13*.md` + `INDEX.md`)
-  - 실무 가이드 13편 마크다운 원본 (HS 300품목 · 고시환율 1,337.88원 기준 최신화 완료)
+- `calc-guides/` (`01`~`18*.md` + `INDEX.md`)
+  - 실무 가이드 18편 마크다운 원본 (01~13 계산 실무 · 14~18 무역 규범 요약: 관세법/UCP 600/인코텀즈·CISG/해상보험·공동해손/운송 협약)
 - `poc-site/_build/build_poc.py`
   - `mini-apps/logistics-calc/index.html` + `calc-guides/*.md` → `poc-site/` 정적 웹 패키지 생성
   - 실행: `python3 poc-site/_build/build_poc.py`

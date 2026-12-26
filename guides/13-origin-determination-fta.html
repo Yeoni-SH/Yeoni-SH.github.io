@@ -75,18 +75,19 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
   .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
-  .art-head .g-kws { gap:5px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
   .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
-  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
   .toc a { color:var(--ink-2); text-decoration:none; }
   .toc a:hover { color:var(--brand-2); text-decoration:underline; }
   /* article body */
@@ -113,7 +114,6 @@
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
   .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
   .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
@@ -157,7 +157,7 @@
     <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -233,7 +233,7 @@
     <h2>같이 보면 좋은 글</h2>
     <div class="rel-grid"><a class="rel-card" href="./05-import-landed-cost-tax.html"><span class="rel-no">05</span><span class="rel-tit">수입원가·관세·부가세 계산법<b>Import landed cost & tax</b></span></a><a class="rel-card" href="./08-hsk-classification-food.html"><span class="rel-no">08</span><span class="rel-tit">식품·가공품 HS코드 품목분류 실무 포인트<b>Food HS classification</b></span></a><a class="rel-card" href="./12-cost-request-checklist.html"><span class="rel-no">12</span><span class="rel-tit">포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트<b>Cost request checklist</b></span></a></div>
   </section>
-  <nav class="pn-nav"><a class="pn prev" href="./12-cost-request-checklist.html"><span>← 이전 글</span><b>포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트</b></a><span></span></nav>
+  <nav class="pn-nav"><a class="pn prev" href="./12-cost-request-checklist.html"><span>← 이전 글</span><b>포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트</b></a><a class="pn next" href="./14-customs-act-summary.html"><span>다음 글 →</span><b>관세법 핵심 요약</b></a></nav>
 </div>
 <footer class="site-footer">
   <div class="sf-in">

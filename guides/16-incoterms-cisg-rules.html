@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>인코텀즈 2020 11개 조건·CISG 요약 — 위험 이전, 보험 의무, 매매계약 기본법</title>
+<meta name="description" content="인코텀즈 2020의 11개 조건을 위험 이전·운임·보험·통관 의무로 비교하고, 인코텀즈가 비워 둔 부분을 채우는 CISG(국제물품매매협약)를 요약.">
+<meta name="keywords" content="인코텀즈 2020 요약, 인코텀즈 위험 이전, CIP CIF 보험 차이, FCA 본선적재 선하증권, CISG, 국제물품매매협약, 인코텀즈 2010 2020 차이, FAS CPT CIP">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/16-incoterms-cisg-rules.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>인코텀즈 2020 11개 조건·CISG 요약</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">법령/무역규범</span>
+      <span class="art-no">가이드 16</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>인코텀즈 2020 11개 조건·CISG 요약 — 위험 이전, 보험 의무, 매매계약 기본법</h1>
+    <p class="art-desc">인코텀즈 2020의 11개 조건을 위험 이전·운임·보험·통관 의무로 비교하고, 인코텀즈가 비워 둔 부분을 채우는 CISG(국제물품매매협약)를 요약.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#인코텀즈 2020 요약</span><span class="kw">#인코텀즈 위험 이전</span><span class="kw">#CIP CIF 보험 차이</span><span class="kw">#FCA 본선적재 선하증권</span><span class="kw">#CISG</span><span class="kw">#국제물품매매협약</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-11개-조건-한눈에-보기">1) 11개 조건 한눈에 보기</a></li><li><a href="#sec-2-2010에서-2020으로-바뀐-점">2) 2010에서 2020으로 바뀐 점</a></li><li><a href="#sec-3-인코텀즈가-정하지-않는-것">3) 인코텀즈가 정하지 않는 것</a></li><li><a href="#sec-4-cisg-국제물품매매협약">4) CISG — 국제물품매매협약</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-11개-조건-한눈에-보기"><h2>1) 11개 조건 한눈에 보기</h2><div class="tbl-wrap"><table><thead><tr><th>조건</th><th>운송 방식</th><th>위험이 넘어가는 지점</th><th>주운송 운임</th><th>보험 의무</th><th>수출통관</th><th>수입통관</th></tr></thead><tbody><tr><td>EXW</td><td>모든 방식</td><td>매도인 구내 등에서 매수인 처분에 둔 때</td><td>매수인</td><td>없음</td><td>매수인</td><td>매수인</td></tr><tr><td>FCA</td><td>모든 방식</td><td>매수인이 지정한 운송인에게 인도한 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CPT</td><td>모든 방식</td><td><strong>첫 운송인에게 넘긴 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CIP</td><td>모든 방식</td><td><strong>첫 운송인에게 넘긴 때</strong></td><td>매도인</td><td>매도인, ICC(A)</td><td>매도인</td><td>매수인</td></tr><tr><td>DAP</td><td>모든 방식</td><td>목적지에서 양하 준비를 마친 때</td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>DPU</td><td>모든 방식</td><td>목적지에서 <strong>양하를 마친 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>DDP</td><td>모든 방식</td><td>목적지에서 양하 준비를 마친 때</td><td>매도인</td><td>없음</td><td>매도인</td><td>매도인</td></tr><tr><td>FAS</td><td>해상·내수로</td><td>선적항 선측에 둔 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>FOB</td><td>해상·내수로</td><td>선적항 본선에 적재한 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CFR</td><td>해상·내수로</td><td><strong>선적항 본선에 적재한 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CIF</td><td>해상·내수로</td><td><strong>선적항 본선에 적재한 때</strong></td><td>매도인</td><td>매도인, ICC(C)</td><td>매도인</td><td>매수인</td></tr></tbody></table></div>
+<ul><li>가장 많이 틀리는 부분은 <strong>C 조건</strong>이다. 매도인이 목적지까지 운임을 내지만 위험은 출발지에서 이미 넘어간다. CIF로 샀는데 바다에서 사고가 나면 손해는 매수인 몫이고, 매수인이 보험금을 청구한다.</li><li>"보험 의무 없음"은 상대방에 대한 의무가 없다는 뜻이다. 위험을 지는 쪽은 스스로 보험을 들어야 한다.</li><li>매도인이 도착지에서 짐을 내려 줄 의무를 지는 조건은 <strong>DPU 하나</strong>다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-2010에서-2020으로-바뀐-점"><h2>2) 2010에서 2020으로 바뀐 점</h2><ol><li><strong>DAT가 DPU로 바뀌었다.</strong> 터미널뿐 아니라 어느 장소든 양하해 인도할 수 있다.</li><li><strong>CIP의 최소 보험이 ICC(C)에서 ICC(A)로 올라갔다.</strong> CIF는 ICC(C) 그대로다. 둘 다 부보금액은 계약금액의 110% 이상이고, 합의로 담보 수준을 바꿀 수 있다.</li><li><strong>FCA에 본선적재 B/L 선택조항이 생겼다.</strong> 당사자가 합의하면 매수인이 운송인에게 본선적재 표시 B/L을 매도인에게 발행하도록 지시한다.</li><li><strong>FCA·DAP·DPU·DDP에서 자기 운송수단</strong>을 쓸 수 있음을 인정했다.</li><li>운송 보안 의무와 비용 배분을 더 분명하게 적었다.</li></ol></section>
+<section class="art-sec" id="sec-3-인코텀즈가-정하지-않는-것"><h2>3) 인코텀즈가 정하지 않는 것</h2><ul><li>소유권 이전 시점</li><li>대금 지급 시기·방법·통화</li><li>계약 위반의 구제수단과 손해배상</li><li>관세 부과, 수출입 금지, 불가항력의 효과</li><li>준거법과 분쟁 해결 방법</li></ul>
+<p>그래서 계약서에는 인코텀즈와 별도로 결제조건, 소유권, 준거법, 중재 조항을 적는다. 표기는 <code>FCA 부산신항 OO터미널, Incoterms 2020</code>처럼 <strong>조건 + 구체적 장소 + 연도</strong> 세 가지를 모두 넣는다.</p></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-4-cisg-국제물품매매협약"><h2>4) CISG — 국제물품매매협약</h2><p>정식 이름은 국제물품매매계약에 관한 유엔협약(비엔나, 1980)이다. 당사국은 97개국이고 우리나라는 2005-03-01부터 적용된다. 미국·중국·일본·베트남은 당사국이고, 영국·인도·대만은 당사국 명단에 없다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>주제</th><th>내용</th><th>조문</th></tr></thead><tbody><tr><td>자동 적용</td><td>영업소가 서로 다른 당사국에 있으면 적용. 개인용 구매 등은 제외</td><td>제1조·제2조</td></tr><tr><td>적용 배제</td><td>계약서에 적어 배제하거나 일부를 바꿀 수 있다</td><td>제6조</td></tr><tr><td>계약 성립</td><td>승낙이 청약자에게 도달하면 성립. 실질적으로 바꾼 승낙은 새 청약</td><td>제18조·제19조</td></tr><tr><td>물품 적합성</td><td>수량·품질·종류·포장이 계약에 맞아야 한다</td><td>제35조</td></tr><tr><td>검사와 통지</td><td>가능한 한 짧은 기간에 검사하고, 하자를 안 때부터 합리적 기간에 통지. <strong>늦어도 인도 후 2년</strong></td><td>제38조·제39조</td></tr><tr><td>계약 해제</td><td>상대방의 본질적 계약위반이 있을 때 가능</td><td>제25조·제49조·제64조</td></tr><tr><td>위험 이전</td><td>운송이 있으면 첫 운송인에게 교부한 때. 인코텀즈를 정했으면 그 조건이 우선</td><td>제67조</td></tr><tr><td>손해배상</td><td>예견할 수 있었던 손실과 잃은 이익까지. 손해를 줄일 의무도 있다</td><td>제74조·제77조</td></tr><tr><td>면책</td><td>통제할 수 없는 장애를 증명하면 손해배상 책임을 면한다</td><td>제79조</td></tr></tbody></table></div>
+<ul><li>CISG는 소유권 이전과 계약의 유효성, 제조물의 인적 손해 책임은 다루지 않는다(제4조·제5조).</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>컨테이너 화물에 FOB·CFR·CIF를 쓴다</strong> — 컨테이너는 터미널에서 먼저 넘기므로 본선 적재 전 사고의 책임이 애매해진다. FCA·CPT·CIP가 맞다.</li><li><strong>CIF 보험을 믿고 추가 담보를 빼먹는다</strong> — ICC(C)는 침수·도난을 담보하지 않는다. 필요하면 ICC(A)를 계약서에 적는다(17편 참고).</li><li><strong>EXW 수출</strong> — 수출통관과 상차가 매수인 몫이라 외국 매수인이 처리하기 어렵다. 수출자는 FCA가 안전하다.</li><li><strong>DDP 수입국 세금</strong> — 매도인이 현지에서 수입자로 등록할 수 있는지, 부가세를 돌려받을 수 있는지 먼저 확인한다.</li><li><strong>준거법을 한국법으로만 적는다</strong> — 당사국 사이 거래면 한국법의 일부인 CISG가 적용될 수 있다. 원하지 않으면 배제 문구를 분명히 적는다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수출원가 탭</strong>: EXW~DDP 조건을 바꿔 가며 어떤 비용이 더해지는지 본다. CPT·CIP·FAS는 계산기에 없다. CPT는 CFR, CIP는 CIF로 비용을 어림할 수 있지만 CIP는 보험 담보가 더 넓어 실제 요율을 확인해야 한다.</li><li><strong>수입원가 탭</strong>: EXW·FOB·CFR·CIF별로 과세가격에 더할 운임·보험료를 확인한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 인코텀즈 2010을 써도 되나요?</summary><div class="faq-a">쓸 수 있다. 다만 계약서에 연도를 적어야 한다. 연도가 없으면 DAT·DPU와 CIP 보험 수준에서 다툼이 생긴다.</div></details>
+<details class="faq"><summary>Q. CFR과 CPT는 무엇이 다른가요?</summary><div class="faq-a">둘 다 매도인이 목적지까지 운임을 낸다. 위험은 CFR이 선적항 본선 적재 때, CPT가 첫 운송인에게 넘긴 때 이전된다. 컨테이너와 항공화물에는 CPT를 쓴다.</div></details>
+<details class="faq"><summary>Q. 인코텀즈와 CISG가 다르면 무엇이 우선인가요?</summary><div class="faq-a">당사자가 계약에 넣은 인코텀즈가 우선한다. CISG는 당사자가 다르게 정하지 않은 부분을 채운다(제6조·제9조).</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법<b>Incoterms 2020 cost</b></span></a><a class="rel-card" href="./15-ucp600-letter-of-credit.html"><span class="rel-no">15</span><span class="rel-tit">UCP 600 신용장통일규칙 핵심 요약<b>UCP 600 letters of credit</b></span></a><a class="rel-card" href="./17-marine-insurance-general-average.html"><span class="rel-no">17</span><span class="rel-tit">해상보험·공동해손 규범 요약<b>Marine insurance & general average</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./15-ucp600-letter-of-credit.html"><span>← 이전 글</span><b>UCP 600 신용장통일규칙 핵심 요약</b></a><a class="pn next" href="./17-marine-insurance-general-average.html"><span>다음 글 →</span><b>해상보험·공동해손 규범 요약</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UCP 600 신용장통일규칙 핵심 요약 — 서류심사 5영업일·선적 후 21일·하자 예방</title>
+<meta name="description" content="UCP 600 39개 조문에서 실무에 자주 쓰는 독립성 원칙, 서류심사 기간, 운송·보험서류 요건, 과부족 허용, 양도 규정을 요약.">
+<meta name="keywords" content="UCP 600, 신용장통일규칙, 신용장 하자, 서류심사 5영업일, 선적 후 21일, 신용장 과부족 5%, 양도가능 신용장, ISBP 821">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/15-ucp600-letter-of-credit.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>UCP 600 신용장통일규칙 핵심 요약</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">법령/무역규범</span>
+      <span class="art-no">가이드 15</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>UCP 600 신용장통일규칙 핵심 요약 — 서류심사 5영업일·선적 후 21일·하자 예방</h1>
+    <p class="art-desc">UCP 600 39개 조문에서 실무에 자주 쓰는 독립성 원칙, 서류심사 기간, 운송·보험서류 요건, 과부족 허용, 양도 규정을 요약.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#UCP 600</span><span class="kw">#신용장통일규칙</span><span class="kw">#신용장 하자</span><span class="kw">#서류심사 5영업일</span><span class="kw">#선적 후 21일</span><span class="kw">#신용장 과부족 5%</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-세-가지-원칙">1) 세 가지 원칙</a></li><li><a href="#sec-2-숫자로-외우는-기한과-한도">2) 숫자로 외우는 기한과 한도</a></li><li><a href="#sec-3-서류별-확인-포인트">3) 서류별 확인 포인트</a></li><li><a href="#sec-4-분할선적-할부선적-양도">4) 분할선적·할부선적·양도</a></li><li><a href="#sec-5-함께-쓰는-icc-규칙">5) 함께 쓰는 ICC 규칙</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-세-가지-원칙"><h2>1) 세 가지 원칙</h2><div class="tbl-wrap"><table><thead><tr><th>원칙</th><th>뜻</th><th>조문</th></tr></thead><tbody><tr><td>독립성</td><td>신용장은 매매계약과 별개다. 계약 분쟁이 있어도 서류가 맞으면 은행은 지급한다</td><td>제4조</td></tr><tr><td>추상성</td><td>은행은 물품이 아니라 서류로만 거래한다</td><td>제5조</td></tr><tr><td>일치성</td><td>서류의 내용은 신용장·다른 서류와 <strong>서로 충돌하지 않아야</strong> 한다. 글자까지 똑같을 필요는 없다</td><td>제14조 (d)</td></tr></tbody></table></div>
+<ul><li>신용장은 표시가 없어도 <strong>취소불능</strong>이다(제3조). 조건을 바꾸려면 개설은행, 확인은행(있을 때), 수익자의 동의가 모두 필요하다(제10조).</li><li>확인은행은 개설은행과 별도로 지급을 약속한다(제8조). 수입국이나 개설은행의 신용이 불안하면 확인을 요청한다.</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-숫자로-외우는-기한과-한도"><h2>2) 숫자로 외우는 기한과 한도</h2><div class="tbl-wrap"><table><thead><tr><th>항목</th><th>기준</th><th>조문</th></tr></thead><tbody><tr><td>은행 서류심사 기간</td><td>제시일 다음 날부터 최장 <strong>5은행영업일</strong></td><td>제14조 (b)</td></tr><tr><td>서류 제시 기한</td><td>선적일 후 <strong>21일</strong> 이내이면서 유효기일 이내</td><td>제14조 (c)</td></tr><tr><td>하자 통지</td><td>5은행영업일 마감까지 <strong>한 번에 모두</strong> 통지</td><td>제16조</td></tr><tr><td>"on or about" 날짜</td><td>앞뒤 5일(양 끝 날 포함)</td><td>제3조</td></tr><tr><td>"about·approximately"</td><td>금액·수량·단가 10% 과부족 허용</td><td>제30조 (a)</td></tr><tr><td>수량 과부족</td><td>5% 허용. 포장 단위·개수로 정한 물품은 제외, 청구액은 신용장 금액 이내</td><td>제30조 (b)</td></tr><tr><td>부보금액</td><td>정함이 없으면 CIF·CIP 가액의 <strong>110%</strong> 이상</td><td>제28조 (f)</td></tr><tr><td>유효기일이 휴업일</td><td>다음 첫 은행영업일로 연장. <strong>최종선적일은 연장되지 않는다</strong></td><td>제29조</td></tr></tbody></table></div>
+<ul><li>은행이 하자 통지 절차나 기한을 어기면 서류가 불일치한다고 주장할 수 없다(제16조 (f)).</li></ul></section>
+<section class="art-sec" id="sec-3-서류별-확인-포인트"><h2>3) 서류별 확인 포인트</h2><div class="tbl-wrap"><table><thead><tr><th>서류</th><th>반드시 볼 것</th><th>조문</th></tr></thead><tbody><tr><td>상업송장</td><td>수익자가 발행하고 개설의뢰인 앞으로 작성. 통화가 신용장과 같을 것. 물품 명세는 신용장과 일치. 서명은 필요 없다</td><td>제18조</td></tr><tr><td>선하증권</td><td>운송인 이름, 지정 선박 본선적재 표시와 날짜, 선적항·양륙항, 원본 전통</td><td>제20조</td></tr><tr><td>복합운송증권</td><td>수탁·발송 또는 선적일, 신용장의 수탁지와 최종 목적지</td><td>제19조</td></tr><tr><td>항공운송장</td><td>운송인 이름, 발행일, 출발·도착 공항, 송하인용 원본</td><td>제23조</td></tr><tr><td>무사고 조건</td><td>물품·포장의 결함을 적은 문구가 없을 것. "clean" 글자는 없어도 된다</td><td>제27조</td></tr><tr><td>보험서류</td><td>보험자 발행. 발행일이 선적일보다 늦지 않을 것. <strong>보험승낙서(cover note)는 거절</strong></td><td>제28조</td></tr></tbody></table></div>
+<ul><li>갑판적재를 했다거나 할 것이라고 적힌 운송서류는 거절된다. "갑판에 실을 수 있다"는 문구는 괜찮다(제26조).</li><li>"Shipper's load and count" 문구는 허용된다(제26조). FCL 화물에서 흔히 보이는 문구다.</li><li>송장을 뺀 서류에는 물품을 일반 명칭으로 적어도 된다. 신용장과 충돌만 하지 않으면 된다(제14조 (e)).</li></ul></section>
+<section class="art-sec" id="sec-4-분할선적-할부선적-양도"><h2>4) 분할선적·할부선적·양도</h2><ul><li><strong>분할선적은 금지하지 않으면 허용</strong>된다(제31조). 같은 선박·같은 항차·같은 목적지면 B/L이 여러 장이어도 분할선적으로 보지 않는다.</li><li><strong>할부선적은 한 번 놓치면 끝난다</strong>. 정해진 기간에 선적하지 못하면 그 회차와 이후 회차 모두 신용장을 쓸 수 없다(제32조).</li><li><strong>양도는 "transferable"이라고 적힌 신용장만</strong> 가능하다. 제2수익자는 다시 양도할 수 없다. 양도할 때 줄일 수 있는 것은 금액·단가·유효기일·제시기간·최종선적일이고, 부보비율은 올릴 수 있다(제38조).</li><li>불가항력으로 은행이 문을 닫은 사이 만료된 신용장은 영업을 재개해도 지급하지 않는다(제36조).</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-5-함께-쓰는-icc-규칙"><h2>5) 함께 쓰는 ICC 규칙</h2><div class="tbl-wrap"><table><thead><tr><th>규칙</th><th>용도</th></tr></thead><tbody><tr><td>ISBP 821 (2023)</td><td>UCP 600에 따른 서류심사 기준 해설. 하자 여부를 다툴 때 가장 먼저 본다</td></tr><tr><td>eUCP 2.1</td><td>전자서류로 제시할 때 UCP 600에 더해 쓰는 추록</td></tr><tr><td>URR 725</td><td>은행 간 대금상환 규칙</td></tr><tr><td>URC 522</td><td>추심(D/P·D/A) 규칙. 은행은 <strong>지급을 보증하지 않는다</strong></td></tr></tbody></table></div>
+<ul><li><strong>UCP 600이 여전히 최신판이다.</strong> ICC 은행위원회는 2026년 3월 회의에서 UCP 600 개정을 진행하지 않기로 했고, ISBP 821 개정안도 보류했다. 대신 교육과 해석 지침에 집중한다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>선적서류가 21일을 넘긴다(stale B/L)</strong> — 유효기일이 남아 있어도 하자다. 네고 일정은 선적일 기준으로 잡는다.</li><li><strong>"FOB 가격인데 CIF 서류 조건"</strong> — 인코텀즈와 요구서류가 맞지 않는 신용장은 받은 즉시 조건변경을 요청한다.</li><li><strong>보험증권 날짜가 B/L 날짜보다 늦다</strong> — 담보가 선적일부터 유효하다는 표시가 없으면 하자다.</li><li><strong>FCA인데 본선적재 B/L을 요구한다</strong> — 매도인이 구하기 어려운 서류다. 인코텀즈 2020의 본선적재 B/L 선택조항을 계약에 넣는다(16편 참고).</li><li><strong>수익자가 통제할 수 없는 서류</strong> — 바이어 서명 검사증명서 같은 조건은 삭제를 요구한다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수출원가 탭</strong>: CIF로 견적하면 110% 부보 기준 보험료가 자동 계산된다. 신용장 금액·단가·수량과 맞춰 본다.</li><li><strong>수입원가 탭</strong>: 신용장 개설수수료와 확인수수료는 자동 계산에 들어 있지 않으므로 부대비에 직접 더한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 신용장과 매매계약 내용이 다르면 무엇을 따르나요?</summary><div class="faq-a">은행의 지급은 신용장 조건만 따른다. 그래서 신용장을 받으면 계약서와 바로 대조하고, 다르면 선적 전에 조건변경을 받는다.</div></details>
+<details class="faq"><summary>Q. 하자가 있으면 대금을 못 받나요?</summary><div class="faq-a">바로 못 받는 것은 아니다. 개설은행이 개설의뢰인에게 하자 수락 여부를 물을 수 있다. 다만 지급 보장은 사라지고 하자수수료와 지연이 생긴다.</div></details>
+<details class="faq"><summary>Q. 5% 과부족은 언제나 쓸 수 있나요?</summary><div class="faq-a">아니다. 1,000 CTN이나 500 PCS처럼 포장 단위나 개수로 정한 물품에는 쓸 수 없다. 톤이나 kg으로 거래하는 물품에 주로 쓴다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./16-incoterms-cisg-rules.html"><span class="rel-no">16</span><span class="rel-tit">인코텀즈 2020 11개 조건·CISG 요약<b>Incoterms 2020 & CISG rules</b></span></a><a class="rel-card" href="./17-marine-insurance-general-average.html"><span class="rel-no">17</span><span class="rel-tit">해상보험·공동해손 규범 요약<b>Marine insurance & general average</b></span></a><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./14-customs-act-summary.html"><span>← 이전 글</span><b>관세법 핵심 요약</b></a><a class="pn next" href="./16-incoterms-cisg-rules.html"><span>다음 글 →</span><b>인코텀즈 2020 11개 조건·CISG 요약</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

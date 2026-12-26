@@ -75,18 +75,19 @@
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
   .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
-  .art-head .g-kws { gap:5px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
   .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
-  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
   .toc a { color:var(--ink-2); text-decoration:none; }
   .toc a:hover { color:var(--brand-2); text-decoration:underline; }
   /* article body */
@@ -113,7 +114,6 @@
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
   .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
   .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
@@ -157,7 +157,7 @@
     <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -168,7 +168,7 @@
     <div class="art-meta-row">
       <span class="chip chip-cost">원가/환율/HS</span>
       <span class="art-no">가이드 04</span>
-      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-25</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
       <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>인코텀즈 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법</h1>
@@ -179,7 +179,7 @@
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-비용-분기점-한눈에-보기">1) 비용 분기점 한눈에 보기</a></li><li><a href="#sec-2-같은-화물-같은-마진-원가-가산-20-에서-조건별-견적-단가">2) 같은 화물·같은 마진(원가 가산 20%)에서 조건별 견적 단가</a></li><li><a href="#sec-3-포워더-견적-비교법">3) 포워더 견적 비교법</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-비용-분기점-한눈에-보기"><h2>1) 비용 분기점 한눈에 보기</h2><div class="tbl-wrap"><table><thead><tr><th>조건</th><th>운송 방식</th><th>수출자가 부담하는 마지막 지점</th><th>계산기에서 더해지는 비용</th></tr></thead><tbody><tr><td>EXW</td><td>모든 방식</td><td>공장에서 물품 인도(최소 의무)</td><td>매입·제조원가 + 수출포장·라벨·자재비</td></tr><tr><td>FCA</td><td>모든 방식</td><td>수출통관 마친 뒤 지정 운송인 인도</td><td>+ 국내 내륙운송 + 수출 통관수수료</td></tr><tr><td>FOB</td><td>해상·내수로</td><td>선적항에서 선박에 본선 적재</td><td>+ 항구 부대비(THC·B/L)</td></tr><tr><td>CFR</td><td>해상·내수로</td><td>목적항까지 해상운임 지급</td><td>+ 국제 해상운임</td></tr><tr><td>CIF</td><td>해상·내수로</td><td>CFR + 적하보험</td><td>+ 적하보험료(CIF 110% 부보 기준)</td></tr><tr><td>DPU (계산기 DAT)</td><td>모든 방식</td><td>도착지 지정 장소에서 양하 완료</td><td>+ 도착지 부대·운송비</td></tr><tr><td>DAP</td><td>모든 방식</td><td>도착지 지정 장소에서 양하 전 인도</td><td>+ 도착지 부대·운송비</td></tr><tr><td>DDP</td><td>모든 방식</td><td>수입 통관·관세·세금까지 지급 후 인도</td><td>+ 수입국 관세·세금</td></tr></tbody></table></div>
-<ul><li>인코텀즈 2020에서 <strong>DAT는 DPU(Delivered at Place Unloaded)로 명칭이 바뀌었다.</strong> 계산기는 실무 관행을 따라 <code>DAT (터미널인도 · 현 DPU)</code>로 표기한다.</li><li>계산기는 실무 빈도가 높은 8조건을 다루며, 모든 운송방식 조건인 CPT·CIP와 해상 조건 FAS는 포함하지 않는다.</li></ul></section>
+<ul><li>인코텀즈 2020에서 <strong>DAT는 DPU(Delivered at Place Unloaded)로 명칭이 바뀌었다.</strong> 계산기는 실무 관행을 따라 <code>DAT (터미널인도 · 현 DPU)</code>로 표기한다.</li><li>계산기는 실무 빈도가 높은 8조건을 다루며, 모든 운송방식 조건인 CPT·CIP와 해상 조건 FAS는 포함하지 않는다. 11개 조건 전체의 위험 이전·보험 의무는 16편에 정리했다.</li></ul></section>
 <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-같은-화물-같은-마진-원가-가산-20-에서-조건별-견적-단가"><h2>2) 같은 화물·같은 마진(원가 가산 20%)에서 조건별 견적 단가</h2><p>조건: 1,000 PCS, 매입·제조원가 8,500원/EA, 수출포장·라벨·자재비 250,000원, 국내 내륙운송 350,000원, 수출 통관수수료 0.15%(최소 2만 원 → 20,000원), THC·B/L 320,000원, 해상운임 USD 950(1,337.88원 적용 → 1,270,986원), 적하보험 0.35%, 도착지 비용 USD 400(535,152원), DDP 수입국 관세·세금 10%.</p>
 <div class="tbl-wrap"><table><thead><tr><th>조건</th><th>총원가(원)</th><th>견적 단가(원)</th><th>견적 단가(USD)</th><th>기준</th></tr></thead><tbody><tr><td>EXW</td><td>8,750,000</td><td>10,500</td><td>$7.85</td><td>공장 인도</td></tr><tr><td>FCA</td><td>9,120,000</td><td>10,944</td><td>$8.18</td><td>운송인 인도</td></tr><tr><td>FOB</td><td>9,440,000</td><td>11,328</td><td>$8.47</td><td>본선 인도</td></tr><tr><td>CFR</td><td>10,710,986</td><td>12,853</td><td>$9.61</td><td>운임 포함</td></tr><tr><td>CIF</td><td>10,760,662</td><td>12,903</td><td>$9.64</td><td>운임·보험 포함</td></tr><tr><td>DAP·DAT</td><td>11,298,296</td><td>13,548</td><td>$10.13</td><td>도착장소 인도</td></tr><tr><td>DDP</td><td>12,588,582</td><td>15,096</td><td>$11.28</td><td>관세지급 인도</td></tr></tbody></table></div>
@@ -196,7 +196,7 @@
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
-    <div class="rel-grid"><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a><a class="rel-card" href="./05-import-landed-cost-tax.html"><span class="rel-no">05</span><span class="rel-tit">수입원가·관세·부가세 계산법<b>Import landed cost & tax</b></span></a><a class="rel-card" href="./10-customs-fx-vs-spot.html"><span class="rel-no">10</span><span class="rel-tit">관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이<b>Customs FX vs spot</b></span></a></div>
+    <div class="rel-grid"><a class="rel-card" href="./06-export-quote-margin.html"><span class="rel-no">06</span><span class="rel-tit">수출 견적가 산출과 마진율(Markup vs Margin) 실무 함정 피하기<b>Export quote & margin</b></span></a><a class="rel-card" href="./05-import-landed-cost-tax.html"><span class="rel-no">05</span><span class="rel-tit">수입원가·관세·부가세 계산법<b>Import landed cost & tax</b></span></a><a class="rel-card" href="./16-incoterms-cisg-rules.html"><span class="rel-no">16</span><span class="rel-tit">인코텀즈 2020 11개 조건·CISG 요약<b>Incoterms 2020 & CISG rules</b></span></a></div>
   </section>
   <nav class="pn-nav"><a class="pn prev" href="./03-air-cw-vs-sea-lcl.html"><span>← 이전 글</span><b>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</b></a><a class="pn next" href="./05-import-landed-cost-tax.html"><span>다음 글 →</span><b>수입원가·관세·부가세 계산법</b></a></nav>
 </div>
