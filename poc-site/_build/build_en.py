@@ -5,7 +5,8 @@
 - 한국어 사이트 폴더(index.html, about.html, guides/*.html)와 calc-guides/en/*.md 를 읽어
   1) en/index.html · en/about.html · en/guides/*.html 을 만들고
   2) 한·영 페이지에 canonical · hreflang · og 태그와 AdSense 스크립트를 넣고
-  3) sitemap.xml · robots.txt 를 다시 쓴다.
+  3) 한·영 privacy.html · contact.html 을 만들고(본문은 site_pages.py)
+  4) sitemap.xml · robots.txt 를 다시 쓴다.
 - CSS는 한국어 페이지의 <style>을 그대로 가져와 서식·폰트가 항상 같다.
 - 여러 번 실행해도 결과가 같다(이미 넣은 태그는 바꿔 넣는다).
 
@@ -17,6 +18,7 @@ import html
 import os
 import re
 
+import site_pages
 from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -60,6 +62,10 @@ HUB_TITLE = 'Freight, Incoterms and Container Loading Guides'
 HUB_DESC = ('Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, '
             'ISPM 15, UCP 600, cargo insurance and carrier liability.')
 ABOUT_TITLE = f'About the {SITE_NAME}'
+KO_CALC_DESC = ('팔렛트·컨테이너 적재(CBM), 항공·LCL 운임, VGM, 안전운임, D&D, FTA 원산지, 수입원가·수출원가를 한 화면에서 '
+                '계산하는 무료 물류·관세 실무 계산기.')
+# 본문 없이 안내만 있는 페이지에는 광고 스크립트를 넣지 않는다.
+NO_AD_PAGES = ('privacy.html', 'contact.html')
 ABOUT_DESC = 'What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.'
 
 GUIDES = {}
@@ -118,6 +124,8 @@ def head_block(rel, title=None, desc=None, og_type='website'):
                 '<meta property="og:image:height" content="630">',
                 '<meta name="twitter:card" content="summary_large_image">']
     else:
+        if rel == 'index.html':
+            out.append(f'<meta name="description" content="{html.escape(KO_CALC_DESC, quote=True)}">')
         out.append(f'<meta property="og:image" content="{SITE_BASE}/og-cover.svg">')
     return '<!-- seo:start -->\n' + '\n'.join(out) + '\n<!-- seo:end -->\n'
 
@@ -133,7 +141,8 @@ def set_head(page, rel, **kw):
     head = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:image"[^>]*>\n', '', head)
     # AdSense 스크립트는 이미 있으면 지우고 <head> 끝에 한 번만 다시 넣는다
     head = ADSENSE_RE.sub('', head)
-    return head + head_block(rel, **kw) + ADSENSE_SCRIPT + '\n</head>' + rest
+    ads = '' if os.path.basename(rel) in NO_AD_PAGES else ADSENSE_SCRIPT + '\n'
+    return head + head_block(rel, **kw) + ads + '</head>' + rest
 
 
 # ---------------------------------------------------------------- 계산기 언어별 주소
@@ -379,7 +388,7 @@ def load_guides():
 # ---------------------------------------------------------------- 공통 화면
 def shell(rel, title, desc, css, inner, tail='', og_type='website'):
     pre = '../' if rel.startswith('en/guides/') else './'
-    act = {'en/about.html': 'about'}.get(rel, 'guides')
+    act = 'guides' if pre == '../' else {'en/about.html': 'about'}.get(rel, '')
 
     def link(key, href, label):
         return f'<a href="{pre}{href}" class="sn-{key}{" active" if key == act else ""}">{label}</a>'
@@ -413,7 +422,8 @@ def shell(rel, title, desc, css, inner, tail='', og_type='website'):
     <a href="{pre}guides/index.html">Guides</a> ·
     <a href="{pre}about.html">About</a> ·
     <a href="{pre}about.html#disclaimer">Disclaimer</a> ·
-    <a href="{pre}about.html#privacy">Privacy</a>
+    <a href="{pre}privacy.html">Privacy</a> ·
+    <a href="{pre}contact.html">Contact</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -583,9 +593,37 @@ def build_about(css):
 
   <section class="about-card" id="privacy">
     <h2>Privacy policy</h2>
-    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to or collected by a server. This site does not use its own visitor logs or tracking cookies.</p>
+    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, contact emails and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
   </section>'''
     return shell('en/about.html', ABOUT_TITLE, ABOUT_DESC, css, inner)
+
+
+# ---------------------------------------------------------------- 개인정보처리방침 · 문의
+def contact_link(site):
+    """문의 메일은 계산기 의견개진 코너의 메일 링크 한 곳에서만 관리하고 여기서 읽어 쓴다."""
+    m = re.search(r'id="fb_mail_btn" href="mailto:([^"?]+)"', read(os.path.join(site, 'index.html')))
+    assert m, '계산기에서 문의 메일 링크를 찾지 못했습니다'
+    return f'<a href="mailto:{m.group(1)}">{m.group(1)}</a>'
+
+
+def build_info_pages(site):
+    email = contact_link(site)
+    about = read(os.path.join(site, 'about.html'))
+    css = style_of(about)
+    for name, page in (('privacy.html', site_pages.PRIVACY), ('contact.html', site_pages.CONTACT)):
+        ko, en = page['ko'], page['en']
+        # 한국어는 소개 페이지의 상단 메뉴·푸터를 그대로 쓰고 본문만 바꾼다
+        i = about.index('<div class="page-wrap">\n') + len('<div class="page-wrap">\n')
+        j = about.index('</div>\n<footer class="site-footer">')
+        out = about[:i] + ko['inner']().replace('{email}', email) + '\n' + about[j:]
+        out = sub_once(out, 'class="sn-about active"', 'class="sn-about"')
+        out = re.sub(r'<title>.*?</title>', f'<title>{html.escape(ko["title"], quote=False)}</title>', out, count=1)
+        out = re.sub(r'<meta name="description"[^>]*>',
+                     f'<meta name="description" content="{html.escape(ko["desc"], quote=True)}">', out, count=1)
+        out = sub_once(out, f'href="./{counterpart("about.html")}"', f'href="./{counterpart(name)}"')
+        write(os.path.join(site, name), set_head(out, name))
+        write(os.path.join(site, 'en', name),
+              shell('en/' + name, en['title'], en['desc'], css, en['inner']().replace('{email}', email)))
 
 
 # ---------------------------------------------------------------- 한국어 페이지
@@ -606,7 +644,7 @@ def update_korean(site, ko_guides):
 def write_sitemap(site, ko_guides):
     dates = {f'guides/{g}.html': parse_front_matter(read(os.path.join(SRC_KO, g + '.md')))[0]['updated'] for g in ko_guides}
     dates.update({f'en/guides/{g}.html': GUIDES[g[:2]]['meta']['updated'] for g in EN_GUIDES})
-    top = ['index.html', 'about.html', 'guides/index.html']
+    top = ['index.html', 'about.html', 'guides/index.html', 'privacy.html', 'contact.html']
     rels = (top + [f'guides/{g}.html' for g in ko_guides]
             + ['en/' + r for r in top] + [f'en/guides/{g}.html' for g in EN_GUIDES])
     items = []
@@ -617,7 +655,7 @@ def write_sitemap(site, ko_guides):
             ko, en = (other, rel) if rel.startswith('en/') else (rel, other)
             alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{page_url(r)}"/>'
                           for h, r in (('ko', ko), ('en', en), ('x-default', en))) + '\n  '
-        prio = '1.0' if rel in ('index.html', 'en/index.html') else ('0.6' if rel.endswith('about.html') else '0.8')
+        prio = '1.0' if rel in ('index.html', 'en/index.html') else ('0.6' if rel.endswith('about.html') else '0.3' if os.path.basename(rel) in NO_AD_PAGES else '0.8')
         items.append(f'  <url><loc>{page_url(rel)}</loc><lastmod>{dates.get(rel, SITE_UPDATED)}</lastmod>'
                      f'<priority>{prio}</priority>{alt}</url>')
     write(os.path.join(site, 'sitemap.xml'),
@@ -634,6 +672,7 @@ def build(site):
     write(os.path.join(site, 'en', 'index.html'), build_calc(read(os.path.join(site, 'index.html'))))
     write(os.path.join(site, 'en', 'about.html'), build_about(style_of(read(os.path.join(site, 'about.html')))))
     write(os.path.join(site, 'en', 'guides', 'index.html'), build_hub(style_of(read(os.path.join(site, 'guides', 'index.html')))))
+    build_info_pages(site)
     css = style_of(read(os.path.join(site, 'guides', ko_guides[0] + '.html')))
     for g in EN_GUIDES:
         write(os.path.join(site, 'en', 'guides', g + '.html'), build_article(g[:2], css))

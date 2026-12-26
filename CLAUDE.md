@@ -20,10 +20,13 @@
   - 실행: `python3 poc-site/_build/build_poc.py`
   - 생성물: `poc-site/index.html`, `about.html`, `guides/*.html`, `robots.txt`, `sitemap.xml`, `og-cover.svg`
 - `calc-guides/en/*.md` · `poc-site/_build/build_en.py`
-  - 영문판(`/en/`) 원본과 빌드. `/en/` 계산기는 한국어 배포본에서, 영문 가이드 10편은 `calc-guides/en/`에서 만든다. canonical·hreflang·`sitemap.xml`·`robots.txt`도 여기서 쓴다
+  - 영문판(`/en/`) 원본과 빌드. `/en/` 계산기는 한국어 배포본에서, 영문 가이드 10편은 `calc-guides/en/`에서 만든다. canonical·hreflang·`sitemap.xml`·`robots.txt`와 한·영 `privacy.html`·`contact.html`도 여기서 쓴다
   - 실행: `python3 poc-site/_build/build_en.py`(`poc-site/`에 반영, `build_poc.py`가 끝에서 자동 호출) 또는 `--site .`(저장소 루트 배포본에 바로 반영)
 - `poc-site/_build/site_config.py`
   - 사이트 주소 `SITE_BASE`. **도메인이 바뀌면 이 한 줄만 고치고 다시 빌드**한다
+  - 애드센스 게시자 ID `ADSENSE_PUBLISHER_ID`. 광고 스크립트(`ADSENSE_SCRIPT`)와 `ads.txt`(`ADS_TXT`)가 모두 이 값을 쓴다
+- `poc-site/_build/site_pages.py`
+  - 개인정보처리방침·문의 페이지의 한·영 본문
 
 ---
 
@@ -57,3 +60,4 @@
 12. **저장 단위 · 날짜 전환**: ① `localStorage` 저장값은 화면이 인치·파운드여도 항상 cm·kg로 저장한다(`unitSi: true`). ② 날짜에 따라 바뀌는 값은 한국 날짜(`kstToday()`) 기준으로 자동 전환한다: FTA 세율은 `ftaUseNextRate()`(한-EU·한-영국만 7월 1일), 터미널 보관료는 `next`·`until`. 새해 데이터를 넣을 때 함께 고친다.
 13. **터미널 보관료·반입규칙 원칙** (상광 승인 2026-12-26): ① 기산일(`start`)·계산 방식(`method`)·무료일수·요율은 터미널마다 다르므로 `TERMINAL_STORAGE_2026`에 터미널별로 넣고 공통 공식으로 합치지 않는다. ② 새 요율은 `next`(보관료)·`ticketsNext`(선반입권)에 시행일과 함께 추가해 자동 전환한다. ③ 공지에 없는 기준은 보수적으로 잡고 화면에 `공지 미기재`로 표시하며, 2차 자료는 `src: 'secondary'`로 구분한다. ④ 값을 고치면 요율표의 공식 계산 예시로 검산한다.
 14. **영문판(`/en/`) 원칙**: ① 주소가 언어를 정한다. `/`는 한국어, `/en/`은 영어이고 언어 버튼은 보던 탭 그대로 짝 페이지로 이동한다. 예전 `?lang=en` 주소는 `/en/`으로 보낸다. ② `en/` 폴더의 파일은 직접 고치지 않는다. 루트 `index.html`이 바뀌면(환율 갱신 포함) `build_en.py`를 다시 실행해 `en/`도 함께 올린다. ③ 영문 가이드는 국제 통용 주제만 둔다(01·02·03·04·09·11·15·16·17·18편). 한국 제도(05~08·10·12~14편)는 넣지 않는다. ④ 영문 가이드의 예시 금액은 USD로 쓰고, 한국 상법 규정은 넣지 않는다. ⑤ 한국어 가이드의 국제 규범 내용이나 공통 수치를 고치면 짝이 되는 영문 가이드도 함께 고친다.
+15. **애드센스 원칙**: ① 게시자 ID는 `site_config.py`의 `ADSENSE_PUBLISHER_ID` 한 곳에서만 고친다. `build_en.py --site .`는 스크립트만 다시 넣으므로, ID를 바꾸면 루트 `ads.txt`도 함께 고친다. ② 개인정보처리방침·문의 페이지에는 광고를 넣지 않는다. ③ 개인정보를 다루는 기능(의견 중계 서버, 방문 분석 도구 등)을 켜면 `site_pages.py`의 한·영 처리방침과 `PRIVACY_DATE`를 같은 PR에서 고친다. ④ 배포 화면에 시안용 광고 칸이나 `초안` 문구를 두지 않는다.
