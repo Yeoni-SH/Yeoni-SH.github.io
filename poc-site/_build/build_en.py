@@ -4,7 +4,7 @@
 영문판(/en/) · 검색엔진 태그 빌드 스크립트
 - 한국어 사이트 폴더(index.html, about.html, guides/*.html)와 calc-guides/en/*.md 를 읽어
   1) en/index.html · en/about.html · en/guides/*.html 을 만들고
-  2) 한·영 페이지에 canonical · hreflang · og 태그를 넣고
+  2) 한·영 페이지에 canonical · hreflang · og 태그와 AdSense 스크립트를 넣고
   3) sitemap.xml · robots.txt 를 다시 쓴다.
 - CSS는 한국어 페이지의 <style>을 그대로 가져와 서식·폰트가 항상 같다.
 - 여러 번 실행해도 결과가 같다(이미 넣은 태그는 바꿔 넣는다).
@@ -17,7 +17,7 @@ import html
 import os
 import re
 
-from site_config import SITE_BASE, SITE_UPDATED
+from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC_KO = os.path.join(ROOT, 'calc-guides')
@@ -122,11 +122,18 @@ def head_block(rel, title=None, desc=None, og_type='website'):
     return '<!-- seo:start -->\n' + '\n'.join(out) + '\n<!-- seo:end -->\n'
 
 
+ADSENSE_RE = re.compile(
+    r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"\n'
+    r'\s+crossorigin="anonymous"></script>\n?')
+
+
 def set_head(page, rel, **kw):
     head, rest = page.split('</head>', 1)
     head = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', head, flags=re.S)
     head = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:image"[^>]*>\n', '', head)
-    return head + head_block(rel, **kw) + '</head>' + rest
+    # AdSense 스크립트는 이미 있으면 지우고 <head> 끝에 한 번만 다시 넣는다
+    head = ADSENSE_RE.sub('', head)
+    return head + head_block(rel, **kw) + ADSENSE_SCRIPT + '\n</head>' + rest
 
 
 # ---------------------------------------------------------------- 계산기 언어별 주소
