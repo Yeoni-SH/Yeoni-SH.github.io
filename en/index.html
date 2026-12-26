@@ -400,7 +400,7 @@
   }
   .sim-3d-btn:active { opacity: 1; transform: scale(0.95); }
   .sim-3d-hint {
-    position: absolute; bottom: 5px; left: 8px; font-size: 12px; color: var(--ink-2);
+    margin: 2px 0 0 2px; font-size: 12px; color: var(--ink-2);
     pointer-events: none; opacity: 0.82;
   }
   .sim-legend {
@@ -606,7 +606,6 @@
     .tier-grid, .twodoor-grid { grid-template-columns: 1fr; }
     .sync-banner { flex-wrap: wrap; }
     .sync-banner > div:first-child { flex: 1 1 100%; min-width: 0; }
-    .sim-3d-hint { position: static; margin: 2px 0 0 2px; }
     .sim-svg text[font-size^="1"] { font-size: 14px; }
     .sim-svg text[font-size^="9"] { font-size: 12px; }
     #p_svg_2d text[font-size^="1"] { font-size: 12px; }
@@ -693,6 +692,7 @@
   .fta-dt-box { margin-bottom: 9px; padding: 10px 11px; border: 1px solid rgba(13, 148, 136, .45); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--bg); }
   .fta-dt-box.miss { border-color: rgba(217, 119, 6, .45); border-left-color: var(--warn); }
   .fta-dt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
+  .fta-dt-head .fta-pill { border-radius: 10px; white-space: normal; }
   .fta-dt-title { font-size: 13px; font-weight: 800; color: var(--ink); margin-right: auto; }
   .chk-row.fta-dt-chk { min-height: 44px; padding: 9px 11px; font-size: 13px; font-weight: 700; border-color: var(--accent); background: var(--surface); }
   .chk-row.fta-dt-chk input[type="checkbox"] { width: 19px; height: 19px; }
@@ -703,7 +703,7 @@
   /* ==== 7. 원산지결정: 보완적 규정 · CTC/SP 동시검토 · 2026 vs 2027 세율 ==== */
   .fta-comp { margin-bottom: 9px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
   .fta-sec-h { font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.35; }
-  .fta-sec-tag { font-size: 11px; font-weight: 800; color: var(--brand-2); background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+  .fta-sec-tag { font-size: 11px; font-weight: 800; color: var(--brand-2); background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 10px; min-width: 0; overflow-wrap: anywhere; }
   .fta-comp-item { padding: 8px 9px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); margin-top: 6px; }
   .fta-comp-item.first { margin-top: 0; }
   .rf-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
@@ -1711,7 +1711,7 @@
           </div>
           <div class="field" id="dm_terminal_custom_wrap" style="margin-bottom:9px;display:none">
             <label for="dm_terminal_custom" data-i18n="dem.terminalCustom">Custom terminal name</label>
-            <input id="dm_terminal_custom" type="text" placeholder="예: 광양항 / CY명" data-i18n-ph="dem.terminalPh">
+            <input id="dm_terminal_custom" type="text" placeholder="e.g. Gwangyang / CY name" data-i18n-placeholder="dem.terminalPh">
           </div>
           <div class="grid-2" style="margin-bottom:9px">
             <div class="field">
@@ -2092,7 +2092,7 @@
       </div>
       <div id="fta_opt_wrap" class="fta-opt-box" style="display:none" aria-live="polite">
         <div class="fta-sec-h"><span id="fta_opt_title" data-i18n="fta.optTitle">Choose the rule of origin (PSR or-alternatives)</span></div>
-        <div id="fta_opt_list" class="fta-opt-list" role="radiogroup" aria-label="원산지결정 기준 선택"></div>
+        <div id="fta_opt_list" class="fta-opt-list" role="radiogroup" aria-label="Select origin rule" data-i18n-aria="aria.ftaOpt"></div>
         <div class="fta-kv" id="fta_opt_note" style="margin-top:6px" data-i18n="fta.optNote">Only inputs for the selected rule are shown · verdict, duty link &amp; report follow it</div>
       </div>
       <div id="fta_fallback_box" class="fta-comp" style="display:none" aria-live="polite">
@@ -2281,7 +2281,7 @@
         <div id="m_cont_sync_txt" style="font-size:12px;line-height:1.45">2번 컨테이너: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="m_auto_cont" checked style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
-          <button type="button" class="mini-btn" onclick="adoptContainerToCost()">Load Tab 2 container load</button>
+          <button type="button" class="mini-btn" onclick="adoptContainerToCost()">Load Tab 2 quantity</button>
           <button type="button" class="mini-btn" style="background:var(--surface);color:var(--ink-2);border:1px solid var(--line);" onclick="setTab('container')">View / edit</button>
         </div>
         <div class="grid-2" id="m_cont_frt_row" style="gap:6px">
@@ -2348,7 +2348,7 @@
         </div>
         <label class="chk-row" style="margin-bottom:0;min-height:38px">
           <input id="m_customs_auto" type="checkbox" checked>
-          <span>Auto (0.2% · min KRW 30,000)</span>
+          <span>Auto (0.2% · min ₩30,000)</span>
         </label>
       </div>
       <div class="sync-banner" id="m_freight_banner" style="margin-bottom:0">
@@ -2380,7 +2380,7 @@
         <div class="row"><span>Duty (<span id="m_duty_lbl">8</span>%)</span><span id="m_duty_amt">-</span></div>
         <div class="row"><span>Import VAT <span id="m_vat_lbl">(10% · 매입공제)</span></span><span id="m_vat">-</span></div>
         <div class="row"><span>Domestic inland &amp; charges</span><span id="m_local_amt">-</span></div>
-        <div class="row"><span>Import customs fee (<span id="m_customs_lbl">0.2% · min KRW 30,000</span>)</span><span id="m_customs_amt">-</span></div>
+        <div class="row"><span>Import customs fee (<span id="m_customs_lbl">0.2% · min ₩30,000</span>)</span><span id="m_customs_amt">-</span></div>
         <div class="row total"><span>Total landed cost (excl. VAT)</span><span id="m_tot_ex">-</span></div>
         <div class="row"><span>Initial cash needed (incl. prepaid VAT)</span><span id="m_tot_cash">-</span></div>
       </div>
@@ -2400,7 +2400,7 @@
         <div id="e_cont_sync_txt" style="font-size:12px;line-height:1.45">2번 컨테이너: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="e_auto_cont" checked style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
-          <button type="button" class="mini-btn" onclick="adoptContainerToExport()">Load Tab 2 container load</button>
+          <button type="button" class="mini-btn" onclick="adoptContainerToExport()">Load Tab 2 quantity</button>
           <button type="button" class="mini-btn" style="background:var(--surface);color:var(--ink-2);border:1px solid var(--line);" onclick="setTab('container')">View / edit</button>
         </div>
         <div class="grid-2" id="e_cont_frt_row" style="gap:6px">
@@ -2539,7 +2539,7 @@
         <div class="field"><label>Export customs fee (KRW total)</label><input id="e_customs_krw" type="text" data-num="1" inputmode="numeric" value="55,000" min="0" step="100"></div>
         <label class="chk-row" style="margin-bottom:0;min-height:38px">
           <input id="e_customs_auto" type="checkbox" checked>
-          <span>Auto (0.15% · min KRW 20,000)</span>
+          <span>Auto (0.15% · min ₩20,000)</span>
         </label>
       </div>
       <div class="field" id="e_thc_wrap" style="margin-bottom:9px"><label>Port charges THC/B/L (KRW total)</label><input id="e_thc_krw" type="text" data-num="1" inputmode="numeric" value="320,000" min="0" step="10000"></div>
@@ -2552,8 +2552,8 @@
       <div class="field" id="e_ins_min_wrap" style="margin-bottom:9px">
         <label>Insurance minimum (by mode)</label>
         <select id="e_ins_min">
-          <option value="20000" selected>Sea container (min KRW 20,000)</option>
-          <option value="5000">Air cargo (min KRW 5,000)</option>
+          <option value="20000" selected>Sea container (min ₩20,000)</option>
+          <option value="5000">Air cargo (min ₩5,000)</option>
           <option value="0">No minimum (rate only)</option>
         </select>
       </div>
@@ -2789,6 +2789,7 @@ const I18N = {
     'aria.hsItem': 'HS 2차 품목',
     'aria.ftaHs6': 'HS 6단위 코드',
     'aria.ftaHsSearch': '품목 검색',
+    'aria.ftaOpt': '원산지결정 기준 선택',
     'ph.kg': 'kg',
     'ph.costHs': '품목명·HS코드 검색 (예: 김스낵, 김치)',
     'ph.exportHs': '품목명·HS코드 검색 (예: 김스낵, 배터리)',
@@ -2996,6 +2997,7 @@ const I18N = {
     'cost.dutyPrefix': '관세 (',
     'cost.vatPrefix': '수입 부가세',
     'cost.localRow': '국내 내륙운송·부대비',
+    'cost.inlandLink': '<strong>안전운임:</strong> {u}원 × {n}대 = <strong>{tot}원</strong> · 구간은 5번 탭에서 변경',
     'cost.customsPrefix': '수입 통관수수료 (',
     'cost.totEx': '총 입고원가 (VAT 제외)',
     'cost.totCash': '초기 필요 자금 (선납 VAT 포함)',
@@ -3146,6 +3148,7 @@ const I18N = {
     "pallet.svgPlan": "평면도 (1단 {n} CTN · 총 {tiers}층)",
     "pallet.svgFront": "정면도 ({tiers}층 · {h}cm)",
     "pallet.svgFrontMark": "▲ 정면",
+    "pallet.svg3dFront": "정면",
     "pallet.svgTotalH": "총고 {h}cm ({tiers}단)",
     "pallet.svgOverH": "높이 초과",
     "cont.psInfo": "{L}×{W}mm · 높이 {h}cm · {dbl} · 총 {plts} PLT ({qty} CTN)",
@@ -4366,6 +4369,7 @@ const I18N = {
     'aria.hsItem': 'HS item',
     'aria.ftaHs6': 'HS 6-digit code',
     'aria.ftaHsSearch': 'Search item',
+    'aria.ftaOpt': 'Select origin rule',
     'ph.kg': 'kg',
     'ph.costHs': 'Search item or HS code (e.g. kimchi, dumpling)',
     'ph.exportHs': 'Search item or HS code (e.g. kimchi, battery)',
@@ -4561,7 +4565,7 @@ const I18N = {
     'cost.local': 'Domestic inland & charges (KRW)',
     'cost.sell': 'Target sell price (KRW/EA, VAT incl.)',
     'cost.customsFee': 'Import customs fee (KRW)',
-    'cost.customsAuto': 'Auto (0.2% · min KRW 30,000)',
+    'cost.customsAuto': 'Auto (0.2% · min ₩30,000)',
     'cost.resultTitle': 'Landed Cost & Margin Result',
     'cost.unitEx': 'Unit landed cost (excl. VAT)',
     'cost.margin': 'Est. net margin / unit (excl. VAT)',
@@ -4569,6 +4573,7 @@ const I18N = {
     'cost.dutyPrefix': 'Duty (',
     'cost.vatPrefix': 'Import VAT',
     'cost.localRow': 'Domestic inland & charges',
+    'cost.inlandLink': '<strong>Korean Safe Rate:</strong> ₩{u} × {n} cont. = <strong>₩{tot}</strong> · route is set in Korean mode',
     'cost.customsPrefix': 'Import customs fee (',
     'cost.totEx': 'Total landed cost (excl. VAT)',
     'cost.totCash': 'Initial cash needed (incl. prepaid VAT)',
@@ -4592,13 +4597,13 @@ const I18N = {
     'export.pack': 'Export packing & labels (KRW total)',
     'export.inland': 'Domestic inland freight (KRW total)',
     'export.customsFee': 'Export customs fee (KRW total)',
-    'export.customsAuto': 'Auto (0.15% · min KRW 20,000)',
+    'export.customsAuto': 'Auto (0.15% · min ₩20,000)',
     'export.thc': 'Port charges THC/B/L (KRW total)',
     'export.frt': 'Sea / Air freight (USD)',
     'export.insRate': 'Marine insurance rate (%, 110% of CIF)',
     'export.insMin': 'Insurance minimum (by mode)',
-    'export.insMinSea': 'Sea container (min KRW 20,000)',
-    'export.insMinAir': 'Air cargo (min KRW 5,000)',
+    'export.insMinSea': 'Sea container (min ₩20,000)',
+    'export.insMinAir': 'Air cargo (min ₩5,000)',
     'export.insMinNone': 'No minimum (rate only)',
     'export.destCost': 'Destination costs (USD, DAT+)',
     'export.destTax': 'Import duty / tax rate (%, DDP)',
@@ -4717,6 +4722,7 @@ const I18N = {
     "pallet.svgPlan": "Plan view ({n} CTN/layer · {tiers} tiers)",
     "pallet.svgFront": "Front view ({tiers} tiers · {h}cm)",
     "pallet.svgFrontMark": "▲ Front",
+    "pallet.svg3dFront": "Front",
     "pallet.svgTotalH": "Total H {h}cm ({tiers} tiers)",
     "pallet.svgOverH": "Over height",
     "cont.psInfo": "{L}×{W}mm · height {h}cm · {dbl} · total {plts} PLT ({qty} CTN)",
@@ -4799,12 +4805,12 @@ const I18N = {
     "lcl.lclCompVal": "Freight ₩{frt} + charges ₩{fee}",
     "lcl.vEmpty": "Enter actual weight and volume to compare Air and Sea LCL totals.",
     "lcl.vSame": "Air and Sea LCL totals are equal.",
-    "lcl.vCheaper": "{icon} {name} is ~KRW {saving} cheaper ({pct}% saved)",
+    "lcl.vCheaper": "{icon} {name} is ~₩{saving} cheaper ({pct}% saved)",
     "lcl.airName": "Air",
     "lcl.seaName": "Sea LCL",
-    "lcl.diffVal": "{name} −KRW {saving}",
+    "lcl.diffVal": "{name} −₩{saving}",
     "lcl.heroMain": "{icon} {win} is <b>{pct}% cheaper</b> than {lose}",
-    "lcl.heroSub": "{frac} of the {lose} cost · saves KRW {saving}",
+    "lcl.heroSub": "{frac} of the {lose} cost · saves ₩{saving}",
     "lcl.frac": "About {n}/{d}",
     "lcl.fracNear": "About {p}%",
     "lcl.barBase": "Base 100%",
@@ -4818,14 +4824,14 @@ const I18N = {
     "cost.marginNA": "No sell price",
     "cost.vatLblRate": "({r}% · input credit)",
     "cost.vatLblZero": "(exempt · unprocessed food)",
-    "cost.customsLblAuto": "0.2% · min KRW 30,000",
+    "cost.customsLblAuto": "0.2% · min ₩30,000",
     "cost.customsLblManual": "Manual",
     "fx.planLabel": "Plan FX ({v})",
     "fx.customsPill": "Customs official ({v})",
     "fx.manualPill": "Manual",
     "fx.lockHint": " · edit in Manual mode",
     "fx.manualHint": " · editable in the field",
-    "fx.wonVal": "KRW {v}",
+    "fx.wonVal": "₩{v}",
     "fx.noteCustoms": "Official customs FX period: {period}",
     "fx.noteCustomsCur": "Official customs FX period: {period} ({cur} export rate)",
     "fx.notePlan": "Plan fixed FX {v} applied",
@@ -4846,7 +4852,7 @@ const I18N = {
     "export.resTitle": "Export Unit Price ({inc} Basis) Result",
     "export.wonPerEa": "₩{v}/EA",
     "export.profitSub": "Net profit ₩{v} ({p}%)",
-    "export.notIncl": "KRW 0 (not included)",
+    "export.notIncl": "₩0 (not included)",
     "export.costTotVal": "₩{v} ({fx})",
     "export.profitVal": "₩{v} (margin {p}% · markup {m}%)",
     "export.sellTotVal": "{fx} (₩{krw})",
@@ -5141,13 +5147,13 @@ const I18N = {
     "dem.whMin": "Minimum storage charge (KRW)",
     "dem.fx": "FX rate (KRW/USD · customs notice)",
     "dem.btnCustomsFx": "Apply customs FX",
-    "dem.fxNoteVal": "Official customs FX period: {period} · official rate KRW {v}/USD",
+    "dem.fxNoteVal": "Official customs FX period: {period} · official rate ₩{v}/USD",
     "dem.resTitle": "Container D&D result (import DEM/DET · storage)",
     "dem.lfdLbl": "Last Free Day (LFD) — zero-charge deadline",
     "dem.lfdSubVal": "DEM basis · free time {free} days ({cal})",
     "dem.lfdNoDate": "Enter discharge date → LFD auto-calculated",
     "dem.totLbl": "Estimated total charges (USD · KRW)",
-    "dem.totKrwVal": "KRW {v} (rate {fx})",
+    "dem.totKrwVal": "₩{v} (rate {fx})",
     "dem.rowDem": "Container demurrage (DEM)",
     "dem.rowDet": "Container detention (DET)",
     "dem.rowWh": "Bonded warehouse storage",
@@ -5167,9 +5173,9 @@ const I18N = {
     "dem.rowTs": "Terminal storage",
     "dem.lfdSubTs": "Terminal storage basis · free time {free} days ({s})",
     "dem.rowTsLfd": "Terminal last free day",
-    "dem.tsVal": "{u} · KRW {v} ({d} over-days × KRW {r}{s} × {q} unit(s))",
+    "dem.tsVal": "{u} · ₩{v} ({d} over-days × ₩{r}{s} × {q} unit(s))",
     "dem.tsSur": " · surcharge {p}%",
-    "dem.tsWithin": "KRW 0 (within free time)",
+    "dem.tsWithin": "₩0 (within free time)",
     "dem.tsSrcOfficial": "{t} · official terminal tariff (eff. {eff}) · {s} · {m}",
     "dem.tsSrcSecondary": "{t} · secondary source (eff. {eff}) · {s} · {m} · re-check terminal notice",
     "dem.tsMLast": "last over-day rate × over-days",
@@ -5180,7 +5186,7 @@ const I18N = {
     "dem.tsS08": "counted from discharge day, +1 day at every 08:00",
     "dem.tsSDep": "counted from the day after vessel departure",
     "dem.tsSDisNoted": "counted from discharge day (not stated in notice · conservative)",
-    "dem.tsValCum": "{u} · KRW {v} ({d} over-days, cumulative KRW {r}{s} × {q} unit(s))",
+    "dem.tsValCum": "{u} · ₩{v} ({d} over-days, cumulative ₩{r}{s} × {q} unit(s))",
     "dem.warnTsNoDep": "{t}: vessel departure date not entered → discharge date used instead",
     "dem.warnTsOogPnc": "PNC OOG: reefer/OOG rate plus the 50% special-container surcharge (conservative) → confirm with terminal",
     "dem.warnTsExpired": "Terminal storage uses a tariff valid until {until} · check the new tariff for your gate-out date",
@@ -5200,7 +5206,7 @@ const I18N = {
     "dem.warnDirect": "Direct over-days mode: LFD shown as discharge date + free time",
     "dem.warnNoDate": "Enter discharge + gate-out date → over-days auto-calculated",
     "dem.warnNoRet": "Enter empty return date → DET over-days auto-calculated",
-    "dem.warnWhMin": "Minimum storage charge KRW {v} applied (calculated KRW {c})",
+    "dem.warnWhMin": "Minimum storage charge ₩{v} applied (calculated ₩{c})",
     "dem.warnQty": "Enter at least 1 container",
     "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• Container-level DEM/DET only (vessel laytime excluded)<br><br>• DEM = demurrage (late pickup) · DET = detention (late empty return)<br><br>• LFD = discharge date + free time → DEM from the next day<br><br>• Tier rates: days 1–5 → 6–10 → 11+ (progressive)<br><br>• Bonded storage: warehouse's own rates (ad valorem · per weight · minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan and Incheon terminals auto-apply their own start day, method and rates (2027 rates switch by gate-out date); other terminals → enter from tariff<br><br>• Default rates are examples → replace with carrier / warehouse tariff",
     "sur.freightType": "Base freight type",
@@ -5327,12 +5333,12 @@ const I18N = {
     "eg.ticketNoneOpt": "No ticket available",
     "eg.ticketDaysOpt": "{d}-day pass",
     "eg.tkNormal": "No early gate-in needed — normal gate-in",
-    "eg.tkApplied": "{d}-day pass · KRW {rate}/unit × {qty} unit(s) = KRW {tot} ({src})",
+    "eg.tkApplied": "{d}-day pass · ₩{rate}/unit × {qty} unit(s) = ₩{tot} ({src})",
     "eg.tkUnsupported": "Terminal has no Early Gate-In — ODCY storage needed",
     "eg.tkInquiry": "Early Gate-In by inquiry for this container type — check ODCY",
     "eg.tkShort": "Max {max}-day pass short ({n} days needed) — ODCY storage needed",
     "eg.tkLow": "Selected {d}-day pass short ({n} days needed) — choose a longer pass",
-    "eg.tkRateZero": "Rate is KRW 0 — enter the rate",
+    "eg.tkRateZero": "Rate is ₩0 — enter the rate",
     "eg.vNormal": "Normal gate-in",
     "eg.vTicket": "Early Gate-In is cheaper",
     "eg.vOdcy": "Off-dock ODCY is cheaper",
@@ -5344,18 +5350,18 @@ const I18N = {
     "eg.kpiNeed": "Early gate-in {n} days → {d}-day pass recommended",
     "eg.kpiNeedNoTicket": "Early gate-in {n} days → no ticket (ODCY needed)",
     "eg.kpiNormal": "Normal gate-in (no extra cost)",
-    "eg.kpiSave": "Estimated saving KRW {v} ({p}%)",
+    "eg.kpiSave": "Estimated saving ₩{v} ({p}%)",
     "eg.kpiSaveNone": "No extra cost",
-    "eg.kpiOdcyOnly": "ODCY total KRW {v} required",
+    "eg.kpiOdcyOnly": "ODCY total ₩{v} required",
     "eg.kpiSame": "Same cost",
     "eg.rowTermVal": "{name} · {rule}",
     "eg.needVal": "{n} days",
     "eg.needZero": "0 days (normal gate-in)",
     "eg.notNeeded": "Not needed",
-    "eg.optAVal": "{d}-day pass · KRW {rate} × {qty} unit(s) = KRW {tot}",
-    "eg.optBDetailVal": "Storage {d}d KRW {st} + handling KRW {hd} + shuttle KRW {sh} + DET KRW {det}",
+    "eg.optAVal": "{d}-day pass · ₩{rate} × {qty} unit(s) = ₩{tot}",
+    "eg.optBDetailVal": "Storage {d}d ₩{st} + handling ₩{hd} + shuttle ₩{sh} + DET ₩{det}",
     "eg.vatIncluded": "incl. 10% VAT",
-    "eg.detVal": "{d} days over × USD {rate} × {qty} unit(s) = USD {usd} (KRW {krw})",
+    "eg.detVal": "{d} days over × USD {rate} × {qty} unit(s) = USD {usd} (₩{krw})",
     "eg.detNone": "Within {free} free days — no DET",
     "eg.detNoPickup": "Empty pickup date not entered — DET excluded",
     "eg.detOff": "Not linked (unchecked)",
@@ -5363,19 +5369,19 @@ const I18N = {
     "eg.detHintNone": "Within {free} free days — no extra DET",
     "eg.detHintNoPickup": "Enter empty pickup date → export DET over-days auto-calculated",
     "eg.detHintOff": "Export DET link off",
-    "eg.diffA": "A − B = −KRW {v} · Early Gate-In cheaper by KRW {d}",
-    "eg.diffB": "A − B = +KRW {v} · ODCY cheaper by KRW {d}",
-    "eg.diffSame": "A − B = KRW 0 · same cost",
+    "eg.diffA": "A − B = −₩{v} · Early Gate-In cheaper by ₩{d}",
+    "eg.diffB": "A − B = +₩{v} · ODCY cheaper by ₩{d}",
+    "eg.diffSame": "A − B = ₩0 · same cost",
     "eg.diffNA": "Not comparable (no Early Gate-In)",
     "eg.beNA": "— (no Early Gate-In)",
     "eg.beNoDaily": "— (ODCY daily storage is 0)",
-    "eg.beZero": "ODCY fixed cost (KRW {fixed}) already exceeds the ticket",
-    "eg.beVal": "From {d} storage days, ODCY costs more (+KRW {daily}/day)",
-    "eg.rowVerdictSav": "{v} · save KRW {d} ({p}%)",
-    "eg.rowVerdictOdcy": "{v} · ODCY KRW {d} needed",
+    "eg.beZero": "ODCY fixed cost (₩{fixed}) already exceeds the ticket",
+    "eg.beVal": "From {d} storage days, ODCY costs more (+₩{daily}/day)",
+    "eg.rowVerdictSav": "{v} · save ₩{d} ({p}%)",
+    "eg.rowVerdictOdcy": "{v} · ODCY ₩{d} needed",
     "eg.warnNoDate": "Enter both ETB and desired gate-in date",
     "eg.warnAfterEtb": "Desired gate-in date is after ETB — check vessel cut-off (CO closing)",
-    "eg.warnRate": "Early Gate-In rate is KRW 0 — enter the rate",
+    "eg.warnRate": "Early Gate-In rate is ₩0 — enter the rate",
     "eg.warnQty": "Enter at least 1 container",
     "eg.warnVat": "Comparing with 10% VAT — ticket rates are VAT-exclusive per notice · DET in USD",
     "eg.noticeHtml": "<b>Export gate-in checks</b><br>• Gate-in opens per terminal's ETB-based window · Early Gate-In moves it earlier by the ticket length<br><br>• Tickets: can sell out same day by yard conditions, reset at midnight (PNC FAQ) → check buying hours & same-day refund rules<br><br>• ETB delay: ODCY storage grows · export DET may follow after empty pickup<br><br>• Rates: marked official / example · VAT excl. — terminal notice, e-Service & customs screen are final",
@@ -5404,7 +5410,7 @@ const I18N = {
     "sur.pierpass": "Pier Pass / Clean Truck Fee",
     "sur.chassis": "Chassis Fee",
     "sur.gri": "GRI (General Rate Increase)",
-    "cont.linkAdopt": "Load Tab 2 container load",
+    "cont.linkAdopt": "Load Tab 2 quantity",
     "cont.lclAdopt": "Use Tab 3 freight",
     "cont.linkAdoptDm": "Load Tab 2 container",
     "cont.viewEdit": "View / edit",
@@ -5471,7 +5477,7 @@ const I18N = {
     "rf.auto": "Link export item",
     "rf.itemNone": "Select an item",
     "rf.itemMore": "Showing {m} of {n} · refine search",
-    "rf.itemNoHit": "Not in the rate table",
+    "rf.itemNoHit": "No match · search by HSK code",
     "rf.itemInfo": "{hs} · ₩{r} per ₩10,000 FOB",
     "rf.itemMiss": "{hs} · not in the flat-rate table",
     "rf.itemPick": "Select an item to choose the method",
@@ -5952,7 +5958,7 @@ const I18N_EN_IMP = {
   'pallet.specEuro': '47.2" × 31.5" × 5.7" (Euro EPAL)',
   'pallet.maxH': 'Max load height (incl. pallet, in)',
   'pallet.tare': 'Pallet tare (lb/PLT)',
-  'pallet.kpiCbm': 'Total volume (ft³ / CBM)',
+  'pallet.kpiCbm': 'Total volume (ft³)',
   'cont.gap': 'Pallet gap allowance (in)',
   'cont.maxNoticeHtml': "<b>Max load basis</b><br>• Theoretical value at 100% load rate. Bulging boxes, working space and lashing reduce the actual count.<br><br>• Limits applied: container interior · reefer red line · max tiers · box gap · rotation · laying on side · max payload.<br><br>• Reefer red line clearance varies by unit, from about 4 to over 6 in → check the load line of the booked unit.<br><br>• Floor layout uses workable block patterns (complex interlocked patterns excluded).",
   'cont.boxGap': 'Box gap (0–0.8 in)',
@@ -5971,7 +5977,7 @@ const I18N_EN_IMP = {
   'lcl.airPer': 'Air unit rate (per lb · ft³)',
   'lcl.lclPer': 'LCL unit rate (per R/T · lb)',
   'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br><br>Compares freight and charges only; duty, VAT and insurance are excluded.',
-  'report.totalCargoCbm': 'Total cargo volume (ft³ / CBM)',
+  'report.totalCargoCbm': 'Total cargo volume (ft³)',
   'report.airFixRow': 'Air fixed / per-lb charges',
   'report.lclVarRow': 'LCL per-ft³ charges',
   'report.noteLcl1': 'Air chargeable weight = max(actual lb, in³/166 lb), billed per 1 kg (C/W) internationally.',
@@ -6045,11 +6051,13 @@ function t(key, vars) {
 function isEn() { return currentLang === 'en'; }
 /* 한국시간 기준 오늘 (YYYY-MM-DD) — 연도가 바뀌면 적용 세율·요율을 자동으로 넘기는 데 쓴다 */
 function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
-function won(n) { return isEn() ? '₩' + fmt(n) : fmt(n) + '원'; }
-function wonTxt(v) { return isEn() ? '₩' + v : v + '원'; }
+function won(n) { return wonTxt(fmt(n)); }
+function wonTxt(v) { return isEn() ? String(v).replace(/^-?/, '$&₩') : v + '원'; }
 
 /* Static DOM text-node lookup table: KO/EN 표기 어느 쪽이 들어 있어도 키를 찾아 t()로 바꾼다 */
 let I18N_TEXT_MAP = null;
+/* 한 번 번역한 텍스트 노드의 키를 기억한다. 영문이 같은 다른 문구로 되돌아가는 것을 막는다 */
+const I18N_NODE_KEYS = new WeakMap();
 function buildI18nTextMap() {
   const m = {};
   Object.keys(I18N_EN_IMP).forEach(function (k) {
@@ -6084,9 +6092,11 @@ function translateStaticDom() {
       const raw = node.nodeValue || '';
       const trimmed = raw.trim();
       if (!trimmed) return;
-      const key = I18N_TEXT_MAP[trimmed];
+      const memo = I18N_NODE_KEYS.get(node);
+      const key = memo && memo.val === trimmed ? memo.key : I18N_TEXT_MAP[trimmed];
       if (!key) return;
       const val = t(key);
+      I18N_NODE_KEYS.set(node, { key: key, val: val.trim() });
       if (val === trimmed) return;
       const lead = raw.match(/^\s*/)[0];
       const trail = raw.match(/\s*$/)[0];
@@ -6125,6 +6135,8 @@ function translateStaticAttrs() {
 
 /* 언어 적용: 정적 DOM → 탭 → HS UI → 동적 계산/출력 재실행 */
 function applyLanguage(recalc) {
+  // ?lang= 주소처럼 setLang()을 거치지 않고 언어가 바뀌어도 입력값과 단위 표시가 어긋나지 않게 한다
+  try { syncUnitInputs(isImp()); } catch (e) {}
   if (typeof document !== 'undefined') {
     try {
       document.documentElement.lang = currentLang;
@@ -6147,7 +6159,8 @@ function applyLanguage(recalc) {
     } catch (e) {}
     ['m_freight_banner', 'e_freight_banner'].forEach(function (id) {
       const el = $(id);
-      if (el) el.style.display = isEn() ? 'none' : '';
+      // 영문 모드에는 5번 탭이 없으므로 이동·채택 버튼만 숨기고 연동 금액과 자동 체크는 보여 준다
+      if (el) el.querySelectorAll('button').forEach(function (b) { b.style.display = isEn() ? 'none' : ''; });
     });
   }
   try { syncUnitSwitchUI(); } catch (e) {}
@@ -7300,7 +7313,30 @@ function make3DProjector(bounds, cam, vw, vh, pad) {
     const depth = y1 * cosP - dz * sinP;
     return [sx, sy, depth];
   };
-  return { project, cosY, sinY, cosP, sinP };
+  return { project, cosY, sinY, cosP, sinP, scale };
+}
+
+// 팔레트 정면(y=0 변, 평면도의 ▲ 정면과 같은 쪽)을 가리키는 바닥 화살표. 화면을 돌리면 함께 돈다.
+function palletFrontArrow3D(pL, p3d) {
+  const u = 1 / p3d.scale;                       // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
+  const cx = pL * 0.3, tip = -5 * u, neck = -15 * u, tail = -29 * u;
+  const pts = [[0, tip], [7, neck], [2.5, neck], [2.5, tail], [-2.5, tail], [-2.5, neck], [-7, neck]]
+    .map(([dx, y]) => p3d.project(cx + dx * u, y, 0).slice(0, 2).map(v => v.toFixed(1)).join(',')).join(' ');
+  const [lx, ly] = p3d.project(cx, tail - 6 * u, 0);
+  const left = p3d.project(cx, tail, 0)[0] < p3d.project(cx, tip, 0)[0];
+  return `<g class="front-arrow"><polygon points="${pts}" fill="var(--warn)"/>`
+    + `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="700" fill="var(--warn)">${t('pallet.svg3dFront')}</text></g>`;
+}
+
+// 카메라는 항상 위에서 내려다보므로 아래층부터 층별로 그려야 앞뒤가 뒤바뀌지 않는다.
+// 정면이 뒤로 돌아가 화물에 가려지는 시점에서는 화살표를 숨긴다.
+function renderPalletScene3D(cuboids, pL, p3d, totalHmm) {
+  const layers = new Map();
+  cuboids.forEach(c => { const k = Math.round(c.z); layers.has(k) ? layers.get(k).push(c) : layers.set(k, [c]); });
+  const boxes = [...layers.keys()].sort((a, b) => a - b).map(k => renderCuboids3D(layers.get(k), p3d)).join('');
+  const { cosY, cosP, sinP, scale } = p3d;
+  const visible = cosY > 0.05 || (-cosY * 5 * sinP / scale > totalHmm * cosP);
+  return boxes + (visible ? palletFrontArrow3D(pL, p3d) : '');
 }
 
 function renderCuboids3D(cuboids, p3d) {
@@ -7397,7 +7433,7 @@ function renderPallet3D() {
   }
 
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
@@ -9567,7 +9603,9 @@ function updateFreightLinkInfo() {
   const n = freightContCount();
   const txt = window._lastFreightSummary + (n > 1 ? ` × ${fmt(n)}대 = <strong>${fmt(total)}원</strong>` : '');
   ['m_freight_sync_txt', 'e_freight_sync_txt'].forEach(id => {
-    if ($(id)) $(id).innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${txt}`;
+    if ($(id)) $(id).innerHTML = isEn()
+      ? t('cost.inlandLink', { u: fmt(window._lastFreightEx), n: fmt(n), tot: fmt(total) })
+      : `<strong>5. 안전운임:</strong> ${txt}`;
   });
   if (!window._calcReady || window._suppressAutoSync) return;
   if ($('m_auto_freight') && $('m_auto_freight').checked) { setNumInput('m_local', total); calcCost(); }
@@ -16496,8 +16534,11 @@ async function downloadCurrentPDF() {
     let cur = '';
     for (const ch of String(text)) {
       if (ch === '\n') { out.push(cur); cur = ''; continue; }
-      if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; }
-      else cur += ch;
+      if (cur && ctx.measureText(cur + ch).width > maxW) {
+        const sp = isEn() && ch !== ' ' ? cur.lastIndexOf(' ') : -1; // 영문은 단어 단위로 줄을 바꾼다
+        if (sp > 0) { out.push(cur.slice(0, sp)); cur = cur.slice(sp + 1) + ch; }
+        else { out.push(cur); cur = ch; }
+      } else cur += ch;
     }
     if (cur) out.push(cur);
     return out;
@@ -17972,7 +18013,7 @@ function renderPalletMix3D() {
   });
 
   var html = '<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svg3dTitle', { k: layout.activeZones.length, layers: first.layers.length }) + '</text>';
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
