@@ -255,11 +255,6 @@ MODALS = '''
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
   </div></div>'''
 
 
@@ -272,16 +267,13 @@ def site_footer(ctx):
     <a href="{pre}guides/index.html">실무 가이드</a> ·
     <a href="{pre}about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="{pre}privacy.html">개인정보처리방침</a> ·
+    <a href="{pre}contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>'''
     return footer + MODAL_SCRIPT + MODALS
 
-
-AD_SLOT = '''<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>'''
-AD_SLOT_MID = '''<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>'''
-AD_SLOT_TOP = '''<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>'''
 
 # ---------------------------------------------------------------- CSS
 SITE_CSS = '''
@@ -356,8 +348,6 @@ ARTICLE_CSS = '''
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -401,12 +391,6 @@ ARTICLE_CSS = '''
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -517,8 +501,6 @@ def build_article(num):
 
     toc = []
     body_html = []
-    sec_count = len(named)
-    mid_at = sec_count // 2
     sec_i = -1
     cta_done = False
     for h2, content in sections:
@@ -540,11 +522,6 @@ def build_article(num):
         body_html.append(f'<section class="art-sec" id="{anchor}"><h2>{inline(h2)}</h2>' + '\n'.join(parts) + '</section>')
         if h2 != 'FAQ':
             toc.append(h2)
-        if sec_i == 0:
-            body_html.append(AD_SLOT)
-        if sec_i + 1 == mid_at:
-            body_html.append(AD_SLOT_MID)
-    body_html.append(AD_SLOT)
 
     idx = GUIDE_FILES.index(slug)
     prev_slug = GUIDE_FILES[idx - 1] if idx > 0 else None
@@ -588,13 +565,11 @@ def build_article(num):
       <span class="chip chip-{cat_key}">{cat_label}</span>
       <span class="art-no">가이드 {num}</span>
       <span class="art-date">{date_html}</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>{inline(title)}</h1>
     <p class="art-desc">{inline(desc)}</p>
     <div class="g-kws" style="margin-top:9px">{kw_tags}</div>
   </header>
-  {AD_SLOT_TOP}
   <main class="art-body">
   {toc_html}
   {chr(10).join(body_html)}
@@ -654,7 +629,7 @@ def build_hub():
     </div>
   </header>
   <div class="hub-grid" id="hub_grid">{cards}</div>
-  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(USD 1,337.88 · EUR 1,436.60 · JPY 827.09/100엔 · CNY 199.60), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 300품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 21개 협정(2026-12-20 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 발행 전 실무 검수와 최신 고시·세율 확인이 필요한 초안입니다.</div>
+  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(USD 1,337.88 · EUR 1,436.60 · JPY 827.09/100엔 · CNY 199.60), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 300품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 21개 협정(2026-12-20 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시·세율을 확인해 주세요.</div>
 </div>
 {site_footer('guides')}
 <script>
@@ -755,7 +730,7 @@ def build_about():
 
   <section class="about-card">
     <h2>개인정보처리방침</h2>
-    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</p>
+    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 광고 쿠키, 문의 메일 처리, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
   </section>
 </div>
 {site_footer('about')}
@@ -843,7 +818,8 @@ def build_calc_index():
     footer_html = '''<footer class="site-footer">
   <a href="./about.html"><span class="k">소개·이용안내</span><span class="e">About</span></a> ·
   <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> ·
-  <a href="#" data-modal="priv"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a>
+  <a href="./privacy.html"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> ·
+  <a href="./contact.html"><span class="k">문의</span><span class="e">Contact</span></a>
 </footer>''' + MODALS
 
     inject_js = f'''<script>

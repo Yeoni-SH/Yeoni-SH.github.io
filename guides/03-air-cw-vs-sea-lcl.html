@@ -78,8 +78,6 @@
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -123,12 +121,6 @@
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -177,13 +169,11 @@
       <span class="chip chip-freight">운임/항공·LCL</span>
       <span class="art-no">가이드 03</span>
       <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</h1>
     <p class="art-desc">항공 C/W(max 실중량, CBM×166.67)와 해상 LCL R/T(max CBM, 톤)의 과금 차이를 공식과 실무 숫자로 비교한 가이드.</p>
     <div class="g-kws" style="margin-top:9px"><span class="kw">#항공 부피중량</span><span class="kw">#C/W 계산</span><span class="kw">#항공 화물 계산</span><span class="kw">#해상 LCL W/M</span><span class="kw">#R/T 계산</span><span class="kw">#1CBM 166.67kg</span></div>
   </header>
-  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-항공-청구중량-c-w-chargeable-weight">1) 항공 — 청구중량 C/W (Chargeable Weight)</a></li><li><a href="#sec-2-해상-lcl-w-m과-r-t">2) 해상 LCL — W/M과 R/T</a></li><li><a href="#sec-3-숫자로-보는-비교-예시-단가-기준">3) 숫자로 보는 비교 (예시 단가 기준)</a></li><li><a href="#sec-4-손익분기점은-어디인가">4) 손익분기점은 어디인가</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-항공-청구중량-c-w-chargeable-weight"><h2>1) 항공 — 청구중량 C/W (Chargeable Weight)</h2><pre><code>부피중량(kg) = CBM × 166.67   (IATA 1:6,000, 1,000,000 cm³ ÷ 6,000)
@@ -191,14 +181,12 @@
 항공 총액 = C/W × (항공운임 $/kg + 유류·보안할증 $/kg) × 환율
           + 고정 부대비(AWB·핸들링) + C/W × kg당 부대비</code></pre>
 <ul><li>계산기 3번 탭의 기본 예시 단가는 항공운임 $4.8/kg, 유류·보안할증 $1.2/kg, 고정 부대비 120,000원, kg당 부대비 350원이다. <strong>모두 실제 견적에 맞게 수정해야 하는 예시값</strong>이다.</li><li>항공사·익스프레스가 1:5,000(200 kg/CBM)을 적용하면 계산기 기본(1:6,000)보다 부피중량이 커지므로 별도 확인이 필요하다.</li></ul></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-해상-lcl-w-m과-r-t"><h2>2) 해상 LCL — W/M과 R/T</h2><pre><code>청구 R/T = max(CBM, 실중량 t)   ← 1 CBM 또는 1,000 kg 중 큰 값
 최소 과금 = 1.0 R/T (체크 시)
 LCL 총액 = R/T × LCL 운임 $/CBM × 환율
          + 고정 부대비(DOC·B/L) + R/T × CBM당 부대비(CFS·THC)</code></pre>
 <p>기본 예시는 LCL 해상운임 $45/CBM, 고정 부대비 180,000원, CBM당 부대비 45,000원, 환율 1,337.88원/USD다.</p></section>
 <section class="art-sec" id="sec-3-숫자로-보는-비교-예시-단가-기준"><h2>3) 숫자로 보는 비교 (예시 단가 기준)</h2><div class="tbl-wrap"><table><thead><tr><th>실중량</th><th>부피</th><th>항공 청구중량</th><th>항공 총액</th><th>LCL 청구</th><th>LCL 총액</th><th>저렴한 쪽</th></tr></thead><tbody><tr><td>1,200 kg</td><td>12 CBM</td><td>2,000 kg</td><td>16,874,560원</td><td>12.00 R/T</td><td>1,442,455원</td><td>LCL (−91.5%)</td></tr><tr><td>400 kg</td><td>5 CBM</td><td>834 kg</td><td>7,106,652원</td><td>5.00 R/T</td><td>706,023원</td><td>LCL (−90.1%)</td></tr><tr><td>100 kg</td><td>0.5 CBM</td><td>100 kg</td><td>957,728원</td><td>1.00 R/T</td><td>285,205원</td><td>LCL (−70.2%)</td></tr><tr><td>25 kg</td><td>0.1 CBM</td><td>25 kg</td><td>329,432원</td><td>1.00 R/T</td><td>285,205원</td><td>LCL (−13.4%)</td></tr><tr><td>19 kg</td><td>0.1 CBM</td><td>19 kg</td><td>279,168원</td><td>1.00 R/T</td><td>285,205원</td><td>항공 (−2.1%)</td></tr><tr><td>10 kg</td><td>0.05 CBM</td><td>10 kg</td><td>203,773원</td><td>1.00 R/T</td><td>285,205원</td><td>항공 (−28.6%)</td></tr></tbody></table></div></section>
-<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-손익분기점은-어디인가"><h2>4) 손익분기점은 어디인가</h2><p>예시 단가 기준으로 항공 1 kg당 원가는 <code>(4.8+1.2)×1,337.88 + 350 = 8,377.28원</code>, LCL 1 R/T당 원가는 <code>45×1,337.88 + 45,000 = 105,205원</code>이다.</p>
 <ul><li><strong>LCL 최소 1.0 R/T 구간(1 CBM 미만)</strong>: LCL은 고정비까지 285,205원이다. 항공 총액 <code>C/W×8,377.28 + 120,000</code>과 같아지는 청구중량은 <strong>약 19.7 kg</strong>이다. 즉 19 kg까지는 항공이 싸고, 20 kg부터는 LCL이 싸진다.</li><li><strong>1 CBM 이상</strong>: 부피중량만으로 항공은 <code>166.67 kg × 8,377.28원 = 약 1,396,213원/CBM</code>, LCL은 105,205원/CBM으로 <strong>약 13.3배</strong> 차이다. 예시 단가에서는 1 CBM을 넘으면 사실상 LCL이 유리하다.</li><li>항공이 유리해지는 건 <strong>① 아주 소량(수 kg~10여 kg) ② 고가·긴급 화물(재고 유지비·납기 지연 손실이 운임 차보다 큰 경우)</strong>이다. 운임만 비교하면 LCL이 이기지만, 항공 1~3일 vs LCL 2~5주의 리드타임 차이를 원가로 환산해 함께 판단한다.</li></ul></section>
 <section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>실중량만 넣고 부피를 빼먹는다</strong> — 부피중량이 실중량보다 크면 C/W는 부피중량 기준이다. 12 CBM·1,200 kg은 2,000 kg으로 청구된다.</li><li><strong>kg 단가와 CBM 단가를 그대로 비교한다</strong> — 항공 총액 ÷ CBM과 LCL 총액 ÷ CBM으로 환산해 같은 단위에서 비교해야 한다(계산기 결과 하단에 '항공 단가(kg·CBM 환산)', 'LCL 단가(R/T·kg 환산)'가 표시된다).</li><li><strong>LCL 최소 과금을 빼먹는다</strong> — 0.3 CBM이라도 1.0 R/T로 청구된다.</li><li><strong>관세·부가세·보험료는 비교에서 제외된다</strong> — 계산기 3번 탭은 운임·부대비만 비교하므로, 통관 비용까지 포함한 총원가는 수입원가·수출원가 탭에서 따로 계산한다.</li></ul></section>
@@ -207,7 +195,6 @@ LCL 총액 = R/T × LCL 운임 $/CBM × 환율
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 1 CBM은 항공으로 몇 kg인가요?</summary><div class="faq-a">표준(1:6,000) 기준 166.67 kg이다. 계산기는 CBM × 166.67로 부피중량을 계산하고 1 kg 단위로 올림한다.</div></details>
 <details class="faq"><summary>Q. LCL에서 실중량이 1톤을 넘으면요?</summary><div class="faq-a">max(CBM, 톤) 기준이므로 1.2 t·8 CBM이면 8 R/T(부피 기준), 1.2 t·0.9 CBM이면 1.2 R/T(중량 기준)이 된다. 계산기는 <code>max(CBM, 실중량 t)</code>를 그대로 보여준다.</div></details>
 <details class="faq"><summary>Q. 예시 단가가 실제와 다르면요?</summary><div class="faq-a">3번 탭의 항공운임·할증·고정/변동 부대비, LCL 운임·부대비 칸을 실제 견적으로 바꾸면 손익분기점도 함께 움직인다. 같은 공식으로 다시 계산된다.</div></details></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
@@ -221,7 +208,8 @@ LCL 총액 = R/T × LCL 운임 $/CBM × 환율
     <a href="../guides/index.html">실무 가이드</a> ·
     <a href="../about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -250,11 +238,6 @@ LCL 총액 = R/T × LCL 운임 $/CBM × 환율
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
   </div></div>
 </body>
 </html>
