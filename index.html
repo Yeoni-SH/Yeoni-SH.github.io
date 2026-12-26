@@ -3100,6 +3100,7 @@ const I18N = {
     "pallet.svg3dTitle": "3D 입체 적재도 ({name})",
     "pallet.svgPlan": "평면도 (1단 {n} CTN · 총 {tiers}층)",
     "pallet.svgFront": "정면도 ({tiers}층 · {h}cm)",
+    "pallet.svgFrontMark": "▲ 정면",
     "pallet.svgTotalH": "총고 {h}cm ({tiers}단)",
     "pallet.svgOverH": "높이 초과",
     "cont.psInfo": "{L}×{W}mm · 높이 {h}cm · {dbl} · 총 {plts} PLT ({qty} CTN)",
@@ -3301,8 +3302,8 @@ const I18N = {
     "mix.alertAuto": "· <strong>자동 적층</strong>: 바닥 면적·중량 큰 순으로 아래층부터 적층{order}.",
     "mix.matPlastic": "<strong>플라스틱 팔렛트 유의사항</strong>· 허용하중 낮음(랙·고온 휨·냉동 충격)<br><br>· 무거운 박스는 하단·중앙 배치, 랩핑·미끄럼방지 패드 권장<br><br>· 수출입 훈증·열처리 불필요",
     "mix.matWood": "<strong>목재 팔렛트 유의사항</strong>· 고하중·마찰력 우수 / 습기·곰팡이·파편 주의<br><br>· <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· 무거운 박스는 하단 배치, 층 경계는 패드 보강",
-    "mix.svgPlan": "평면도 (1층 {n} CTN)",
-    "mix.svgPlanSub": "{L}×{W}mm · 1층 {label}",
+    "mix.svgPlan": "평면도 (1층 {label} · {n} CTN)",
+    "mix.svgPlanSub": "{L}×{W}mm",
     "mix.svgOneLayer": "1단 최대 {list}",
     "mix.svgFront": "정면도 (아래층부터 단별 적층)",
     "mix.svgMax": "최대 {h}cm",
@@ -4651,6 +4652,7 @@ const I18N = {
     "pallet.svg3dTitle": "3D load view ({name})",
     "pallet.svgPlan": "Plan view ({n} CTN/layer · {tiers} tiers)",
     "pallet.svgFront": "Front view ({tiers} tiers · {h}cm)",
+    "pallet.svgFrontMark": "▲ Front",
     "pallet.svgTotalH": "Total H {h}cm ({tiers} tiers)",
     "pallet.svgOverH": "Over height",
     "cont.psInfo": "{L}×{W}mm · height {h}cm · {dbl} · total {plts} PLT ({qty} CTN)",
@@ -4852,8 +4854,8 @@ const I18N = {
     "mix.alertAuto": "· <strong>Auto stacking</strong>: stacked from the bottom by floor area and weight{order}.",
     "mix.matPlastic": "<strong>Plastic pallet notes</strong>· Lower load rating (racking, heat warping, freezer shock)<br><br>· Put heavy boxes low and centered; use wrapping and anti-slip pads<br><br>· No fumigation or heat treatment for import/export",
     "mix.matWood": "<strong>Wood pallet notes</strong>· High load and friction / watch moisture, mold and splinters<br><br>· <strong>For import/export, ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· Put heavy boxes low; reinforce tier steps with pads",
-    "mix.svgPlan": "Plan view (layer 1 · {n} CTN)",
-    "mix.svgPlanSub": "{L}×{W}mm · layer 1 {label}",
+    "mix.svgPlan": "Plan (L1 {label} · {n} CTN)",
+    "mix.svgPlanSub": "{L}×{W}mm",
     "mix.svgOneLayer": "Max per layer {list}",
     "mix.svgFront": "Front view (tier-by-tier from bottom)",
     "mix.svgMax": "Max {h}cm",
@@ -5917,7 +5919,7 @@ const I18N_EN_IMP = {
   'mix.perPltCbm': '{v} ft³ per PLT',
   'mix.alertOverWt': '· <strong>High 1-PLT load ({kg}lb)</strong>: near/over pallet rating ({limit}lb) → spread qty or change pallet',
   'mix.alertTwoTier': '· <strong>Bottom-tier load exceeded ({kg}lb)</strong>: use 1 tier or lighten the top',
-  'mix.svgPlanSub': '{L}×{W}in · layer 1 {label}',
+  'mix.svgPlanSub': '{L}×{W}in',
   'mix.svgMax': 'Max {h}in',
   'mix.svgTotal': 'Total H {h}in · {layers} tiers · {n} CTN',
   'report.airFixVal': '₩{a} / ₩{b}/lb',
@@ -7304,8 +7306,9 @@ function renderPallet3D() {
       if (tiers > 1) cuboids.push({ x:0, y:0, z:pHmm, dx:pL, dy:pW, dz:(tiers-1)*boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
       const z = pHmm + (tiers - 1) * boxHmm;
       const layerRects = ((tiers - 1) % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd;
-      for (const r of layerRects.slice(0, 200)) {
-        cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
+      for (const r of layerRects.slice(0, 350)) {
+        if (r.rot) cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' });
+        else cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
       }
     }
   }
@@ -7313,6 +7316,27 @@ function renderPallet3D() {
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
   html += renderCuboids3D(cuboids, p3d);
   svg.innerHTML = html;
+}
+
+// 정면도 투영: 평면도의 앞쪽 변(y=0, 3D 기본 시점의 앞면)에서 봤을 때 실제로 보이는 박스 구간만 돌려준다.
+// 앞줄 박스부터 가린 구간을 빼 나가며, behind=true는 앞 박스 틈으로 일부만 보이는 뒷줄 박스다.
+function frontViewSegments(rects) {
+  const eps = 0.5, out = [];
+  let covered = [];
+  (rects || []).slice().sort((a, b) => a.y - b.y || a.x - b.x).forEach(r => {
+    let free = [[r.x, r.x + r.w]];
+    covered.forEach(([c0, c1]) => {
+      free = free.flatMap(([a, b]) => (c1 <= a || c0 >= b) ? [[a, b]] : [[a, c0], [c1, b]].filter(s => s[1] - s[0] > eps));
+    });
+    if (!free.length) return;
+    free.forEach(([a, b]) => out.push({ x: a, w: b - a, rot: !!r.rot, behind: b - a < r.w - eps }));
+    covered = covered.concat(free).sort((a, b) => a[0] - b[0]).reduce((m, s) => {
+      const last = m[m.length - 1];
+      if (last && s[0] <= last[1] + eps) last[1] = Math.max(last[1], s[1]); else m.push(s.slice());
+      return m;
+    }, []);
+  });
+  return out.sort((a, b) => a.x - b.x);
 }
 
 function drawPallet2DSvg(d) {
@@ -7331,14 +7355,14 @@ function drawPallet2DSvg(d) {
 
   let html = '';
   html += `<text x="98" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svgPlan', { n: chosen.count, tiers: tiers })}</text>`;
-  html += `<text x="385" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svgFront', { tiers: tiers, h: isImp() ? (actualH / IN_CM).toFixed(1) : actualH.toFixed(0) })}</text>`;
+  html += `<text x="380.5" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svgFront', { tiers: tiers, h: isImp() ? (actualH / IN_CM).toFixed(1) : actualH.toFixed(0) })}</text>`;
 
   html += `<rect x="${tx}" y="${ty}" width="${drawPL}" height="${drawPW}" rx="4" fill="${pltFill}" fill-opacity="0.22" stroke="${pltStroke}" stroke-width="2"/>`;
 
   if (chosen.rectsOdd.length > 0 && chosen.rectsOdd.length <= 350) {
     chosen.rectsOdd.forEach(r => {
       const bx = tx + r.x * scaleTop;
-      const by = ty + r.y * scaleTop;
+      const by = ty + (pW - r.y - r.h) * scaleTop; // 아래쪽 변 = 정면(3D 앞면과 같은 방향)
       const bw = Math.max(2, r.w * scaleTop - 1.5);
       const bh = Math.max(2, r.h * scaleTop - 1.5);
       const fill = r.rot ? 'var(--boxr-3d-top)' : 'var(--box-3d-top)';
@@ -7349,15 +7373,15 @@ function drawPallet2DSvg(d) {
     html += `<text x="${tx + drawPL/2}" y="${ty + drawPW/2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${chosen.count} CTN</text>`;
   }
 
-  html += `<text x="${tx + drawPL / 2}" y="${ty + drawPW + 15}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${uMmPair(pL, pW)}</text>`;
+  html += `<text x="${tx + drawPL / 2}" y="${ty + drawPW + 15}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('pallet.svgFrontMark')} · ${uMmPair(pL, pW)}</text>`;
 
-  // Front view
-  const frontW = 150;
+  // Front view: 가로는 평면도와 같은 축척이라 두 그림의 박스 폭이 그대로 맞는다
+  const frontW = drawPL;
   const frontMaxH = 148;
   const refH = Math.max(maxH, actualH, 100);
   const scaleH = frontMaxH / refH;
   const baseY = 188;
-  const fx = 308;
+  const fx = 380.5 - frontW / 2;
 
   const maxLineY = baseY - maxH * scaleH;
   html += `<line x1="${fx - 16}" y1="${maxLineY}" x2="${fx + frontW + 16}" y2="${maxLineY}" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
@@ -7367,15 +7391,20 @@ function drawPallet2DSvg(d) {
   html += `<rect x="${fx}" y="${baseY - pltHpx}" width="${frontW}" height="${pltHpx}" rx="2" fill="${pltFill}" stroke="${pltStroke}" stroke-width="1.5"/>`;
 
   const tierHpx = H * scaleH;
-  const approxCols = Math.max(1, Math.min(8, Math.round(Math.sqrt(chosen.count || 1))));
-  const colW = frontW / approxCols;
-  for (let t = 0; t < Math.min(tiers, 20); t++) {
-    const ty2 = baseY - pltHpx - (t + 1) * tierHpx;
-    const isEven = t % 2 === 1 && chosen.interlock;
-    for (let c = 0; c < approxCols; c++) {
-      const fill = isEven ? 'var(--box-fill-rot)' : 'var(--box-fill)';
-      html += `<rect x="${fx + c * colW + 1}" y="${ty2 + 1}" width="${Math.max(2, colW - 2)}" height="${Math.max(2, tierHpx - 1.5)}" rx="1.5" fill="${fill}" fill-opacity="0.78" stroke="var(--box-stroke)" stroke-width="1"/>`;
+  const segOdd = frontViewSegments(chosen.rectsOdd);
+  const segEven = chosen.interlock ? frontViewSegments(chosen.rectsEven) : segOdd;
+  if (tiers * Math.max(segOdd.length, segEven.length) <= 2500) {
+    for (let k = 0; k < tiers; k++) {
+      const ty2 = baseY - pltHpx - (k + 1) * tierHpx;
+      for (const s of (k % 2 === 1 ? segEven : segOdd)) {
+        const fill = s.rot ? 'var(--boxr-3d-top)' : 'var(--box-3d-top)';
+        const inset = Math.min(0.75, s.w * scaleTop * 0.2);
+        html += `<rect x="${(fx + s.x * scaleTop + inset).toFixed(2)}" y="${(ty2 + 0.75).toFixed(2)}" width="${(s.w * scaleTop - inset * 2).toFixed(2)}" height="${Math.max(0.5, tierHpx - 1.5).toFixed(2)}" rx="${s.behind ? 0 : 1.5}" fill="${fill}" fill-opacity="${s.behind ? 0.35 : 0.9}" stroke="var(--box-stroke)" stroke-width="${s.behind ? 0 : 1}"/>`;
+      }
     }
+  } else {
+    const stackHpx = tiers * tierHpx;
+    html += `<rect x="${fx + 1}" y="${baseY - pltHpx - stackHpx}" width="${frontW - 2}" height="${stackHpx}" rx="2" fill="var(--box-fill)" fill-opacity="0.55" stroke="var(--box-stroke)" stroke-dasharray="4 2"/>`;
   }
   html += `<text x="${fx + frontW / 2}" y="${baseY + 15}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('pallet.svgTotalH', { h: isImp() ? (actualH / IN_CM).toFixed(1) : actualH.toFixed(1), tiers: tiers })}</text>`;
   if (tiers === 0) {
@@ -17600,19 +17629,20 @@ function drawPalletMix2DSvg(layout, ps) {
   var drawPL = pL * scaleTop, drawPW = pW * scaleTop;
   var tx = 20 + (topMax - drawPL) / 2;
   var ty = 30 + (topMax - drawPW) / 2;
-  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svgPlan', { n: fmt(baseLayer.qty) }) + '</text>';
+  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svgPlan', { n: fmt(baseLayer.qty), label: baseZone.s.label }) + '</text>';
   html += '<rect x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + drawPL.toFixed(1) + '" height="' + drawPW.toFixed(1) + '" rx="4" fill="' + pltFill + '" fill-opacity="0.22" stroke="' + pltStroke + '" stroke-width="2"/>';
   (baseZone.pack.rects || []).slice(0, baseLayer.qty).forEach(function (r) {
-    var bx = tx + r.x * scaleTop, by = ty + r.y * scaleTop;
+    var bx = tx + r.x * scaleTop, by = ty + (pW - r.y - r.h) * scaleTop;   // 아래쪽 변 = 정면
     var bw = Math.max(2, r.w * scaleTop - 1.2), bh = Math.max(2, r.h * scaleTop - 1.2);
     html += '<rect x="' + (bx + 0.6).toFixed(1) + '" y="' + (by + 0.6).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + baseZone.s.color.fill + '" fill-opacity="0.9" stroke="' + baseZone.s.color.stroke + '" stroke-width="0.8"/>';
   });
-  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 14).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgPlanSub', { L: isImp() ? (pL / IN_MM).toFixed(1) : fmt(pL), W: isImp() ? (pW / IN_MM).toFixed(1) : fmt(pW), label: baseZone.s.label }) + '</text>';
+  html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 14).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-2)">' + t('pallet.svgFrontMark') + ' · ' + t('mix.svgPlanSub', { L: isImp() ? (pL / IN_MM).toFixed(1) : fmt(pL), W: isImp() ? (pW / IN_MM).toFixed(1) : fmt(pW) }) + '</text>';
   var oneLayerText = layout.activeZones.map(function (z) { return z.s.label.replace(isEn() ? 'Size ' : '사이즈 ', 'S') + ' ' + fmt(z.perLayer); }).join(' · ');
   html += '<text x="' + (tx + drawPL / 2).toFixed(1) + '" y="' + (ty + drawPW + 29).toFixed(1) + '" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--ink-2)">' + t('mix.svgOneLayer', { list: oneLayerText }) + '</text>';
 
   // ---------------- 정면도: 아래층부터 사이즈별 수평 단(층)으로 적층
-  var frontW = 145, frontMaxH = 148, fx = 236, baseY = 190;
+  var frontW = drawPL * 145 / topMax, frontMaxH = 148, fx = 236 + (145 - frontW) / 2, baseY = 190;
+  var scaleF = frontW / Math.max(1, pL);
   var refH = Math.max(maxH, ps.actualH, 100);
   var scaleH = frontMaxH / refH;
   html += '<text x="' + (fx + frontW / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svgFront') + '</text>';
@@ -17628,13 +17658,11 @@ function drawPalletMix2DSvg(layout, ps) {
     var z = zones[ly.zi];
     var yTop = baseY - pltHpx - ((ly.z0 + ly.h) / 10) * scaleH;
     var hpx = Math.max(1.6, (ly.h / 10) * scaleH);
-    var fullW = frontW * Math.min(1, ly.qty / Math.max(1, z.perLayer));
-    var n = Math.max(1, Math.min(ly.qty, 24));
-    var boxW = fullW / n;
-    var x0 = fx;                              // 3D와 같이 한쪽 끝부터 채운 모습으로 그린다
-    for (var i = 0; i < n; i++) {
-      html += '<rect x="' + (x0 + i * boxW + 0.5).toFixed(1) + '" y="' + (yTop + 0.6).toFixed(1) + '" width="' + Math.max(1, boxW - 1).toFixed(1) + '" height="' + Math.max(1.2, hpx - 1.2).toFixed(1) + '" rx="1.2" fill="' + z.s.color.fill + '" fill-opacity="0.88" stroke="' + z.s.color.stroke + '" stroke-width="0.7"/>';
-    }
+    // 평면도·3D와 같은 좌표(z.pack.rects)를 정면으로 투영한다
+    frontViewSegments((z.pack.rects || []).slice(0, ly.qty)).forEach(function (s) {
+      var inset = Math.min(0.5, s.w * scaleF * 0.2);
+      html += '<rect x="' + (fx + s.x * scaleF + inset).toFixed(2) + '" y="' + (yTop + 0.6).toFixed(1) + '" width="' + (s.w * scaleF - inset * 2).toFixed(2) + '" height="' + Math.max(1.2, hpx - 1.2).toFixed(1) + '" rx="' + (s.behind ? 0 : 1.2) + '" fill="' + z.s.color.fill + '" fill-opacity="' + (s.behind ? 0.35 : 0.88) + '" stroke="' + z.s.color.stroke + '" stroke-width="' + (s.behind ? 0 : 0.7) + '"/>';
+    });
   });
 
   html += limitHtml;   // 박스에 가려지지 않도록 적재도 위에 그린다
