@@ -26,51 +26,58 @@ CALC_TAB_NAMES = {
     'freight': ['5. 안전운임', 'Trucking'],
     'surcharge': ['6. D&D', 'D&D'],
     'fta': ['7. 원산지결정', '7. Origin'],
-    'cost': ['8. 수입원가', 'Import Cost'],
-    'export': ['9. 수출원가', 'Export Price'],
+    'cost': ['수입원가', 'Import Cost'],
+    'export': ['수출원가', 'Export Price'],
 }
 GUIDE_FILES = [
     '01-pallet-loading-guide', '02-container-cbm-reefer', '03-air-cw-vs-sea-lcl',
     '04-incoterms-2020-cost', '05-import-landed-cost-tax', '06-export-quote-margin',
     '07-safe-trucking-freight', '08-hsk-classification-food', '09-wood-pallet-ispm15',
     '10-customs-fx-vs-spot', '11-lcl-vs-fcl-switch', '12-cost-request-checklist',
-    '13-origin-determination-fta',
+    '13-origin-determination-fta', '14-customs-act-summary', '15-ucp600-letter-of-credit',
+    '16-incoterms-cisg-rules', '17-marine-insurance-general-average',
+    '18-carriage-conventions-liability',
 ]
 GUIDE_EN = {
     '01': 'Pallet loading guide', '02': 'Container CBM & reefer', '03': 'Air C/W vs sea LCL',
     '04': 'Incoterms 2020 cost', '05': 'Import landed cost & tax', '06': 'Export quote & margin',
     '07': 'Safe trucking freight', '08': 'Food HS classification', '09': 'Wood pallet ISPM-15',
     '10': 'Customs FX vs spot', '11': 'LCL to FCL switch', '12': 'Cost request checklist',
-    '13': 'FTA origin determination',
+    '13': 'FTA origin determination', '14': 'Customs Act summary', '15': 'UCP 600 letters of credit',
+    '16': 'Incoterms 2020 & CISG rules', '17': 'Marine insurance & general average',
+    '18': 'Carriage conventions & liability',
 }
 CATS = [
     ('all', '전체', 'All'),
     ('loading', '적재/컨테이너', 'Loading/Container'),
     ('freight', '운임/항공·LCL', 'Freight/Air·LCL'),
     ('cost', '원가/환율/HS', 'Cost/FX/HS'),
+    ('law', '법령/무역규범', 'Law/Trade rules'),
 ]
 GUIDE_CAT = {
     '01': 'loading', '02': 'loading', '09': 'loading', '11': 'loading',
     '03': 'freight', '07': 'freight',
     '04': 'cost', '05': 'cost', '06': 'cost', '08': 'cost', '10': 'cost', '12': 'cost', '13': 'cost',
+    '14': 'law', '15': 'law', '16': 'law', '17': 'law', '18': 'law',
 }
 RELATED = {
     '01': ['02', '11', '09'], '02': ['01', '11', '03'], '03': ['02', '11', '04'],
-    '04': ['06', '05', '10'], '05': ['04', '10', '13'], '06': ['04', '10', '12'],
+    '04': ['06', '05', '16'], '05': ['04', '10', '14'], '06': ['04', '10', '12'],
     '07': ['12', '09', '02'], '08': ['05', '13', '04'], '09': ['01', '07', '02'],
     '10': ['05', '06', '04'], '11': ['02', '03', '01'], '12': ['06', '07', '13'],
-    '13': ['05', '08', '12'],
+    '13': ['05', '08', '12'], '14': ['05', '10', '13'], '15': ['16', '17', '06'],
+    '16': ['04', '15', '17'], '17': ['16', '18', '06'], '18': ['17', '03', '15'],
 }
 TAB_GUIDES = {
-    'pallet': ['01', '09', '02'],
-    'container': ['02', '11', '01'],
-    'lcl': ['03', '11', '02'],
-    'vgm': ['02', '11', '07'],
-    'freight': ['07', '12', '09'],
-    'surcharge': ['12', '04', '06'],
-    'fta': ['13', '05', '08'],
-    'cost': ['05', '13', '10'],
-    'export': ['06', '04', '10'],
+    'pallet': ['01', '02', '09'],
+    'container': ['01', '02', '11'],
+    'lcl': ['02', '03', '11', '16', '17', '18'],
+    'vgm': ['02', '07', '11'],
+    'freight': ['07', '09', '12'],
+    'surcharge': ['04', '06', '12'],
+    'fta': ['05', '08', '13'],
+    'cost': ['05', '10', '13', '14', '16', '17'],
+    'export': ['04', '06', '10', '15', '16', '17'],
 }
 
 GUIDES = {}  # num -> dict(slug, meta, body)
@@ -208,13 +215,14 @@ def convert_faq(lines):
 def site_nav(ctx):
     def cls(key):
         return ' active' if ctx == key else ''
-    pre = '../' if ctx in ('guides', 'about') else './'
+    # about.html은 index.html과 같은 폴더에 있으므로 하위 폴더인 guides만 '../'를 쓴다.
+    pre = '../' if ctx == 'guides' else './'
     return f'''<nav class="site-nav">
   <div class="site-nav-in">
     <a class="sn-brand" href="{pre}index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="{pre}index.html" class="sn-calc{cls('calc')}"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="{pre}guides/index.html" class="sn-guides{cls('guides')}"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="{pre}guides/index.html" class="sn-guides{cls('guides')}"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="{pre}about.html" class="sn-about{cls('about')}"><span class="k">소개·이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -258,7 +266,8 @@ MODALS = '''
 
 
 def site_footer(ctx):
-    pre = '../' if ctx in ('guides', 'about') else './'
+    # about.html은 index.html과 같은 폴더에 있으므로 하위 폴더인 guides만 '../'를 쓴다.
+    pre = '../' if ctx == 'guides' else './'
     footer = f'''<footer class="site-footer">
   <div class="sf-in">
     <a href="{pre}index.html">계산기</a> ·
@@ -346,18 +355,19 @@ ARTICLE_CSS = '''
   .chip-loading { background:#E3EEFB; color:#1B6EC2; }
   .chip-freight { background:#E0F5F2; color:#0D9488; }
   .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
   .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
   .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
-  .art-head .g-kws { gap:5px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
   .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
   /* TOC */
   .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
   .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
-  .toc ol { margin:0; padding-left:18px; font-size:13px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
   .toc a { color:var(--ink-2); text-decoration:none; }
   .toc a:hover { color:var(--brand-2); text-decoration:underline; }
   /* article body */
@@ -384,7 +394,6 @@ ARTICLE_CSS = '''
   .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
   .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
   .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::before { content:'Q. '; color:var(--brand-2); font-weight:800; }
   .faq[open] summary { color:var(--brand); }
   .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
   /* calculator CTA */
@@ -444,6 +453,7 @@ HUB_CSS = '''
   .g-cat.loading { background:#E3EEFB; color:#1B6EC2; }
   .g-cat.freight { background:#E0F5F2; color:#0D9488; }
   .g-cat.cost { background:#FDF0E0; color:#D97706; }
+  .g-cat.law { background:#EFE9FB; color:#6D4BC3; }
   .g-tit { font-size:14.5px; font-weight:800; line-height:1.4; letter-spacing:-.01em; }
   .g-desc { font-size:13px; color:var(--ink-2); line-height:1.5; flex:1; }
   .g-kws { display:flex; flex-wrap:wrap; gap:4px; }
@@ -627,8 +637,8 @@ def build_hub():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>물류·관세 실무 해설 가이드 13편 | 물류·관세 실무 계산기</title>
-<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입·수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정까지 실무자를 위한 해설 가이드 13편.">
+<title>물류·관세 실무 해설 가이드 18편 | 물류·관세 실무 계산기</title>
+<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입·수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정, 관세법·UCP 600·해상보험 등 무역 규범까지 실무자를 위한 해설 가이드 18편.">
 <style>
 {SITE_CSS}
 {HUB_CSS}
@@ -638,7 +648,7 @@ def build_hub():
 {site_nav('guides')}
 <div class="page-wrap">
   <header class="hub-head">
-    <h1>물류·관세 실무 해설 가이드 13편</h1>
+    <h1>물류·관세 실무 해설 가이드 18편</h1>
     <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식·표·사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 고시환율 2026-12-20~26 · 2026.11 안전운임 고시 · HS 프리셋 300품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
     <div class="hub-tools">
       {chips}
@@ -646,7 +656,7 @@ def build_hub():
     </div>
   </header>
   <div class="hub-grid" id="hub_grid">{cards}</div>
-  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(USD 1,337.88 · EUR 1,436.60 · JPY 827.09/100엔 · CNY 199.60), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 300품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 21개 협정(2026-12-20 조회). 발행 전 실무 검수와 최신 고시·세율 확인이 필요한 초안입니다.</div>
+  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(USD 1,337.88 · EUR 1,436.60 · JPY 827.09/100엔 · CNY 199.60), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 300품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 21개 협정(2026-12-20 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 발행 전 실무 검수와 최신 고시·세율 확인이 필요한 초안입니다.</div>
 </div>
 {site_footer('guides')}
 <script>
@@ -703,15 +713,15 @@ def build_about():
   <section class="about-card">
     <h2>무엇을 할 수 있나요</h2>
     <ul>
-      <li><b>1. 팔렛트</b> — 박스 외경·수량·팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열·단수·필요 PLT·총고 계산, 최대 3종 단별 혼적 지원</li>
-      <li><b>2. 컨테이너</b> — 6종 컨테이너 내경·용적 기준 팔렛트/까대기 적재 계산, 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입·수출원가 연동</li>
+      <li><b>1. 팔렛트</b> — 박스 외경·수량·팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열·단수·필요 PLT·총고 계산, 최대 3종 층별 혼적 지원</li>
+      <li><b>2. 컨테이너</b> — 6종 컨테이너 내경·용적 기준 팔렛트/까대기 적재 계산(까대기 최대 적재 · 규격별 필요 대수 비교 포함), 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입·수출원가 연동</li>
       <li><b>3. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤)·최소 1 R/T) 비교</li>
       <li><b>4. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross·Max Payload·도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
-      <li><b>5. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드·편도·의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산</li>
-      <li><b>6. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율·Free Time·보세창고 보관료) · 수출 터미널 반입규칙(터미널별 반입 허용일수 · 선반입권 vs 외부 ODCY/OFCY 비용·수출 DET 연계 비교)</li>
-      <li><b>7. 원산지결정</b> — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 동시 판정, FTAPASS PSR(251개 HS6 × 21개 협정), 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 8·9번 반영, 간이정액·개별 관세환급</li>
-      <li><b>8. 수입원가</b> — CIF 과세가격 → 관세·부가세·통관수수료·내륙비까지 도착원가 산출</li>
-      <li><b>9. 수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산</li>
+      <li><b>5. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드·편도·의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입·수출원가 연동</li>
+      <li><b>6. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율·Free Time·보세창고 보관료·터미널 경과보관료) · 수출 터미널 반입규칙(터미널별 반입 허용일수 · 선반입권 vs 외부 ODCY/OFCY 비용·수출 DET 연계 비교)</li>
+      <li><b>7. 원산지결정</b> — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 중 품목별 기준에 맞춰 판정, FTAPASS PSR(251개 HS6 × 21개 협정), 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입·수출원가 연동</li>
+      <li><b>수입원가</b> — CIF 과세가격 → 관세·부가세·통관수수료·내륙비까지 도착원가 산출</li>
+      <li><b>수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산, 관세환급 예상치(간이정액·개별 자동 선택) 차감</li>
     </ul>
   </section>
 
@@ -724,7 +734,8 @@ def build_about():
         <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장</td></tr>
         <tr><td>HS 프리셋 · FTA PSR</td><td>식품·가공품 중심 300품목 (HSK 10자리, 기본관세율·부가세 포함) · FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회)</td></tr>
         <tr><td>FTA 협정세율 · 보완적 규정</td><td>2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 284개 HSK × 21개 협정 (2026-12-20 조회) · 직접운송·누적·미소기준: 관세청 FTA 포털 «FTA 한눈에 보기» 21개 협정 (2026-12-20 조회)</td></tr>
-        <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 13편에 정리</td></tr>
+        <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본 · 2026-12-22 공포 개정법), UCP 600, 인코텀즈 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바·몬트리올 협약, 상법 해상·항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
+        <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 18편에 정리</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -733,9 +744,9 @@ def build_about():
     <h2>이용안내</h2>
     <ul>
       <li>입력값은 브라우저에 자동 저장되어 다음 방문에도 유지됩니다(기기·브라우저별로 별도 저장).</li>
-      <li>계산 결과는 <code>PDF 산출서</code>·<code>엑셀(.xls)</code>로 저장하거나, <code>필요정보 요청서</code>로 공급사·포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
+      <li>계산 결과는 <code>PDF 산출서</code>·<code>엑셀(.xls)</code>로 저장하거나, 수입원가·수출원가 탭의 <code>필요정보 요청서</code>로 공급사·포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
       <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 5. 안전운임 탭이 숨겨지고, <b>in·lb / cm·kg</b> 단위 전환 버튼이 표시됩니다).</li>
-      <li>실무 해설은 <a href="./guides/index.html">가이드 13편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
+      <li>실무 해설은 <a href="./guides/index.html">가이드 18편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
     </ul>
   </section>
 
@@ -819,7 +830,7 @@ def build_calc_index():
     <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="./index.html" class="sn-calc active"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="./about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -844,18 +855,18 @@ def build_calc_index():
 {guide_meta_js}
   }};
   var LC_TAB_GUIDES = {{
-    pallet: ['01', '09', '02'],
-    container: ['02', '11', '01'],
-    lcl: ['03', '11', '02'],
-    vgm: ['02', '11', '07'],
-    freight: ['07', '12', '09'],
-    surcharge: ['12', '04', '06'],
-    fta: ['13', '05', '08'],
-    cost: ['05', '13', '10'],
-    export: ['06', '04', '10']
+    pallet: ['01', '02', '09'],
+    container: ['01', '02', '11'],
+    lcl: ['02', '03', '11', '16', '17', '18'],
+    vgm: ['02', '07', '11'],
+    freight: ['07', '09', '12'],
+    surcharge: ['04', '06', '12'],
+    fta: ['05', '08', '13'],
+    cost: ['05', '10', '13', '14', '16', '17'],
+    export: ['04', '06', '10', '15', '16', '17']
   }};
-  var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}' }};
-  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], cost: ['8. 수입원가', 'Import Cost'], export: ['9. 수출원가', 'Export Price'] }};
+  var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}', '14': '{GUIDE_FILES[13]}', '15': '{GUIDE_FILES[14]}', '16': '{GUIDE_FILES[15]}', '17': '{GUIDE_FILES[16]}', '18': '{GUIDE_FILES[17]}' }};
+  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
 
   function updateRelatedGuides() {{
     var grid = document.getElementById('rg_grid');
@@ -864,12 +875,13 @@ def build_calc_index():
     var en = (typeof isEn === 'function') && isEn();
     var label = (LC_TAB_LABEL[tab] || [tab, tab])[en ? 1 : 0];
     var html = '';
-    (LC_TAB_GUIDES[tab] || []).forEach(function (no) {{
+    /* 카드는 항상 가이드 번호 오름차순으로 표시한다 */
+    (LC_TAB_GUIDES[tab] || []).slice().sort().forEach(function (no) {{
       var g = LC_GUIDES[no];
       if (!g) return;
       html += '<a class="rg-card" href="guides/' + LC_SLUGS[no] + '.html">' +
         '<span class="rg-no">' + no + '</span>' +
-        '<span class="rg-t"><b>' + (en ? g.e : g.t) + '</b><span>' + label + ' 탭 연동</span></span></a>';
+        '<span class="rg-t"><b>' + (en ? g.e : g.t) + '</b><span>' + (en ? 'Linked tab · ' + label : label + ' 탭 연동') + '</span></span></a>';
     }});
     grid.innerHTML = html;
   }}
@@ -948,10 +960,9 @@ def build_calc_index():
 
     out = src.replace('</style>', inject_css + '</style>', 1)
     out = out.replace('<body>\n', '<body>\n\n' + nav_html + '\n', 1)
-    # 피클 전용 'prompt:' 링크(검수 의견 도도에게 보내기)는 일반 브라우저에서 동작하지 않으므로 웹 빌드에서 뺀다
-    out, n_cta = re.subn(r'<div class="footer-cta">\s*<a class="cta-link" href="prompt:[^"]*">[^<]*</a>\s*</div>',
-                         related_html, out, count=1)
-    assert n_cta == 1
+    fb_card = '<section class="fb-card" id="fb_card"'
+    assert out.count(fb_card) == 1
+    out = out.replace(fb_card, related_html + '\n\n' + fb_card, 1)
     # 의견개진 중계 서버: 웹 빌드에만 주소·Turnstile 키를 넣는다 (미니앱 화면은 출처가 달라 사용하지 않음)
     if FB_RELAY_URL:
         relay_src = "const FB_RELAY_URL = '';"
@@ -994,7 +1005,7 @@ def write_seo_assets():
   <text x="110" y="190" fill="#5EEAD4" font-family="Pretendard, -apple-system, sans-serif" font-size="28" font-weight="700">LOGISTICS &amp; CUSTOMS TOOLKIT · v7.3</text>
   <text x="110" y="295" fill="#FFFFFF" font-family="Pretendard, -apple-system, sans-serif" font-size="64" font-weight="800">물류·관세 실무 계산기</text>
   <text x="110" y="375" fill="#CBD5E1" font-family="Pretendard, -apple-system, sans-serif" font-size="30" font-weight="500">팔렛트 · 컨테이너 · 항공/LCL · VGM · 안전운임 · D&amp;D · 원산지결정 · 수출입원가</text>
-  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 300품목 · 관세청 FTAPASS PSR · 고시환율 · 실무 가이드 13편</text>
+  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 300품목 · 관세청 FTAPASS PSR · 고시환율 · 실무 가이드 18편</text>
 </svg>'''
     with open(os.path.join(OUT, 'og-cover.svg'), 'w', encoding='utf-8') as f:
         f.write(svg)
