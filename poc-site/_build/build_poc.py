@@ -8,6 +8,9 @@ poc-site 빌드 스크립트
 """
 import re, os, html, json
 
+import build_en
+from site_config import SITE_BASE
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC_CALC = os.path.join(ROOT, 'mini-apps/logistics-calc/index.html')
 SRC_GUIDES = os.path.join(ROOT, 'calc-guides')
@@ -970,14 +973,14 @@ def build_calc_index():
 
 # ---------------------------------------------------------------- main
 def inject_seo_head(html_str, rel_path):
-    base = 'https://yeoni-sh.github.io'
+    base = SITE_BASE
     canon = f'{base}/{rel_path}' if rel_path != 'index.html' else f'{base}/'
     seo = f'<link rel="canonical" href="{canon}">\n<meta property="og:image" content="{base}/og-cover.svg">\n'
     return html_str.replace('</head>', seo + '</head>', 1)
 
 
 def write_seo_assets():
-    base = 'https://yeoni-sh.github.io'
+    base = SITE_BASE
     with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
     svg = '''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -1022,6 +1025,8 @@ def main():
         with open(os.path.join(OUT, 'guides', f + '.html'), 'w', encoding='utf-8') as fh:
             fh.write(inject_seo_head(build_article(num), rel))
     write_seo_assets()
+    # 영문판(/en/)과 canonical·hreflang·sitemap은 build_en.py가 마무리한다.
+    build_en.build(OUT)
     print('built:', OUT)
     for f in ['index.html', 'about.html', 'robots.txt', 'sitemap.xml', 'og-cover.svg'] + ['guides/index.html'] + [f'guides/{g}.html' for g in GUIDE_FILES]:
         p = os.path.join(OUT, f)

@@ -2,6 +2,18 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
+<script id="lang_route">
+/* 주소가 언어를 정한다. 예전 ?lang= 주소는 짝 페이지로 보낸다 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('lang') === 'en') {
+    q.delete('lang');
+    var s = q.toString();
+    location.replace('./en/index.html' + (s ? '?' + s : ''));
+  }
+  try { sessionStorage.setItem('lc_lang_v1', 'ko'); } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>물류·관세 실무 계산기</title>
 <style>
@@ -840,8 +852,13 @@
     .sn-links a { padding:6px 7px; font-size:12px; }
   }
 </style>
+<!-- seo:start -->
 <link rel="canonical" href="https://yeoni-sh.github.io/">
+<link rel="alternate" hreflang="ko" href="https://yeoni-sh.github.io/">
+<link rel="alternate" hreflang="en" href="https://yeoni-sh.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://yeoni-sh.github.io/en/">
 <meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:end -->
 </head>
 <body>
 
@@ -2697,7 +2714,8 @@
 <footer class="site-footer">
   <a href="./about.html"><span class="k">소개·이용안내</span><span class="e">About</span></a> ·
   <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> ·
-  <a href="#" data-modal="priv"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a>
+  <a href="#" data-modal="priv"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> ·
+  <a class="lang-link" href="./en/index.html" hreflang="en" lang="en">English</a>
 </footer>
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
@@ -4378,7 +4396,7 @@ const I18N = {
     'pallet.kpiCbm': 'Total volume (cargo CBM)',
     'pallet.kpiWt': 'Total weight (incl. pallet)',
     'pallet.simTitle': 'Load simulation',
-    'pallet.viewBoth': '3D+Plan',
+    'pallet.viewBoth': '3D + Plan',
     'pallet.view3d': '3D only',
     'pallet.view2d': 'Plan / Front',
     'pallet.dragHint': 'Drag to rotate · pinch/wheel to zoom',
@@ -4472,7 +4490,7 @@ const I18N = {
     'cont.volPct': 'Volume usage per container',
     'cont.wtPct': 'Weight usage per container (',
     'cont.wtPctSuffix': ' limit)',
-    'cont.viewBoth': '3D+Plan',
+    'cont.viewBoth': '3D + Plan',
     'cont.view3d': '3D only',
     'cont.view2d': 'Plan only',
     'cont.dragHint': 'Drag to rotate · pinch/wheel to zoom',
@@ -18159,6 +18177,21 @@ try { initFeedback(); } catch (e) { console.error('initFeedback', e); }
     }
     if (e.target.classList && e.target.classList.contains('modal-bg')) e.target.hidden = true;
   });
+})();
+</script>
+<script id="lang_switch">
+/* 언어 버튼: 입력값을 저장하고 보던 탭 그대로 짝 페이지로 이동한다 */
+(function () {
+  if (currentLang !== 'ko') {
+    currentLang = 'ko';
+    syncUnitInputs(isImp());
+    applyLanguage(true);
+  }
+  setLang = function (lang) {
+    if (lang !== 'en') return;
+    saveInputs();
+    location.href = './en/index.html?tab=' + encodeURIComponent(getActiveTabName());
+  };
 })();
 </script>
 </body>
