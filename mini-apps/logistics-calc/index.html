@@ -3019,7 +3019,7 @@ const I18N = {
     "pallet.labelWoodRental": "목재 렌탈 1,200~1,500kg",
     "pallet.alertOverWt": "· <strong>1PLT 적재중량 초과 위험 ({kg}kg)</strong>: {label} 한도 근접·초과 → 단수 축소·팔렛트 교체 검토",
     "pallet.alertGapBad": "· <strong>적재 간극 과다 (최대 {gap}cm · 면적효율 {eff}%)</strong>: 2단 적재 시 상단 하중으로 찌부러짐·편하중 위험 → 상판 패드·에어백 보강 또는 밀착·교차 적재 권장",
-    "pallet.alertGapWide": "· <strong>적재 간극 넓음 (최대 {gap}cm)</strong>: 흔들림 방지용 랩핑·코너보호대 보강 권장 (2단 적재 시 찌부러짐 주의)",
+    "pallet.alertGapWide": "· <strong>적재 간극 넓음 (최대 {gap}cm)</strong>: 흔들림 방지용 빈 공간 완충재·랩핑·코너보호대 보강 권장 (2단 적재 시 찌부러짐 주의)",
     "pallet.matPlasticModeRental": "렌탈 · 표준 19.5~20kg / 코스트코 23.8kg",
     "pallet.matPlasticModeOnce": "일회용 · 표준 8~10.5kg",
     "pallet.matPlastic": "<strong>플라스틱 팔렛트 유의사항 ({mode})</strong>· 허용하중 낮음(랙·고온 휨·냉동 충격)<br><br>· 표면 미끄러움 → 랩핑·미끄럼방지 패드 권장<br><br>· 수출입 훈증·열처리 불필요",
@@ -4593,7 +4593,7 @@ const I18N = {
     "pallet.labelWoodRental": "wood rental 1,200–1,500kg",
     "pallet.alertOverWt": "· <strong>1-PLT load over limit ({kg}kg)</strong>: near/over {label} limit → reduce tiers or change pallet",
     "pallet.alertGapBad": "· <strong>Excess gaps (max {gap}cm · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
-    "pallet.alertGapWide": "· <strong>Wide gaps (max {gap}cm)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)",
+    "pallet.alertGapWide": "· <strong>Wide gaps (max {gap}cm)</strong>: fill the gaps, then add wrapping and corner protectors to stop shifting (caution in 2 tiers)",
     "pallet.matPlasticModeRental": "Rental · standard 19.5–20kg / Costco 23.8kg",
     "pallet.matPlasticModeOnce": "One-way · standard 8–10.5kg",
     "pallet.matPlastic": "<strong>Plastic pallet notes ({mode})</strong>· Lower load rating (racking, heat warping, freezer shock)<br><br>· Slippery surface → wrapping and anti-slip pads recommended<br><br>· No fumigation or heat treatment for import/export",
@@ -5909,7 +5909,7 @@ const I18N_EN_IMP = {
   'pallet.alertTwoTier': '· <strong>Bottom-tier load exceeded ({kg}lb)</strong>: over bottom limit ({limit}lb) → use 1 tier or lighten the top',
   'pallet.alertOverWt': '· <strong>1-PLT load over limit ({kg}lb)</strong>: near/over {label} limit → reduce tiers or change pallet',
   'pallet.alertGapBad': "· <strong>Excess gaps (max {gap} in · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
-  'pallet.alertGapWide': '· <strong>Wide gaps (max {gap} in)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)',
+  'pallet.alertGapWide': '· <strong>Wide gaps (max {gap} in)</strong>: fill the gaps, then add wrapping and corner protectors to stop shifting (caution in 2 tiers)',
   'dem.whKg': 'Total weight (lb)',
   'dem.whUnit': 'Per-weight rate (KRW/lb/day)',
   'sur.cbm': 'Total volume (ft³)',
@@ -6631,6 +6631,60 @@ bindSeg('c_view_grp', v => {
   applyContView();
 });
 
+// 한 단의 박스를 팔렛트 양 끝단에 맞춰 벌린다. 줄 사이 간격은 균등하고, 한 줄뿐이면 가운데 둔다.
+// 좌우 분할(X)은 앞뒤 방향을, 상하 분할(Y)은 좌우 방향을 정방향·회전 묶음별로 따로 벌린다.
+// 묶음마다 줄 수와 박스 폭이 달라 한꺼번에 벌리면 짧은 묶음이 한쪽으로 몰린다.
+// fill = [정방향, 회전] 묶음을 벌리는 정도 (1 = 끝단까지, 0 = 가운데로 밀착)
+function spreadRectsToEdges(rects, type, pL, pW, fill = [1, 1]) {
+  if (!rects || rects.length === 0) return rects;
+  const out = rects.map(r => ({ ...r }));
+  const spreadAxis = (group, pos, size, total, ratio) => {
+    const lines = new Map();
+    group.forEach(r => lines.set(r[pos], r[size]));
+    const starts = [...lines.keys()].sort((a, b) => a - b);
+    const free = total - starts.reduce((sum, p) => sum + lines.get(p), 0);
+    const gap = starts.length > 1 ? free * ratio / (starts.length - 1) : 0;
+    let cur = (free - gap * (starts.length - 1)) / 2;
+    const moved = new Map();
+    starts.forEach(p => { moved.set(p, cur); cur += lines.get(p) + gap; });
+    group.forEach(r => { r[pos] = moved.get(r[pos]); });
+  };
+  const byGroup = (pos, size, total) => [false, true].forEach((rot, i) =>
+    spreadAxis(out.filter(r => !!r.rot === rot), pos, size, total, fill[i]));
+  if (type === 'Y') byGroup('x', 'w', pL); else spreadAxis(out, 'x', 'w', pL, 1);
+  if (type === 'X') byGroup('y', 'h', pW); else spreadAxis(out, 'y', 'h', pW, 1);
+  return out;
+}
+
+// 윗단 박스 중 가장 적게 받쳐지는 박스의 바닥 지지율(0~1)
+function minLayerSupport(lower, upper) {
+  return upper.reduce((min, a) => {
+    const area = lower.reduce((sum, b) => sum
+      + Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x))
+      * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), 0);
+    return Math.min(min, area / (a.w * a.h));
+  }, 1);
+}
+
+// 홀·짝단을 끝단까지 벌린다. 벌린 빈칸 위에 윗단 박스가 떠서 바닥 지지율이 50% 아래로 내려가는
+// 배치만, 지지율 70% 이상이 되는 가장 넓은 간격(없으면 가장 잘 받쳐지는 간격)으로 대칭을 지키며 덜 벌린다.
+function spreadPatternLayers(c, pL, pW) {
+  const layout = fill => {
+    const odd = spreadRectsToEdges(c.rectsOdd, c.key, pL, pW, fill);
+    const even = spreadRectsToEdges(c.rectsEven, c.key, pL, pW, fill);
+    return { odd, even, support: Math.min(minLayerSupport(odd, even), minLayerSupport(even, odd)) };
+  };
+  let best = layout([1, 1]);
+  if ((c.key !== 'X' && c.key !== 'Y') || best.support >= 0.5) return best;
+  const better = (p, q) => Math.min(p.support, 0.7) - Math.min(q.support, 0.7) || p.fill - q.fill;
+  best.fill = 20;
+  for (let a = 10; a >= 0; a--) for (let b = 10; b >= 0; b--) {
+    const cand = { ...layout([a / 10, b / 10]), fill: a + b };
+    if (better(cand, best) > 0) best = cand;
+  }
+  return best;
+}
+
 // 2D Floor Packing (Pure A, Pure B, X-split, Y-split)
 function packFloor(areaL, areaW, itemL, itemW, allowMixed = true, gapMm = 0) {
   if (itemL <= 0 || itemW <= 0 || areaL <= 0 || areaW <= 0) return { count: 0, rects: [], desc: '0' };
@@ -6732,9 +6786,12 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
     const cw = pL - Lmm - Wmm, ch = pW - Lmm - Wmm;
     if (cw > 0 && ch > 0) {
       const inner = packFloor(cw, ch, Lmm, Wmm, true);
+      // 가운데 빈칸에 들어가는 박스는 팔렛트 중앙에 맞춘다
+      const offX = (pL - Math.max(0, ...inner.rects.map(ir => ir.x + ir.w))) / 2;
+      const offY = (pW - Math.max(0, ...inner.rects.map(ir => ir.y + ir.h))) / 2;
       inner.rects.forEach(ir => {
-        pwRectsOdd.push({ x: Wmm + ir.x, y: Wmm + ir.y, w: ir.w, h: ir.h, rot: ir.rot });
-        pwRectsEven.push({ x: Lmm + ir.x, y: Lmm + ir.y, w: ir.w, h: ir.h, rot: !ir.rot });
+        pwRectsOdd.push({ ...ir, x: offX + ir.x, y: offY + ir.y });
+        pwRectsEven.push({ ...ir, x: offX + ir.x, y: offY + ir.y });
       });
     }
     rawCandidates.push({
@@ -6812,21 +6869,6 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
   // Sort by count desc, then interlock true first
   rawCandidates.sort((a, b) => (b.count - a.count) || ((b.interlock ? 1 : 0) - (a.interlock ? 1 : 0)));
 
-  // Deduplicate identical geometries & spread boxes to pallet outer edges (real-world gap spacing)
-  function spreadRectsToEdges(rects, pL, pW) {
-    if (!rects || rects.length === 0) return rects;
-    let usedL = 0, usedW = 0;
-    for (const r of rects) {
-      if (r.x + r.w > usedL) usedL = r.x + r.w;
-      if (r.y + r.h > usedW) usedW = r.y + r.h;
-    }
-    return rects.map(r => {
-      const nx = usedL > r.w ? (r.x * (pL - r.w) / (usedL - r.w)) : ((pL - r.w) / 2);
-      const ny = usedW > r.h ? (r.y * (pW - r.h) / (usedW - r.h)) : ((pW - r.h) / 2);
-      return { ...r, x: nx, y: ny };
-    });
-  }
-
   // 기하학적 대칭(90° 회전·좌우/상하 반전) 시 동일한 패턴을 걸러내는 표준 시그니처
   function geomSignature(rects, pL, pW) {
     const norm = arr => arr
@@ -6851,17 +6893,15 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
     return transforms.map(norm).sort()[0];
   }
 
+  // 같은 배치는 하나만 남기고, 남은 배치는 끝단에 맞춰 벌린다 (핀휠은 만들 때 이미 네 모서리에 맞춰져 있다)
   const seen = new Set();
   const unique = [];
   for (const c of rawCandidates) {
     const sig = c.count + ':' + geomSignature(c.rectsOdd, pL, pW) + ':' + (c.interlock ? '1' : '0');
     if (seen.has(sig)) continue;
     seen.add(sig);
-    unique.push({
-      ...c,
-      rectsOdd: spreadRectsToEdges(c.rectsOdd, pL, pW),
-      rectsEven: spreadRectsToEdges(c.rectsEven, pL, pW)
-    });
+    const layers = c.key === 'PW' ? { odd: c.rectsOdd, even: c.rectsEven } : spreadPatternLayers(c, pL, pW);
+    unique.push({ ...c, rectsOdd: layers.odd, rectsEven: layers.even });
     if (unique.length >= 5) break;
   }
   return unique;
@@ -17462,6 +17502,7 @@ function buildPalletMixLayout(skus, pL, pW, usableHmm, pHmm) {
   // 1) 사이즈별로 팔렛트 바닥 전체를 쓸 때의 1단 최대 수량과 배치 좌표
   var zones = ordered.map(function (s) {
     var pack = packFloor(pL, pW, s.Lmm, s.Wmm, true, 0);
+    pack.rects = spreadRectsToEdges(pack.rects, pack.type, pL, pW);
     var perLayer = pack.count;
     var maxLayers = perLayer > 0 ? Math.floor(usableHmm / s.Hmm) : 0;
     return {
