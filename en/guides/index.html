@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Freight, Incoterms and Container Loading Guides (Free)</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:1060px; margin:0 auto; padding:18px 16px 8px; }
+  .hub-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 20px 18px; }
+  .hub-head h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
+  .hub-head p { margin:0; font-size:13px; color:var(--ink-2); }
+  .hub-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 4px; }
+  .chip-btn { border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-size:13px;
+    font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer; }
+  .chip-btn.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .hub-search { margin-left:auto; }
+  .hub-search input { border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:13px;
+    width:210px; max-width:60vw; background:var(--surface); color:var(--ink); font-family:var(--sans); }
+  .hub-search input:focus { outline:2px solid var(--brand-2); outline-offset:-1px; }
+  .hub-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:14px; }
+  @media (max-width:900px) { .hub-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:620px) { .hub-grid { grid-template-columns:1fr; } .hub-search { margin-left:0; width:100%; } .hub-search input { width:100%; } }
+  .g-card { display:flex; flex-direction:column; gap:7px; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); padding:15px 16px; text-decoration:none; color:var(--ink); min-height:150px; }
+  .g-card:hover { border-color:var(--brand-2); box-shadow:0 2px 8px rgba(15,34,54,.07); }
+  .g-card-top { display:flex; align-items:center; gap:7px; }
+  .g-no { font-family:var(--mono); font-size:12px; font-weight:800; color:var(--brand-2); }
+  .g-cat { font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; }
+  .g-cat.loading { background:#E3EEFB; color:#1B6EC2; }
+  .g-cat.freight { background:#E0F5F2; color:#0D9488; }
+  .g-cat.cost { background:#FDF0E0; color:#D97706; }
+  .g-cat.law { background:#EFE9FB; color:#6D4BC3; }
+  .g-tit { font-size:14.5px; font-weight:800; line-height:1.4; letter-spacing:-.01em; }
+  .g-desc { font-size:13px; color:var(--ink-2); line-height:1.5; flex:1; }
+  .g-kws { display:flex; flex-wrap:wrap; gap:4px; }
+  .g-kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 7px; border-radius:6px; }
+  .hub-note { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px;
+    padding:13px 16px; font-size:13px; color:var(--ink-2); margin-top:18px; }
+  .hub-note b { color:var(--ink); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/index.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/index.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/index.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/index.html">
+<meta name="description" content="Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, ISPM 15, UCP 600, cargo insurance and carrier liability.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Freight, Incoterms and Container Loading Guides (Free)">
+<meta property="og:description" content="Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, ISPM 15, UCP 600, cargo insurance and carrier liability.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/index.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/index.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <header class="hub-head">
+    <h1>Freight, Incoterms and Container Loading Guides</h1>
+    <p>Formulas, tables and worked numbers you can use straight away. Each guide links to the calculator tab that runs the same calculation.</p>
+    <div class="hub-tools">
+      <button type="button" class="chip-btn active" data-cat="all">All</button><button type="button" class="chip-btn" data-cat="loading">Loading</button><button type="button" class="chip-btn" data-cat="freight">Freight</button><button type="button" class="chip-btn" data-cat="cost">Cost</button><button type="button" class="chip-btn" data-cat="law">Trade rules</button>
+      <span class="hub-search"><input type="search" id="hub_q" placeholder="Search guides (e.g. CBM, FOB, UCP)" aria-label="Search guides"></span>
+    </div>
+  </header>
+  <main class="hub-grid" id="hub_grid"><a class="g-card" href="./01-pallet-loading-guide.html" data-cat="loading">
+  <div class="g-card-top"><span class="g-no">01</span><span class="g-cat loading">Loading</span></div>
+  <div class="g-tit">How many boxes fit on a pallet</div>
+  <div class="g-desc">How to calculate boxes per layer, layers per pallet and pallets needed, with worked numbers for 48x40 in, 1200x1000, 1100x1100 and EUR/EPAL pallets.</div>
+  <div class="g-kws"><span class="g-kw">#pallet loading calculator</span><span class="g-kw">#boxes per pallet</span><span class="g-kw">#48x40 pallet</span><span class="g-kw">#1200x1000 pallet</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 1. Pallet, 2. Container</div>
+</a><a class="g-card" href="./02-container-cbm-reefer.html" data-cat="loading">
+  <div class="g-card-top"><span class="g-no">02</span><span class="g-cat loading">Loading</span></div>
+  <div class="g-tit">Container CBM and real loading capacity</div>
+  <div class="g-desc">Internal dimensions, CBM and payload of 20ft, 40ft, high cube and reefer containers, and how many pallets or loose cartons really fit.</div>
+  <div class="g-kws"><span class="g-kw">#container CBM calculator</span><span class="g-kw">#container loading calculator</span><span class="g-kw">#20ft container dimensions</span><span class="g-kw">#40ft high cube CBM</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 2. Container, 1. Pallet</div>
+</a><a class="g-card" href="./03-air-cw-vs-sea-lcl.html" data-cat="freight">
+  <div class="g-card-top"><span class="g-no">03</span><span class="g-cat freight">Freight</span></div>
+  <div class="g-tit">Air chargeable weight vs sea LCL</div>
+  <div class="g-desc">How air chargeable weight (1:6000) and LCL W/M revenue tons are calculated, with a cost comparison table and break-even point in USD.</div>
+  <div class="g-kws"><span class="g-kw">#chargeable weight calculator</span><span class="g-kw">#volumetric weight air freight</span><span class="g-kw">#LCL freight calculator</span><span class="g-kw">#W/M revenue ton</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 3. Air / LCL</div>
+</a><a class="g-card" href="./04-incoterms-2020-cost.html" data-cat="cost">
+  <div class="g-card-top"><span class="g-no">04</span><span class="g-cat cost">Cost</span></div>
+  <div class="g-tit">Incoterms 2020 cost comparison</div>
+  <div class="g-desc">Which costs the seller pays under each Incoterms 2020 rule, a USD price example from EXW to DDP, and how to compare freight quotes fairly.</div>
+  <div class="g-kws"><span class="g-kw">#Incoterms 2020 cost</span><span class="g-kw">#FOB vs CIF price</span><span class="g-kw">#EXW vs FOB</span><span class="g-kw">#DDP price calculation</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · Export Price, Import Cost</div>
+</a><a class="g-card" href="./09-wood-pallet-ispm15.html" data-cat="loading">
+  <div class="g-card-top"><span class="g-no">05</span><span class="g-cat loading">Loading</span></div>
+  <div class="g-tit">ISPM 15 rules for wood pallets</div>
+  <div class="g-desc">What ISPM 15 requires for wood pallets and crates: heat treatment at 56°C for 30 minutes, the IPPC mark, exemptions, repairs and alternatives.</div>
+  <div class="g-kws"><span class="g-kw">#ISPM 15</span><span class="g-kw">#ISPM 15 heat treatment</span><span class="g-kw">#IPPC stamp</span><span class="g-kw">#heat treated pallet</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 1. Pallet, Export Price</div>
+</a><a class="g-card" href="./11-lcl-vs-fcl-switch.html" data-cat="loading">
+  <div class="g-card-top"><span class="g-no">06</span><span class="g-cat loading">Loading</span></div>
+  <div class="g-tit">LCL vs FCL break-even point</div>
+  <div class="g-desc">A simple formula to find the CBM where a 20ft, 40ft or high cube container becomes cheaper than LCL, with USD examples and real loading limits.</div>
+  <div class="g-kws"><span class="g-kw">#LCL vs FCL</span><span class="g-kw">#LCL FCL break even</span><span class="g-kw">#LCL vs FCL cost calculator</span><span class="g-kw">#when to use FCL</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 3. Air / LCL, 2. Container</div>
+</a><a class="g-card" href="./15-ucp600-letter-of-credit.html" data-cat="law">
+  <div class="g-card-top"><span class="g-no">07</span><span class="g-cat law">Trade rules</span></div>
+  <div class="g-tit">UCP 600 letter of credit summary</div>
+  <div class="g-desc">UCP 600 in plain English: how banks examine documents, the 5-day and 21-day limits, tolerances, transport and insurance documents, and discrepancies.</div>
+  <div class="g-kws"><span class="g-kw">#UCP 600</span><span class="g-kw">#letter of credit rules</span><span class="g-kw">#letter of credit discrepancies</span><span class="g-kw">#21 days presentation</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · Export Price</div>
+</a><a class="g-card" href="./16-incoterms-cisg-rules.html" data-cat="law">
+  <div class="g-card-top"><span class="g-no">08</span><span class="g-cat law">Trade rules</span></div>
+  <div class="g-tit">Incoterms 2020 rules and CISG</div>
+  <div class="g-desc">All 11 Incoterms 2020 rules in one chart: risk transfer, freight, insurance and customs duties, plus the CISG rules that fill the gaps in a sales contract.</div>
+  <div class="g-kws"><span class="g-kw">#Incoterms 2020 chart</span><span class="g-kw">#Incoterms risk transfer</span><span class="g-kw">#CIF vs CIP insurance</span><span class="g-kw">#Incoterms 2020 vs 2010</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · Export Price, Import Cost</div>
+</a><a class="g-card" href="./17-marine-insurance-general-average.html" data-cat="law">
+  <div class="g-card-top"><span class="g-no">09</span><span class="g-cat law">Trade rules</span></div>
+  <div class="g-tit">Cargo insurance and general average</div>
+  <div class="g-desc">What Institute Cargo Clauses A, B and C cover, the key rules of the Marine Insurance Act 1906, and how general average is shared, with an example.</div>
+  <div class="g-kws"><span class="g-kw">#Institute Cargo Clauses A B C</span><span class="g-kw">#ICC A vs ICC C</span><span class="g-kw">#marine cargo insurance</span><span class="g-kw">#general average</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · Export Price, Import Cost</div>
+</a><a class="g-card" href="./18-carriage-conventions-liability.html" data-cat="law">
+  <div class="g-card-top"><span class="g-no">10</span><span class="g-cat law">Trade rules</span></div>
+  <div class="g-tit">Carrier liability limits: air and sea</div>
+  <div class="g-desc">How much an airline or shipping line pays for lost cargo: 26 SDR per kg by air, 666.67 SDR per package or 2 SDR per kg by sea, plus claim deadlines.</div>
+  <div class="g-kws"><span class="g-kw">#Montreal Convention cargo liability</span><span class="g-kw">#26 SDR per kg</span><span class="g-kw">#Hague-Visby Rules limitation</span><span class="g-kw">#666.67 SDR per package</span></div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · 3. Air / LCL, Export Price</div>
+</a></main>
+  <div class="hub-note"><b>Data as of</b> 2026-12-20, updated 2026-12-26. Prices in the examples are for illustration only. Confirm current rates, rules and carrier specifications before you ship.</div>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../about.html#privacy">Privacy</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var q = document.getElementById('hub_q');
+  var chips = document.querySelectorAll('.chip-btn');
+  var cards = document.querySelectorAll('#hub_grid .g-card');
+  var cur = 'all';
+  function apply() {
+    var kw = q.value.trim().toLowerCase();
+    cards.forEach(function (c) {
+      var okCat = cur === 'all' || c.getAttribute('data-cat') === cur;
+      var okKw = !kw || c.textContent.toLowerCase().indexOf(kw) >= 0;
+      c.style.display = okCat && okKw ? '' : 'none';
+    });
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.toggle('active', x === b); });
+      cur = b.getAttribute('data-cat');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Institute Cargo Clauses A, B, C and General Average Explained</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<meta name="description" content="What Institute Cargo Clauses A, B and C cover, the key rules of the Marine Insurance Act 1906, and how general average is shared, with an example.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Institute Cargo Clauses A, B, C and General Average Explained">
+<meta property="og:description" content="What Institute Cargo Clauses A, B and C cover, the key rules of the Marine Insurance Act 1906, and how general average is shared, with an example.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/17-marine-insurance-general-average.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">Home</a> › <a href="./index.html">Guides</a> › <span>Cargo insurance and general average</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">Trade rules</span>
+      <span class="art-no">Guide 09</span>
+      <span class="art-date">Data as of 2026-12-20 · Updated 2026-12-26</span>
+    </div>
+    <h1>Institute Cargo Clauses A, B, C and General Average Explained</h1>
+    <p class="art-desc">What Institute Cargo Clauses A, B and C cover, the key rules of the Marine Insurance Act 1906, and how general average is shared, with an example.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#Institute Cargo Clauses A B C</span><span class="kw">#ICC A vs ICC C</span><span class="kw">#marine cargo insurance</span><span class="kw">#general average</span><span class="kw">#York-Antwerp Rules</span><span class="kw">#Marine Insurance Act 1906</span></div>
+  </header>
+  <main class="art-body">
+  <div class="callout">Cargo insurance has three layers. The <strong>Marine Insurance Act 1906 (MIA)</strong> sets the principles, the <strong>Institute Cargo Clauses (ICC)</strong> say what is covered, and the <strong>York-Antwerp Rules (YAR)</strong> say how a general average loss is shared. Many policies around the world refer to English law and the ICC.</div>
+  <nav class="toc"><div class="toc-tit">Contents</div><ol><li><a href="#sec-icc-a-b-and-c-what-is-covered">ICC (A), (B) and (C): what is covered</a></li><li><a href="#sec-key-rules-of-the-marine-insurance-act-1906">Key rules of the Marine Insurance Act 1906</a></li><li><a href="#sec-general-average-everyone-shares-the-loss">General average: everyone shares the loss</a></li><li><a href="#sec-what-to-do-when-general-average-is-declared">What to do when general average is declared</a></li><li><a href="#sec-points-to-check">Points to check</a></li><li><a href="#sec-try-it-in-the-calculator">Try it in the calculator</a></li></ol></nav>
+  <section class="art-sec" id="sec-icc-a-b-and-c-what-is-covered"><h2>ICC (A), (B) and (C): what is covered</h2><p>This is the 2009 edition, the one in wide use.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Cause of loss</th><th>(A)</th><th>(B)</th><th>(C)</th></tr></thead><tbody><tr><td>Fire, explosion</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Ship stranded, sunk or capsized; truck or train overturned or derailed</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Collision, discharge at a port of distress</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>General average sacrifice, jettison</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Earthquake, volcanic eruption, lightning</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Washing overboard; entry of sea, lake or river water</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Total loss of a package dropped during loading or unloading</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Rain damage, theft, breakage, rough handling</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Malicious damage by others</td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div>
+<p>ICC (A) covers <strong>all risks except the exclusions</strong>. (B) and (C) cover <strong>only the listed risks</strong>. All three cover general average contributions and salvage charges (Clause 2).</p>
+<p><strong>Not covered even by (A)</strong></p>
+<ul><li>Willful misconduct of the insured, ordinary leakage, ordinary loss in weight, wear and tear</li><li>Poor packing or poor stowage in a container, if done by the insured or before cover starts</li><li>The nature of the goods themselves, such as decay</li><li>Delay, even if caused by an insured risk</li><li>War, strikes and terrorism. Add the <strong>Institute War Clauses and Strikes Clauses</strong> for these</li></ul>
+<p><strong>Cover runs from warehouse to warehouse (Clause 8).</strong> It starts when the goods are first moved for loading and ends at the earliest of these:</p>
+<ul><li>Unloading is completed at the final warehouse</li><li>Unloading is completed at another warehouse used for storage or distribution outside normal transit</li><li>A truck or container is used for storage</li><li><strong>60 days</strong> pass after unloading from the ship at the final port</li></ul></section>
+<section class="art-sec" id="sec-key-rules-of-the-marine-insurance-act-1906"><h2>Key rules of the Marine Insurance Act 1906</h2><div class="tbl-wrap"><table><thead><tr><th>Rule</th><th>Meaning</th><th>Section</th></tr></thead><tbody><tr><td>Insurable interest</td><td>You must have an interest <strong>when the loss happens</strong>, not when the policy is made</td><td>5, 6</td></tr><tr><td>Insurable value of goods</td><td>Cost of the goods plus shipping and insurance costs</td><td>16</td></tr><tr><td>Proximate cause</td><td>The insurer pays if an insured risk is the most direct cause</td><td>55</td></tr><tr><td>Actual total loss</td><td>Goods destroyed, changed into something else or lost for good</td><td>57</td></tr><tr><td>Constructive total loss</td><td>Total loss looks unavoidable, or saving the goods costs more than their value. <strong>Notice of abandonment</strong> is needed</td><td>60–62</td></tr><tr><td>Sue and labour</td><td>The insured must act to prevent or reduce the loss</td><td>78</td></tr><tr><td>Subrogation</td><td>After paying, the insurer takes over the insured's rights</td><td>79</td></tr></tbody></table></div>
+<p>The <strong>Insurance Act 2015</strong> changed two points for contracts made from 12 August 2016. The duty of disclosure became a duty of <strong>fair presentation of the risk</strong>, with remedies in proportion to the breach. A breach of warranty now <strong>suspends</strong> cover during the breach instead of ending it for good.</p></section>
+<section class="art-sec" id="sec-general-average-everyone-shares-the-loss"><h2>General average: everyone shares the loss</h2><p>When ship and cargo are in common danger and something is deliberately sacrificed or spent to save the rest, all parties whose property survived share the loss by value. <strong>You pay even if your own cargo is undamaged.</strong></p>
+<p>The York-Antwerp Rules are not a treaty. They apply because the bill of lading or charter party refers to them, so check which edition is named. The latest is 2016.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Rule</th><th>Content</th></tr></thead><tbody><tr><td>Rule Paramount</td><td>Only sacrifice or expense reasonably made is allowed</td></tr><tr><td>Rule A</td><td>The act must be <strong>intentional and reasonable</strong>, for the common safety</td></tr><tr><td>Rule C</td><td>Only direct consequences count. Demurrage, loss of market and delay are excluded</td></tr><tr><td>Rule D</td><td>Contribution is due even if one party caused the danger. Fault is settled separately</td></tr><tr><td>Rule E</td><td>The claimant must prove the loss and submit details within 12 months after the voyage ends</td></tr><tr><td>Rules X, XI</td><td>Port of refuge costs, cargo handling, crew wages and fuel during the stay</td></tr><tr><td>Rule XXIII</td><td>Claims end 1 year after the adjustment is issued and 6 years after the voyage ends, subject to mandatory law</td></tr></tbody></table></div>
+<p><strong>Simple example</strong></p>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Value of the ship</td><td>$8,000,000</td></tr><tr><td>Value of all cargo</td><td>$4,000,000, including your $80,000</td></tr><tr><td>General average loss</td><td>$240,000</td></tr><tr><td>Rate</td><td>240,000 ÷ 12,000,000 = 2%</td></tr><tr><td><strong>Your contribution</strong></td><td>80,000 × 2% = <strong>$1,600</strong></td></tr></tbody></table></div>
+<p>Real adjustments use net values at the end of the voyage and also add back the property that was sacrificed.</p></section>
+<section class="art-sec" id="sec-what-to-do-when-general-average-is-declared"><h2>What to do when general average is declared</h2><ol><li>Tell your insurer at once and send the policy, invoice and bill of lading.</li><li>Sign the <strong>average bond</strong>.</li><li>Get an <strong>average guarantee</strong> from the insurer. Without insurance you must usually pay a cash deposit.</li><li>The cargo is released after security is given. The final adjustment can take years.</li></ol></section>
+<section class="art-sec" id="sec-points-to-check"><h2>Points to check</h2><ul><li><strong>CIF gives only ICC (C)</strong> unless agreed otherwise. Seawater entry and theft are not covered.</li><li><strong>Take photos of packing and lashing.</strong> Poor stowage is excluded.</li><li><strong>Watch the 60 days.</strong> Ask for an extension if customs or storage delays the cargo.</li><li><strong>Late delivery is not insured.</strong> Lost sales from delay are outside cargo insurance.</li></ul></section>
+<section class="art-sec" id="sec-try-it-in-the-calculator"><h2>Try it in the calculator</h2><ul><li><strong>Export Price tab</strong>: insurance is calculated on 110% of the CIF value. The 0.35% rate is an example, so enter your own quote.</li><li><strong>Import Cost tab</strong>: add the premium you pay yourself when buying on FOB or CFR.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">Run the same numbers in the free calculator</div><a class="calc-cta" href="../index.html?tab=export">▶ Open the Export Price tab</a><a class="calc-cta" href="../index.html?tab=cost">▶ Open the Import Cost tab</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. What is the difference between particular average and general average?</summary><div class="faq-a">Particular average is accidental damage to one party's property, carried by that party. General average is a deliberate loss made to save everyone, shared by all.</div></details>
+<details class="faq"><summary>Q. Is cargo soaked by firefighting water a general average loss?</summary><div class="faq-a">Yes. Damage from water used to put out a fire on board is allowed. Damage from smoke or heat is not (YAR Rule III).</div></details>
+<details class="faq"><summary>Q. Do I need ICC (A)?</summary><div class="faq-a">For consumer goods, electronics and food it is the usual choice, because theft, breakage and rain damage are covered only by (A).</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>Related guides</h2>
+    <div class="rel-grid"><a class="rel-card" href="./16-incoterms-cisg-rules.html"><span class="rel-no">08</span><span class="rel-tit">Incoterms 2020 rules and CISG</span></a><a class="rel-card" href="./18-carriage-conventions-liability.html"><span class="rel-no">10</span><span class="rel-tit">Carrier liability limits: air and sea</span></a><a class="rel-card" href="./15-ucp600-letter-of-credit.html"><span class="rel-no">07</span><span class="rel-tit">UCP 600 letter of credit summary</span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./16-incoterms-cisg-rules.html"><span>← Previous</span><b>Incoterms 2020 rules and CISG</b></a><a class="pn next" href="./18-carriage-conventions-liability.html"><span>Next →</span><b>Carrier liability limits: air and sea</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../about.html#privacy">Privacy</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>
