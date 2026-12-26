@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>국제운송 협약 요약 — 바르샤바·몬트리올 협약(항공)과 헤이그-비스비·상법(해상) 운송인 책임한도</title>
+<meta name="description" content="항공화물 26 SDR/kg, 해상화물 666.67 SDR/포장 또는 2 SDR/kg 책임한도와 손해 통지·제소 기한을 비교하고 적하보험이 필요한 이유를 숫자로 정리.">
+<meta name="keywords" content="몬트리올 협약, 바르샤바 협약, 항공화물 책임한도, 26 SDR, 헤이그 비스비 규칙, 해상운송인 책임한도, 항공화물 클레임 기한, 선하증권 책임제한">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ad-toggle input { accent-color:var(--brand); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* ad slots */
+  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
+    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
+  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+  .ad-slot em { font-style:normal; font-size:11px; }
+  body.no-ads .ad-slot { display:none; }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="canonical" href="https://yeoni-sh.github.io/guides/18-carriage-conventions-liability.html">
+<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>국제운송 협약 요약</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">법령/무역규범</span>
+      <span class="art-no">가이드 18</span>
+      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
+      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
+    </div>
+    <h1>국제운송 협약 요약 — 바르샤바·몬트리올 협약(항공)과 헤이그-비스비·상법(해상) 운송인 책임한도</h1>
+    <p class="art-desc">항공화물 26 SDR/kg, 해상화물 666.67 SDR/포장 또는 2 SDR/kg 책임한도와 손해 통지·제소 기한을 비교하고 적하보험이 필요한 이유를 숫자로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#몬트리올 협약</span><span class="kw">#바르샤바 협약</span><span class="kw">#항공화물 책임한도</span><span class="kw">#26 SDR</span><span class="kw">#헤이그 비스비 규칙</span><span class="kw">#해상운송인 책임한도</span></div>
+  </header>
+  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-항공-바르샤바에서-몬트리올로">1) 항공 — 바르샤바에서 몬트리올로</a></li><li><a href="#sec-2-해상-헤이그-비스비-규칙과-우리-상법">2) 해상 — 헤이그-비스비 규칙과 우리 상법</a></li><li><a href="#sec-3-숫자로-비교-한도가-얼마나-차이-나나">3) 숫자로 비교 — 한도가 얼마나 차이 나나</a></li><li><a href="#sec-4-사고가-났을-때-순서">4) 사고가 났을 때 순서</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-항공-바르샤바에서-몬트리올로"><h2>1) 항공 — 바르샤바에서 몬트리올로</h2><div class="tbl-wrap"><table><thead><tr><th>구분</th><th>바르샤바 협약(1929)</th><th>몬트리올 협약(1999)</th></tr></thead><tbody><tr><td>책임 구조</td><td>과실 추정. 필요한 조치를 다했음을 증명하면 면책</td><td>파손·멸실은 <strong>과실이 없어도 책임</strong>. 정해진 면책 사유만 인정</td></tr><tr><td>화물 책임한도</td><td>250 금프랑/kg</td><td><strong>26 SDR/kg</strong> (2024-12-28부터, 처음에는 17 SDR)</td></tr><tr><td>파손 통지</td><td>7일 이내(헤이그 의정서는 14일)</td><td>14일 이내</td></tr><tr><td>지연 통지</td><td>14일 이내(헤이그 의정서는 21일)</td><td>21일 이내</td></tr><tr><td>제소 기한</td><td>2년</td><td>2년</td></tr><tr><td>운송서류</td><td>종이 항공운송장 중심</td><td>전자 기록으로 대신할 수 있다(e-AWB)</td></tr></tbody></table></div>
+<ul><li>우리나라는 바르샤바 협약을 고친 <strong>헤이그 의정서(1955)</strong>를 1967-10-11부터, <strong>몬트리올 협약</strong>을 2007-12-29부터 적용한다.</li><li>출발국과 도착국이 <strong>모두 몬트리올 협약 당사국이면 몬트리올이 우선</strong>한다(제55조). 한쪽이 당사국이 아니면 바르샤바 체계나 국내법이 적용될 수 있어 노선별로 확인한다.</li><li>몬트리올 협약의 면책 사유는 화물 고유의 결함, 송하인 측의 포장 불량, 전쟁·무력충돌, 통관 관련 공공기관의 행위다(제18조). 지연은 필요한 조치를 다했음을 증명하면 면책된다(제19조).</li><li>협약보다 낮은 한도를 정한 약관은 무효다(제26조). 도착지 가치를 미리 <strong>특별 신고</strong>하고 추가요금을 내면 신고가액까지 한도가 올라간다(제22조).</li></ul></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-2-해상-헤이그-비스비-규칙과-우리-상법"><h2>2) 해상 — 헤이그-비스비 규칙과 우리 상법</h2><p>우리 상법 해상편은 헤이그-비스비 규칙의 책임 체계를 대부분 받아들였다. B/L 뒷면의 지상약관이 어느 나라 법을 따르는지 먼저 본다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>항목</th><th>상법 기준</th><th>조문</th></tr></thead><tbody><tr><td>책임한도</td><td>포장당 <strong>666.67 SDR</strong>과 kg당 <strong>2 SDR</strong> 중 큰 금액</td><td>제797조</td></tr><tr><td>컨테이너 화물</td><td>B/L에 적힌 내부 포장 수로 계산. 적지 않으면 컨테이너 1대가 1포장</td><td>제797조 제2항</td></tr><tr><td>한도 없이 책임</td><td>운송인 자신의 고의나 무모한 행위</td><td>제797조 제1항</td></tr><tr><td>항해과실 면책</td><td>선장·선원의 항해 또는 선박 관리 잘못은 면책</td><td>제795조</td></tr><tr><td>화재 면책</td><td>운송인의 고의·과실로 난 화재가 아니면 면책</td><td>제795조</td></tr><tr><td>손해 통지</td><td>받은 뒤 지체 없이. 바로 알 수 없는 손해는 3일 이내</td><td>제804조</td></tr><tr><td>제소 기한</td><td>인도한 날 또는 인도할 날부터 <strong>1년</strong>. 합의로 연장 가능</td><td>제814조</td></tr></tbody></table></div>
+<ul><li><strong>복합운송</strong>은 손해가 난 구간의 법을 따른다. 구간을 모르면 운송 거리가 가장 긴 구간의 법을 적용한다(상법 제816조).</li></ul></section>
+<section class="art-sec" id="sec-3-숫자로-비교-한도가-얼마나-차이-나나"><h2>3) 숫자로 비교 — 한도가 얼마나 차이 나나</h2><p>총중량 500 kg, 10 CTN인 화물이 전부 없어졌다고 하자.</p>
+<div class="tbl-wrap"><table><thead><tr><th>운송</th><th>계산</th><th>운송인 책임한도</th></tr></thead><tbody><tr><td>항공(몬트리올)</td><td>500 kg × 26 SDR</td><td><strong>13,000 SDR</strong></td></tr><tr><td>해상(B/L에 10 CTN 기재)</td><td>max(10 × 666.67, 500 × 2)</td><td><strong>6,666.7 SDR</strong></td></tr><tr><td>해상(B/L에 1 컨테이너만 기재)</td><td>max(1 × 666.67, 500 × 2)</td><td><strong>1,000 SDR</strong></td></tr></tbody></table></div>
+<ul><li>같은 화물인데 B/L에 포장 수를 적었느냐에 따라 한도가 <strong>6배 이상</strong> 차이 난다.</li><li>SDR은 IMF의 계산 단위다. 원화 환산은 IMF나 은행이 고시하는 그날의 값으로 한다.</li></ul></section>
+<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+<section class="art-sec" id="sec-4-사고가-났을-때-순서"><h2>4) 사고가 났을 때 순서</h2><ol><li>인수할 때 외관을 확인하고 이상이 있으면 인수증에 적는다. 사진도 남긴다.</li><li><strong>해상 3일, 항공 14일(지연 21일)</strong> 안에 운송인에게 서면으로 통지한다.</li><li>보험사에 알리고 손해사정(서베이)을 신청한다.</li><li>송장·패킹리스트·B/L 또는 AWB·서베이 보고서로 클레임을 낸다.</li><li><strong>해상 1년, 항공 2년</strong>이 지나기 전에 소를 제기하거나 기한 연장 합의서를 받는다.</li></ol></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>상법의 항공 한도와 협약 한도가 다르다</strong> — 상법 제915조에는 아직 19 SDR/kg으로 적혀 있다. 몬트리올 협약이 적용되는 국제운송은 26 SDR/kg이다.</li><li><strong>항공은 통지 기한을 넘기면 소송도 못 한다</strong> — 운송인의 사기가 아닌 한 청구권을 잃는다. 해상은 통지를 안 해도 청구할 수 있지만, 멀쩡하게 인도된 것으로 추정된다.</li><li><strong>B/L에 "1 CONTAINER"만 적는다</strong> — 내부 CTN 수를 반드시 적는다.</li><li><strong>포워더 B/L과 선사 B/L의 기한이 다르다</strong> — House B/L의 제소 기한이 더 짧게 적힌 경우가 있어 뒷면 약관을 확인한다.</li><li><strong>운송인 책임을 보험으로 착각한다</strong> — 책임한도는 배상의 상한일 뿐이다. 고가 화물은 적하보험이 필수다(17편 참고).</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>3. 항공/LCL 탭</strong>: 항공과 해상 운임을 비교할 때 운송인 책임한도와 보험료 차이도 함께 본다.</li><li><strong>수출원가·수입원가 탭</strong>: 적하보험료를 넣어 한도를 넘는 손해에 대비한 실제 원가를 확인한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=lcl">▶ 3. 항공/LCL 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 바르샤바 협약은 이제 안 쓰나요?</summary><div class="faq-a">몬트리올 협약이 대체했지만 완전히 사라지지는 않았다. 몬트리올 협약에 가입하지 않은 나라가 낀 노선에서는 바르샤바 체계가 적용될 수 있다.</div></details>
+<details class="faq"><summary>Q. 항공화물 한도를 올릴 수 있나요?</summary><div class="faq-a">운송을 맡길 때 화물의 도착지 가치를 항공운송장에 신고하고 추가요금을 내면 된다. 보통은 적하보험이 더 저렴하고 담보도 넓다.</div></details>
+<details class="faq"><summary>Q. SDR은 원화로 얼마인가요?</summary><div class="faq-a">환율처럼 날마다 바뀐다. 그래서 이 글은 원화 금액을 적지 않았다. 클레임 시점의 IMF 고시값에 원/달러 환율을 곱해 계산한다.</div></details></section>
+<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./17-marine-insurance-general-average.html"><span class="rel-no">17</span><span class="rel-tit">해상보험·공동해손 규범 요약<b>Marine insurance & general average</b></span></a><a class="rel-card" href="./03-air-cw-vs-sea-lcl.html"><span class="rel-no">03</span><span class="rel-tit">항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점<b>Air C/W vs sea LCL</b></span></a><a class="rel-card" href="./15-ucp600-letter-of-credit.html"><span class="rel-no">15</span><span class="rel-tit">UCP 600 신용장통일규칙 핵심 요약<b>UCP 600 letters of credit</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./17-marine-insurance-general-average.html"><span>← 이전 글</span><b>해상보험·공동해손 규범 요약</b></a><span></span></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> ·
+    <a href="../guides/index.html">실무 가이드</a> ·
+    <a href="../about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
+    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage. Nothing is sent to or collected by a server, and no third-party tracking cookies are used.</span></p>
+  </div></div>
+</body>
+</html>

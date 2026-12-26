@@ -827,7 +827,7 @@
     <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="./index.html" class="sn-calc active"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(13)</span><span class="e">Guides (13)</span></a>
+      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="./about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -17334,20 +17334,25 @@ try { initFeedback(); } catch (e) { console.error('initFeedback', e); }
 "10":{t:"관세청 주간 고시환율(과세환율) vs 은행 환율·사업계획 환율 차이", e:"Customs FX vs spot"},
 "11":{t:"LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점", e:"LCL to FCL switch"},
 "12":{t:"포워더·공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트", e:"Cost request checklist"},
-"13":{t:"FTA 원산지결정 실무", e:"FTA origin determination"}
+"13":{t:"FTA 원산지결정 실무", e:"FTA origin determination"},
+"14":{t:"관세법 핵심 요약", e:"Customs Act summary"},
+"15":{t:"UCP 600 신용장통일규칙 핵심 요약", e:"UCP 600 letters of credit"},
+"16":{t:"인코텀즈 2020 11개 조건·CISG 요약", e:"Incoterms 2020 & CISG rules"},
+"17":{t:"해상보험·공동해손 규범 요약", e:"Marine insurance & general average"},
+"18":{t:"국제운송 협약 요약", e:"Carriage conventions & liability"}
   };
   var LC_TAB_GUIDES = {
     pallet: ['01', '02', '09'],
     container: ['01', '02', '11'],
-    lcl: ['02', '03', '11'],
+    lcl: ['02', '03', '11', '16', '17', '18'],
     vgm: ['02', '07', '11'],
     freight: ['07', '09', '12'],
     surcharge: ['04', '06', '12'],
     fta: ['05', '08', '13'],
-    cost: ['05', '10', '13'],
-    export: ['04', '06', '10']
+    cost: ['05', '10', '13', '14', '16', '17'],
+    export: ['04', '06', '10', '15', '16', '17']
   };
-  var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta' };
+  var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta', '14': '14-customs-act-summary', '15': '15-ucp600-letter-of-credit', '16': '16-incoterms-cisg-rules', '17': '17-marine-insurance-general-average', '18': '18-carriage-conventions-liability' };
   var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };
 
   function updateRelatedGuides() {
