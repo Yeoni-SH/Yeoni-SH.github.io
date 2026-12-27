@@ -3935,6 +3935,8 @@ const I18N = {
     "cc.range": "대상 물품 범위 (고시 원문)",
     "cc.pubTitle": "통합공고에만 있는 수입요건",
     "cc.pubDesc": "세관이 통관 때 확인하지는 않지만 법령상 의무가 있을 수 있어 수입자가 따로 챙겨야 합니다.",
+    "cc.foodTitle": "식품으로 수입한다면 따로 확인하세요",
+    "cc.foodDesc": "이 번호는 고시 목록에 식품 요건이 없습니다. 하지만 판매·영업용 식품은 수입할 때마다 식약처에 수입신고를 해야 합니다(통합공고 제50조, 수입식품안전관리 특별법 제20조). 목록에 없다고 신고 의무가 없어지는 것은 아니므로 관할 지방식약청이나 관세사에 확인하세요.",
     "cc.badgeOn": "대상",
     "cc.badgeOff": "비대상",
     "cc.repTitle": "세관장확인 조회 결과",
@@ -5729,6 +5731,8 @@ const I18N = {
     "cc.range": "Goods covered (official Korean text)",
     "cc.pubTitle": "Listed only in the Consolidated Public Notice",
     "cc.pubDesc": "Customs does not check these at clearance, but the law may still apply, so the importer should confirm them.",
+    "cc.foodTitle": "Importing it as food? Check separately",
+    "cc.foodDesc": "The customs list shows no food requirement for this code. Food for sale or business use must still be declared to the MFDS (Ministry of Food and Drug Safety) at every import (Consolidated Public Notice Art. 50; Special Act on Imported Food Safety Control Art. 20). Confirm with the regional MFDS office or a customs broker.",
     "cc.badgeOn": "Listed",
     "cc.badgeOff": "Not listed",
     "cc.repTitle": "Korea Customs Confirmation Check",
@@ -16924,6 +16928,14 @@ function ccPubHtml(pub) {
   return '<div class="notice" style="margin:0 0 8px"><b>' + t('cc.pubTitle') + '</b><br>' + pub.map(function (p) { return '• ' + escHtmlTxt(ccLawName(p)); }).join('<br>')
     + '<br><br>' + t('cc.pubDesc') + '</div>';
 }
+/* 고시 목록에 식품 요건이 없는 번호라도 식품(02~22류)이면 식약처 수입신고 의무를 안내한다 */
+function ccFoodGap(r) {
+  const ch = Number(r.hs.slice(0, 2));
+  return r.status !== 'invalid' && ch >= 2 && ch <= 22 && !r.laws.some(function (l) { return l.law === '수입식품안전관리 특별법'; });
+}
+function ccFoodHtml(r) {
+  return ccFoodGap(r) ? '<div class="notice" style="margin:0 0 8px"><b>' + t('cc.foodTitle') + '</b><br>' + t('cc.foodDesc') + '</div>' : '';
+}
 function ccRenderList(d) {
   const el = $('cc_list');
   const list = d.length >= 4 && d.length < 10 ? ccCandidates(d) : [];
@@ -16959,15 +16971,15 @@ function calcCustoms() {
   $('cc_verdict_sub').textContent = t('cc.s' + K + (r.status === 'none' && r.pub.length ? 'Pub' : ''));
   $('cc_count').textContent = r.status === 'invalid' ? '-' : t('cc.lawCount', { n: r.laws.length });
   $('cc_name').textContent = ccFmt(d) + (r.name ? ' · ' + r.name : '');
-  if (r.status !== 'none') kpi.classList.add('over'); else if (!r.pub.length) kpi.classList.add('best');
+  if (r.status !== 'none') kpi.classList.add('over'); else if (!r.pub.length && !ccFoodGap(r)) kpi.classList.add('best');
   let html = '';
   if (r.status === 'none') {
     const sib = ccCandidates(d.slice(0, 6)).filter(function (c) { return c.on; }).length;
-    html = '<div class="verdict' + (sib || r.pub.length ? ' warn' : '') + '">' + t('cc.bodyNone') + (sib ? '<br>' + t('cc.bodyNoneSib', { n: sib }) : '') + '</div>';
+    html = '<div class="verdict' + (sib || r.pub.length || ccFoodGap(r) ? ' warn' : '') + '">' + t('cc.bodyNone') + (sib ? '<br>' + t('cc.bodyNoneSib', { n: sib }) : '') + '</div>';
   } else if (r.status === 'invalid') {
     html = '<div class="verdict bad">' + t('cc.bodyInvalid') + '</div>';
   }
-  $('cc_body').innerHTML = html + r.laws.map(ccLawHtml).join('') + ccPubHtml(r.pub);
+  $('cc_body').innerHTML = html + r.laws.map(ccLawHtml).join('') + ccFoodHtml(r) + ccPubHtml(r.pub);
 }
 function onCcHsTyping() {
   ccState.manual = true;
@@ -17041,7 +17053,7 @@ function getCustomsReport() {
       { heading: t('cc.repSecLaw'), rows: lawRows.length ? lawRows : none },
       { heading: t('cc.repSecPub'), rows: r.pub.length ? r.pub.map(function (p, i) { return [String(i + 1), ccLawName(p)]; }) : none }
     ],
-    notes: [t('cc.repNote1'), t('cc.repNote2')]
+    notes: [t('cc.repNote1'), t('cc.repNote2')].concat(d.length === 10 && ccFoodGap(r) ? [t('cc.foodTitle') + ': ' + t('cc.foodDesc')] : [])
   };
 }
 
