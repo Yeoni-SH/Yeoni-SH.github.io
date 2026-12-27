@@ -551,7 +551,7 @@ def build_hub(css):
     </div>
   </header>
   <main class="hub-grid" id="hub_grid">{''.join(cards)}</main>
-  <div class="hub-note"><b>Data as of</b> 2026-12-20, updated 2026-12-26. Prices in the examples are for illustration only. Confirm current rates, rules and carrier specifications before you ship.</div>'''
+  <div class="hub-note"><b>Data as of</b> 2026-12-20, updated 2026-12-27. Prices in the examples are for illustration only. Confirm current rates, rules and carrier specifications before you ship.</div>'''
     return shell('en/guides/index.html', f'{HUB_TITLE} (Free)', HUB_DESC, css, inner, tail=HUB_SCRIPT)
 
 

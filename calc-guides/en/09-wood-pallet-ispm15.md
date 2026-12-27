@@ -2,10 +2,10 @@
 title: "ISPM 15 Wood Pallet Rules: Heat Treatment and IPPC Stamp"
 short: "ISPM 15 rules for wood pallets"
 description: "What ISPM 15 requires for wood pallets and crates: heat treatment at 56°C for 30 minutes, the IPPC mark, exemptions, repairs and alternatives."
-keywords: ["ISPM 15", "ISPM 15 heat treatment", "IPPC stamp", "heat treated pallet", "export pallet requirements", "wood packaging material", "plastic pallet vs wood pallet"]
+keywords: ["ISPM 15", "ISPM 15 heat treatment", "IPPC stamp", "heat treated pallet", "export pallet requirements", "wood packaging material", "plastic pallet vs wood pallet", "wood pallets HACCP", "wood pallets GMP warehouse"]
 calc_tabs: ["pallet", "export"]
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # ISPM 15 rules for wood pallets
@@ -52,6 +52,21 @@ Typical empty weights used in the calculator:
 - **Wood**: strong and high friction. Needs ISPM 15 treatment and protection from moisture and mold.
 - **Plastic**: no treatment, clean and light. It can be slippery and may bend on racks or in heat.
 - **Paper**: light and exempt, but weak against moisture and heavy loads.
+
+## Wood pallets at food, pharma and medical device sites
+
+ISPM 15 is a plant health rule, not a hygiene rule. A marked pallet can still be refused at a clean site.
+
+| Site | Usual practice |
+| --- | --- |
+| Food (HACCP) | As a rule, keep wood pallets out of the HACCP building and store them in a separate building. Move goods onto plastic pallets before they go in. |
+| Pharma (GMP) | Plastic is recommended. Keep wood away from products, ingredients and packaging materials. |
+| Medical devices (GMP) | Protect packs from damage, moisture and contamination. Plastic is recommended, above all for sterile goods. |
+
+- **Most rules do not name wood pallets.** HACCP and GMP rules ask for control of contamination, and each site turns that into its own pallet policy. Ask the receiving site first.
+- **Food certification is stricter.** Guidance to the BRCGS food safety standard (issue 9) says wood pallets should not be used in open product areas.
+- **Watch for musty odor in drugs.** Mold can turn the wood preservative TBP into TBA, which taints products. The US FDA recommends not storing drug products, components or packaging near wood unless it is assured to be free of halogenated phenolic preservatives.
+- **Budget for the swap.** Moving goods from wood to plastic pallets costs labor and needs space for the empty wood pallets.
 
 ## Points to check before shipping
 
