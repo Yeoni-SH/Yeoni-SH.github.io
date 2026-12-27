@@ -42,8 +42,10 @@
     --box-stroke: #1D4ED8;
     --plt-wood: #C69C6D;
     --plt-wood-stroke: #8C6239;
-    --plt-plastic: #2563EB;
-    --plt-plastic-stroke: #1E40AF;
+    --plt-plastic: #DC2626;
+    --plt-plastic-stroke: #7F1D1D;
+    --plt-oneway: #4B5058;
+    --plt-oneway-stroke: #1F2328;
     --cont-bg: #E2E8F0;
     --cont-stroke: #475569;
     --box-3d-top: #60A5FA;
@@ -52,8 +54,8 @@
     --boxr-3d-top: #38BDF8;
     --boxr-3d-b: #0284C7;
     --boxr-3d-stroke: #0369A1;
-    --plt-3d-a: #1D4ED8;
-    --plt-3d-b: #1E3A8A;
+    --plt-3d-b: #991B1B;
+    --plt-oneway-3d-b: #33373D;
     --plt-wood-3d-a: #BC8A5F;
     --plt-wood-3d-b: #8C6239;
     --radius: 14px;
@@ -86,8 +88,10 @@
       --box-stroke: #93C5FD;
       --plt-wood: #A47545;
       --plt-wood-stroke: #D4A373;
-      --plt-plastic: #1D4ED8;
-      --plt-plastic-stroke: #60A5FA;
+      --plt-plastic: #DC2626;
+      --plt-plastic-stroke: #FCA5A5;
+      --plt-oneway: #5B616B;
+      --plt-oneway-stroke: #B6BCC6;
       --cont-bg: #1E293B;
       --cont-stroke: #64748B;
       --box-3d-top: #3B82F6;
@@ -96,8 +100,8 @@
       --boxr-3d-top: #0EA5E9;
       --boxr-3d-b: #0369A1;
       --boxr-3d-stroke: #7DD3FC;
-      --plt-3d-a: #1E40AF;
-      --plt-3d-b: #1E3A8A;
+      --plt-3d-b: #991B1B;
+      --plt-oneway-3d-b: #3F444C;
       --plt-wood-3d-a: #8C6239;
       --plt-wood-3d-b: #6F4E37;
     }
@@ -6481,6 +6485,12 @@ function formatAllNumInputs() {
 
 let palletMat = 'plastic';
 let palletUse = 'rental';
+// 시뮬레이션 팔렛트 색: 플라스틱 렌탈 = 빨강, 플라스틱 일회용 = 밝은 검정, 목재 = 나무색
+function palletColors() {
+  if (palletMat !== 'plastic') return { fill: 'var(--plt-wood)', side: 'var(--plt-wood-3d-b)', stroke: 'var(--plt-wood-stroke)' };
+  if (palletUse === 'oneway') return { fill: 'var(--plt-oneway)', side: 'var(--plt-oneway-3d-b)', stroke: 'var(--plt-oneway-stroke)' };
+  return { fill: 'var(--plt-plastic)', side: 'var(--plt-3d-b)', stroke: 'var(--plt-plastic-stroke)' };
+}
 let palletDoubleStack = 'no';
 let contMode = 'pallet';
 let looseCalc = 'qty'; // 까대기 계산 기준: qty(수량 → 필요 대수) / max(1대 만재 최대 수량)
@@ -7427,11 +7437,8 @@ function renderPallet3D() {
     fitScale: fitScaleForBox(pL / 2, pW / 2, totalHmm / 2, 520, 270, 24) }, cam3D.pallet, 520, 270, 24);
 
   const cuboids = [];
-  if (palletMat === 'plastic') {
-    cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:'var(--plt-plastic)', cSideA:'var(--plt-plastic)', cSideB:'var(--plt-3d-b)', cStroke:'var(--plt-plastic-stroke)' });
-  } else {
-    cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:'var(--plt-wood)', cSideA:'var(--plt-wood)', cSideB:'var(--plt-wood-3d-b)', cStroke:'var(--plt-wood-stroke)' });
-  }
+  const pltCol = palletColors();
+  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
 
   const totalBoxes = chosen.count * tiers;
   if (tiers > 0 && chosen.count > 0) {
@@ -7492,8 +7499,7 @@ function drawPallet2DSvg(d) {
   const tx = 20 + (topBoxMax - drawPL) / 2;
   const ty = 30 + (topBoxMax - drawPW) / 2;
 
-  const pltFill = palletMat === 'plastic' ? 'var(--plt-plastic)' : 'var(--plt-wood)';
-  const pltStroke = palletMat === 'plastic' ? 'var(--plt-plastic-stroke)' : 'var(--plt-wood-stroke)';
+  const pltCol = palletColors(), pltFill = pltCol.fill, pltStroke = pltCol.stroke;
 
   let html = '';
   html += `<text x="98" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svgPlan', { n: chosen.count, tiers: tiers })}</text>`;
@@ -8380,10 +8386,8 @@ function renderCont3D() {
         const pushBox = (r, t) => {
           const z0 = t * unitHmm;
           if (isPallet) {
-            const pCol = palletMat === 'plastic'
-              ? ['var(--plt-plastic)','var(--plt-plastic)','var(--plt-3d-b)','var(--plt-plastic-stroke)']
-              : ['var(--plt-wood)','var(--plt-wood)','var(--plt-wood-3d-b)','var(--plt-wood-stroke)'];
-            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:Math.min(pHmm, unitHmm), cTop:pCol[0], cSideA:pCol[1], cSideB:pCol[2], cStroke:pCol[3] });
+            const pCol = palletColors();
+            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:Math.min(pHmm, unitHmm), cTop:pCol.fill, cSideA:pCol.fill, cSideB:pCol.side, cStroke:pCol.stroke });
             if (unitHmm > pHmm) {
               cuboids.push({ x:r.x, y:r.y, z:z0+pHmm, dx:r.w, dy:r.h, dz:unitHmm-pHmm, ...boxCol });
             }
@@ -8496,10 +8500,10 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
   }
 
   const baseFill = isPallet
-    ? (palletMat === 'plastic' ? 'var(--plt-plastic)' : 'var(--plt-wood)')
+    ? palletColors().fill
     : 'var(--box-fill)';
   const stroke = isPallet
-    ? (palletMat === 'plastic' ? 'var(--plt-plastic-stroke)' : 'var(--plt-wood-stroke)')
+    ? palletColors().stroke
     : 'var(--box-stroke)';
 
   const perFloor = floorPack ? floorPack.count : 0;
@@ -16455,7 +16459,7 @@ function svgToImage(svgEl) {
         const cleaned = String(attrs).replace(/\s(?:width|height)="[^"]*"/g, '');
         return `<svg${cleaned} width="${vbW}" height="${vbH}">`;
       });
-      const vars = ['--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-a','--plt-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
+      const vars = ['--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--plt-oneway','--plt-oneway-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-b','--plt-oneway-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
       vars.forEach(v => {
         const val = cs.getPropertyValue(v).trim() || '#3B82F6';
         s = s.split(`var(${v})`).join(val);
@@ -17923,8 +17927,7 @@ function drawPalletMix2DSvg(layout, ps) {
   if (!first) { svg.innerHTML = ''; return; }
   var zones = layout.zones;
   var pL = ps.pL, pW = ps.pW, pH = ps.pH, maxH = ps.maxH;
-  var pltFill = palletMat === 'plastic' ? 'var(--plt-plastic)' : 'var(--plt-wood)';
-  var pltStroke = palletMat === 'plastic' ? 'var(--plt-plastic-stroke)' : 'var(--plt-wood-stroke)';
+  var pltCol = palletColors(), pltFill = pltCol.fill, pltStroke = pltCol.stroke;
   var baseLayer = first.layers[0];
   var baseZone = zones[baseLayer.zi];
   var groups = mixLayerGroups(first);
@@ -18018,11 +18021,8 @@ function renderPalletMix3D() {
   }, cam3D.pallet, 520, 270, 24);
 
   var cuboids = [];
-  if (palletMat === 'plastic') {
-    cuboids.push({ x: 0, y: 0, z: 0, dx: pL, dy: pW, dz: pHmm, cTop: 'var(--plt-plastic)', cSideA: 'var(--plt-plastic)', cSideB: 'var(--plt-3d-b)', cStroke: 'var(--plt-plastic-stroke)' });
-  } else {
-    cuboids.push({ x: 0, y: 0, z: 0, dx: pL, dy: pW, dz: pHmm, cTop: 'var(--plt-wood)', cSideA: 'var(--plt-wood)', cSideB: 'var(--plt-wood-3d-b)', cStroke: 'var(--plt-wood-stroke)' });
-  }
+  const pltCol = palletColors();
+  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
 
   var first = layout.repPallet || layout.pallets[0];
   var drawn = 0;
