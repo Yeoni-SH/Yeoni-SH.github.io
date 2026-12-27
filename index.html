@@ -3304,6 +3304,7 @@ const I18N = {
     'fb.statusSpam': '같은 글자 반복이나 링크가 너무 많습니다. 내용을 다듬어 다시 보내 주세요.',
     'fb.statusFiltered': '운영 기준에 맞지 않는 표현이 있어 게시되지 않습니다. 내용을 다듬어 다시 보내 주세요.',
     'fb.statusBot': '자동 등록 방지 확인을 먼저 완료해 주세요.',
+    'fb.statusBotFail': '이 화면에서는 자동 등록 방지 확인을 불러올 수 없습니다. 아래에 나타난 메일·GitHub 버튼으로 보내 주세요.',
     'fb.statusRate': '잠시 후 다시 시도해 주세요. (1분에 3건까지)',
     'fb.statusFail': '전송하지 못했습니다. 잠시 후 다시 시도하거나, 아래에 나타난 메일·GitHub 버튼으로 보내 주세요.',
     'fb.mailSubject': '[물류·관세 계산기 {v}] {type} · {tab}{summary}',
@@ -5098,6 +5099,7 @@ const I18N = {
     'fb.statusSpam': 'Too many repeated characters or links. Please edit and send again.',
     'fb.statusFiltered': 'Your message contains wording we cannot post. Please edit and send again.',
     'fb.statusBot': 'Please complete the anti-bot check first.',
+    'fb.statusBotFail': 'The anti-bot check cannot load here. Please use the email or GitHub button shown below.',
     'fb.statusRate': 'Please try again shortly (up to 3 per minute).',
     'fb.statusFail': 'Could not send. Try again shortly, or use the email or GitHub button shown below.',
     'fb.mailSubject': '[Logistics Calculator {v}] {type} · {tab}{summary}',
@@ -6961,6 +6963,7 @@ var fbSending = false;
 var fbTsToken = '';
 var fbTsWidget = null;
 var fbTsLoading = false;
+var fbTsFailed = false; /* Turnstile 스크립트가 막히거나 오류가 나면 true */
 var fbFallback = false; /* 중계 서버 전송 실패 시에만 메일·GitHub·복사 버튼을 보여 준다 */
 var fbTabTouched = false;
 var fbStatusKey = '';
@@ -7082,18 +7085,26 @@ function loadFeedbackTurnstile() {
         language: currentLang === 'en' ? 'en' : 'ko',
         callback: function (tok) { fbTsToken = tok; if (fbStatusKey === 'fb.statusBot') setFeedbackStatus('', ''); },
         'expired-callback': function () { fbTsToken = ''; },
-        'error-callback': function () { fbTsToken = ''; }
+        'error-callback': function () { fbTsToken = ''; onFeedbackTurnstileFail(); }
       });
-    } catch (e) { fbTsWidget = null; }
+    } catch (e) { fbTsWidget = null; onFeedbackTurnstileFail(); }
   };
   if (window.turnstile) { render(); return; }
   fbTsLoading = true;
+  /* 차단된 환경(광고 차단·사내망·미리보기 화면 등)에서는 스크립트가 끝내 오지 않을 수 있다 */
+  var timer = setTimeout(function () { if (fbTsLoading) { fbTsLoading = false; onFeedbackTurnstileFail(); } }, 8000);
   var sc = document.createElement('script');
   sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   sc.async = true;
-  sc.onload = function () { fbTsLoading = false; render(); };
-  sc.onerror = function () { fbTsLoading = false; };
+  sc.onload = function () { clearTimeout(timer); fbTsLoading = false; if (window.turnstile) render(); else onFeedbackTurnstileFail(); };
+  sc.onerror = function () { clearTimeout(timer); fbTsLoading = false; onFeedbackTurnstileFail(); };
   document.head.appendChild(sc);
+}
+/* 자동 등록 방지 확인을 쓸 수 없으면 메일·GitHub·복사 버튼을 대체 경로로 보여 준다 */
+function onFeedbackTurnstileFail() {
+  fbTsFailed = true;
+  showFeedbackFallback();
+  setFeedbackStatus('fb.statusBotFail', 'err');
 }
 function resetFeedbackTurnstile() {
   fbTsToken = '';
@@ -7105,7 +7116,10 @@ function sendFeedbackRelay() {
   if (!msg) { showFeedbackEmpty(); return; }
   var pre = feedbackPrecheck(msg);
   if (pre) { setFeedbackStatus(pre, 'err', { n: FB_MIN }); return; }
-  if (FB_TURNSTILE_SITEKEY && !fbTsToken) { setFeedbackStatus('fb.statusBot', 'err'); loadFeedbackTurnstile(); return; }
+  if (FB_TURNSTILE_SITEKEY && !fbTsToken) {
+    if (fbTsFailed) { showFeedbackFallback(); setFeedbackStatus('fb.statusBotFail', 'err'); return; }
+    setFeedbackStatus('fb.statusBot', 'err'); loadFeedbackTurnstile(); return;
+  }
   var btn = $('fb_send_btn');
   fbSending = true;
   if (btn) btn.disabled = true;
