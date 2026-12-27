@@ -155,24 +155,24 @@
   .lang-btn.active { background: var(--brand); color: #fff; }
 
   .tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px;
     background: var(--surface); border: 1px solid var(--line); padding: 5px;
     border-radius: var(--radius); margin-bottom: 12px;
     box-shadow: 0 1px 3px rgba(15, 34, 54, 0.04);
   }
-  .tabs.lang-en { grid-template-columns: repeat(3, 1fr); }
+  .tab-btn { grid-column: span 3; }
+  .tab-btn[data-tab="truck"], .tab-btn.tab-final { grid-column: span 4; }
+  .tabs.lang-en .tab-btn { grid-column: span 4; }
+  .tabs.lang-en .tab-btn:nth-last-child(-n+4) { grid-column: span 6; }
   @media (max-width: 639px) {
-    .tabs:not(.lang-en) .tab-final { grid-column: span 2; }
     .tabs:not(.lang-en) .tab-btn { padding-left: 1px; padding-right: 1px; letter-spacing: -0.04em; }
   }
   @media (max-width: 379px) { .tabs:not(.lang-en) .tab-btn { font-size: 12px; } }
-  @media (min-width: 640px) {
-    .tabs { grid-template-columns: repeat(5, 1fr); }
-    .tabs.lang-en { grid-template-columns: repeat(5, 1fr); }
-  }
   @media (min-width: 1024px) {
-    .tabs { grid-template-columns: repeat(10, 1fr); }
-    .tabs.lang-en { grid-template-columns: repeat(9, 1fr); }
+    .tabs { grid-template-columns: repeat(11, 1fr); }
+    .tabs.lang-en { grid-template-columns: repeat(10, 1fr); }
+    .tabs .tab-btn { padding-left: 1px; padding-right: 1px; letter-spacing: -0.03em; }
+    .tabs .tab-btn, .tabs.lang-en .tab-btn, .tabs.lang-en .tab-btn:nth-last-child(-n+4) { grid-column: auto; }
   }
   .tab-btn {
     border: 0; background: transparent; color: var(--ink-2); font-family: var(--sans);
@@ -954,6 +954,7 @@
   <button class="tab-btn" data-tab="surcharge" role="tab">6. D&amp;D</button>
   <button class="tab-btn" data-tab="fta" role="tab">7. Origin</button>
   <button class="tab-btn" data-tab="customs" role="tab">8. Korea Check</button>
+  <button class="tab-btn" data-tab="truck" role="tab">9. Truck</button>
   <button class="tab-btn tab-final" data-tab="cost" role="tab">Import Cost</button>
   <button class="tab-btn tab-final" data-tab="export" role="tab">Export Price</button>
 </div>
@@ -2361,6 +2362,83 @@
   </div>
 </section>
 
+<!-- TAB 9: TRUCK (국내 화물차 팔렛트 적재) -->
+<section id="panel-truck" class="panel">
+  <div class="layout">
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="tk.title">Truck setup (Korea domestic)</span>
+        <button type="button" class="reset-btn" onclick="resetTruck()">Reset</button>
+      </div>
+      <div class="warn" id="tk_kr_only" style="display:none;margin-bottom:10px" data-i18n="tk.krOnly">Based on trucks used inside Korea. For other countries, enter your own cargo box size.</div>
+      <div class="sync-banner">
+        <div id="tk_sync">-</div>
+        <button type="button" class="mini-btn" onclick="setTab('pallet')" data-i18n="tk.goPallet">Edit pallet</button>
+      </div>
+      <div class="field" style="margin-bottom:9px">
+        <label data-i18n="tk.body">Body type</label>
+        <div class="seg-group three" id="tk_body_grp">
+          <button type="button" class="seg-btn" data-val="top" data-i18n="tk.bTop">Box</button>
+          <button type="button" class="seg-btn active" data-val="wing" data-i18n="tk.bWing">Wing</button>
+          <button type="button" class="seg-btn" data-val="cold" data-i18n="tk.bCold">Reefer</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:9px">
+        <label for="tk_cls" data-i18n="tk.cls">Truck class</label>
+        <select id="tk_cls">
+          <option value="1" data-i18n="tk.c1">1 t</option>
+          <option value="2.5" data-i18n="tk.c2_5">2.5 t</option>
+          <option value="3.5" data-i18n="tk.c3_5">3.5 t</option>
+          <option value="3.5w" data-i18n="tk.c3_5w">3.5 t wide</option>
+          <option value="5" selected data-i18n="tk.c5">5 t</option>
+          <option value="5x" data-i18n="tk.c5x">5 t + axle</option>
+          <option value="11" data-i18n="tk.c11">11 t</option>
+          <option value="18" data-i18n="tk.c18">18 t</option>
+          <option value="25" data-i18n="tk.c25">25 t</option>
+        </select>
+      </div>
+      <div class="grid-3" style="margin-bottom:9px">
+        <div class="field"><label for="tk_l" data-i18n="tk.len">Box length (mm)</label><input id="tk_l" type="text" data-num="1" inputmode="numeric" value="6,200"></div>
+        <div class="field"><label for="tk_w" data-i18n="tk.wid">Box width (mm)</label><input id="tk_w" type="text" data-num="1" inputmode="numeric" value="2,340"></div>
+        <div class="field"><label for="tk_h" data-i18n="tk.hei">Box height (mm)</label><input id="tk_h" type="text" data-num="1" inputmode="numeric" value="2,300"></div>
+      </div>
+      <div class="grid-3" style="margin-bottom:6px">
+        <div class="field"><label for="tk_payload" data-i18n="tk.payload">Max payload (kg)</label><input id="tk_payload" type="text" data-num="1" inputmode="numeric" value="5,000"></div>
+        <div class="field"><label for="tk_gap" data-i18n="tk.gap">Pallet gap (mm)</label><input id="tk_gap" type="text" data-num="1" inputmode="numeric" value="10"></div>
+        <div class="field"><label for="tk_clear" data-i18n="tk.clear">Top clearance (mm)</label><input id="tk_clear" type="text" data-num="1" inputmode="numeric" value="100"></div>
+      </div>
+      <div class="field-hint" id="tk_src" style="margin-bottom:9px">-</div>
+      <div class="field"><label for="tk_fare" data-i18n="tk.fare">Fare per truck (KRW, optional)</label><input id="tk_fare" type="text" data-num="1" inputmode="numeric" value=""></div>
+      <div class="field-hint" id="tk_fare_info">-</div>
+      <div class="notice" data-i18n-html="tk.noticeHtml"><b>How it is worked out</b><br>• Max per truck: floor pallets × tiers, or max payload, whichever is smaller. The best pick is the smallest class among those needing the fewest trucks.<br><br>• Max payload: Korean law allows up to 110% of the rated payload (Road Traffic Act Enforcement Decree, Art. 22). That is an enforcement limit, so this tab uses 100%.<br><br>• Road limits: 40 t gross weight and 10 t per axle (Road Act Enforcement Decree, Art. 79). Spread heavy cargo so it does not sit on one axle.</div>
+    </div>
+
+    <div class="card card-result">
+      <div class="card-title"><span data-i18n="tk.resTitle">Truck loading result</span></div>
+      <div class="kpi-grid">
+        <div class="kpi" id="tk_need_kpi"><div class="k-label" data-i18n="tk.kNeed">Trucks needed</div><div class="k-val" id="tk_need">-</div><div class="k-sub" id="tk_need_sub">-</div></div>
+        <div class="kpi"><div class="k-label" data-i18n="tk.kCap">Max per truck</div><div class="k-val" id="tk_cap">-</div><div class="k-sub" id="tk_cap_sub">-</div></div>
+        <div class="kpi"><div class="k-label" data-i18n="tk.kStack">Double stacking</div><div class="k-val" id="tk_stack">-</div><div class="k-sub" id="tk_stack_sub">-</div></div>
+        <div class="kpi"><div class="k-label" data-i18n="tk.kWt">Load per truck</div><div class="k-val" id="tk_wt">-</div><div class="k-sub" id="tk_wt_sub">-</div></div>
+      </div>
+      <div class="warn" id="tk_warn" style="display:none;margin-bottom:10px"></div>
+      <div class="sim-box">
+        <div class="sim-head"><span data-i18n="tk.simTitle">Loading layout</span></div>
+        <svg id="tk_svg" class="sim-svg" viewBox="0 0 520 270" role="img" aria-label="Loading layout" data-i18n-aria="tk.simTitle"></svg>
+      </div>
+      <div class="sec-lbl" id="tk_cmp_title">-</div>
+      <div id="tk_cmp"></div>
+    </div>
+  </div>
+
+  <div class="faq">
+    <details>
+      <summary data-i18n="tk.faqSum">Practical guide: choosing a truck, size differences, reefer notes</summary>
+      <p data-i18n-html="tk.faqHtml">· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with a 9.1 m box and 18 PLT with 10.2 m. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. In the 18 t and 25 t classes, boxes of about 9.5 m (16 PLT) and 10.2 m (18 PLT) are both common, so the shorter one is the default.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.</p>
+    </details>
+  </div>
+</section>
+
 <!-- IMPORT COST -->
 <section id="panel-cost" class="panel">
   <div class="layout">
@@ -2796,6 +2874,7 @@
             <option value="surcharge" data-i18n="tab.surcharge">6. D&amp;D</option>
             <option value="fta" data-i18n="tab.fta">7. Origin</option>
             <option value="customs" data-i18n="tab.customs">8. Korea Check</option>
+            <option value="truck" data-i18n="tab.truck">9. Truck</option>
             <option value="cost" data-i18n="tab.cost">Import Cost</option>
             <option value="export" data-i18n="tab.export">Export Price</option>
           </select>
@@ -3622,6 +3701,91 @@ const I18N = {
     "tab.fta": "7. 원산지결정",
     "tab.customs": "8. 세관장확인",
     "cc.title": "세관장확인 대상 조회 (한국 수입)",
+    "tab.truck": "9. 화물차",
+    "tk.title": "화물차 조건 (국내 운송)",
+    "tk.krOnly": "한국 국내 화물차 기준입니다. 다른 나라 차량은 적재함 치수를 직접 넣으세요.",
+    "tk.goPallet": "팔렛트 수정",
+    "tk.body": "차체 종류",
+    "tk.bTop": "탑차",
+    "tk.bWing": "윙바디",
+    "tk.bCold": "냉장·냉동탑",
+    "tk.cls": "차량 톤급",
+    "tk.c1": "1톤",
+    "tk.c2_5": "2.5톤",
+    "tk.c3_5": "3.5톤",
+    "tk.c3_5w": "3.5톤 광폭",
+    "tk.c5": "5톤",
+    "tk.c5x": "5톤 축 (가변축)",
+    "tk.c11": "11톤",
+    "tk.c18": "18톤",
+    "tk.c25": "25톤",
+    "tk.len": "적재함 길이 (mm)",
+    "tk.wid": "적재함 폭 (mm)",
+    "tk.hei": "적재함 높이 (mm)",
+    "tk.payload": "최대 적재중량 (kg)",
+    "tk.gap": "팔렛트 간격 (mm)",
+    "tk.clear": "상부 여유 (mm)",
+    "tk.fare": "1대당 운임 (원, 선택)",
+    "tk.fareInfo": "{n}대 합계 {tot} · 팔렛트당 {per}",
+    "tk.fareNone": "견적 운임을 넣으면 총액과 팔렛트당 운임이 나옵니다. 원가 탭에는 자동으로 넘기지 않습니다.",
+    "tk.srcMaker": "기본값: 현대차 2026년 특장차 제원표 (내측 기준)",
+    "tk.srcCarrier": "기본값: 운송사 공개 제원을 대조한 대표값 (내측 기준). 배차 차량 치수로 고쳐 쓰세요.",
+    "tk.srcEdited": "직접 고친 값입니다. 톤급이나 차체를 다시 고르면 기본값으로 돌아갑니다.",
+    "tk.sync": "<strong>1번 연동:</strong> {pl} · 높이 {h} · {kg}/PLT · 총 {n} PLT · 2단 {d}",
+    "tk.syncNone": "<strong>1번 연동:</strong> 팔렛트 적재 결과가 없습니다. 1번 탭 입력을 확인하세요.",
+    "tk.yes": "가능",
+    "tk.no": "불가",
+    "tk.resTitle": "화물차 적재 결과",
+    "tk.kNeed": "필요 차량",
+    "tk.nTruck": "{n}대",
+    "tk.kCap": "1대 최대 적재",
+    "tk.kStack": "2단 적재",
+    "tk.kWt": "1대 적재중량",
+    "tk.perTruck": "1대당 {n} PLT씩 적재",
+    "tk.capSub": "바닥 {f} PLT × {t}단",
+    "tk.capSubWt": "공간 {s} PLT, 중량 한도로 {c} PLT",
+    "tk.wtSub": "한도 {m}의 {p}%",
+    "tk.stOk": "가능",
+    "tk.stNo": "불가",
+    "tk.stHeight": "높이만 가능",
+    "tk.stOkSub": "쌓은 높이 {h} / 사용 가능 {u}",
+    "tk.stLowSub": "팔렛트 높이 {h} 이하만 가능",
+    "tk.stOffSub": "1번 탭에서 2단 불가로 설정됨",
+    "tk.stWtSub": "높이는 되지만 중량 한도로 불가",
+    "tk.stNoneSub": "1단도 실리지 않음",
+    "tk.noFit": "적재 불가",
+    "tk.wHigh": "팔렛트 높이 {h}가 사용 가능 높이 {u}보다 높습니다. 1번 탭의 최대 적재고를 낮추거나 더 높은 차체를 고르세요.",
+    "tk.wBig": "팔렛트가 적재함 바닥보다 큽니다. 더 큰 톤급을 고르세요.",
+    "tk.wHeavy": "팔렛트 1개 중량 {k}가 최대 적재중량 {m}를 넘습니다. 더 큰 톤급을 고르세요.",
+    "tk.wWt": "공간보다 중량이 먼저 찹니다. 자리는 {s} PLT지만 {c} PLT까지만 실을 수 있습니다.",
+    "tk.wDbl": "2단 적재 시 아래 팔렛트가 위 팔렛트 {k}를 받칩니다. 박스 강도와 고정 상태를 확인하세요.",
+    "tk.simTitle": "적재 배치",
+    "tk.svgTop": "평면도 · {l} × {w}",
+    "tk.svgSide": "측면도 · 사용 가능 높이 {u}",
+    "tk.svgCab": "운전석",
+    "tk.svgDoor": "뒷문",
+    "tk.cmpTitle": "톤급별 비교 ({b})",
+    "tk.colCls": "차량",
+    "tk.colCap": "1대 최대",
+    "tk.colNeed": "필요 대수",
+    "tk.colBy": "제한 요인",
+    "tk.colCapSub": "바닥 {f} · {t}단",
+    "tk.best": "추천",
+    "tk.bySpace": "공간",
+    "tk.byWeight": "중량",
+    "tk.byHeight": "높이 초과",
+    "tk.byFloor": "바닥 부족",
+    "tk.noticeHtml": "<b>계산 기준</b><br>• 1대 최대: 바닥 팔렛트 수 × 단수와 최대 적재중량 중 작은 쪽. 추천은 가장 적은 대수 중 가장 작은 톤급입니다.<br><br>• 최대 적재중량: 도로교통법 시행령 제22조는 적재중량의 110%까지 허용하지만, 단속 기준이므로 계산은 100%로 합니다.<br><br>• 도로 운행 제한: 총중량 40톤, 축하중 10톤 초과 금지(도로법 시행령 제79조). 무거운 화물은 한쪽 축에 몰리지 않게 나눠 싣습니다.",
+    "tk.faqSum": "실무 가이드: 차종 선택·제원 편차·냉동탑 주의점",
+    "tk.faqHtml": "· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 적재함 9.1m면 16 PLT, 10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 18톤·25톤급은 9.5m대(16 PLT)와 10.2m(18 PLT)가 섞여 있어 짧은 쪽을 기본값으로 뒀습니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.",
+    "tk.repTitle": "화물차 팔렛트 적재 산출서",
+    "tk.repSheet": "화물차적재",
+    "tk.repIn": "화물차 조건",
+    "tk.repRes": "적재 결과",
+    "tk.repBox": "적재함 내측 (길이×폭×높이)",
+    "tk.repPlt": "팔렛트 (1번 탭)",
+    "tk.repNote1": "적재함 치수와 적재중량은 대표값이며 차량마다 다릅니다. 배차 전에 실차 제원과 등록증을 확인하세요.",
+    "tk.repNote2": "도로 운행 제한: 총중량 40톤·축하중 10톤 (도로법 시행령 제79조).",
     "cc.krOnly": "한국으로 수입하는 물품에만 적용됩니다.",
     "cc.hsLabel": "HS 10단위 번호 (HSK)",
     "cc.hsPh": "예: 1905.90-1090",
@@ -5260,6 +5424,91 @@ const I18N = {
     "tab.fta": "7. Origin",
     "tab.customs": "8. Korea Check",
     "cc.title": "Import requirement check (Korea only)",
+    "tab.truck": "9. Truck",
+    "tk.title": "Truck setup (Korea domestic)",
+    "tk.krOnly": "Based on trucks used inside Korea. For other countries, enter your own cargo box size.",
+    "tk.goPallet": "Edit pallet",
+    "tk.body": "Body type",
+    "tk.bTop": "Box",
+    "tk.bWing": "Wing",
+    "tk.bCold": "Reefer",
+    "tk.cls": "Truck class",
+    "tk.c1": "1 t",
+    "tk.c2_5": "2.5 t",
+    "tk.c3_5": "3.5 t",
+    "tk.c3_5w": "3.5 t wide",
+    "tk.c5": "5 t",
+    "tk.c5x": "5 t + axle",
+    "tk.c11": "11 t",
+    "tk.c18": "18 t",
+    "tk.c25": "25 t",
+    "tk.len": "Box length (mm)",
+    "tk.wid": "Box width (mm)",
+    "tk.hei": "Box height (mm)",
+    "tk.payload": "Max payload (kg)",
+    "tk.gap": "Pallet gap (mm)",
+    "tk.clear": "Top clearance (mm)",
+    "tk.fare": "Fare per truck (KRW, optional)",
+    "tk.fareInfo": "{n} truck(s) total {tot} · {per} per pallet",
+    "tk.fareNone": "Enter a quoted fare to see the total and the cost per pallet. It is not sent to the cost tabs.",
+    "tk.srcMaker": "Default: Hyundai 2026 special body spec sheet (interior)",
+    "tk.srcCarrier": "Default: typical value checked against published carrier data (interior). Replace it with the actual truck.",
+    "tk.srcEdited": "Edited value. Pick the class or body again to restore the default.",
+    "tk.sync": "<strong>From tab 1:</strong> {pl} · height {h} · {kg}/PLT · {n} PLT · double stack {d}",
+    "tk.syncNone": "<strong>From tab 1:</strong> no pallet result. Check the inputs in tab 1.",
+    "tk.yes": "allowed",
+    "tk.no": "not allowed",
+    "tk.resTitle": "Truck loading result",
+    "tk.kNeed": "Trucks needed",
+    "tk.nTruck": "{n}",
+    "tk.kCap": "Max per truck",
+    "tk.kStack": "Double stacking",
+    "tk.kWt": "Load per truck",
+    "tk.perTruck": "{n} PLT per truck",
+    "tk.capSub": "{f} PLT on floor × {t} tier(s)",
+    "tk.capSubWt": "Space for {s} PLT, weight allows {c} PLT",
+    "tk.wtSub": "{p}% of {m} limit",
+    "tk.stOk": "Yes",
+    "tk.stNo": "No",
+    "tk.stHeight": "Height OK only",
+    "tk.stOkSub": "Stacked {h} / usable {u}",
+    "tk.stLowSub": "Needs pallets of {h} or lower",
+    "tk.stOffSub": "Double stacking is off in tab 1",
+    "tk.stWtSub": "Height fits, but weight does not allow it",
+    "tk.stNoneSub": "Not even one tier fits",
+    "tk.noFit": "Does not fit",
+    "tk.wHigh": "Pallet height {h} is over the usable height {u}. Lower the max load height in tab 1 or pick a taller body.",
+    "tk.wBig": "The pallet is larger than the truck floor. Pick a larger class.",
+    "tk.wHeavy": "One pallet weighs {k}, over the {m} payload. Pick a larger class.",
+    "tk.wWt": "Weight runs out before space: room for {s} PLT, but only {c} PLT can be loaded.",
+    "tk.wDbl": "With double stacking, the lower pallet carries {k}. Check carton strength and securing.",
+    "tk.simTitle": "Loading layout",
+    "tk.svgTop": "Plan view · {l} × {w}",
+    "tk.svgSide": "Side view · usable height {u}",
+    "tk.svgCab": "CAB",
+    "tk.svgDoor": "REAR",
+    "tk.cmpTitle": "Comparison by class ({b})",
+    "tk.colCls": "Truck",
+    "tk.colCap": "Max/truck",
+    "tk.colNeed": "Needed",
+    "tk.colBy": "Limit",
+    "tk.colCapSub": "floor {f} · {t} tier(s)",
+    "tk.best": "Best",
+    "tk.bySpace": "Space",
+    "tk.byWeight": "Weight",
+    "tk.byHeight": "Too tall",
+    "tk.byFloor": "Too small",
+    "tk.noticeHtml": "<b>How it is worked out</b><br>• Max per truck: floor pallets × tiers, or max payload, whichever is smaller. The best pick is the smallest class among those needing the fewest trucks.<br><br>• Max payload: Korean law allows up to 110% of the rated payload (Road Traffic Act Enforcement Decree, Art. 22). That is an enforcement limit, so this tab uses 100%.<br><br>• Road limits: 40 t gross weight and 10 t per axle (Road Act Enforcement Decree, Art. 79). Spread heavy cargo so it does not sit on one axle.",
+    "tk.faqSum": "Practical guide: choosing a truck, size differences, reefer notes",
+    "tk.faqHtml": "· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with a 9.1 m box and 18 PLT with 10.2 m. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. In the 18 t and 25 t classes, boxes of about 9.5 m (16 PLT) and 10.2 m (18 PLT) are both common, so the shorter one is the default.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.",
+    "tk.repTitle": "Truck Pallet Loading Report",
+    "tk.repSheet": "Truck Loading",
+    "tk.repIn": "Truck setup",
+    "tk.repRes": "Loading result",
+    "tk.repBox": "Interior (L×W×H)",
+    "tk.repPlt": "Pallet (tab 1)",
+    "tk.repNote1": "Box sizes and payloads are typical values and vary by truck. Check the actual truck and its registration before booking.",
+    "tk.repNote2": "Road limits in Korea: 40 t gross weight and 10 t per axle (Road Act Enforcement Decree, Art. 79).",
     "cc.krOnly": "Korea only: this check applies to goods imported into Korea.",
     "cc.hsLabel": "10-digit Korean HS code (HSK)",
     "cc.hsPh": "e.g. 1905.90-1090",
@@ -6176,6 +6425,12 @@ const I18N_EN_IMP = {
   'pallet.maxH': 'Max load height (incl. pallet, in)',
   'pallet.tare': 'Pallet tare (lb/PLT)',
   'pallet.kpiCbm': 'Total volume (ft³)',
+  "tk.len": "Box length (in)",
+  "tk.wid": "Box width (in)",
+  "tk.hei": "Box height (in)",
+  "tk.payload": "Max payload (lb)",
+  "tk.gap": "Pallet gap (in)",
+  "tk.clear": "Top clearance (in)",
   'cont.gap': 'Pallet gap allowance (in)',
   'cont.maxNoticeHtml': "<b>Max load basis</b><br>• Theoretical value at 100% load rate. Bulging boxes, working space and lashing reduce the actual count.<br><br>• Limits applied: container interior · reefer red line · max tiers · box gap · rotation · laying on side · max payload.<br><br>• Reefer red line clearance varies by unit, from about 4 to over 6 in → check the load line of the booked unit.<br><br>• Floor layout uses workable block patterns (complex interlocked patterns excluded).",
   'cont.boxGap': 'Box gap (0–0.8 in)',
@@ -6415,6 +6670,7 @@ const UNIT_INPUT_MAP = {
   a_rate: 'perKg', a_surch: 'perKg', a_var: 'perKg',
   l_lcl_rate: 'perCbm', l_lcl_var: 'perCbm',
   vg_tare: 'kg', vg_payload: 'kg', vg_cargo: 'kg', vg_pack: 'kg', vg_dunnage: 'kg', vg_truck: 'kg', c_truck: 'kg',
+  tk_l: 'mm', tk_w: 'mm', tk_h: 'mm', tk_gap: 'mm', tk_clear: 'mm', tk_payload: 'kg',
   dm_wh_kg: 'kg', dm_wh_unit: 'perKg'
 };
 function siToImpVal(kind, v) {
@@ -6774,6 +7030,7 @@ function saveInputs() {
     data.segState = {
       dm_mode_grp: segVal('dm_mode_grp', ''), dm_cal_grp: segVal('dm_cal_grp', ''), dm_wh_mode_grp: segVal('dm_wh_mode_grp', ''),
       sur_sub_grp: segVal('sur_sub_grp', ''),
+      tk_body_grp: segVal('tk_body_grp', ''),
       fta_usmca_grp: segVal('fta_usmca_grp', '')
     };
     if (typeof rfBomRows !== 'undefined' && Array.isArray(rfBomRows)) data.rfBom = rfBomRows;
@@ -9500,6 +9757,7 @@ function calcExport() {
 function calcAll() {
   calcPallet();
   calcContainer();
+  calcTruck();
 }
 
 function scheduleAll() {
@@ -15434,6 +15692,198 @@ function calcVgm() {
   }
 }
 
+/* ==================== 9. 화물차 (국내 화물차 팔렛트 적재) ====================
+   [길이, 폭, 높이 mm(내측), 최대 적재중량 kg, 출처]
+   m = 현대차 2026년 마이티·포터2 특장차 제원표, c = 운송사 공개 제원을 2곳 이상 대조한 대표값(값이 갈리면 작은 쪽)
+   대조 자료: 국대로지스틱스·배차킹·sendy·loadplan·1577-5854, 등록 적재량은 트럭통 매물 */
+const TRUCK_SPECS = {
+  top: {
+    '1': [2830, 1670, 1580, 1000, 'c'], '2.5': [4330, 1960, 1850, 2400, 'm'], '3.5': [4900, 2100, 2100, 3400, 'm'],
+    '3.5w': [5100, 2270, 2200, 2600, 'c'], '5': [6200, 2300, 2300, 5000, 'c'], '5x': [7300, 2230, 2400, 8000, 'c'],
+    '11': [9100, 2340, 2400, 11000, 'c'], '18': [10100, 2350, 2400, 14000, 'c'], '25': [10100, 2350, 2400, 22000, 'c']
+  },
+  wing: {
+    '1': [2850, 1690, 1800, 1000, 'm'], '2.5': [4300, 2000, 1900, 2400, 'c'], '3.5': [5000, 2150, 2015, 2500, 'm'],
+    '3.5w': [5200, 2300, 2235, 2600, 'm'], '5': [6200, 2340, 2300, 5000, 'c'], '5x': [7300, 2350, 2400, 8000, 'c'],
+    '11': [9100, 2350, 2400, 11000, 'c'], '18': [10100, 2350, 2400, 14000, 'c'], '25': [10100, 2350, 2400, 22000, 'c']
+  },
+  cold: {
+    '1': [2730, 1610, 1450, 1000, 'c'], '2.5': [4210, 1890, 1800, 2400, 'm'], '3.5': [4730, 2040, 2000, 3100, 'm'],
+    '3.5w': [5100, 2270, 2200, 2600, 'm'], '5': [6200, 2250, 2200, 5000, 'c'], '5x': [7300, 2250, 2300, 8000, 'c'],
+    '11': [9200, 2300, 2300, 9000, 'c'], '18': [9500, 2300, 2300, 12000, 'c'], '25': [9600, 2300, 2300, 18000, 'c']
+  }
+};
+const TRUCK_KEYS = ['1', '2.5', '3.5', '3.5w', '5', '5x', '11', '18', '25'];
+const TRUCK_BODY_KEY = { top: 'tk.bTop', wing: 'tk.bWing', cold: 'tk.bCold' };
+let lastTruck = null;
+function truckBody() { return segVal('tk_body_grp', 'wing'); }
+function truckClsName(k) { return t('tk.c' + k.replace('.', '_')); }
+function truckSpecOf(body, key) {
+  const a = TRUCK_SPECS[body][key];
+  return { L: a[0], W: a[1], H: a[2], maxKg: a[3], src: a[4] };
+}
+function applyTruckSpec() {
+  const s = truckSpecOf(truckBody(), $('tk_cls').value);
+  setNumInput('tk_l', s.L); setNumInput('tk_w', s.W); setNumInput('tk_h', s.H); setNumInput('tk_payload', s.maxKg);
+  saveInputs(); calcTruck();
+}
+/* 1대 적재량 = min(바닥 수 × 단수, 중량 한도). 2단은 1번 탭에서 가능으로 두고 높이가 맞을 때만 */
+function planTruck(spec, ps, gap, clear) {
+  const usableH = Math.max(0, spec.H - clear);
+  const pack = packFloor(spec.L, spec.W, ps.pL, ps.pW, true, gap);
+  const hMm = ps.actualH * 10;
+  const hTiers = hMm > 0 ? Math.min(2, Math.floor(usableH / hMm + 1e-9)) : 0;
+  const tiers = palletDoubleStack === 'yes' ? hTiers : Math.min(1, hTiers);
+  const unitKg = ps.plts > 0 && ps.mix ? ps.cargoKg / ps.plts + ps.tare : ps.perPlt * ps.kg + ps.tare;
+  const space = pack.count * tiers;
+  const byWt = unitKg > 0 ? Math.floor(spec.maxKg / unitKg + 1e-6) : space;
+  const cap = Math.min(space, byWt);
+  const need = cap > 0 && ps.plts > 0 ? Math.ceil(ps.plts / cap) : 0;
+  const per = need > 0 ? Math.ceil(ps.plts / need) : 0;
+  const kg = need > 0 ? Math.min(per * unitKg, ps.totalKgWithPlt) : 0;
+  return { spec, pack, usableH, hMm, hTiers, tiers, unitKg, space, byWt, cap, need, per, kg, byWeight: space > 0 && byWt < space };
+}
+function calcTruck() {
+  if (!$('tk_cls')) return;
+  const ps = palletState, body = truckBody(), key = $('tk_cls').value, base = truckSpecOf(body, key);
+  const gap = Math.max(0, nval('tk_gap')), clear = Math.max(0, nval('tk_clear'));
+  const spec = { L: nval('tk_l'), W: nval('tk_w'), H: nval('tk_h'), maxKg: nval('tk_payload') };
+  const edited = ['L', 'W', 'H', 'maxKg'].some(k => Math.abs(spec[k] - base[k]) > 0.6);
+  $('tk_kr_only').style.display = isEn() ? '' : 'none';
+  $('tk_src').textContent = t(edited ? 'tk.srcEdited' : base.src === 'm' ? 'tk.srcMaker' : 'tk.srcCarrier');
+  $('tk_cmp_title').textContent = t('tk.cmpTitle', { b: t(TRUCK_BODY_KEY[body]) });
+  const valid = !!(ps && ps.plts > 0 && ps.perPlt > 0);
+  const set = (id, v) => { $(id).textContent = v; };
+  if (!valid) {
+    lastTruck = null;
+    $('tk_sync').innerHTML = t('tk.syncNone');
+    ['tk_need', 'tk_need_sub', 'tk_cap', 'tk_cap_sub', 'tk_stack', 'tk_stack_sub', 'tk_wt', 'tk_wt_sub'].forEach(id => set(id, '-'));
+    $('tk_warn').style.display = 'none'; $('tk_need_kpi').classList.remove('over');
+    $('tk_svg').innerHTML = ''; $('tk_cmp').innerHTML = '';
+    set('tk_fare_info', t('tk.fareNone'));
+    return;
+  }
+  const p = planTruck(spec, ps, gap, clear);
+  $('tk_sync').innerHTML = t('tk.sync', { pl: uMmPair(ps.pL, ps.pW), h: uCm(ps.actualH), kg: uKg(p.unitKg), n: fmt(ps.plts), d: t(palletDoubleStack === 'yes' ? 'tk.yes' : 'tk.no') });
+  set('tk_need', p.need > 0 ? t('tk.nTruck', { n: fmt(p.need) }) : t('tk.noFit'));
+  set('tk_need_sub', p.need > 0 ? t('tk.perTruck', { n: fmt(p.per) }) : '-');
+  $('tk_need_kpi').classList.toggle('over', !(p.need > 0));
+  set('tk_cap', fmt(p.cap) + ' PLT');
+  set('tk_cap_sub', p.byWeight ? t('tk.capSubWt', { s: fmt(p.space), c: fmt(p.cap) }) : t('tk.capSub', { f: fmt(p.pack.count), t: p.tiers }));
+  // 2단은 바닥을 다 채운 뒤에도 중량이 남아야 의미가 있다
+  const st = p.hTiers < 1 || !p.pack.count ? ['tk.stNo', 'tk.stNoneSub']
+    : p.hTiers < 2 ? ['tk.stNo', 'tk.stLowSub']
+    : palletDoubleStack !== 'yes' ? ['tk.stHeight', 'tk.stOffSub']
+    : p.cap <= p.pack.count ? ['tk.stNo', 'tk.stWtSub'] : ['tk.stOk', 'tk.stOkSub'];
+  set('tk_stack', t(st[0]));
+  set('tk_stack_sub', t(st[1], { h: st[1] === 'tk.stLowSub' ? uCm(p.usableH / 20) : uCm(ps.actualH * 2), u: uCm(p.usableH / 10) }));
+  set('tk_wt', p.need > 0 ? uKg(p.kg) : '-');
+  set('tk_wt_sub', p.need > 0 ? t('tk.wtSub', { m: uKg(spec.maxKg), p: (p.kg / spec.maxKg * 100).toFixed(0) }) : '-');
+
+  const warns = [];
+  if (!p.pack.count) warns.push(t('tk.wBig'));
+  else if (p.hTiers < 1) warns.push(t('tk.wHigh', { h: uCm(ps.actualH), u: uCm(p.usableH / 10) }));
+  else if (p.byWt < 1) warns.push(t('tk.wHeavy', { k: uKg(p.unitKg), m: uKg(spec.maxKg) }));
+  else if (p.byWeight) warns.push(t('tk.wWt', { s: fmt(p.space), c: fmt(p.cap) }));
+  if (p.per > p.pack.count) warns.push(t('tk.wDbl', { k: uKg(p.unitKg) }));
+  $('tk_warn').style.display = warns.length ? '' : 'none';
+  $('tk_warn').className = 'warn' + (p.need > 0 ? '' : ' bad');
+  $('tk_warn').innerHTML = warns.map(w => '• ' + w).join('<br>');
+
+  const fare = nval('tk_fare');
+  set('tk_fare_info', fare > 0 && p.need > 0
+    ? t('tk.fareInfo', { n: fmt(p.need), tot: won(fare * p.need), per: won(Math.round(fare * p.need / ps.plts)) }) : t('tk.fareNone'));
+
+  const all = TRUCK_KEYS.map(k => ({ key: k, p: k === key ? p : planTruck(truckSpecOf(body, k), ps, gap, clear) }));
+  const fit = all.filter(x => x.p.need > 0);
+  const min = Math.min(...fit.map(x => x.p.need));
+  const best = fit.find(x => x.p.need === min);
+  const by = x => t(!x.p.pack.count ? 'tk.byFloor' : x.p.hTiers < 1 ? 'tk.byHeight' : x.p.byWeight ? 'tk.byWeight' : 'tk.bySpace');
+  $('tk_cmp').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('tk.colCls')}</th><th>${t('tk.colCap')}</th><th>${t('tk.colNeed')}</th><th>${t('tk.colBy')}</th></tr></thead><tbody>`
+    + all.map(x => `<tr class="${x.key === key ? 'cur' : ''}"><td>${truckClsName(x.key)}${x === best ? ` <span class="plan-best">${t('tk.best')}</span>` : ''}</td><td>${fmt(x.p.cap)} PLT<br><span style="font-size:12px;font-weight:500;color:var(--ink-2)">${t('tk.colCapSub', { f: fmt(x.p.pack.count), t: x.p.tiers })}</span></td><td>${x.p.need > 0 ? t('tk.nTruck', { n: fmt(x.p.need) }) : '-'}</td><td class="${x.p.need > 0 && !x.p.byWeight ? '' : 'by-wt'}">${by(x)}</td></tr>`).join('')
+    + '</tbody></table>';
+  lastTruck = { p, all, best, by };
+  drawTruckSvg(p, ps);
+}
+/* 위: 평면도(진한 테두리 = 2단), 아래: 측면도. 1단을 먼저 채우고 남는 팔렛트를 앞쪽부터 2단에 올린다 */
+function drawTruckSvg(p, ps) {
+  const { spec, pack } = p;
+  if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) { $('tk_svg').innerHTML = ''; return; }
+  const sc = Math.min(440 / spec.L, 130 / spec.W, 130 / spec.H);
+  const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw) / 2 + 21, oy = 26, sy = oy + ch + 32;
+  const wood = palletMat !== 'plastic';
+  const col = typeof palletColors === 'function' ? palletColors()
+    : { fill: wood ? 'var(--plt-wood)' : 'var(--plt-plastic)', stroke: wood ? 'var(--plt-wood-stroke)' : 'var(--plt-plastic-stroke)' };
+  const R = (x, y, w, h, fill, stroke, sw, extra) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, w).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra || ''}/>`;
+  const TX = (x, y, s, a, c, z) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${z || 11}" font-weight="700" fill="${c}">${s}</text>`;
+  const onFloor = Math.min(p.per, pack.count), upper = Math.max(0, p.per - pack.count);
+  let h = TX(ox, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
+  h += R(ox - 42, oy + ch * 0.08, 39, ch * 0.84, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  h += TX(ox + cw, oy - 9, t('tk.svgDoor'), 'end', 'var(--warn)');
+  pack.rects.forEach((r, i) => {
+    const on = i < onFloor, two = i < upper, x = ox + r.x * sc, y = oy + r.y * sc, w = r.w * sc, d = r.h * sc;
+    h += R(x, y, w, d, col.fill, two ? 'var(--ink)' : col.stroke, two ? 1.8 : 0.9, `fill-opacity="${on ? 0.92 : 0.12}"`);
+    if (on && w > 14 && d > 12) h += TX(x + w / 2, y + d / 2 + 4, two ? '×2' : String(i + 1), 'middle', '#fff');
+  });
+  h += TX(ox, sy - 9, t('tk.svgSide', { u: uCm(p.usableH / 10) }), 'start', 'var(--ink-2)');
+  h += R(ox - 42, sy + sh * 0.25, 39, sh * 0.75, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + TX(ox - 22.5, sy + sh * 0.6, t('tk.svgCab'), 'middle', 'var(--ink-2)');
+  h += R(ox, sy, cw, sh, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  const lineY = sy + sh - p.usableH * sc;
+  h += `<line x1="${ox}" y1="${lineY.toFixed(1)}" x2="${(ox + cw).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="var(--bad)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  if (p.hTiers > 0) {
+    const ph = p.hMm * sc, base = Math.min(ph, ps.pH * 10 * sc);
+    pack.rects.forEach((r, i) => {
+      if (r.y > 0.5) return;
+      for (let k = 0; k < (i < upper ? 2 : i < onFloor ? 1 : 0); k++) {
+        const x = ox + r.x * sc, y = sy + sh - (k + 1) * ph;
+        h += R(x, y, r.w * sc, ph - base, 'var(--box-3d-top)', 'var(--box-stroke)', 0.8) + R(x, y + ph - base, r.w * sc, base, col.fill, col.stroke, 0.8);
+      }
+    });
+  }
+  [0.16, 0.76, 0.88].forEach(f => { h += `<circle cx="${(ox + cw * f).toFixed(1)}" cy="${(sy + sh + 9).toFixed(1)}" r="7" fill="var(--cont-stroke)"/>`; });
+  $('tk_svg').setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + 22)}`);
+  $('tk_svg').innerHTML = h;
+}
+function resetTruck() {
+  setSegActive('tk_body_grp', 'wing');
+  $('tk_cls').value = '5';
+  setNumInput('tk_gap', 10); setNumInput('tk_clear', 100);
+  $('tk_fare').value = '';
+  applyTruckSpec();
+}
+function getTruckReport() {
+  calcTruck();
+  const ps = palletState, r = lastTruck;
+  return {
+    title: t('tk.repTitle'), sheetName: t('tk.repSheet'), docCode: 'TRK-09',
+    kpis: [[t('tk.kNeed'), txt('tk_need')], [t('tk.kCap'), txt('tk_cap')], [t('tk.kStack'), txt('tk_stack')], [t('tk.kWt'), txt('tk_wt')]],
+    sections: [
+      { heading: t('tk.repIn'), rows: [
+        [t('tk.body') + ' / ' + t('tk.cls'), t(TRUCK_BODY_KEY[truckBody()]) + ' / ' + truckClsName($('tk_cls').value)],
+        [t('tk.repBox'), [nval('tk_l'), nval('tk_w'), nval('tk_h')].map(uMm).join(' × ')],
+        [t('tk.payload'), uKg(nval('tk_payload'))],
+        [t('tk.gap') + ' / ' + t('tk.clear'), val('tk_gap') + ' / ' + val('tk_clear')],
+        [t('tk.repPlt'), r ? uMmPair(ps.pL, ps.pW) + ' · ' + uCm(ps.actualH) + ' · ' + uKg(r.p.unitKg) + '/PLT · ' + fmt(ps.plts) + ' PLT' : '-']
+      ] },
+      { heading: t('tk.repRes'), rows: [
+        [t('tk.kNeed'), txt('tk_need') + ' (' + txt('tk_need_sub') + ')'],
+        [t('tk.kCap'), txt('tk_cap') + ' (' + txt('tk_cap_sub') + ')'],
+        [t('tk.kStack'), txt('tk_stack') + ' (' + txt('tk_stack_sub') + ')'],
+        [t('tk.kWt'), txt('tk_wt') + ' (' + txt('tk_wt_sub') + ')']
+      ].concat(nval('tk_fare') > 0 && r && r.p.need > 0 ? [[t('tk.fare'), won(nval('tk_fare')) + ' · ' + txt('tk_fare_info')]] : []) },
+      { heading: txt('tk_cmp_title'), rows: r ? r.all.map(x => [truckClsName(x.key) + (x === r.best ? ' (' + t('tk.best') + ')' : ''), fmt(x.p.cap) + ' PLT · ' + (x.p.need > 0 ? t('tk.kNeed') + ' ' + t('tk.nTruck', { n: fmt(x.p.need) }) : t('tk.noFit')) + ' · ' + r.by(x)]) : [['-', '-']] }
+    ],
+    notes: [t('tk.repNote1'), t('tk.repNote2')],
+    svgEl: r ? $('tk_svg') : null
+  };
+}
+function initTruck() {
+  bindSeg('tk_body_grp', applyTruckSpec);
+  $('tk_cls').addEventListener('change', applyTruckSpec);
+  document.querySelectorAll('#panel-truck input').forEach(el => el.addEventListener('input', () => { saveInputs(); calcTruck(); }));
+}
+initTruck();
+
 /* ---------- TAB 6 서브 토글 (D&D ↔ 수출 반입규칙) ---------- */
 function applySurSubUI() {
   // 6번 탭에서 제외된 'sur' 서브탭이 저장돼 있어도 안전하게 'dem'으로 fallback
@@ -16543,6 +16993,7 @@ function getTabReportData(tab, opts) {
   }
 
   if (tab === 'customs') return getCustomsReport();
+  if (tab === 'truck') return getTruckReport();
 
   if (tab === 'fta') {
     const agv = getFtaAgr();
@@ -16787,7 +17238,8 @@ const DOC_META_MAP = {
   surcharge: { name: 'D&D 산출서', code: 'DND', nameEn: 'DD_Report' },
   vgm: { name: 'VGM과적 산출서', code: 'VGM', nameEn: 'VGM_Overload_Report' },
   fta: { name: '원산지결정 산출서', code: 'ORG', nameEn: 'Origin_Determination' },
-  customs: { name: '세관장확인 조회서', code: 'CCF', nameEn: 'Korea_Customs_Confirmation' }
+  customs: { name: '세관장확인 조회서', code: 'CCF', nameEn: 'Korea_Customs_Confirmation' },
+  truck: { name: '화물차적재 산출서', code: 'TRK', nameEn: 'Truck_Pallet_Loading' }
 };
 
 function getTodayYmd() {
@@ -16971,7 +17423,7 @@ function downloadCurrentExcel() {
 }
 
 function downloadAllExcel() {
-  const tabs = isEn() ? ['pallet', 'container', 'lcl', 'vgm', 'surcharge', 'fta', 'customs', 'cost', 'export'] : ['pallet', 'container', 'lcl', 'vgm', 'freight', 'surcharge', 'fta', 'customs', 'cost', 'export'];
+  const tabs = isEn() ? ['pallet', 'container', 'lcl', 'vgm', 'surcharge', 'fta', 'customs', 'truck', 'cost', 'export'] : ['pallet', 'container', 'lcl', 'vgm', 'freight', 'surcharge', 'fta', 'customs', 'truck', 'cost', 'export'];
   const reports = tabs.map(t => getTabReportData(t));
   const xml = buildWorkbookXml(reports);
   const fname = isEn() ? `Logistics_Customs_Report_ALL_${getTodayYmd()}.xls` : `물류관세통합 산출서_ALL_${getTodayYmd()}.xls`;
@@ -18714,12 +19166,13 @@ document.addEventListener('DOMContentLoaded', function () { if (getActiveTabName
     surcharge: ['04', '11'],
     fta: ['04', '16'],
     customs: ['04', '16'],
+    truck: ['01', '02'],
     cost: ['04', '16', '17'],
     export: ['04', '15', '16', '17']
   };
   var LC_NO = {'01': '01', '02': '02', '03': '03', '04': '04', '09': '05', '11': '06', '15': '07', '16': '08', '17': '09', '18': '10'};
   var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta', '14': '14-customs-act-summary', '15': '15-ucp600-letter-of-credit', '16': '16-incoterms-cisg-rules', '17': '17-marine-insurance-general-average', '18': '18-carriage-conventions-liability' };
-  var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], customs: ['8. 세관장확인', '8. Korea Check'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };
+  var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], customs: ['8. 세관장확인', '8. Korea Check'], truck: ['9. 화물차', '9. Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };
 
   function updateRelatedGuides() {
     var grid = document.getElementById('rg_grid');

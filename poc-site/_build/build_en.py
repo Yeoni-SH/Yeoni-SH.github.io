@@ -46,12 +46,12 @@ EN_RELATED = {
 }
 EN_TAB_GUIDES = {
     'pallet': ['01', '02', '09'], 'container': ['01', '02', '11'], 'lcl': ['02', '03', '11', '17', '18'],
-    'vgm': ['02', '11'], 'freight': ['09'], 'surcharge': ['04', '11'], 'fta': ['04', '16'], 'customs': ['04', '16'],
+    'vgm': ['02', '11'], 'freight': ['09'], 'surcharge': ['04', '11'], 'fta': ['04', '16'], 'customs': ['04', '16'], 'truck': ['01', '02'],
     'cost': ['04', '16', '17'], 'export': ['04', '15', '16', '17'],
 }
 TAB_LABEL = {
     'pallet': '1. Pallet', 'container': '2. Container', 'lcl': '3. Air / LCL', 'vgm': '4. VGM',
-    'surcharge': '6. D&D', 'fta': '7. Origin', 'customs': '8. Korea Check', 'cost': 'Import Cost', 'export': 'Export Price',
+    'surcharge': '6. D&D', 'fta': '7. Origin', 'customs': '8. Korea Check', 'truck': '9. Truck', 'cost': 'Import Cost', 'export': 'Export Price',
 }
 
 SITE_NAME = 'Logistics & Customs Calculator'
@@ -571,6 +571,7 @@ def build_about(css):
       <li><b>6. D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
       <li><b>7. Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
       <li><b>8. Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
+      <li><b>9. Truck</b>: pallets per truck for Korean box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit and trucks needed</li>
       <li><b>Import Cost</b>: landed cost for imports into Korea, including duty and VAT</li>
       <li><b>Export Price</b>: unit price from EXW to DDP by markup, margin or target price</li>
     </ul>
