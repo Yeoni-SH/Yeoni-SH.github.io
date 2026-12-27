@@ -78,8 +78,6 @@
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -123,12 +121,6 @@
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -148,8 +140,12 @@
   .pn b { font-size:13px; }
   .pn:hover { border-color:var(--brand-2); }
 </style>
-<link rel="canonical" href="https://yeoni-sh.github.io/guides/13-origin-determination-fta.html">
-<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/13-origin-determination-fta.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <nav class="site-nav">
@@ -159,6 +155,7 @@
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </nav>
@@ -169,13 +166,11 @@
       <span class="chip chip-cost">원가/환율/HS</span>
       <span class="art-no">가이드 13</span>
       <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>FTA 원산지결정 실무 — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 동시 검토와 2026·2027 협정세율</h1>
     <p class="art-desc">원산지결정 3기준(세번변경·가공공정·부가가치)을 PSR과 함께 동시에 판정하는 법, 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율과 2027 예정 협정세율 비교 및 수입원가 반영 방법.</p>
     <div class="g-kws" style="margin-top:9px"><span class="kw">#FTA 원산지결정</span><span class="kw">#세번변경기준 CTH</span><span class="kw">#CTSH CC 판정</span><span class="kw">#가공공정기준</span><span class="kw">#부가가치기준 RVC</span><span class="kw">#FTA 미소기준</span></div>
   </header>
-  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-원산지결정-3기준-ctc-sp-rvc를-같이-본다">1) 원산지결정 3기준 — CTC · SP · RVC를 같이 본다</a></li><li><a href="#sec-2-협정별-보완적-규정-직접운송-누적-미소기준">2) 협정별 보완적 규정 — 직접운송 · 누적 · 미소기준</a></li><li><a href="#sec-3-2026-실행세율-vs-2027-예정-협정세율-원가-조달에-반영">3) 2026 실행세율 vs 2027 예정 협정세율 — 원가·조달에 반영</a></li><li><a href="#sec-4-실무-체크리스트-8단계">4) 실무 체크리스트 (8단계)</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-원산지결정-3기준-ctc-sp-rvc를-같이-본다"><h2>1) 원산지결정 3기준 — CTC · SP · RVC를 같이 본다</h2><p>계산기는 FTAPASS(관세청 FTA-PASS)에서 조회한 품목별 원산지결정기준(PSR)을 내장하고 있다(251개 HS 6단위 × 한국 FTA 21개 협정, 2026-12-20 조회). PSR은 HS 6단위별로 협정마다 다른데, 계산기는 PSR 원문·기준기호를 그대로 보여주고 <strong>기준기호를 해석해 품목에 필요한 기준(세번변경·가공공정·부가가치)을 판정</strong>한다. PSR이 <code>or</code>로 나뉘면 대안 중 하나를 골라 그 기준으로 판정한다.</p>
@@ -194,7 +189,6 @@
 <p><strong>결합기준 예시 — 소시지 1601.00-1000, 한-인도 <code>CTSH+BD 35%</code></strong></p>
 <ul><li>비원산지 원재료가 1601.00(같은 소호) → CTSH 불충족 → BD 52.8%가 35%를 넘어도 <strong>미충족</strong>.</li><li>비원산지 원재료가 1602.90(다른 호) → CTSH 충족 + BD 52.8% ≥ 35% → <strong>충족</strong>.</li></ul>
 <p>계산기는 PSR 각 항목에 "충족 / 미충족 / 확인 필요" 배지와 기준별 <code>✓ / ✗ / ?</code> 내역(예: <code>CTSH ✗ + BD 35% ✓</code>)을 함께 표시한다.</p></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-협정별-보완적-규정-직접운송-누적-미소기준"><h2>2) 협정별 보완적 규정 — 직접운송 · 누적 · 미소기준</h2><p>세번변경·가공공정·부가가치를 충족해도 협정의 보완적 규정을 못 채우면 협정세율을 받을 수 없다. 계산기 7번 탭의 보완적 규정은 관세청 FTA 포털 <strong>«FTA 한눈에 보기»</strong>(2026-12-20 조회) 기준으로 21개 협정 전부를 내장했다.</p>
 <p><strong>직접운송 원칙</strong></p>
 <ul><li>21개 협정 중 18개는 직접운송 원칙을 명시하고, <strong>한-미·한-칠레·한-캐나다</strong> 3개 협정은 별도 직접운송 조항 없이 경유 시 운송요건만 규정한다.</li><li><strong>한-영국</strong>은 발효일부터 '25년 말까지 EU 경유 시 직접운송을 인정하기로 합의한 유의사항이 있다.</li></ul>
@@ -219,7 +213,6 @@
 <pre><code>연도 간 관세 차이 = CIF 과세가격 × (2026 실행세율 − 2027 예정세율)</code></pre>
 <ul><li>마른김 한-중미, CIF 12,509,178원 예시: 대표세율 10% → 8.3%면 12,509,178 × 1.7%p = <strong>약 212,700원</strong> 절감.</li><li>김스낵 RCEP(아세안·호주·뉴질랜드산), 같은 CIF: 5.3% → 4.8%면 12,509,178 × 0.5%p = <strong>약 62,500원</strong> 절감.</li><li>계산기 7번 탭에서 결정된 관세율은 <strong>수입원가(관세율) · 수출원가(바이어 관세율)</strong> 탭 로 연동된다. "수입·수출원가 관세율 자동 반영"을 켜 두면 원산지 판정·세율이 바뀔 때마다 원가가 함께 갱신된다.</li></ul>
 <p><strong>조달국 시나리오 예시 — 김스낵(기본세율 8%)</strong>: 한-미 0% · 한-중국 7.2% · 한-아세안 5% · RCEP 5.3%→4.8%(중국·일본산 미양허) · 한-EU 0%. 세율만 비교하면 미국·EU가 유리하지만, 실제로는 원산지 PSR(한-미 <code>CC</code>, 한-EU <code>CC</code>)과 직접운송·누적 가능성까지 함께 봐야 한다.</p></section>
-<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-실무-체크리스트-8단계"><h2>4) 실무 체크리스트 (8단계)</h2><ol><li><strong>HSK 10단위 확정</strong> — 6단위 PSR로 뼈대를 잡고, 10단위 HSK별 세율 차이(범위·미양허·복합세율)를 확인한다.</li><li><strong>협정·상대국 결정</strong> — 같은 품목·같은 원재료라도 협정별 PSR·보완규정이 다르다.</li><li><strong>비원산지 원재료 입력</strong> — HS 6단위·가액(또는 비중)을 행별로 넣어 CTC(CC/CTH/CTSH) 자동 판정.</li><li><strong>SP·WO·Other 확인</strong> — PSR에 있으면 체크. 체크하지 않으면 "확인 필요"로 남는다.</li><li><strong>RVC 입력</strong> — 기준가격(EXW/FOB)·VNM·VOM·OH·NC를 넣어 BD·BU·MaxNOM·NC 확인.</li><li><strong>보완적 규정</strong> — CTC 미충족분이 미소기준 이하인지, 직접운송 원칙(경유·환적 증빙)을 충족하는지 체크.</li><li><strong>2026 vs 2027 세율 비교</strong> — 2026 실행세율 반영 후 2027 예정세율·증감을 보고 계약·통관 시점별 원가를 비교한다.</li><li><strong>산출서 보관</strong> — 7번 탭의 PDF 산출서(원산지결정 산출서, ORG-07)와 엑셀 시트(7_원산지결정)로 판정 근거·PSR·보완규정·세율 출처를 함께 남긴다.</li></ol></section>
 <section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>6단위 HS와 10단위 HSK를 섞는다</strong> — 세율은 10단위 HSK에서 갈린다. 계산기는 HS 6단위 입력 시 같은 6단위의 HSK를 통합(범위)해서 보여주고, 프리셋 HSK를 고르면 10단위 값을 그대로 쓴다.</li><li><strong>FTA 세율과 기본세율을 섞는다</strong> — 프리셋의 관세율은 기본관세율(MFN)이다. 협정세율은 7번 탭의 2026 실행세율을 반영해 쓴다.</li><li><strong>PSR 기준년도가 협정마다 다르다</strong> — 한-EU HS2007, 한-미 HS2012, RCEP HS2022 등 FTAPASS가 제시한 기준년도를 함께 확인한다.</li><li><strong>미소기준을 모든 품목에 적용한다</strong> — 농수산물(HS 01~24류)은 "1~14류 적용제외" 등 협정별 조건이 있고, 섬유류(50~63류)는 중량 기준이다.</li><li><strong>직접운송 증빙을 빠뜨린다</strong> — 제3국 환적 시 세관 통제·비가공 증명, 통과선하증권(아세안·베트남·캄보디아), 경유국 관세당국 발행 증명서(중미) 등 협정별 요구 서류가 다르다.</li><li><strong>세율 변경 시점을 1월 1일로만 본다</strong> — 한-EU·한-영국은 7월 1일, RCEP·인도네시아·이스라엘·캄보디아는 연차가 기준이다.</li><li><strong>USMCA는 한국 FTA가 아니다</strong> — 계산기의 USMCA 선택은 RVC(순원가법) 계산용이며, FTAPASS PSR·관세청 보완규정·시행령 별표 세율은 제공되지 않는다.</li><li><strong>최종 확인은 공식 출처로</strong> — PSR은 FTAPASS(ftapass.or.kr/psr/view.do), 보완적 규정은 관세청 FTA 포털 «FTA 한눈에 보기», 세율은 시행령 별표와 유니패스에서 통관 전에 다시 확인한다.</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>7. 원산지결정 탭</strong>: 협정 선택 → HS 6단위·품목 선택 → PSR 원문·기준기호 → 협정별 보완적 규정(직접운송·누적·미소기준) → 세번변경(CTC) 비원산지 원재료 입력 → 가공공정(SP)·완전생산(WO) 체크 → 부가가치(RVC) 입력 → 2026 vs 2027 세율 비교 → 종합 판정까지 한 화면에서 확인. 관세율은 수입원가·수출원가 탭으로 자동 연동된다.</li><li><strong>수입원가 / 수출원가 탭</strong>: 7번 탭에서 정한 결정 관세율이 관세율 칸에 반영되어 CIF 과세가격·부가세·도착원가·마진이 다시 계산된다.</li><li><strong>산출서</strong>: 7번 탭에서 PDF(원산지결정 산출서, ORG-07) 또는 엑셀(시트 7_원산지결정)로 저장.</li></ul>
@@ -227,7 +220,6 @@
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. PSR이 <code>CTH or BD 40% or BU 40%</code>인데 무엇을 봐야 하나요?</summary><div class="faq-a"><code>or</code>는 선택기준이다. 세번변경(CTH)을 충족하면 RVC는 보지 않아도 되고, CTH가 불충족이면 BD 40% 또는 BU 40% 중 하나를 충족하면 된다. 계산기에서는 나열된 대안 중 하나를 고르면 그 기준만 판정하므로, 고른 기준이 불충족이면 다른 대안으로 바꿔 다시 확인한다. 반대로 <code>+</code>(예: <code>CTSH+BD 35%</code>)는 두 기준을 모두 충족해야 한다.</div></details>
 <details class="faq"><summary>Q. 2026 실행세율이 자동 입력된 값과 유니패스·관세사 세율이 다를 수 있나요?</summary><div class="faq-a">계산기 값은 FTA관세특례법 시행령 별표 엑셀 원본(2026-12-20 조회)에서 추출했다. 10단위 HSK 세부 품목이 여러 세율로 나뉘면 범위로 표시하고 상한(대표값)을 반영하며, 쿼터(TRQ)·복합세율·종량세·미양허는 자동 반영하지 않고 "별표 참조" 또는 "미양허(기본세율)" 안내만 띄운다. 실제 통관 전에는 유니패스·관세사 확인이 필요하다.</div></details>
 <details class="faq"><summary>Q. 미소기준 이하이면 바로 협정세율을 받을 수 있나요?</summary><div class="faq-a">일반 품목(HS 01~24류·50~63류 제외)에서 세번변경 미충족 원재료 비중이 협정 기준(대부분 10%, 한-칠레 8%, 한-미·인도·싱가포르 섬유 7~8%) 이하이면 미소기준 특례를 적용할 수 있다. 다만 직접운송 원칙, 원산지증명서, 농수산물·섬유 별도 기준은 별개로 충족해야 한다. 계산기에서는 특례 체크 후에도 직접운송 체크가 꺼져 있으면 최종 판정이 "미충족"이 된다.</div></details></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
@@ -241,7 +233,8 @@
     <a href="../guides/index.html">실무 가이드</a> ·
     <a href="../about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -270,11 +263,6 @@
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 </body>
 </html>

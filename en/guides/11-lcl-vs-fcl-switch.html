@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LCL vs FCL: At How Many CBM Is a Full Container Cheaper?</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/11-lcl-vs-fcl-switch.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/11-lcl-vs-fcl-switch.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/11-lcl-vs-fcl-switch.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/11-lcl-vs-fcl-switch.html">
+<meta name="description" content="A simple formula to find the CBM where a 20ft, 40ft or high cube container becomes cheaper than LCL, with USD examples and real loading limits.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LCL vs FCL: At How Many CBM Is a Full Container Cheaper?">
+<meta property="og:description" content="A simple formula to find the CBM where a 20ft, 40ft or high cube container becomes cheaper than LCL, with USD examples and real loading limits.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/11-lcl-vs-fcl-switch.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/11-lcl-vs-fcl-switch.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">Home</a> › <a href="./index.html">Guides</a> › <span>LCL vs FCL break-even point</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">Loading</span>
+      <span class="art-no">Guide 06</span>
+      <span class="art-date">Data as of 2026-12-20 · Updated 2026-12-26</span>
+    </div>
+    <h1>LCL vs FCL: At How Many CBM Is a Full Container Cheaper?</h1>
+    <p class="art-desc">A simple formula to find the CBM where a 20ft, 40ft or high cube container becomes cheaper than LCL, with USD examples and real loading limits.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#LCL vs FCL</span><span class="kw">#LCL FCL break even</span><span class="kw">#LCL vs FCL cost calculator</span><span class="kw">#when to use FCL</span><span class="kw">#20ft container cost</span><span class="kw">#40ft high cube capacity</span></div>
+  </header>
+  <main class="art-body">
+  <div class="callout">LCL charges for the space you use, but each CBM costs more. The <strong>break-even CBM</strong> is the volume where the LCL total equals the cost of one full container. Compare it with the volume that really fits, not the theoretical CBM.</div>
+  <nav class="toc"><div class="toc-tit">Contents</div><ol><li><a href="#sec-the-formula">The formula</a></li><li><a href="#sec-break-even-by-container-size">Break-even by container size</a></li><li><a href="#sec-the-trap-real-capacity-is-smaller">The trap: real capacity is smaller</a></li><li><a href="#sec-also-compare">Also compare</a></li><li><a href="#sec-try-it-in-the-calculator">Try it in the calculator</a></li></ol></nav>
+  <section class="art-sec" id="sec-the-formula"><h2>The formula</h2><pre><code>LCL total      = R/T × (ocean freight + local charges per R/T) + fixed fees
+FCL total      = ocean freight + THC and documents at both ends + haulage + clearance
+
+Break-even CBM = (FCL total − LCL fixed fees) ÷ LCL cost per CBM</code></pre>
+<p>With example LCL rates of USD 80 per CBM (45 freight + 35 local) and USD 130 fixed:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Volume</th><th>LCL total</th></tr></thead><tbody><tr><td>10 CBM</td><td>$930</td></tr><tr><td>20 CBM</td><td>$1,730</td></tr><tr><td>24 CBM</td><td>$2,050</td></tr><tr><td>30 CBM</td><td>$2,530</td></tr><tr><td>40 CBM</td><td>$3,330</td></tr><tr><td>60 CBM</td><td>$4,930</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-break-even-by-container-size"><h2>Break-even by container size</h2><p>The FCL totals below are <strong>assumptions for the example</strong>. Replace them with your own all-in quotes.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Container</th><th>Theoretical volume</th><th>Assumed FCL total</th><th>Break-even</th><th>Share of theoretical volume</th></tr></thead><tbody><tr><td>20ft Dry</td><td>33.2 CBM</td><td>$2,300</td><td><strong>27.1 CBM</strong></td><td>82%</td></tr><tr><td>40ft Dry</td><td>67.7 CBM</td><td>$3,100</td><td><strong>37.1 CBM</strong></td><td>55%</td></tr><tr><td>40ft High Cube</td><td>76.3 CBM</td><td>$3,500</td><td><strong>42.1 CBM</strong></td><td>55%</td></tr></tbody></table></div>
+<p>For the 20ft container: <code>(2,300 − 130) ÷ 80 = 27.1 CBM</code>. Above that volume, FCL is cheaper.</p></section>
+<section class="art-sec" id="sec-the-trap-real-capacity-is-smaller"><h2>The trap: real capacity is smaller</h2><p>Box 40×30×25 cm (0.03 CBM). Pallets are 1100×1100 mm, 140 cm high. Floor loading at 90%.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Container</th><th>Floor loaded</th><th>On pallets</th></tr></thead><tbody><tr><td>20ft Dry</td><td>882 boxes = 26.46 CBM</td><td>10 pallets = 400 boxes = 12.0 CBM</td></tr><tr><td>40ft Dry</td><td>1,863 boxes = 55.89 CBM</td><td>20 pallets = 800 boxes = 24.0 CBM</td></tr><tr><td>40ft High Cube</td><td>2,070 boxes = 62.10 CBM</td><td>20 pallets = 800 boxes = 24.0 CBM</td></tr></tbody></table></div>
+<ul><li>In this example the 20ft container never beats LCL. It holds 26.46 CBM at most, just under the 27.1 CBM break-even.</li><li>On 140 cm pallets a 40ft high cube holds only 24 CBM. LCL for 24 CBM costs $2,050, still less than $3,500.</li><li>Lower the pallets to 134.9 cm or less and stack two tiers, or load on the floor, to pass the break-even point.</li><li>LCL is billed on the outside size of the shipment, so palletized cargo is billed for the pallet and any empty space around the boxes. Use that billed volume on the LCL side.</li></ul></section>
+<section class="art-sec" id="sec-also-compare"><h2>Also compare</h2><ul><li><strong>Weight</strong>: a 20ft and a 40ft carry a similar payload (28,180 kg and 28,600 kg). Heavy cargo can reach the limit long before the space is full.</li><li><strong>Time and handling</strong>: LCL waits for consolidation and is handled more often, so it usually takes longer and carries more damage risk.</li><li><strong>Destination charges</strong>: LCL often adds CFS and delivery order fees at destination. Compare door to door.</li></ul></section>
+<section class="art-sec" id="sec-try-it-in-the-calculator"><h2>Try it in the calculator</h2><ul><li><strong>2. Container tab</strong>: find how many boxes or pallets really fit in one container.</li><li><strong>3. Air / LCL tab</strong>: enter volume and weight to get the LCL total. Put both numbers into the formula above.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">Run the same numbers in the free calculator</div><a class="calc-cta" href="../index.html?tab=lcl">▶ Open the 3. Air / LCL tab</a><a class="calc-cta" href="../index.html?tab=container">▶ Open the 2. Container tab</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. At how many CBM does FCL become cheaper?</summary><div class="faq-a">There is no fixed number. With the example rates it is 27 CBM for a 20ft and 42 CBM for a 40ft high cube. Lower container rates bring it down.</div></details>
+<details class="faq"><summary>Q. 40ft standard or 40ft high cube?</summary><div class="faq-a">If the rates are similar, take the high cube. The floor is the same and it is 30.5 cm taller.</div></details>
+<details class="faq"><summary>Q. Can I book FCL without filling the container?</summary><div class="faq-a">Yes. FCL means you pay for the whole container, even if it is half empty. It can still be cheaper or safer than LCL.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>Related guides</h2>
+    <div class="rel-grid"><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">Container CBM and real loading capacity</span></a><a class="rel-card" href="./03-air-cw-vs-sea-lcl.html"><span class="rel-no">03</span><span class="rel-tit">Air chargeable weight vs sea LCL</span></a><a class="rel-card" href="./01-pallet-loading-guide.html"><span class="rel-no">01</span><span class="rel-tit">How many boxes fit on a pallet</span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./09-wood-pallet-ispm15.html"><span>← Previous</span><b>ISPM 15 rules for wood pallets</b></a><a class="pn next" href="./15-ucp600-letter-of-credit.html"><span>Next →</span><b>UCP 600 letter of credit summary</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../privacy.html">Privacy</a> ·
+    <a href="../contact.html">Contact</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>

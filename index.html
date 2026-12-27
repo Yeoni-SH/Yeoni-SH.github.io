@@ -2,6 +2,18 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
+<script id="lang_route">
+/* 주소가 언어를 정한다. 예전 ?lang= 주소는 짝 페이지로 보낸다 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('lang') === 'en') {
+    q.delete('lang');
+    var s = q.toString();
+    location.replace('./en/index.html' + (s ? '?' + s : ''));
+  }
+  try { sessionStorage.setItem('lc_lang_v1', 'ko'); } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>물류·관세 실무 계산기</title>
 <style>
@@ -388,7 +400,7 @@
   }
   .sim-3d-btn:active { opacity: 1; transform: scale(0.95); }
   .sim-3d-hint {
-    position: absolute; bottom: 5px; left: 8px; font-size: 12px; color: var(--ink-2);
+    margin: 2px 0 0 2px; font-size: 12px; color: var(--ink-2);
     pointer-events: none; opacity: 0.82;
   }
   .sim-legend {
@@ -594,7 +606,6 @@
     .tier-grid, .twodoor-grid { grid-template-columns: 1fr; }
     .sync-banner { flex-wrap: wrap; }
     .sync-banner > div:first-child { flex: 1 1 100%; min-width: 0; }
-    .sim-3d-hint { position: static; margin: 2px 0 0 2px; }
     .sim-svg text[font-size^="1"] { font-size: 14px; }
     .sim-svg text[font-size^="9"] { font-size: 12px; }
     #p_svg_2d text[font-size^="1"] { font-size: 12px; }
@@ -681,6 +692,7 @@
   .fta-dt-box { margin-bottom: 9px; padding: 10px 11px; border: 1px solid rgba(13, 148, 136, .45); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--bg); }
   .fta-dt-box.miss { border-color: rgba(217, 119, 6, .45); border-left-color: var(--warn); }
   .fta-dt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
+  .fta-dt-head .fta-pill { border-radius: 10px; white-space: normal; }
   .fta-dt-title { font-size: 13px; font-weight: 800; color: var(--ink); margin-right: auto; }
   .chk-row.fta-dt-chk { min-height: 44px; padding: 9px 11px; font-size: 13px; font-weight: 700; border-color: var(--accent); background: var(--surface); }
   .chk-row.fta-dt-chk input[type="checkbox"] { width: 19px; height: 19px; }
@@ -691,7 +703,7 @@
   /* ==== 7. 원산지결정: 보완적 규정 · CTC/SP 동시검토 · 2026 vs 2027 세율 ==== */
   .fta-comp { margin-bottom: 9px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
   .fta-sec-h { font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.35; }
-  .fta-sec-tag { font-size: 11px; font-weight: 800; color: var(--brand-2); background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+  .fta-sec-tag { font-size: 11px; font-weight: 800; color: var(--brand-2); background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 10px; min-width: 0; overflow-wrap: anywhere; }
   .fta-comp-item { padding: 8px 9px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); margin-top: 6px; }
   .fta-comp-item.first { margin-top: 0; }
   .rf-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
@@ -847,8 +859,16 @@
     .sn-links a { padding:6px 7px; font-size:12px; }
   }
 </style>
-<link rel="canonical" href="https://yeoni-sh.github.io/">
-<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/">
+<meta name="description" content="팔렛트·컨테이너 적재(CBM), 항공·LCL 운임, VGM, 안전운임, D&amp;D, FTA 원산지, 수입원가·수출원가를 한 화면에서 계산하는 무료 물류·관세 실무 계산기.">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -1071,8 +1091,8 @@
 
   <div class="faq">
     <details>
-      <summary>실무 가이드: 적재 패턴·재질별 유의사항</summary>
-      <p data-i18n-html="pallet.faqBody">· <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>· <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>· <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의</p>
+      <summary>실무 가이드: 적재 패턴·재질별 유의사항·HACCP/GMP 보관</summary>
+      <p data-i18n-html="pallet.faqBody">· <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>· <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>· <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의<br><br>· <strong>식품 HACCP 구역(건물)</strong>: 목재 팔렛트 원칙적 보관 불가(현장 관리 기준) → <strong>별도 동에 보관·적치</strong><br><br>· <strong>의약품·의료기기 GMP 시설</strong>: 목재는 곰팡이·파편·이취(TBA) 오염 우려 → 플라스틱 권장, 목재는 제품·자재와 분리 보관<br><br>· <strong>의약품·의료기기 창고</strong>: 바닥에 직접 닿지 않게 적재 · 적정 온도·습도 유지 · 반품·불량품 구분 보관 / 의약품 제조소는 입고 원자재를 시험 적합 판정 전까지 격리 보관<br><br>· <strong>의약품 냉장·냉동 운송</strong>: 저장온도 유지 + 자동온도기록장치 등 입증 장치 필요(품목별 예외 있음)</p>
     </details>
   </div>
 </section>
@@ -1317,16 +1337,16 @@
         <div class="field"><label>총 부피 (CBM)</label><input id="l_cbm" type="text" data-num="1" inputmode="decimal" value="12" min="0" step="0.1"></div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
-        <div class="field"><label>적용 환율 (원/USD)</label><input id="l_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500"></div>
+        <div class="field"><label>적용 환율 (원/USD)</label><input id="l_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500"></div>
         <div class="field"><label>항공 부피중량 (CBM × 166.67)</label><div class="static-val" id="l_volkg">-</div></div>
       </div>
       <div class="fx-bar" id="l_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
-        <button type="button" class="fx-pill active" id="l_fx_customs_btn" data-fx="customs" onclick="setFxMode('lcl','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="l_fx_customs_btn" data-fx="customs" onclick="setFxMode('lcl','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="l_fx_plan_btn" data-fx="plan" onclick="setFxMode('lcl','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('lcl','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="l_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-note" id="l_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (USD)</div>
+        <div class="fx-note" id="l_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD)</div>
       </div>
 
       <div class="sec-lbl"><span class="tag accent">AIR</span> 항공 운임·부대비</div>
@@ -1691,7 +1711,7 @@
           </div>
           <div class="field" id="dm_terminal_custom_wrap" style="margin-bottom:9px;display:none">
             <label for="dm_terminal_custom" data-i18n="dem.terminalCustom">터미널명 직접 입력</label>
-            <input id="dm_terminal_custom" type="text" placeholder="예: 광양항 / CY명" data-i18n-ph="dem.terminalPh">
+            <input id="dm_terminal_custom" type="text" placeholder="예: 광양항 / CY명" data-i18n-placeholder="dem.terminalPh">
           </div>
           <div class="grid-2" style="margin-bottom:9px">
             <div class="field">
@@ -1823,7 +1843,7 @@
           <div class="field" style="margin-bottom:2px">
             <label>환율 (원/USD · 고시환율)</label>
             <div style="display:flex;gap:6px">
-              <input id="dm_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1;min-width:0">
+              <input id="dm_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500" style="flex:1;min-width:0">
               <button type="button" class="mini-btn" onclick="applyDemFxCustoms()">고시환율 적용</button>
             </div>
             <div class="field-hint" id="dm_fx_note">관세청 고시환율 연동</div>
@@ -1986,7 +2006,7 @@
               <div class="field">
                 <label for="eg_det_fx" data-i18n="eg.detFx">환율 (원/USD)</label>
                 <div style="display:flex;flex-wrap:wrap;gap:6px">
-                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
+                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
                   <button type="button" class="mini-btn" onclick="egApplyCustomsFx()" data-i18n="eg.fxBtn">고시환율</button>
                 </div>
               </div>
@@ -2072,7 +2092,7 @@
       </div>
       <div id="fta_opt_wrap" class="fta-opt-box" style="display:none" aria-live="polite">
         <div class="fta-sec-h"><span id="fta_opt_title" data-i18n="fta.optTitle">원산지결정 기준 선택 (PSR의 「또는」 대안)</span></div>
-        <div id="fta_opt_list" class="fta-opt-list" role="radiogroup" aria-label="원산지결정 기준 선택"></div>
+        <div id="fta_opt_list" class="fta-opt-list" role="radiogroup" aria-label="원산지결정 기준 선택" data-i18n-aria="aria.ftaOpt"></div>
         <div class="fta-kv" id="fta_opt_note" style="margin-top:6px" data-i18n="fta.optNote">선택한 기준의 입력·검토 영역만 표시 · 판정·관세율 연동·산출서도 해당 기준 적용</div>
       </div>
       <div id="fta_fallback_box" class="fta-comp" style="display:none" aria-live="polite">
@@ -2298,15 +2318,15 @@
             <option value="EXW">EXW (픽업·운임·보험 가산)</option>
           </select>
         </div>
-        <div class="field"><label>과세환율 (원/USD)</label><input id="m_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500"></div>
+        <div class="field"><label>과세환율 (원/USD)</label><input id="m_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500"></div>
       </div>
       <div class="fx-bar" id="m_fx_bar">
         <span class="fx-bar-lbl">과세환율 선택</span>
-        <button type="button" class="fx-pill active" id="m_fx_customs_btn" data-fx="customs" onclick="setFxMode('cost','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="m_fx_customs_btn" data-fx="customs" onclick="setFxMode('cost','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="m_fx_plan_btn" data-fx="plan" onclick="setFxMode('cost','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('cost','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="m_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-note" id="m_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (수입 과세환율)</div>
+        <div class="fx-note" id="m_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (수입 과세환율)</div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
         <div class="field"><label>EA당 단가 (USD)</label><input id="m_price" type="text" data-num="1" inputmode="decimal" value="8.5" min="0" step="0.1"></div>
@@ -2430,16 +2450,16 @@
             <option value="CNY">CNY (¥)</option>
           </select>
         </div>
-        <div class="field"><label id="e_fx_lbl">적용 환율 (원/USD)</label><input id="e_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="100" step="1"></div>
+        <div class="field"><label id="e_fx_lbl">적용 환율 (원/USD)</label><input id="e_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="100" step="1"></div>
       </div>
       <div class="fx-bar" id="e_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
-        <button type="button" class="fx-pill active" id="e_fx_customs_btn" data-fx="customs" onclick="setFxMode('export','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="e_fx_customs_btn" data-fx="customs" onclick="setFxMode('export','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="e_fx_plan_btn" data-fx="plan" onclick="setFxMode('export','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('export','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="e_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-plan-wrap" id="e_usd_fx_wrap" style="display:none;margin-left:0"><span>운임 USD</span><input id="e_usd_fx" type="text" data-num="1" inputmode="decimal" value="1,339" title="국제운임 USD 환산 환율 (원/USD) · 기본값 = 관세청 고시 USD + 2원 절사 · 언제든 수정 가능" data-i18n-title="export.usdFxTitle"><span>원</span></div>
-        <div class="fx-note" id="e_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (USD 수출환율)</div>
+        <div class="fx-plan-wrap" id="e_usd_fx_wrap" style="display:none;margin-left:0"><span>운임 USD</span><input id="e_usd_fx" type="text" data-num="1" inputmode="decimal" value="1,340" title="국제운임 USD 환산 환율 (원/USD) · 기본값 = 관세청 고시 USD + 2원 절사 · 언제든 수정 가능" data-i18n-title="export.usdFxTitle"><span>원</span></div>
+        <div class="fx-note" id="e_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD 수출환율)</div>
       </div>
 
       <div class="grid-2" style="margin-bottom:9px">
@@ -2707,17 +2727,14 @@
 <footer class="site-footer">
   <a href="./about.html"><span class="k">소개·이용안내</span><span class="e">About</span></a> ·
   <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> ·
-  <a href="#" data-modal="priv"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a>
+  <a href="./privacy.html"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> ·
+  <a href="./contact.html"><span class="k">문의</span><span class="e">Contact</span></a> ·
+  <a class="lang-link" href="./en/index.html" hreflang="en" lang="en">English</a>
 </footer>
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 
 <div class="made-by">© Made by Yeoni</div>
@@ -2765,6 +2782,7 @@ const I18N = {
     'aria.hsItem': 'HS 2차 품목',
     'aria.ftaHs6': 'HS 6단위 코드',
     'aria.ftaHsSearch': '품목 검색',
+    'aria.ftaOpt': '원산지결정 기준 선택',
     'ph.kg': 'kg',
     'ph.costHs': '품목명·HS코드 검색 (예: 김스낵, 김치)',
     'ph.exportHs': '품목명·HS코드 검색 (예: 김스낵, 배터리)',
@@ -2819,8 +2837,8 @@ const I18N = {
     'pallet.legendFront': '정방향',
     'pallet.legendRot': '90° 회전(교차)',
     'pallet.legendMax': '최대 적재고',
-    'pallet.faqSummary': '실무 가이드: 적재 패턴·재질별 유의사항',
-    'pallet.faqBody': '· <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>· <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>· <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의',
+    'pallet.faqSummary': '실무 가이드: 적재 패턴·재질별 유의사항·HACCP/GMP 보관',
+    'pallet.faqBody': '· <strong>적재 패턴</strong>: 핀휠(4면 회전으로 면적 최대 활용) · 벽돌/교차(홀짝단 반전으로 이음새 엇갈림·붕괴 방지)<br><br>· <strong>플라스틱</strong>: 훈증 불필요·위생 우수 / 허용하중 낮음(랙·고온 휨·냉동 충격) → 랩핑·미끄럼방지 권장<br><br>· <strong>목재</strong>: 고하중·마찰력 우수 / 해외 수출입 시 <strong>ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· <strong>IPPC 미표기 시</strong>: 식물검역 대상 → 수입 시 분리 폐기·반송(해외는 국가별 소독·반송) / 습기·파편 주의<br><br>· <strong>식품 HACCP 구역(건물)</strong>: 목재 팔렛트 원칙적 보관 불가(현장 관리 기준) → <strong>별도 동에 보관·적치</strong><br><br>· <strong>의약품·의료기기 GMP 시설</strong>: 목재는 곰팡이·파편·이취(TBA) 오염 우려 → 플라스틱 권장, 목재는 제품·자재와 분리 보관<br><br>· <strong>의약품·의료기기 창고</strong>: 바닥에 직접 닿지 않게 적재 · 적정 온도·습도 유지 · 반품·불량품 구분 보관 / 의약품 제조소는 입고 원자재를 시험 적합 판정 전까지 격리 보관<br><br>· <strong>의약품 냉장·냉동 운송</strong>: 저장온도 유지 + 자동온도기록장치 등 입증 장치 필요(품목별 예외 있음)',
 
     /* ---------- Container tab ---------- */
     'cont.condTitle': '컨테이너·상차 조건',
@@ -2972,6 +2990,7 @@ const I18N = {
     'cost.dutyPrefix': '관세 (',
     'cost.vatPrefix': '수입 부가세',
     'cost.localRow': '국내 내륙운송·부대비',
+    'cost.inlandLink': '<strong>안전운임:</strong> {u}원 × {n}대 = <strong>{tot}원</strong> · 구간은 5번 탭에서 변경',
     'cost.customsPrefix': '수입 통관수수료 (',
     'cost.totEx': '총 입고원가 (VAT 제외)',
     'cost.totCash': '초기 필요 자금 (선납 VAT 포함)',
@@ -3122,17 +3141,18 @@ const I18N = {
     "pallet.labelWoodRental": "목재 렌탈 1,200~1,500kg",
     "pallet.alertOverWt": "· <strong>1PLT 적재중량 초과 위험 ({kg}kg)</strong>: {label} 한도 근접·초과 → 단수 축소·팔렛트 교체 검토",
     "pallet.alertGapBad": "· <strong>적재 간극 과다 (최대 {gap}cm · 면적효율 {eff}%)</strong>: 2단 적재 시 상단 하중으로 찌부러짐·편하중 위험 → 상판 패드·에어백 보강 또는 밀착·교차 적재 권장",
-    "pallet.alertGapWide": "· <strong>적재 간극 넓음 (최대 {gap}cm)</strong>: 흔들림 방지용 랩핑·코너보호대 보강 권장 (2단 적재 시 찌부러짐 주의)",
+    "pallet.alertGapWide": "· <strong>적재 간극 넓음 (최대 {gap}cm)</strong>: 흔들림 방지용 빈 공간 완충재·랩핑·코너보호대 보강 권장 (2단 적재 시 찌부러짐 주의)",
     "pallet.matPlasticModeRental": "렌탈 · 표준 19.5~20kg / 코스트코 23.8kg",
     "pallet.matPlasticModeOnce": "일회용 · 표준 8~10.5kg",
     "pallet.matPlastic": "<strong>플라스틱 팔렛트 유의사항 ({mode})</strong>· 허용하중 낮음(랙·고온 휨·냉동 충격)<br><br>· 표면 미끄러움 → 랩핑·미끄럼방지 패드 권장<br><br>· 수출입 훈증·열처리 불필요",
     "pallet.matWoodModeRental": "렌탈/블록 · 표준 25~30kg",
     "pallet.matWoodModeOnce": "일회용/스트링거 · 표준 17~20kg",
-    "pallet.matWood": "<strong>목재 팔렛트 유의사항 ({mode})</strong>· 고하중·마찰력 우수 / 습기·곰팡이·파편 주의<br><br>· <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· IPPC 미표기 시 식물검역 대상 → 수입 시 분리 <strong>폐기·반송</strong>(해외 소독·반송)",
+    "pallet.matWood": "<strong>목재 팔렛트 유의사항 ({mode})</strong>· 고하중·마찰력 우수 / 습기·곰팡이·파편 주의<br><br>· <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· IPPC 미표기 시 식물검역 대상 → 수입 시 분리 <strong>폐기·반송</strong>(해외 소독·반송)<br><br>· <strong>식품 HACCP 구역(건물)</strong>: 목재 팔렛트 원칙적 보관 불가(현장 관리 기준) → <strong>별도 동에 보관·적치</strong><br><br>· <strong>의약품·의료기기 GMP 시설</strong>: 목재는 곰팡이·파편·이취(TBA) 오염 우려 → 플라스틱 권장, 목재는 제품·자재와 분리 보관",
     "pallet.svg3dTitle": "3D 입체 적재도 ({name})",
     "pallet.svgPlan": "평면도 (1단 {n} CTN · 총 {tiers}층)",
     "pallet.svgFront": "정면도 ({tiers}층 · {h}cm)",
     "pallet.svgFrontMark": "▲ 정면",
+    "pallet.svg3dFront": "정면",
     "pallet.svgTotalH": "총고 {h}cm ({tiers}단)",
     "pallet.svgOverH": "높이 초과",
     "cont.psInfo": "{L}×{W}mm · 높이 {h}cm · {dbl} · 총 {plts} PLT ({qty} CTN)",
@@ -3333,7 +3353,7 @@ const I18N = {
     "mix.alertPartial": "· <strong>부분 단</strong>: 1단을 못 채운 층은 남은 수량만 배치 → 같은 단에 고르게 분산",
     "mix.alertAuto": "· <strong>자동 적층</strong>: 바닥 면적·중량 큰 순으로 아래층부터 적층{order}.",
     "mix.matPlastic": "<strong>플라스틱 팔렛트 유의사항</strong>· 허용하중 낮음(랙·고온 휨·냉동 충격)<br><br>· 무거운 박스는 하단·중앙 배치, 랩핑·미끄럼방지 패드 권장<br><br>· 수출입 훈증·열처리 불필요",
-    "mix.matWood": "<strong>목재 팔렛트 유의사항</strong>· 고하중·마찰력 우수 / 습기·곰팡이·파편 주의<br><br>· <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· 무거운 박스는 하단 배치, 층 경계는 패드 보강",
+    "mix.matWood": "<strong>목재 팔렛트 유의사항</strong>· 고하중·마찰력 우수 / 습기·곰팡이·파편 주의<br><br>· <strong>수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수</strong>(가공목재 제외)<br><br>· 무거운 박스는 하단 배치, 층 경계는 패드 보강<br><br>· <strong>식품 HACCP 구역(건물)</strong>: 목재 팔렛트 원칙적 보관 불가(현장 관리 기준) → <strong>별도 동에 보관·적치</strong><br><br>· <strong>의약품·의료기기 GMP 시설</strong>: 목재는 곰팡이·파편·이취(TBA) 오염 우려 → 플라스틱 권장, 목재는 제품·자재와 분리 보관",
     "mix.svgPlan": "평면도 (1층 {label} · {n} CTN)",
     "mix.svgPlanSub": "{L}×{W}mm",
     "mix.svgOneLayer": "1단 최대 {list}",
@@ -3360,7 +3380,7 @@ const I18N = {
     "report.pltPerLoad": "필요 팔렛트 / 1PLT 적재",
     "report.totalCargoCbm": "총 화물 부피 (CBM)",
     "report.totalWtInclTare": "총 중량 (자중 포함)",
-    "report.noteWood": "목재 팔렛트 수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수(미표기 시 폐기·반송).",
+    "report.noteWood": "목재 팔렛트 수출입 시 ISPM-15 열처리·훈증 및 IPPC 마크 필수(미표기 시 폐기·반송). 식품 HACCP 구역(건물)은 목재 팔렛트 원칙적 보관 불가(별도 동 보관·적치), 의약품·의료기기 GMP 시설은 플라스틱 권장.",
     "report.notePlastic": "플라스틱 팔렛트는 훈증 불필요. 동하중 한도·냉동창고 충격에 주의.",
     "report.contTitle": "컨테이너 적재 시뮬레이션 산출서",
     "report.contSheet": "2_컨테이너적재",
@@ -4353,6 +4373,7 @@ const I18N = {
     'aria.hsItem': 'HS item',
     'aria.ftaHs6': 'HS 6-digit code',
     'aria.ftaHsSearch': 'Search item',
+    'aria.ftaOpt': 'Select origin rule',
     'ph.kg': 'kg',
     'ph.costHs': 'Search item or HS code (e.g. kimchi, dumpling)',
     'ph.exportHs': 'Search item or HS code (e.g. kimchi, battery)',
@@ -4399,15 +4420,15 @@ const I18N = {
     'pallet.kpiCbm': 'Total volume (cargo CBM)',
     'pallet.kpiWt': 'Total weight (incl. pallet)',
     'pallet.simTitle': 'Load simulation',
-    'pallet.viewBoth': '3D+Plan',
+    'pallet.viewBoth': '3D + Plan',
     'pallet.view3d': '3D only',
     'pallet.view2d': 'Plan / Front',
     'pallet.dragHint': 'Drag to rotate · pinch/wheel to zoom',
     'pallet.legendFront': 'Front',
     'pallet.legendRot': '90° rotated',
     'pallet.legendMax': 'Max height',
-    'pallet.faqSummary': 'Guide: load patterns & pallet material notes',
-    'pallet.faqBody': '· <strong>Load patterns</strong>: pinwheel (rotates on 4 sides for max area use) · brick/cross (alternates odd/even tiers to stagger seams and prevent collapse)<br><br>· <strong>Plastic</strong>: no fumigation, good hygiene / lower load rating (racking, heat warping, freezer shock) → wrapping and anti-slip recommended<br><br>· <strong>Wood</strong>: high load and friction / for import/export, <strong>ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· <strong>No IPPC mark</strong>: plant quarantine target → separated for disposal or return on import (overseas: local treatment/return) / watch moisture and splinters',
+    'pallet.faqSummary': 'Guide: load patterns, pallet materials & HACCP/GMP storage',
+    'pallet.faqBody': '· <strong>Load patterns</strong>: pinwheel (rotates on 4 sides for max area use) · brick/cross (alternates odd/even tiers to stagger seams and prevent collapse)<br><br>· <strong>Plastic</strong>: no fumigation, good hygiene / lower load rating (racking, heat warping, freezer shock) → wrapping and anti-slip recommended<br><br>· <strong>Wood</strong>: high load and friction / for import/export, <strong>ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· <strong>No IPPC mark</strong>: plant quarantine target → separated for disposal or return on import (overseas: local treatment/return) / watch moisture and splinters<br><br>· <strong>Food HACCP areas (buildings)</strong>: as a rule, do not store wood pallets inside (site practice) → <strong>keep them in a separate building</strong><br><br>· <strong>Pharma and medical device GMP sites</strong>: wood can bring mold, splinters and musty odor (TBA) → plastic recommended; keep wood away from products and materials<br><br>· <strong>Pharma and medical device warehouses (Korea)</strong>: keep goods off the floor · control temperature and humidity · separate returned and defective goods / drug plants quarantine incoming materials until they pass testing<br><br>· <strong>Chilled or frozen drug transport (Korea)</strong>: hold the storage temperature and carry a temperature recorder or equivalent proof (some products exempt)',
 
     'cont.condTitle': 'Container & loading conditions',
     'cont.editPallet': 'Edit pallet',
@@ -4493,7 +4514,7 @@ const I18N = {
     'cont.volPct': 'Volume usage per container',
     'cont.wtPct': 'Weight usage per container (',
     'cont.wtPctSuffix': ' limit)',
-    'cont.viewBoth': '3D+Plan',
+    'cont.viewBoth': '3D + Plan',
     'cont.view3d': '3D only',
     'cont.view2d': 'Plan only',
     'cont.dragHint': 'Drag to rotate · pinch/wheel to zoom',
@@ -4548,7 +4569,7 @@ const I18N = {
     'cost.local': 'Domestic inland & charges (KRW)',
     'cost.sell': 'Target sell price (KRW/EA, VAT incl.)',
     'cost.customsFee': 'Import customs fee (KRW)',
-    'cost.customsAuto': 'Auto (0.2% · min KRW 30,000)',
+    'cost.customsAuto': 'Auto (0.2% · min ₩30,000)',
     'cost.resultTitle': 'Landed Cost & Margin Result',
     'cost.unitEx': 'Unit landed cost (excl. VAT)',
     'cost.margin': 'Est. net margin / unit (excl. VAT)',
@@ -4556,6 +4577,7 @@ const I18N = {
     'cost.dutyPrefix': 'Duty (',
     'cost.vatPrefix': 'Import VAT',
     'cost.localRow': 'Domestic inland & charges',
+    'cost.inlandLink': '<strong>Korean Safe Rate:</strong> ₩{u} × {n} cont. = <strong>₩{tot}</strong> · route is set in Korean mode',
     'cost.customsPrefix': 'Import customs fee (',
     'cost.totEx': 'Total landed cost (excl. VAT)',
     'cost.totCash': 'Initial cash needed (incl. prepaid VAT)',
@@ -4579,13 +4601,13 @@ const I18N = {
     'export.pack': 'Export packing & labels (KRW total)',
     'export.inland': 'Domestic inland freight (KRW total)',
     'export.customsFee': 'Export customs fee (KRW total)',
-    'export.customsAuto': 'Auto (0.15% · min KRW 20,000)',
+    'export.customsAuto': 'Auto (0.15% · min ₩20,000)',
     'export.thc': 'Port charges THC/B/L (KRW total)',
     'export.frt': 'Sea / Air freight (USD)',
     'export.insRate': 'Marine insurance rate (%, 110% of CIF)',
     'export.insMin': 'Insurance minimum (by mode)',
-    'export.insMinSea': 'Sea container (min KRW 20,000)',
-    'export.insMinAir': 'Air cargo (min KRW 5,000)',
+    'export.insMinSea': 'Sea container (min ₩20,000)',
+    'export.insMinAir': 'Air cargo (min ₩5,000)',
     'export.insMinNone': 'No minimum (rate only)',
     'export.destCost': 'Destination costs (USD, DAT+)',
     'export.destTax': 'Import duty / tax rate (%, DDP)',
@@ -4704,17 +4726,18 @@ const I18N = {
     "pallet.labelWoodRental": "wood rental 1,200–1,500kg",
     "pallet.alertOverWt": "· <strong>1-PLT load over limit ({kg}kg)</strong>: near/over {label} limit → reduce tiers or change pallet",
     "pallet.alertGapBad": "· <strong>Excess gaps (max {gap}cm · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
-    "pallet.alertGapWide": "· <strong>Wide gaps (max {gap}cm)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)",
+    "pallet.alertGapWide": "· <strong>Wide gaps (max {gap}cm)</strong>: fill the gaps, then add wrapping and corner protectors to stop shifting (caution in 2 tiers)",
     "pallet.matPlasticModeRental": "Rental · standard 19.5–20kg / Costco 23.8kg",
     "pallet.matPlasticModeOnce": "One-way · standard 8–10.5kg",
     "pallet.matPlastic": "<strong>Plastic pallet notes ({mode})</strong>· Lower load rating (racking, heat warping, freezer shock)<br><br>· Slippery surface → wrapping and anti-slip pads recommended<br><br>· No fumigation or heat treatment for import/export",
     "pallet.matWoodModeRental": "Rental/block · standard 25–30kg",
     "pallet.matWoodModeOnce": "One-way/stringer · standard 17–20kg",
-    "pallet.matWood": "<strong>Wood pallet notes ({mode})</strong>· High load and friction / watch moisture, mold and splinters<br><br>· <strong>For import/export, ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· No IPPC mark → plant quarantine target → separated for <strong>disposal or return</strong> on import (overseas treatment/return)",
+    "pallet.matWood": "<strong>Wood pallet notes ({mode})</strong>· High load and friction / watch moisture, mold and splinters<br><br>· <strong>For import/export, ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· No IPPC mark → plant quarantine target → separated for <strong>disposal or return</strong> on import (overseas treatment/return)<br><br>· <strong>Food HACCP areas (buildings)</strong>: as a rule, do not store wood pallets inside (site practice) → <strong>keep them in a separate building</strong><br><br>· <strong>Pharma and medical device GMP sites</strong>: wood can bring mold, splinters and musty odor (TBA) → plastic recommended; keep wood away from products and materials",
     "pallet.svg3dTitle": "3D load view ({name})",
     "pallet.svgPlan": "Plan view ({n} CTN/layer · {tiers} tiers)",
     "pallet.svgFront": "Front view ({tiers} tiers · {h}cm)",
     "pallet.svgFrontMark": "▲ Front",
+    "pallet.svg3dFront": "Front",
     "pallet.svgTotalH": "Total H {h}cm ({tiers} tiers)",
     "pallet.svgOverH": "Over height",
     "cont.psInfo": "{L}×{W}mm · height {h}cm · {dbl} · total {plts} PLT ({qty} CTN)",
@@ -4797,12 +4820,12 @@ const I18N = {
     "lcl.lclCompVal": "Freight ₩{frt} + charges ₩{fee}",
     "lcl.vEmpty": "Enter actual weight and volume to compare Air and Sea LCL totals.",
     "lcl.vSame": "Air and Sea LCL totals are equal.",
-    "lcl.vCheaper": "{icon} {name} is ~KRW {saving} cheaper ({pct}% saved)",
+    "lcl.vCheaper": "{icon} {name} is ~₩{saving} cheaper ({pct}% saved)",
     "lcl.airName": "Air",
     "lcl.seaName": "Sea LCL",
-    "lcl.diffVal": "{name} −KRW {saving}",
+    "lcl.diffVal": "{name} −₩{saving}",
     "lcl.heroMain": "{icon} {win} is <b>{pct}% cheaper</b> than {lose}",
-    "lcl.heroSub": "{frac} of the {lose} cost · saves KRW {saving}",
+    "lcl.heroSub": "{frac} of the {lose} cost · saves ₩{saving}",
     "lcl.frac": "About {n}/{d}",
     "lcl.fracNear": "About {p}%",
     "lcl.barBase": "Base 100%",
@@ -4816,14 +4839,14 @@ const I18N = {
     "cost.marginNA": "No sell price",
     "cost.vatLblRate": "({r}% · input credit)",
     "cost.vatLblZero": "(exempt · unprocessed food)",
-    "cost.customsLblAuto": "0.2% · min KRW 30,000",
+    "cost.customsLblAuto": "0.2% · min ₩30,000",
     "cost.customsLblManual": "Manual",
     "fx.planLabel": "Plan FX ({v})",
     "fx.customsPill": "Customs official ({v})",
     "fx.manualPill": "Manual",
     "fx.lockHint": " · edit in Manual mode",
     "fx.manualHint": " · editable in the field",
-    "fx.wonVal": "KRW {v}",
+    "fx.wonVal": "₩{v}",
     "fx.noteCustoms": "Official customs FX period: {period}",
     "fx.noteCustomsCur": "Official customs FX period: {period} ({cur} export rate)",
     "fx.notePlan": "Plan fixed FX {v} applied",
@@ -4844,7 +4867,7 @@ const I18N = {
     "export.resTitle": "Export Unit Price ({inc} Basis) Result",
     "export.wonPerEa": "₩{v}/EA",
     "export.profitSub": "Net profit ₩{v} ({p}%)",
-    "export.notIncl": "KRW 0 (not included)",
+    "export.notIncl": "₩0 (not included)",
     "export.costTotVal": "₩{v} ({fx})",
     "export.profitVal": "₩{v} (margin {p}% · markup {m}%)",
     "export.sellTotVal": "{fx} (₩{krw})",
@@ -4915,7 +4938,7 @@ const I18N = {
     "mix.alertPartial": "· <strong>Partial layer</strong>: a layer not filled is placed with the remaining qty → spread evenly",
     "mix.alertAuto": "· <strong>Auto stacking</strong>: stacked from the bottom by floor area and weight{order}.",
     "mix.matPlastic": "<strong>Plastic pallet notes</strong>· Lower load rating (racking, heat warping, freezer shock)<br><br>· Put heavy boxes low and centered; use wrapping and anti-slip pads<br><br>· No fumigation or heat treatment for import/export",
-    "mix.matWood": "<strong>Wood pallet notes</strong>· High load and friction / watch moisture, mold and splinters<br><br>· <strong>For import/export, ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· Put heavy boxes low; reinforce tier steps with pads",
+    "mix.matWood": "<strong>Wood pallet notes</strong>· High load and friction / watch moisture, mold and splinters<br><br>· <strong>For import/export, ISPM-15 heat treatment/fumigation and IPPC mark required</strong> (processed wood exempt)<br><br>· Put heavy boxes low; reinforce tier steps with pads<br><br>· <strong>Food HACCP areas (buildings)</strong>: as a rule, do not store wood pallets inside (site practice) → <strong>keep them in a separate building</strong><br><br>· <strong>Pharma and medical device GMP sites</strong>: wood can bring mold, splinters and musty odor (TBA) → plastic recommended; keep wood away from products and materials",
     "mix.svgPlan": "Plan (L1 {label} · {n} CTN)",
     "mix.svgPlanSub": "{L}×{W}mm",
     "mix.svgOneLayer": "Max per layer {list}",
@@ -4942,7 +4965,7 @@ const I18N = {
     "report.pltPerLoad": "Pallets needed / Load per PLT",
     "report.totalCargoCbm": "Total cargo volume (CBM)",
     "report.totalWtInclTare": "Total weight (incl. tare)",
-    "report.noteWood": "For wood pallets in import/export, ISPM-15 heat treatment/fumigation and the IPPC mark are required (no mark → disposal/return).",
+    "report.noteWood": "For wood pallets in import/export, ISPM-15 heat treatment/fumigation and the IPPC mark are required (no mark → disposal/return). As a rule, keep wood pallets out of food HACCP buildings (store them in a separate building); plastic is recommended for pharma and medical device GMP sites.",
     "report.notePlastic": "Plastic pallets need no fumigation. Watch dynamic load limits and freezer shock.",
     "report.contTitle": "Container Load Simulation Report",
     "report.contSheet": "2_Container",
@@ -5139,13 +5162,13 @@ const I18N = {
     "dem.whMin": "Minimum storage charge (KRW)",
     "dem.fx": "FX rate (KRW/USD · customs notice)",
     "dem.btnCustomsFx": "Apply customs FX",
-    "dem.fxNoteVal": "Official customs FX period: {period} · official rate KRW {v}/USD",
+    "dem.fxNoteVal": "Official customs FX period: {period} · official rate ₩{v}/USD",
     "dem.resTitle": "Container D&D result (import DEM/DET · storage)",
     "dem.lfdLbl": "Last Free Day (LFD) — zero-charge deadline",
     "dem.lfdSubVal": "DEM basis · free time {free} days ({cal})",
     "dem.lfdNoDate": "Enter discharge date → LFD auto-calculated",
     "dem.totLbl": "Estimated total charges (USD · KRW)",
-    "dem.totKrwVal": "KRW {v} (rate {fx})",
+    "dem.totKrwVal": "₩{v} (rate {fx})",
     "dem.rowDem": "Container demurrage (DEM)",
     "dem.rowDet": "Container detention (DET)",
     "dem.rowWh": "Bonded warehouse storage",
@@ -5165,9 +5188,9 @@ const I18N = {
     "dem.rowTs": "Terminal storage",
     "dem.lfdSubTs": "Terminal storage basis · free time {free} days ({s})",
     "dem.rowTsLfd": "Terminal last free day",
-    "dem.tsVal": "{u} · KRW {v} ({d} over-days × KRW {r}{s} × {q} unit(s))",
+    "dem.tsVal": "{u} · ₩{v} ({d} over-days × ₩{r}{s} × {q} unit(s))",
     "dem.tsSur": " · surcharge {p}%",
-    "dem.tsWithin": "KRW 0 (within free time)",
+    "dem.tsWithin": "₩0 (within free time)",
     "dem.tsSrcOfficial": "{t} · official terminal tariff (eff. {eff}) · {s} · {m}",
     "dem.tsSrcSecondary": "{t} · secondary source (eff. {eff}) · {s} · {m} · re-check terminal notice",
     "dem.tsMLast": "last over-day rate × over-days",
@@ -5178,7 +5201,7 @@ const I18N = {
     "dem.tsS08": "counted from discharge day, +1 day at every 08:00",
     "dem.tsSDep": "counted from the day after vessel departure",
     "dem.tsSDisNoted": "counted from discharge day (not stated in notice · conservative)",
-    "dem.tsValCum": "{u} · KRW {v} ({d} over-days, cumulative KRW {r}{s} × {q} unit(s))",
+    "dem.tsValCum": "{u} · ₩{v} ({d} over-days, cumulative ₩{r}{s} × {q} unit(s))",
     "dem.warnTsNoDep": "{t}: vessel departure date not entered → discharge date used instead",
     "dem.warnTsOogPnc": "PNC OOG: reefer/OOG rate plus the 50% special-container surcharge (conservative) → confirm with terminal",
     "dem.warnTsExpired": "Terminal storage uses a tariff valid until {until} · check the new tariff for your gate-out date",
@@ -5198,7 +5221,7 @@ const I18N = {
     "dem.warnDirect": "Direct over-days mode: LFD shown as discharge date + free time",
     "dem.warnNoDate": "Enter discharge + gate-out date → over-days auto-calculated",
     "dem.warnNoRet": "Enter empty return date → DET over-days auto-calculated",
-    "dem.warnWhMin": "Minimum storage charge KRW {v} applied (calculated KRW {c})",
+    "dem.warnWhMin": "Minimum storage charge ₩{v} applied (calculated ₩{c})",
     "dem.warnQty": "Enter at least 1 container",
     "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• Container-level DEM/DET only (vessel laytime excluded)<br><br>• DEM = demurrage (late pickup) · DET = detention (late empty return)<br><br>• LFD = discharge date + free time → DEM from the next day<br><br>• Tier rates: days 1–5 → 6–10 → 11+ (progressive)<br><br>• Bonded storage: warehouse's own rates (ad valorem · per weight · minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan and Incheon terminals auto-apply their own start day, method and rates (2027 rates switch by gate-out date); other terminals → enter from tariff<br><br>• Default rates are examples → replace with carrier / warehouse tariff",
     "sur.freightType": "Base freight type",
@@ -5325,12 +5348,12 @@ const I18N = {
     "eg.ticketNoneOpt": "No ticket available",
     "eg.ticketDaysOpt": "{d}-day pass",
     "eg.tkNormal": "No early gate-in needed — normal gate-in",
-    "eg.tkApplied": "{d}-day pass · KRW {rate}/unit × {qty} unit(s) = KRW {tot} ({src})",
+    "eg.tkApplied": "{d}-day pass · ₩{rate}/unit × {qty} unit(s) = ₩{tot} ({src})",
     "eg.tkUnsupported": "Terminal has no Early Gate-In — ODCY storage needed",
     "eg.tkInquiry": "Early Gate-In by inquiry for this container type — check ODCY",
     "eg.tkShort": "Max {max}-day pass short ({n} days needed) — ODCY storage needed",
     "eg.tkLow": "Selected {d}-day pass short ({n} days needed) — choose a longer pass",
-    "eg.tkRateZero": "Rate is KRW 0 — enter the rate",
+    "eg.tkRateZero": "Rate is ₩0 — enter the rate",
     "eg.vNormal": "Normal gate-in",
     "eg.vTicket": "Early Gate-In is cheaper",
     "eg.vOdcy": "Off-dock ODCY is cheaper",
@@ -5342,18 +5365,18 @@ const I18N = {
     "eg.kpiNeed": "Early gate-in {n} days → {d}-day pass recommended",
     "eg.kpiNeedNoTicket": "Early gate-in {n} days → no ticket (ODCY needed)",
     "eg.kpiNormal": "Normal gate-in (no extra cost)",
-    "eg.kpiSave": "Estimated saving KRW {v} ({p}%)",
+    "eg.kpiSave": "Estimated saving ₩{v} ({p}%)",
     "eg.kpiSaveNone": "No extra cost",
-    "eg.kpiOdcyOnly": "ODCY total KRW {v} required",
+    "eg.kpiOdcyOnly": "ODCY total ₩{v} required",
     "eg.kpiSame": "Same cost",
     "eg.rowTermVal": "{name} · {rule}",
     "eg.needVal": "{n} days",
     "eg.needZero": "0 days (normal gate-in)",
     "eg.notNeeded": "Not needed",
-    "eg.optAVal": "{d}-day pass · KRW {rate} × {qty} unit(s) = KRW {tot}",
-    "eg.optBDetailVal": "Storage {d}d KRW {st} + handling KRW {hd} + shuttle KRW {sh} + DET KRW {det}",
+    "eg.optAVal": "{d}-day pass · ₩{rate} × {qty} unit(s) = ₩{tot}",
+    "eg.optBDetailVal": "Storage {d}d ₩{st} + handling ₩{hd} + shuttle ₩{sh} + DET ₩{det}",
     "eg.vatIncluded": "incl. 10% VAT",
-    "eg.detVal": "{d} days over × USD {rate} × {qty} unit(s) = USD {usd} (KRW {krw})",
+    "eg.detVal": "{d} days over × USD {rate} × {qty} unit(s) = USD {usd} (₩{krw})",
     "eg.detNone": "Within {free} free days — no DET",
     "eg.detNoPickup": "Empty pickup date not entered — DET excluded",
     "eg.detOff": "Not linked (unchecked)",
@@ -5361,19 +5384,19 @@ const I18N = {
     "eg.detHintNone": "Within {free} free days — no extra DET",
     "eg.detHintNoPickup": "Enter empty pickup date → export DET over-days auto-calculated",
     "eg.detHintOff": "Export DET link off",
-    "eg.diffA": "A − B = −KRW {v} · Early Gate-In cheaper by KRW {d}",
-    "eg.diffB": "A − B = +KRW {v} · ODCY cheaper by KRW {d}",
-    "eg.diffSame": "A − B = KRW 0 · same cost",
+    "eg.diffA": "A − B = −₩{v} · Early Gate-In cheaper by ₩{d}",
+    "eg.diffB": "A − B = +₩{v} · ODCY cheaper by ₩{d}",
+    "eg.diffSame": "A − B = ₩0 · same cost",
     "eg.diffNA": "Not comparable (no Early Gate-In)",
     "eg.beNA": "— (no Early Gate-In)",
     "eg.beNoDaily": "— (ODCY daily storage is 0)",
-    "eg.beZero": "ODCY fixed cost (KRW {fixed}) already exceeds the ticket",
-    "eg.beVal": "From {d} storage days, ODCY costs more (+KRW {daily}/day)",
-    "eg.rowVerdictSav": "{v} · save KRW {d} ({p}%)",
-    "eg.rowVerdictOdcy": "{v} · ODCY KRW {d} needed",
+    "eg.beZero": "ODCY fixed cost (₩{fixed}) already exceeds the ticket",
+    "eg.beVal": "From {d} storage days, ODCY costs more (+₩{daily}/day)",
+    "eg.rowVerdictSav": "{v} · save ₩{d} ({p}%)",
+    "eg.rowVerdictOdcy": "{v} · ODCY ₩{d} needed",
     "eg.warnNoDate": "Enter both ETB and desired gate-in date",
     "eg.warnAfterEtb": "Desired gate-in date is after ETB — check vessel cut-off (CO closing)",
-    "eg.warnRate": "Early Gate-In rate is KRW 0 — enter the rate",
+    "eg.warnRate": "Early Gate-In rate is ₩0 — enter the rate",
     "eg.warnQty": "Enter at least 1 container",
     "eg.warnVat": "Comparing with 10% VAT — ticket rates are VAT-exclusive per notice · DET in USD",
     "eg.noticeHtml": "<b>Export gate-in checks</b><br>• Gate-in opens per terminal's ETB-based window · Early Gate-In moves it earlier by the ticket length<br><br>• Tickets: can sell out same day by yard conditions, reset at midnight (PNC FAQ) → check buying hours & same-day refund rules<br><br>• ETB delay: ODCY storage grows · export DET may follow after empty pickup<br><br>• Rates: marked official / example · VAT excl. — terminal notice, e-Service & customs screen are final",
@@ -5402,7 +5425,7 @@ const I18N = {
     "sur.pierpass": "Pier Pass / Clean Truck Fee",
     "sur.chassis": "Chassis Fee",
     "sur.gri": "GRI (General Rate Increase)",
-    "cont.linkAdopt": "Load Tab 2 container load",
+    "cont.linkAdopt": "Load Tab 2 quantity",
     "cont.lclAdopt": "Use Tab 3 freight",
     "cont.linkAdoptDm": "Load Tab 2 container",
     "cont.viewEdit": "View / edit",
@@ -5469,7 +5492,7 @@ const I18N = {
     "rf.auto": "Link export item",
     "rf.itemNone": "Select an item",
     "rf.itemMore": "Showing {m} of {n} · refine search",
-    "rf.itemNoHit": "Not in the rate table",
+    "rf.itemNoHit": "No match · search by HSK code",
     "rf.itemInfo": "{hs} · ₩{r} per ₩10,000 FOB",
     "rf.itemMiss": "{hs} · not in the flat-rate table",
     "rf.itemPick": "Select an item to choose the method",
@@ -5950,7 +5973,7 @@ const I18N_EN_IMP = {
   'pallet.specEuro': '47.2" × 31.5" × 5.7" (Euro EPAL)',
   'pallet.maxH': 'Max load height (incl. pallet, in)',
   'pallet.tare': 'Pallet tare (lb/PLT)',
-  'pallet.kpiCbm': 'Total volume (ft³ / CBM)',
+  'pallet.kpiCbm': 'Total volume (ft³)',
   'cont.gap': 'Pallet gap allowance (in)',
   'cont.maxNoticeHtml': "<b>Max load basis</b><br>• Theoretical value at 100% load rate. Bulging boxes, working space and lashing reduce the actual count.<br><br>• Limits applied: container interior · reefer red line · max tiers · box gap · rotation · laying on side · max payload.<br><br>• Reefer red line clearance varies by unit, from about 4 to over 6 in → check the load line of the booked unit.<br><br>• Floor layout uses workable block patterns (complex interlocked patterns excluded).",
   'cont.boxGap': 'Box gap (0–0.8 in)',
@@ -5969,7 +5992,7 @@ const I18N_EN_IMP = {
   'lcl.airPer': 'Air unit rate (per lb · ft³)',
   'lcl.lclPer': 'LCL unit rate (per R/T · lb)',
   'lcl.chargeNote': '<strong>Charge basis</strong> Air = <b>max(actual lb, in³/166 lb)</b> rounded up to 1 kg (C/W) · LCL = <b>max(CBM, actual weight in t)</b> W/M (R/T).<br><br>Compares freight and charges only; duty, VAT and insurance are excluded.',
-  'report.totalCargoCbm': 'Total cargo volume (ft³ / CBM)',
+  'report.totalCargoCbm': 'Total cargo volume (ft³)',
   'report.airFixRow': 'Air fixed / per-lb charges',
   'report.lclVarRow': 'LCL per-ft³ charges',
   'report.noteLcl1': 'Air chargeable weight = max(actual lb, in³/166 lb), billed per 1 kg (C/W) internationally.',
@@ -6019,7 +6042,7 @@ const I18N_EN_IMP = {
   'pallet.alertTwoTier': '· <strong>Bottom-tier load exceeded ({kg}lb)</strong>: over bottom limit ({limit}lb) → use 1 tier or lighten the top',
   'pallet.alertOverWt': '· <strong>1-PLT load over limit ({kg}lb)</strong>: near/over {label} limit → reduce tiers or change pallet',
   'pallet.alertGapBad': "· <strong>Excess gaps (max {gap} in · area eff. {eff}%)</strong>: top load may crush boxes or load unevenly in 2 tiers → add top pads/airbags or pack tight/cross-stack",
-  'pallet.alertGapWide': '· <strong>Wide gaps (max {gap} in)</strong>: add wrapping and corner protectors to stop shifting (caution in 2 tiers)',
+  'pallet.alertGapWide': '· <strong>Wide gaps (max {gap} in)</strong>: fill the gaps, then add wrapping and corner protectors to stop shifting (caution in 2 tiers)',
   'dem.whKg': 'Total weight (lb)',
   'dem.whUnit': 'Per-weight rate (KRW/lb/day)',
   'sur.cbm': 'Total volume (ft³)',
@@ -6043,11 +6066,13 @@ function t(key, vars) {
 function isEn() { return currentLang === 'en'; }
 /* 한국시간 기준 오늘 (YYYY-MM-DD) — 연도가 바뀌면 적용 세율·요율을 자동으로 넘기는 데 쓴다 */
 function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
-function won(n) { return isEn() ? '₩' + fmt(n) : fmt(n) + '원'; }
-function wonTxt(v) { return isEn() ? '₩' + v : v + '원'; }
+function won(n) { return wonTxt(fmt(n)); }
+function wonTxt(v) { return isEn() ? String(v).replace(/^-?/, '$&₩') : v + '원'; }
 
 /* Static DOM text-node lookup table: KO/EN 표기 어느 쪽이 들어 있어도 키를 찾아 t()로 바꾼다 */
 let I18N_TEXT_MAP = null;
+/* 한 번 번역한 텍스트 노드의 키를 기억한다. 영문이 같은 다른 문구로 되돌아가는 것을 막는다 */
+const I18N_NODE_KEYS = new WeakMap();
 function buildI18nTextMap() {
   const m = {};
   Object.keys(I18N_EN_IMP).forEach(function (k) {
@@ -6082,9 +6107,11 @@ function translateStaticDom() {
       const raw = node.nodeValue || '';
       const trimmed = raw.trim();
       if (!trimmed) return;
-      const key = I18N_TEXT_MAP[trimmed];
+      const memo = I18N_NODE_KEYS.get(node);
+      const key = memo && memo.val === trimmed ? memo.key : I18N_TEXT_MAP[trimmed];
       if (!key) return;
       const val = t(key);
+      I18N_NODE_KEYS.set(node, { key: key, val: val.trim() });
       if (val === trimmed) return;
       const lead = raw.match(/^\s*/)[0];
       const trail = raw.match(/\s*$/)[0];
@@ -6123,6 +6150,8 @@ function translateStaticAttrs() {
 
 /* 언어 적용: 정적 DOM → 탭 → HS UI → 동적 계산/출력 재실행 */
 function applyLanguage(recalc) {
+  // ?lang= 주소처럼 setLang()을 거치지 않고 언어가 바뀌어도 입력값과 단위 표시가 어긋나지 않게 한다
+  try { syncUnitInputs(isImp()); } catch (e) {}
   if (typeof document !== 'undefined') {
     try {
       document.documentElement.lang = currentLang;
@@ -6145,7 +6174,8 @@ function applyLanguage(recalc) {
     } catch (e) {}
     ['m_freight_banner', 'e_freight_banner'].forEach(function (id) {
       const el = $(id);
-      if (el) el.style.display = isEn() ? 'none' : '';
+      // 영문 모드에는 5번 탭이 없으므로 이동·채택 버튼만 숨기고 연동 금액과 자동 체크는 보여 준다
+      if (el) el.querySelectorAll('button').forEach(function (b) { b.style.display = isEn() ? 'none' : ''; });
     });
   }
   try { syncUnitSwitchUI(); } catch (e) {}
@@ -6843,6 +6873,60 @@ bindSeg('c_view_grp', v => {
   applyContView();
 });
 
+// 한 단의 박스를 팔렛트 양 끝단에 맞춰 벌린다. 줄 사이 간격은 균등하고, 한 줄뿐이면 가운데 둔다.
+// 좌우 분할(X)은 앞뒤 방향을, 상하 분할(Y)은 좌우 방향을 정방향·회전 묶음별로 따로 벌린다.
+// 묶음마다 줄 수와 박스 폭이 달라 한꺼번에 벌리면 짧은 묶음이 한쪽으로 몰린다.
+// fill = [정방향, 회전] 묶음을 벌리는 정도 (1 = 끝단까지, 0 = 가운데로 밀착)
+function spreadRectsToEdges(rects, type, pL, pW, fill = [1, 1]) {
+  if (!rects || rects.length === 0) return rects;
+  const out = rects.map(r => ({ ...r }));
+  const spreadAxis = (group, pos, size, total, ratio) => {
+    const lines = new Map();
+    group.forEach(r => lines.set(r[pos], r[size]));
+    const starts = [...lines.keys()].sort((a, b) => a - b);
+    const free = total - starts.reduce((sum, p) => sum + lines.get(p), 0);
+    const gap = starts.length > 1 ? free * ratio / (starts.length - 1) : 0;
+    let cur = (free - gap * (starts.length - 1)) / 2;
+    const moved = new Map();
+    starts.forEach(p => { moved.set(p, cur); cur += lines.get(p) + gap; });
+    group.forEach(r => { r[pos] = moved.get(r[pos]); });
+  };
+  const byGroup = (pos, size, total) => [false, true].forEach((rot, i) =>
+    spreadAxis(out.filter(r => !!r.rot === rot), pos, size, total, fill[i]));
+  if (type === 'Y') byGroup('x', 'w', pL); else spreadAxis(out, 'x', 'w', pL, 1);
+  if (type === 'X') byGroup('y', 'h', pW); else spreadAxis(out, 'y', 'h', pW, 1);
+  return out;
+}
+
+// 윗단 박스 중 가장 적게 받쳐지는 박스의 바닥 지지율(0~1)
+function minLayerSupport(lower, upper) {
+  return upper.reduce((min, a) => {
+    const area = lower.reduce((sum, b) => sum
+      + Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x))
+      * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), 0);
+    return Math.min(min, area / (a.w * a.h));
+  }, 1);
+}
+
+// 홀·짝단을 끝단까지 벌린다. 벌린 빈칸 위에 윗단 박스가 떠서 바닥 지지율이 50% 아래로 내려가는
+// 배치만, 지지율 70% 이상이 되는 가장 넓은 간격(없으면 가장 잘 받쳐지는 간격)으로 대칭을 지키며 덜 벌린다.
+function spreadPatternLayers(c, pL, pW) {
+  const layout = fill => {
+    const odd = spreadRectsToEdges(c.rectsOdd, c.key, pL, pW, fill);
+    const even = spreadRectsToEdges(c.rectsEven, c.key, pL, pW, fill);
+    return { odd, even, support: Math.min(minLayerSupport(odd, even), minLayerSupport(even, odd)) };
+  };
+  let best = layout([1, 1]);
+  if ((c.key !== 'X' && c.key !== 'Y') || best.support >= 0.5) return best;
+  const better = (p, q) => Math.min(p.support, 0.7) - Math.min(q.support, 0.7) || p.fill - q.fill;
+  best.fill = 20;
+  for (let a = 10; a >= 0; a--) for (let b = 10; b >= 0; b--) {
+    const cand = { ...layout([a / 10, b / 10]), fill: a + b };
+    if (better(cand, best) > 0) best = cand;
+  }
+  return best;
+}
+
 // 2D Floor Packing (Pure A, Pure B, X-split, Y-split)
 function packFloor(areaL, areaW, itemL, itemW, allowMixed = true, gapMm = 0) {
   if (itemL <= 0 || itemW <= 0 || areaL <= 0 || areaW <= 0) return { count: 0, rects: [], desc: '0' };
@@ -6944,9 +7028,12 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
     const cw = pL - Lmm - Wmm, ch = pW - Lmm - Wmm;
     if (cw > 0 && ch > 0) {
       const inner = packFloor(cw, ch, Lmm, Wmm, true);
+      // 가운데 빈칸에 들어가는 박스는 팔렛트 중앙에 맞춘다
+      const offX = (pL - Math.max(0, ...inner.rects.map(ir => ir.x + ir.w))) / 2;
+      const offY = (pW - Math.max(0, ...inner.rects.map(ir => ir.y + ir.h))) / 2;
       inner.rects.forEach(ir => {
-        pwRectsOdd.push({ x: Wmm + ir.x, y: Wmm + ir.y, w: ir.w, h: ir.h, rot: ir.rot });
-        pwRectsEven.push({ x: Lmm + ir.x, y: Lmm + ir.y, w: ir.w, h: ir.h, rot: !ir.rot });
+        pwRectsOdd.push({ ...ir, x: offX + ir.x, y: offY + ir.y });
+        pwRectsEven.push({ ...ir, x: offX + ir.x, y: offY + ir.y });
       });
     }
     rawCandidates.push({
@@ -7024,21 +7111,6 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
   // Sort by count desc, then interlock true first
   rawCandidates.sort((a, b) => (b.count - a.count) || ((b.interlock ? 1 : 0) - (a.interlock ? 1 : 0)));
 
-  // Deduplicate identical geometries & spread boxes to pallet outer edges (real-world gap spacing)
-  function spreadRectsToEdges(rects, pL, pW) {
-    if (!rects || rects.length === 0) return rects;
-    let usedL = 0, usedW = 0;
-    for (const r of rects) {
-      if (r.x + r.w > usedL) usedL = r.x + r.w;
-      if (r.y + r.h > usedW) usedW = r.y + r.h;
-    }
-    return rects.map(r => {
-      const nx = usedL > r.w ? (r.x * (pL - r.w) / (usedL - r.w)) : ((pL - r.w) / 2);
-      const ny = usedW > r.h ? (r.y * (pW - r.h) / (usedW - r.h)) : ((pW - r.h) / 2);
-      return { ...r, x: nx, y: ny };
-    });
-  }
-
   // 기하학적 대칭(90° 회전·좌우/상하 반전) 시 동일한 패턴을 걸러내는 표준 시그니처
   function geomSignature(rects, pL, pW) {
     const norm = arr => arr
@@ -7063,17 +7135,15 @@ function generatePalletPatterns(pL, pW, Lmm, Wmm) {
     return transforms.map(norm).sort()[0];
   }
 
+  // 같은 배치는 하나만 남기고, 남은 배치는 끝단에 맞춰 벌린다 (핀휠은 만들 때 이미 네 모서리에 맞춰져 있다)
   const seen = new Set();
   const unique = [];
   for (const c of rawCandidates) {
     const sig = c.count + ':' + geomSignature(c.rectsOdd, pL, pW) + ':' + (c.interlock ? '1' : '0');
     if (seen.has(sig)) continue;
     seen.add(sig);
-    unique.push({
-      ...c,
-      rectsOdd: spreadRectsToEdges(c.rectsOdd, pL, pW),
-      rectsEven: spreadRectsToEdges(c.rectsEven, pL, pW)
-    });
+    const layers = c.key === 'PW' ? { odd: c.rectsOdd, even: c.rectsEven } : spreadPatternLayers(c, pL, pW);
+    unique.push({ ...c, rectsOdd: layers.odd, rectsEven: layers.even });
     if (unique.length >= 5) break;
   }
   return unique;
@@ -7407,7 +7477,30 @@ function make3DProjector(bounds, cam, vw, vh, pad) {
     const depth = y1 * cosP - dz * sinP;
     return [sx, sy, depth];
   };
-  return { project, cosY, sinY, cosP, sinP };
+  return { project, cosY, sinY, cosP, sinP, scale };
+}
+
+// 팔레트 정면(y=0 변, 평면도의 ▲ 정면과 같은 쪽)을 가리키는 바닥 화살표. 화면을 돌리면 함께 돈다.
+function palletFrontArrow3D(pL, p3d) {
+  const u = 1 / p3d.scale;                       // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
+  const cx = pL * 0.3, tip = -5 * u, neck = -15 * u, tail = -29 * u;
+  const pts = [[0, tip], [7, neck], [2.5, neck], [2.5, tail], [-2.5, tail], [-2.5, neck], [-7, neck]]
+    .map(([dx, y]) => p3d.project(cx + dx * u, y, 0).slice(0, 2).map(v => v.toFixed(1)).join(',')).join(' ');
+  const [lx, ly] = p3d.project(cx, tail - 6 * u, 0);
+  const left = p3d.project(cx, tail, 0)[0] < p3d.project(cx, tip, 0)[0];
+  return `<g class="front-arrow"><polygon points="${pts}" fill="var(--warn)"/>`
+    + `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="700" fill="var(--warn)">${t('pallet.svg3dFront')}</text></g>`;
+}
+
+// 카메라는 항상 위에서 내려다보므로 아래층부터 층별로 그려야 앞뒤가 뒤바뀌지 않는다.
+// 정면이 뒤로 돌아가 화물에 가려지는 시점에서는 화살표를 숨긴다.
+function renderPalletScene3D(cuboids, pL, p3d, totalHmm) {
+  const layers = new Map();
+  cuboids.forEach(c => { const k = Math.round(c.z); layers.has(k) ? layers.get(k).push(c) : layers.set(k, [c]); });
+  const boxes = [...layers.keys()].sort((a, b) => a - b).map(k => renderCuboids3D(layers.get(k), p3d)).join('');
+  const { cosY, cosP, sinP, scale } = p3d;
+  const visible = cosY > 0.05 || (-cosY * 5 * sinP / scale > totalHmm * cosP);
+  return boxes + (visible ? palletFrontArrow3D(pL, p3d) : '');
 }
 
 function renderCuboids3D(cuboids, p3d) {
@@ -7504,7 +7597,7 @@ function renderPallet3D() {
   }
 
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
@@ -8876,9 +8969,9 @@ function calcCost() {
   try { if (typeof updateContainerFreightHint === 'function') updateContainerFreightHint('cost'); } catch (e) {}
 }
 
-const CUSTOMS_FX_PERIOD = '2026-12-20 ~ 12-26';
-const CUSTOMS_FX = { USD: 1337.88, EUR: 1436.60, JPY: 827.09, CNY: 199.60 };
-const EXP_FX_DEFAULT = { USD: 1337.88, EUR: 1436.60, JPY: 827.09, CNY: 199.60 };
+const CUSTOMS_FX_PERIOD = '2026-12-27 ~ 2027-01-02';
+const CUSTOMS_FX = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
+const EXP_FX_DEFAULT = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
 // 사업계획 고정환율: 원가탭에서 '사업계획'을 누르면 이 값으로 고정한다 (EUR은 기존 계획값 유지)
 const PLAN_FX = { USD: 1400, EUR: 1500, JPY: 920, CNY: 187 };
 let planFxRates = { ...PLAN_FX };
@@ -9674,7 +9767,9 @@ function updateFreightLinkInfo() {
   const n = freightContCount();
   const txt = window._lastFreightSummary + (n > 1 ? ` × ${fmt(n)}대 = <strong>${fmt(total)}원</strong>` : '');
   ['m_freight_sync_txt', 'e_freight_sync_txt'].forEach(id => {
-    if ($(id)) $(id).innerHTML = `<strong>${isEn() ? '5. Trucking:' : '5. 안전운임:'}</strong> ${txt}`;
+    if ($(id)) $(id).innerHTML = isEn()
+      ? t('cost.inlandLink', { u: fmt(window._lastFreightEx), n: fmt(n), tot: fmt(total) })
+      : `<strong>5. 안전운임:</strong> ${txt}`;
   });
   if (!window._calcReady || window._suppressAutoSync) return;
   if ($('m_auto_freight') && $('m_auto_freight').checked) { setNumInput('m_local', total); calcCost(); }
@@ -16603,8 +16698,11 @@ async function downloadCurrentPDF() {
     let cur = '';
     for (const ch of String(text)) {
       if (ch === '\n') { out.push(cur); cur = ''; continue; }
-      if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; }
-      else cur += ch;
+      if (cur && ctx.measureText(cur + ch).width > maxW) {
+        const sp = isEn() && ch !== ' ' ? cur.lastIndexOf(' ') : -1; // 영문은 단어 단위로 줄을 바꾼다
+        if (sp > 0) { out.push(cur.slice(0, sp)); cur = cur.slice(sp + 1) + ch; }
+        else { out.push(cur); cur = ch; }
+      } else cur += ch;
     }
     if (cur) out.push(cur);
     return out;
@@ -16879,7 +16977,7 @@ function getImportRequestForm() {
           reqRow('1박스 입수량 (EA/CTN)', '1박스당 입수 수량', ''),
           reqRow('총 박스 수 (CTN)', '전체 박스 수', ''),
           reqRow('박스 중량 G.W. / N.W. (kg)', '1박스 기준', ''),
-          reqRow('팔렛트 적재 여부 / 규격', '1200×1000 / 1219×1016(48"×40") / 미적재', ''),
+          reqRow('팔렛트 적재 여부 / 규격 / 재질', '1200×1000 / 1219×1016(48"×40") / 미적재 · 플라스틱 / 목재', ''),
           reqRow('선적항 (POL) / 선적공항', '출발항', ''),
           reqRow('희망 운송수단', 'FCL 20FT / 40FT · LCL · 항공', '')
         ]
@@ -16901,7 +16999,8 @@ function getImportRequestForm() {
       '인코텀즈(EXW~CIF)와 통화를 적어 주십시오.',
       '[기입력]은 당사 파악값입니다. 맞는지 확인해 주시고 다르면 정정해 주십시오.',
       '[미확인]은 요청 항목입니다. 회신 기입란에 기재해 주십시오.',
-      '회색 음영 행은 해당 없음이므로 기재를 생략하셔도 됩니다.'
+      '회색 음영 행은 해당 없음이므로 기재를 생략하셔도 됩니다.',
+      '식품 HACCP·의약품/의료기기 GMP 시설 입고분은 플라스틱 팔렛트를 우선 검토하고, 목재는 반입 가능 여부를 확인해 주십시오.'
     ]
   };
 }
@@ -16967,7 +17066,8 @@ function getExportRequestForm() {
       '[미확인]은 요청 항목입니다. 회신 기입란에 기재해 주십시오.',
       '회색 음영 행은 해당 없음이므로 기재를 생략하셔도 됩니다.',
       'DDP는 수입자(통관 명의)와 현지 VAT 환급 여부에 따라 원가가 달라집니다.',
-      '목재 팔렛트는 ISPM-15 열처리·IPPC 마크가 없으면 반송·폐기될 수 있습니다.'
+      '목재 팔렛트는 ISPM-15 열처리·IPPC 마크가 없으면 반송·폐기될 수 있습니다.',
+      '식품 HACCP·의약품/의료기기 GMP 시설 입고분은 플라스틱 팔렛트를 우선 검토하고, 목재는 반입 가능 여부를 확인해 주십시오.'
     ]
   };
 }
@@ -17016,7 +17116,7 @@ function getImportRequestFormEn() {
           reqRow('Pieces per box (EA/CTN)', 'Quantity per carton', ''),
           reqRow('Total boxes (CTN)', 'Total number of cartons', ''),
           reqRow('Box G.W. / N.W. (kg)', 'Per box', ''),
-          reqRow('Palletized? / pallet size', '1200×1000 / 1219×1016 (48"×40") / floor-loaded', ''),
+          reqRow('Palletized? / pallet size / material', '1200×1000 / 1219×1016 (48"×40") / floor-loaded · plastic / wood', ''),
           reqRow('Port of loading (POL) / airport', 'Departure port', ''),
           reqRow('Preferred transport mode', 'FCL 20FT / 40FT · LCL · Air', '')
         ]
@@ -17038,7 +17138,8 @@ function getImportRequestFormEn() {
       'Please state the Incoterm (EXW–CIF) and currency.',
       '[Provided] is our understanding — please confirm or correct it.',
       '[To confirm] items are requested — please fill them in the response column.',
-      'Grey rows are not applicable; you may skip them.'
+      'Grey rows are not applicable; you may skip them.',
+      'For food HACCP or pharma/medical device GMP sites, consider plastic pallets first and check whether the site accepts wood pallets.'
     ]
   };
 }
@@ -17111,7 +17212,8 @@ function getExportRequestFormEn() {
       '[To confirm] items are requested — please fill them in the response column.',
       'Grey rows are not applicable; you may skip them.',
       'DDP cost varies with the importer of record and local VAT refund status.',
-      'Wood pallets without ISPM-15 heat treatment or the IPPC mark may be returned or destroyed.'
+      'Wood pallets without ISPM-15 heat treatment or the IPPC mark may be returned or destroyed.',
+      'For food HACCP or pharma/medical device GMP sites, consider plastic pallets first and check whether the site accepts wood pallets.'
     ]
   };
 }
@@ -17646,6 +17748,7 @@ function buildPalletMixLayout(skus, pL, pW, usableHmm, pHmm) {
   // 1) 사이즈별로 팔렛트 바닥 전체를 쓸 때의 1단 최대 수량과 배치 좌표
   var zones = ordered.map(function (s) {
     var pack = packFloor(pL, pW, s.Lmm, s.Wmm, true, 0);
+    pack.rects = spreadRectsToEdges(pack.rects, pack.type, pL, pW);
     var perLayer = pack.count;
     var maxLayers = perLayer > 0 ? Math.floor(usableHmm / s.Hmm) : 0;
     return {
@@ -18079,7 +18182,7 @@ function renderPalletMix3D() {
   });
 
   var html = '<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svg3dTitle', { k: layout.activeZones.length, layers: first.layers.length }) + '</text>';
-  html += renderCuboids3D(cuboids, p3d);
+  html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
   svg.innerHTML = html;
 }
 
@@ -18300,6 +18403,21 @@ try { initFeedback(); } catch (e) { console.error('initFeedback', e); }
     }
     if (e.target.classList && e.target.classList.contains('modal-bg')) e.target.hidden = true;
   });
+})();
+</script>
+<script id="lang_switch">
+/* 언어 버튼: 입력값을 저장하고 보던 탭 그대로 짝 페이지로 이동한다 */
+(function () {
+  if (currentLang !== 'ko') {
+    currentLang = 'ko';
+    syncUnitInputs(isImp());
+    applyLanguage(true);
+  }
+  setLang = function (lang) {
+    if (lang !== 'en') return;
+    saveInputs();
+    location.href = './en/index.html?tab=' + encodeURIComponent(getActiveTabName());
+  };
 })();
 </script>
 </body>

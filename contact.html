@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>문의 | 물류·관세 실무 계산기</title>
+<meta name="description" content="물류·관세 실무 계산기 문의 안내. 오류 제보, 기능 제안, HS·운임·FTA 데이터 요청, 개인정보 관련 요청을 메일로 받습니다.">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
+  .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
+  .about-card p, .about-card li { font-size:13px; color:var(--ink); }
+  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
+  .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:460px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/contact.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/contact.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/contact.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="./index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="./about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="./en/contact.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <header class="about-card about-hero">
+    <h1>문의</h1>
+    <p>오류 제보, 기능 제안, 데이터 요청을 받습니다. 편한 방법으로 보내 주세요.</p>
+  </header>
+
+  <section class="about-card">
+    <h2>메일</h2>
+    <p><a href="mailto:seserea2@naver.com">seserea2@naver.com</a></p>
+    <p>운영자 Yeoni가 직접 확인합니다. 개인정보 열람·삭제 요청도 이 메일로 보내 주세요.</p>
+  </section>
+
+  <section class="about-card">
+    <h2>다른 방법</h2>
+    <ul>
+      <li><b>의견개진 코너</b>: <a href="./index.html#fb_card">계산기 화면 아래</a>에서 의견 유형과 관련 탭을 고르면 메일 내용이 자동으로 정리됩니다.</li>
+      <li><b>GitHub 이슈</b>: <a href="https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new" target="_blank" rel="noopener noreferrer">이슈 남기기</a> (GitHub 로그인 필요, 내용은 공개됩니다)</li>
+    </ul>
+  </section>
+
+  <section class="about-card">
+    <h2>이렇게 보내 주시면 빨라요</h2>
+    <ul>
+      <li><b>오류 제보</b>: 탭 이름, 입력한 값, 나온 결과, 예상한 결과</li>
+      <li><b>데이터 요청</b>: HS 번호나 품목명, 협정·터미널·구간 이름, 근거 고시나 공지 주소</li>
+      <li>거래처 이름이나 실제 단가처럼 민감한 정보는 빼고 보내 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="about-card">
+    <h2>안내</h2>
+    <p>개별 거래의 품목분류·세액 확정이나 통관 대행은 하지 않습니다. 확정이 필요한 내용은 관세청이나 관세사에게 확인해 주세요.</p>
+  </section>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="./index.html">계산기</a> ·
+    <a href="./guides/index.html">실무 가이드</a> ·
+    <a href="./about.html">소개·이용안내</a> ·
+    <a href="#" data-modal="disc">면책조항</a> ·
+    <a href="./privacy.html">개인정보처리방침</a> ·
+    <a href="./contact.html">문의</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+  </div></div>
+</body>
+</html>

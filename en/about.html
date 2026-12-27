@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>About the Logistics &amp; Customs Calculator</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
+  .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
+  .about-card p, .about-card li { font-size:13px; color:var(--ink); }
+  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
+  .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:460px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/about.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/about.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/about.html">
+<meta name="description" content="What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="About the Logistics &amp; Customs Calculator">
+<meta property="og:description" content="What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.">
+<meta property="og:url" content="https://yeonilogi.com/en/about.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="./index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="./index.html" class="sn-calc">Calculator</a>
+      <a href="./guides/index.html" class="sn-guides">Guides (10)</a>
+      <a href="./about.html" class="sn-about active">About</a>
+      <a class="sn-lang" href="../about.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <header class="about-card about-hero">
+    <h1>About the Logistics & Customs Calculator</h1>
+    <p>A free web calculator for people who plan shipments and quote prices. It puts pallet loading, container CBM, air and sea freight, landed cost and export pricing on one screen. Results can be saved as a PDF report or an Excel (.xls) file.</p>
+  </header>
+
+  <section class="about-card">
+    <h2>What you can do</h2>
+    <ul>
+      <li><b>1. Pallet</b>: boxes per layer, layers, pallets needed and mixed sizes, with 2D and 3D views</li>
+      <li><b>2. Container</b>: pallets or loose cartons in six container types, by space and by weight</li>
+      <li><b>3. Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
+      <li><b>4. VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
+      <li><b>6. D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
+      <li><b>7. Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
+      <li><b>Import Cost</b>: landed cost for imports into Korea, including duty and VAT</li>
+      <li><b>Export Price</b>: unit price from EXW to DDP by markup, margin or target price</li>
+    </ul>
+    <p>Tab 5 (Korean trucking tariff) is available in the Korean version only.</p>
+  </section>
+
+  <section class="about-card">
+    <h2>Data and scope</h2>
+    <ul>
+      <li>Loading, freight and Incoterms tools can be used for any route.</li>
+      <li>Exchange rates, HS presets, duty rates and VAT follow Korean customs data. Local charges are entered in Korean won (KRW). For other countries, enter your own rates.</li>
+      <li>Guides cover rules that are used internationally: Incoterms 2020, CISG, UCP 600, ISPM 15, Institute Cargo Clauses, York-Antwerp Rules, the Montreal Convention and the Hague-Visby Rules.</li>
+      <li>Your entries are saved in your browser and stay there for your next visit.</li>
+    </ul>
+  </section>
+
+  <section class="about-card" id="disclaimer">
+    <h2>Disclaimer</h2>
+    <p>The calculator and guides are for reference only and are not legal or customs advice. Results depend on your entries and on the data available when the page was published. Confirm current rates and rules with customs, your carrier or your forwarder before any transaction. The author accepts no liability for losses or disputes that result from using them.</p>
+  </section>
+
+  <section class="about-card" id="privacy">
+    <h2>Privacy policy</h2>
+    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, contact emails and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
+  </section>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="./index.html">Calculator</a> ·
+    <a href="./guides/index.html">Guides</a> ·
+    <a href="./about.html">About</a> ·
+    <a href="./about.html#disclaimer">Disclaimer</a> ·
+    <a href="./privacy.html">Privacy</a> ·
+    <a href="./contact.html">Contact</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>

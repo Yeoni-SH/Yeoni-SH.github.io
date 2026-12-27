@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UCP 600 Summary: Letter of Credit Rules and Time Limits</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/15-ucp600-letter-of-credit.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/15-ucp600-letter-of-credit.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/15-ucp600-letter-of-credit.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/15-ucp600-letter-of-credit.html">
+<meta name="description" content="UCP 600 in plain English: how banks examine documents, the 5-day and 21-day limits, tolerances, transport and insurance documents, and discrepancies.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="UCP 600 Summary: Letter of Credit Rules and Time Limits">
+<meta property="og:description" content="UCP 600 in plain English: how banks examine documents, the 5-day and 21-day limits, tolerances, transport and insurance documents, and discrepancies.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/15-ucp600-letter-of-credit.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/15-ucp600-letter-of-credit.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">Home</a> › <a href="./index.html">Guides</a> › <span>UCP 600 letter of credit summary</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-law">Trade rules</span>
+      <span class="art-no">Guide 07</span>
+      <span class="art-date">Data as of 2026-12-20 · Updated 2026-12-26</span>
+    </div>
+    <h1>UCP 600 Summary: Letter of Credit Rules and Time Limits</h1>
+    <p class="art-desc">UCP 600 in plain English: how banks examine documents, the 5-day and 21-day limits, tolerances, transport and insurance documents, and discrepancies.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#UCP 600</span><span class="kw">#letter of credit rules</span><span class="kw">#letter of credit discrepancies</span><span class="kw">#21 days presentation</span><span class="kw">#5 banking days</span><span class="kw">#transferable letter of credit</span></div>
+  </header>
+  <main class="art-body">
+  <div class="callout">UCP 600 is the ICC rule book for letters of credit, in force since 1 July 2007 with 39 articles. It is not a law. It applies <strong>when the credit says so</strong>. The core idea is simple: <strong>banks look at documents, not goods.</strong></div>
+  <nav class="toc"><div class="toc-tit">Contents</div><ol><li><a href="#sec-three-principles">Three principles</a></li><li><a href="#sec-time-limits-and-tolerances">Time limits and tolerances</a></li><li><a href="#sec-what-banks-check-in-each-document">What banks check in each document</a></li><li><a href="#sec-partial-shipments-instalments-and-transfer">Partial shipments, instalments and transfer</a></li><li><a href="#sec-related-icc-rules">Related ICC rules</a></li><li><a href="#sec-common-discrepancies">Common discrepancies</a></li><li><a href="#sec-try-it-in-the-calculator">Try it in the calculator</a></li></ol></nav>
+  <section class="art-sec" id="sec-three-principles"><h2>Three principles</h2><div class="tbl-wrap"><table><thead><tr><th>Principle</th><th>Meaning</th><th>Article</th></tr></thead><tbody><tr><td>Independence</td><td>The credit is separate from the sales contract. If the documents comply, the bank pays even if the parties are in dispute</td><td>4</td></tr><tr><td>Documents only</td><td>Banks deal with documents, not with goods or services</td><td>5</td></tr><tr><td>Consistency</td><td>Data in the documents must not conflict with the credit or with each other. It does not have to be identical</td><td>14(d)</td></tr></tbody></table></div>
+<ul><li>A credit is <strong>irrevocable</strong> even if it does not say so (Article 3). A change needs the agreement of the issuing bank, the confirming bank if there is one, and the beneficiary (Article 10).</li><li>A confirming bank gives its own promise to pay (Article 8). Ask for confirmation when the issuing bank or its country is a risk.</li></ul></section>
+<section class="art-sec" id="sec-time-limits-and-tolerances"><h2>Time limits and tolerances</h2><div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Rule</th><th>Article</th></tr></thead><tbody><tr><td>Bank examination</td><td>Up to <strong>5 banking days</strong> after the day of presentation</td><td>14(b)</td></tr><tr><td>Presentation of documents</td><td>Within <strong>21 calendar days</strong> after shipment, and before the credit expires</td><td>14(c)</td></tr><tr><td>Refusal notice</td><td>One single notice listing every discrepancy, by the end of the 5th banking day</td><td>16</td></tr><tr><td>"On or about" a date</td><td>5 days before to 5 days after, both ends included</td><td>3</td></tr><tr><td>"About" or "approximately"</td><td>10% more or less on the amount, quantity or unit price it refers to</td><td>30(a)</td></tr><tr><td>Quantity tolerance</td><td>5% more or less, but not when the credit counts packing units or items. Drawings may not exceed the credit amount</td><td>30(b)</td></tr><tr><td>Insurance amount</td><td>At least <strong>110%</strong> of the CIF or CIP value if the credit is silent</td><td>28(f)</td></tr><tr><td>Expiry on a bank holiday</td><td>Moves to the next banking day. <strong>The latest shipment date does not move</strong></td><td>29</td></tr></tbody></table></div>
+<p>If a bank misses the notice rules, it can no longer claim that the documents are discrepant (Article 16(f)).</p></section>
+<section class="art-sec" id="sec-what-banks-check-in-each-document"><h2>What banks check in each document</h2><div class="tbl-wrap"><table><thead><tr><th>Document</th><th>Key points</th><th>Article</th></tr></thead><tbody><tr><td>Commercial invoice</td><td>Issued by the beneficiary, made out to the applicant, same currency as the credit. Goods description must match the credit. No signature needed</td><td>18</td></tr><tr><td>Bill of lading</td><td>Carrier's name, on-board notation and date, ports as in the credit, full set of originals</td><td>20</td></tr><tr><td>Multimodal document</td><td>Date of dispatch, taking in charge or shipment, and the places stated in the credit</td><td>19</td></tr><tr><td>Air waybill</td><td>Carrier's name, date of issue, airports, original for the shipper</td><td>23</td></tr><tr><td>Clean document</td><td>No note about defective goods or packing. The word "clean" is not required</td><td>27</td></tr><tr><td>Insurance document</td><td>Issued by the insurer or its agent, dated no later than shipment. <strong>Cover notes are not accepted</strong></td><td>28</td></tr></tbody></table></div>
+<ul><li>A transport document that says goods are or will be loaded on deck is refused. A clause that they <em>may</em> be carried on deck is acceptable (Article 26).</li><li>"Shipper's load and count" is acceptable (Article 26).</li></ul></section>
+<section class="art-sec" id="sec-partial-shipments-instalments-and-transfer"><h2>Partial shipments, instalments and transfer</h2><ul><li><strong>Partial shipments</strong> are allowed unless the credit forbids them (Article 31).</li><li><strong>Instalments</strong>: if one instalment is missed, the credit stops for that one and all later ones (Article 32).</li><li><strong>Transfer</strong> is possible only if the credit says "transferable". The second beneficiary cannot transfer it again. Amount, unit price, expiry, presentation period and latest shipment date may be reduced, and the insurance percentage may be raised (Article 38).</li><li>If a credit expires while a bank is closed by force majeure, the bank does not pay under it after reopening (Article 36).</li></ul></section>
+<section class="art-sec" id="sec-related-icc-rules"><h2>Related ICC rules</h2><div class="tbl-wrap"><table><thead><tr><th>Rule</th><th>Use</th></tr></thead><tbody><tr><td>ISBP 821 (2023)</td><td>How banks examine documents under UCP 600. The first place to look in a discrepancy dispute</td></tr><tr><td>eUCP 2.1</td><td>Supplement for electronic documents</td></tr><tr><td>URR 725</td><td>Reimbursement between banks</td></tr><tr><td>URC 522</td><td>Documentary collections (D/P, D/A). The bank <strong>does not guarantee payment</strong></td></tr></tbody></table></div>
+<p>UCP 600 is still the current version. In March 2026 the ICC Banking Commission decided not to go ahead with a revision.</p></section>
+<section class="art-sec" id="sec-common-discrepancies"><h2>Common discrepancies</h2><ul><li><strong>Late presentation.</strong> Documents arrive more than 21 days after shipment, even though the credit has not expired.</li><li><strong>Wrong insurance date.</strong> The insurance document is dated after the bill of lading and does not say cover started from shipment.</li><li><strong>Terms that do not match.</strong> The price is FOB but the credit asks for CIF documents. Ask for an amendment as soon as you receive the credit.</li><li><strong>FCA with an on-board bill of lading.</strong> The seller may not be able to obtain it. Use the on-board B/L option in Incoterms 2020.</li><li><strong>Documents the buyer controls</strong>, such as an inspection certificate signed by the buyer. Ask for their removal.</li></ul></section>
+<section class="art-sec" id="sec-try-it-in-the-calculator"><h2>Try it in the calculator</h2><ul><li><strong>Export Price tab</strong>: build the CIF price with insurance on 110% of the value, then check amount, unit price and quantity against the credit.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">Run the same numbers in the free calculator</div><a class="calc-cta" href="../index.html?tab=export">▶ Open the Export Price tab</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. What if the credit and the sales contract differ?</summary><div class="faq-a">The bank follows only the credit. Compare both on the day you receive it and ask for an amendment before shipping.</div></details>
+<details class="faq"><summary>Q. Do I lose payment if there is a discrepancy?</summary><div class="faq-a">Not automatically. The issuing bank may ask the applicant to accept it. But the payment guarantee is gone, and fees and delays follow.</div></details>
+<details class="faq"><summary>Q. Can I always use the 5% tolerance?</summary><div class="faq-a">No. It does not apply when the quantity is stated in packing units or items, such as 1,000 cartons. It is mostly used for goods sold by weight or volume.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>Related guides</h2>
+    <div class="rel-grid"><a class="rel-card" href="./16-incoterms-cisg-rules.html"><span class="rel-no">08</span><span class="rel-tit">Incoterms 2020 rules and CISG</span></a><a class="rel-card" href="./17-marine-insurance-general-average.html"><span class="rel-no">09</span><span class="rel-tit">Cargo insurance and general average</span></a><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">Incoterms 2020 cost comparison</span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./11-lcl-vs-fcl-switch.html"><span>← Previous</span><b>LCL vs FCL break-even point</b></a><a class="pn next" href="./16-incoterms-cisg-rules.html"><span>Next →</span><b>Incoterms 2020 rules and CISG</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../privacy.html">Privacy</a> ·
+    <a href="../contact.html">Contact</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>

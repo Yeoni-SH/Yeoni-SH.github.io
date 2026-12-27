@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ISPM 15 Wood Pallet Rules: Heat Treatment and IPPC Stamp</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/09-wood-pallet-ispm15.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/09-wood-pallet-ispm15.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/09-wood-pallet-ispm15.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/09-wood-pallet-ispm15.html">
+<meta name="description" content="What ISPM 15 requires for wood pallets and crates: heat treatment at 56°C for 30 minutes, the IPPC mark, exemptions, repairs and alternatives.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ISPM 15 Wood Pallet Rules: Heat Treatment and IPPC Stamp">
+<meta property="og:description" content="What ISPM 15 requires for wood pallets and crates: heat treatment at 56°C for 30 minutes, the IPPC mark, exemptions, repairs and alternatives.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/09-wood-pallet-ispm15.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/09-wood-pallet-ispm15.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">Home</a> › <a href="./index.html">Guides</a> › <span>ISPM 15 rules for wood pallets</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">Loading</span>
+      <span class="art-no">Guide 05</span>
+      <span class="art-date">Data as of 2026-12-20 · Updated 2026-12-27</span>
+    </div>
+    <h1>ISPM 15 Wood Pallet Rules: Heat Treatment and IPPC Stamp</h1>
+    <p class="art-desc">What ISPM 15 requires for wood pallets and crates: heat treatment at 56°C for 30 minutes, the IPPC mark, exemptions, repairs and alternatives.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#ISPM 15</span><span class="kw">#ISPM 15 heat treatment</span><span class="kw">#IPPC stamp</span><span class="kw">#heat treated pallet</span><span class="kw">#export pallet requirements</span><span class="kw">#wood packaging material</span></div>
+  </header>
+  <main class="art-body">
+  <div class="callout">Wood pallets that cross a border need <strong>an approved treatment and the IPPC mark</strong>. Without them, customs or plant health officers can order treatment, destruction or return. Plastic and paper pallets are outside the rule.</div>
+  <nav class="toc"><div class="toc-tit">Contents</div><ol><li><a href="#sec-what-is-covered-and-what-is-exempt">What is covered and what is exempt</a></li><li><a href="#sec-approved-treatments">Approved treatments</a></li><li><a href="#sec-what-the-ippc-mark-shows">What the IPPC mark shows</a></li><li><a href="#sec-wood-plastic-or-paper-pallet">Wood, plastic or paper pallet?</a></li><li><a href="#sec-wood-pallets-at-food-pharma-and-medical-device-sites">Wood pallets at food, pharma and medical device sites</a></li><li><a href="#sec-points-to-check-before-shipping">Points to check before shipping</a></li><li><a href="#sec-try-it-in-the-calculator">Try it in the calculator</a></li></ol></nav>
+  <section class="art-sec" id="sec-what-is-covered-and-what-is-exempt"><h2>What is covered and what is exempt</h2><ul><li><strong>Covered</strong>: pallets, dunnage, crates, boxes and other packaging made of raw wood.</li><li><strong>Exempt</strong>: packaging made entirely of processed wood such as plywood, particle board, OSB or veneer, and packaging made entirely of thin wood (6 mm or less). Sawdust, wood shavings and wood wool are exempt too.</li><li>If raw wood blocks are fixed to a plywood pallet, the raw wood still needs treatment and the mark.</li></ul></section>
+<section class="art-sec" id="sec-approved-treatments"><h2>Approved treatments</h2><div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Treatment</th><th>Key requirement</th></tr></thead><tbody><tr><td>HT</td><td>Heat treatment</td><td>56 °C for at least 30 continuous minutes through the whole wood, including the core</td></tr><tr><td>DH</td><td>Dielectric heating (such as microwave)</td><td>60 °C for 1 continuous minute through the whole wood</td></tr><tr><td>MB</td><td>Methyl bromide fumigation</td><td>Allowed, but its use is increasingly restricted</td></tr><tr><td>SF</td><td>Sulphuryl fluoride fumigation</td><td>Dose, temperature and time set by the standard</td></tr></tbody></table></div>
+<p>HT is the most widely used. The wood must also be debarked. Small pieces of bark may remain if they are up to 3 cm wide, or if wider, up to 50 square cm each.</p></section>
+<section class="art-sec" id="sec-what-the-ippc-mark-shows"><h2>What the IPPC mark shows</h2><ol><li>The IPPC symbol</li><li>The two-letter country code</li><li>The code of the producer or treatment provider</li><li>The treatment code (HT, DH, MB or SF)</li></ol>
+<p>The mark must be legible, durable, non-transferable and visible to inspectors. Marking two opposite sides is the usual practice.</p></section>
+<section class="art-sec" id="sec-wood-plastic-or-paper-pallet"><h2>Wood, plastic or paper pallet?</h2><p>Typical empty weights used in the calculator:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Size (mm)</th><th>Plastic rental</th><th>Plastic one-way</th><th>Wood rental</th><th>Wood one-way</th></tr></thead><tbody><tr><td>1100×1100×150</td><td>19.5 kg</td><td>10.5 kg</td><td>25 kg</td><td>18 kg</td></tr><tr><td>1200×1000×150</td><td>20.0 kg</td><td>10.5 kg</td><td>25 kg</td><td>18 kg</td></tr><tr><td>1219×1016×150 (48×40 in)</td><td>23.8 kg</td><td>11.0 kg</td><td>29 kg</td><td>18 kg</td></tr><tr><td>1200×800×144 (EUR)</td><td>14.5 kg</td><td>6.5 kg</td><td>25 kg</td><td>15 kg</td></tr></tbody></table></div>
+<ul><li><strong>Wood</strong>: strong and high friction. Needs ISPM 15 treatment and protection from moisture and mold.</li><li><strong>Plastic</strong>: no treatment, clean and light. It can be slippery and may bend on racks or in heat.</li><li><strong>Paper</strong>: light and exempt, but weak against moisture and heavy loads.</li></ul></section>
+<section class="art-sec" id="sec-wood-pallets-at-food-pharma-and-medical-device-sites"><h2>Wood pallets at food, pharma and medical device sites</h2><p>ISPM 15 is a plant health rule, not a hygiene rule. A marked pallet can still be refused at a clean site.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Usual practice</th></tr></thead><tbody><tr><td>Food (HACCP)</td><td>As a rule, keep wood pallets out of the HACCP building and store them in a separate building. Move goods onto plastic pallets before they go in.</td></tr><tr><td>Pharma (GMP)</td><td>Plastic is recommended. Keep wood away from products, ingredients and packaging materials.</td></tr><tr><td>Medical devices (GMP)</td><td>Protect packs from damage, moisture and contamination. Plastic is recommended, above all for sterile goods.</td></tr></tbody></table></div>
+<ul><li><strong>Most rules do not name wood pallets.</strong> HACCP and GMP rules ask for control of contamination, and each site turns that into its own pallet policy. Ask the receiving site first.</li><li><strong>Food certification is stricter.</strong> Guidance to the BRCGS food safety standard (issue 9) says wood pallets should not be used in open product areas.</li><li><strong>Watch for musty odor in drugs.</strong> Mold can turn the wood preservative TBP into TBA, which taints products. The US FDA recommends not storing drug products, components or packaging near wood unless it is assured to be free of halogenated phenolic preservatives.</li><li><strong>Budget for the swap.</strong> Moving goods from wood to plastic pallets costs labor and needs space for the empty wood pallets.</li></ul></section>
+<section class="art-sec" id="sec-points-to-check-before-shipping"><h2>Points to check before shipping</h2><ul><li><strong>Faded or incomplete marks.</strong> Common on reused pallets. Reject them before loading.</li><li><strong>Repaired pallets.</strong> Up to about one third of the wood may be replaced, using treated wood. Above that the pallet counts as remanufactured: old marks must be removed and the pallet treated and marked again.</li><li><strong>Loose dunnage.</strong> Blocks and braces inside the container need the mark too.</li><li><strong>Destination rules.</strong> Some countries exempt certain origins or ask for more. Check with the plant health authority of the importing country.</li></ul></section>
+<section class="art-sec" id="sec-try-it-in-the-calculator"><h2>Try it in the calculator</h2><ul><li><strong>1. Pallet tab</strong>: choose plastic or wood and rental or one-way. The empty weight fills in and warnings appear for overload.</li><li><strong>Export Price tab</strong>: add the pallet purchase and treatment cost under export packing.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">Run the same numbers in the free calculator</div><a class="calc-cta" href="../index.html?tab=pallet">▶ Open the 1. Pallet tab</a><a class="calc-cta" href="../index.html?tab=export">▶ Open the Export Price tab</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. Do plastic pallets need an IPPC stamp?</summary><div class="faq-a">No. ISPM 15 covers wood packaging only.</div></details>
+<details class="faq"><summary>Q. Does ISPM 15 treatment expire?</summary><div class="faq-a">No. Treatment counts for the whole service life of the pallet, unless more than about one third of it is replaced. Buyers may still ask for recently treated pallets.</div></details>
+<details class="faq"><summary>Q. Are plywood pallets exempt?</summary><div class="faq-a">Yes, if they are made entirely of processed wood. Raw wood parts attached to them are not exempt.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>Related guides</h2>
+    <div class="rel-grid"><a class="rel-card" href="./01-pallet-loading-guide.html"><span class="rel-no">01</span><span class="rel-tit">How many boxes fit on a pallet</span></a><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">Container CBM and real loading capacity</span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">06</span><span class="rel-tit">LCL vs FCL break-even point</span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./04-incoterms-2020-cost.html"><span>← Previous</span><b>Incoterms 2020 cost comparison</b></a><a class="pn next" href="./11-lcl-vs-fcl-switch.html"><span>Next →</span><b>LCL vs FCL break-even point</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../privacy.html">Privacy</a> ·
+    <a href="../contact.html">Contact</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>

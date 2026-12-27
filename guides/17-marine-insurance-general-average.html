@@ -78,8 +78,6 @@
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -123,12 +121,6 @@
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -148,8 +140,15 @@
   .pn b { font-size:13px; }
   .pn:hover { border-color:var(--brand-2); }
 </style>
-<link rel="canonical" href="https://yeoni-sh.github.io/guides/17-marine-insurance-general-average.html">
-<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/17-marine-insurance-general-average.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <nav class="site-nav">
@@ -159,6 +158,7 @@
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/17-marine-insurance-general-average.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </nav>
@@ -169,13 +169,11 @@
       <span class="chip chip-law">법령/무역규범</span>
       <span class="art-no">가이드 17</span>
       <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>해상보험·공동해손 규범 요약 — 영국 해상보험법(MIA 1906)·협회적하약관(ICC)·요크-앤트워프 규칙</h1>
     <p class="art-desc">적하보험의 바탕인 MIA 1906과 2015년 보험법, ICC(A)(B)(C) 담보 범위 비교, 공동해손을 정산하는 요크-앤트워프 규칙을 숫자 예시로 정리.</p>
     <div class="g-kws" style="margin-top:9px"><span class="kw">#해상보험법 MIA</span><span class="kw">#협회적하약관 ICC</span><span class="kw">#ICC A B C 차이</span><span class="kw">#공동해손</span><span class="kw">#요크 앤트워프 규칙</span><span class="kw">#적하보험 담보범위</span></div>
   </header>
-  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-mia-1906-해상보험의-원칙">1) MIA 1906 — 해상보험의 원칙</a></li><li><a href="#sec-2-icc-a-b-c-무엇까지-보상하나">2) ICC(A)·(B)·(C) — 무엇까지 보상하나</a></li><li><a href="#sec-3-공동해손-모두를-살린-손해는-모두가-나눈다">3) 공동해손 — 모두를 살린 손해는 모두가 나눈다</a></li><li><a href="#sec-4-공동해손이-선언되면-할-일">4) 공동해손이 선언되면 할 일</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-mia-1906-해상보험의-원칙"><h2>1) MIA 1906 — 해상보험의 원칙</h2><div class="tbl-wrap"><table><thead><tr><th>원칙</th><th>내용</th><th>조문</th></tr></thead><tbody><tr><td>손해보상</td><td>보험자는 약정한 범위에서 해상 손해를 보상한다</td><td>제1조</td></tr><tr><td>피보험이익</td><td><strong>손해가 난 때</strong> 이익이 있어야 한다. 계약할 때는 없어도 된다</td><td>제5조·제6조</td></tr><tr><td>보험가액</td><td>적하는 원가 + 선적비용 + 보험비용</td><td>제16조</td></tr><tr><td>근인주의</td><td>담보위험이 가장 직접적인 원인일 때 보상. 고의·지연·고유의 하자는 면책</td><td>제55조</td></tr><tr><td>현실전손</td><td>멸실되거나 원래 종류의 물건이 아니게 됨, 또는 회복할 수 없게 빼앗김</td><td>제57조</td></tr><tr><td>추정전손</td><td>전손이 불가피해 보이거나 구하는 비용이 가액을 넘음. <strong>위부 통지</strong>가 필요</td><td>제60조~제62조</td></tr><tr><td>손해방지</td><td>피보험자는 손해를 막거나 줄일 조치를 해야 한다</td><td>제78조</td></tr><tr><td>대위</td><td>보험금을 지급한 보험자가 피보험자의 권리를 넘겨받는다</td><td>제79조</td></tr></tbody></table></div>
@@ -185,7 +183,6 @@
 <ul><li>고지의무(MIA 제18조~제20조)가 폐지되고 <strong>공정한 위험 제시</strong> 의무로 바뀌었다.</li><li>고지를 잘못해도 무조건 취소되지 않는다. 고의나 무모한 경우가 아니면 보험료나 조건 차이에 맞춰 조정한다.</li><li>담보(warranty)를 어기면 책임이 영구히 사라지던 것이, <strong>위반한 동안만 정지</strong>되는 것으로 바뀌었다.</li></ul>
 <p><strong>상법 규정과 다른 점</strong></p>
 <ul><li><strong>고지의무 위반</strong>: 상법에는 고의나 중대한 과실로 알리지 않으면 보험자가 <strong>안 날부터 1개월, 계약일부터 3년 안에 해지</strong>할 수 있다고 규정되어 있다(제651조). 다만 위반이 사고에 영향을 주지 않았음을 증명하면 보험금을 받는다(제655조).</li><li><strong>위험의 변경</strong>: 상법에는 담보(warranty) 제도가 없다. 대신 위험이 현저히 커진 것을 알면 지체 없이 통지하고, 보험자는 1개월 안에 보험료 증액을 청구하거나 해지할 수 있다고 규정되어 있다(제652조).</li></ul></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-icc-a-b-c-무엇까지-보상하나"><h2>2) ICC(A)·(B)·(C) — 무엇까지 보상하나</h2><p>현재 널리 쓰는 약관은 2009-01-01 개정판이다.</p>
 <div class="tbl-wrap"><table><thead><tr><th>(A)</th><th>(B)</th><th>(C)</th><th>사고 원인</th></tr></thead><tbody><tr><td>O</td><td>O</td><td>O</td><td>화재·폭발</td></tr><tr><td>O</td><td>O</td><td>O</td><td>선박 좌초·침몰·전복, 육상운송구 전복·탈선</td></tr><tr><td>O</td><td>O</td><td>O</td><td>충돌, 피난항 양하</td></tr><tr><td>O</td><td>O</td><td>O</td><td>공동해손 희생, 투하</td></tr><tr><td>O</td><td>O</td><td>X</td><td>지진·화산·낙뢰</td></tr><tr><td>O</td><td>O</td><td>X</td><td>갑판 유실, 해수·호수·강물 침입</td></tr><tr><td>O</td><td>O</td><td>X</td><td>선적·하역 중 추락한 포장 단위의 전손</td></tr><tr><td>O</td><td>X</td><td>X</td><td>빗물 피해, 도난, 파손, 일반 취급 부주의</td></tr><tr><td>O</td><td>X</td><td>X</td><td>제3자의 악의적 손상</td></tr></tbody></table></div>
 <ul><li>ICC(A)는 <strong>면책 사유가 아니면 모두 보상</strong>하고, (B)와 (C)는 <strong>적힌 위험만 보상</strong>한다. 공동해손 분담금과 구조비는 세 약관 모두 보상한다(제2조).</li></ul>
@@ -205,7 +202,6 @@
 <p><strong>숫자로 보는 분담금</strong></p>
 <div class="tbl-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody><tr><td>선박 가액</td><td>10,000,000,000원</td></tr><tr><td>전체 화물 가액</td><td>5,000,000,000원 (내 화물 100,000,000원 포함)</td></tr><tr><td>공동해손 손해·비용</td><td>300,000,000원</td></tr><tr><td>분담률</td><td>300,000,000 ÷ 15,000,000,000 = 2%</td></tr><tr><td><strong>내 분담금</strong></td><td>100,000,000 × 2% = <strong>2,000,000원</strong></td></tr></tbody></table></div>
 <p>이해를 돕기 위한 단순 예시다. 실제 정산은 항해가 끝난 때의 순가액을 쓰고 희생된 재산의 보상액도 더한다.</p></section>
-<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-공동해손이-선언되면-할-일"><h2>4) 공동해손이 선언되면 할 일</h2><ol><li>보험사에 바로 알리고 보험증권·송장·B/L 사본을 보낸다.</li><li><strong>공동해손 맹약서(Average Bond)</strong>에 화주가 서명한다.</li><li>보험사에서 <strong>공동해손 보증장(Average Guarantee)</strong>을 받아 제출한다. 보험이 없으면 현금 공탁을 요구받는다.</li><li>담보를 내야 화물을 찾을 수 있다. 정산은 수년이 걸리기도 한다.</li></ol></section>
 <section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>CIF 기본 담보는 ICC(C)</strong> — 해수 침수와 도난이 빠진다. 식품·전자제품은 ICC(A)를 요구한다.</li><li><strong>적입 부실은 보상받지 못한다</strong> — 고박 사진과 적입 사진을 남긴다.</li><li><strong>창고 보관 중 60일을 넘긴다</strong> — D&amp;D나 통관 지연으로 길어지면 보험기간 연장을 미리 협의한다.</li><li><strong>보험 없이 FOB로 산다</strong> — 공동해손 때 현금 공탁을 해야 하고 화물 인수가 늦어진다.</li><li><strong>지연 손해는 보상되지 않는다</strong> — 납기 지연으로 판매 기회를 잃은 손해는 적하보험 대상이 아니다.</li></ul></section>
 <section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수출원가 탭</strong>: CIF 조건에서 110% 부보와 요율 0.35%, 최저 보험료를 기준으로 보험료를 계산한다. 요율은 예시값이므로 담보 조건에 맞는 실제 견적으로 바꾼다.</li><li><strong>수입원가 탭</strong>: FOB·CFR 수입이면 직접 가입한 적하보험료를 과세가격에 더한다.</li></ul>
@@ -213,7 +209,6 @@
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 왜 한국 회사끼리 가입한 보험에 영국법이 나오나요?</summary><div class="faq-a">적하보험 약관이 영국법과 관습을 따른다고 정하고 있기 때문이다. 증권의 준거법 문구가 어디까지 영국법을 따르는지 확인한다.</div></details>
 <details class="faq"><summary>Q. 단독해손과 공동해손은 어떻게 다른가요?</summary><div class="faq-a">단독해손은 우연한 사고로 내 화물만 입은 손해이고 주인이 부담한다. 공동해손은 모두를 살리려고 일부러 낸 손해이고 함께 나눈다.</div></details>
 <details class="faq"><summary>Q. 컨테이너선 화재에서 물을 뿌려 젖은 화물은 공동해손인가요?</summary><div class="faq-a">불을 끄려고 뿌린 물에 젖은 손해는 공동해손으로 인정된다. 연기나 열로 생긴 손해는 제외된다(YAR 제3조).</div></details></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
@@ -227,7 +222,8 @@
     <a href="../guides/index.html">실무 가이드</a> ·
     <a href="../about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -256,11 +252,6 @@
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 </body>
 </html>

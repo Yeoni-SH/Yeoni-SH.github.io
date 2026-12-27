@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 INBOX_REPO = "Yeoni-SH/calc-feedback-inbox"
-ALLOWED_ORIGINS = "https://yeoni-sh.github.io"
+ALLOWED_ORIGINS = "https://yeonilogi.com,https://www.yeonilogi.com,https://yeoni-sh.github.io"
 BLOCK_WORDS = ""
 
 # IP당 분당 3회까지 (Workers Rate Limiting)

@@ -78,8 +78,6 @@
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -123,12 +121,6 @@
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -148,8 +140,15 @@
   .pn b { font-size:13px; }
   .pn:hover { border-color:var(--brand-2); }
 </style>
-<link rel="canonical" href="https://yeoni-sh.github.io/guides/16-incoterms-cisg-rules.html">
-<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/16-incoterms-cisg-rules.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/16-incoterms-cisg-rules.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/16-incoterms-cisg-rules.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/16-incoterms-cisg-rules.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <nav class="site-nav">
@@ -159,6 +158,7 @@
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/16-incoterms-cisg-rules.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </nav>
@@ -169,22 +169,18 @@
       <span class="chip chip-law">법령/무역규범</span>
       <span class="art-no">가이드 16</span>
       <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>인코텀즈 2020 11개 조건·CISG 요약 — 위험 이전, 보험 의무, 매매계약 기본법</h1>
     <p class="art-desc">인코텀즈 2020의 11개 조건을 위험 이전·운임·보험·통관 의무로 비교하고, 인코텀즈가 비워 둔 부분을 채우는 CISG(국제물품매매협약)를 요약.</p>
     <div class="g-kws" style="margin-top:9px"><span class="kw">#인코텀즈 2020 요약</span><span class="kw">#인코텀즈 위험 이전</span><span class="kw">#CIP CIF 보험 차이</span><span class="kw">#FCA 본선적재 선하증권</span><span class="kw">#CISG</span><span class="kw">#국제물품매매협약</span></div>
   </header>
-  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-11개-조건-한눈에-보기">1) 11개 조건 한눈에 보기</a></li><li><a href="#sec-2-2010에서-2020으로-바뀐-점">2) 2010에서 2020으로 바뀐 점</a></li><li><a href="#sec-3-인코텀즈가-정하지-않는-것">3) 인코텀즈가 정하지 않는 것</a></li><li><a href="#sec-4-cisg-국제물품매매협약">4) CISG — 국제물품매매협약</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-11개-조건-한눈에-보기"><h2>1) 11개 조건 한눈에 보기</h2><div class="tbl-wrap"><table><thead><tr><th>조건</th><th>운송 방식</th><th>위험이 넘어가는 지점</th><th>주운송 운임</th><th>보험 의무</th><th>수출통관</th><th>수입통관</th></tr></thead><tbody><tr><td>EXW</td><td>모든 방식</td><td>매도인 구내 등에서 매수인 처분에 둔 때</td><td>매수인</td><td>없음</td><td>매수인</td><td>매수인</td></tr><tr><td>FCA</td><td>모든 방식</td><td>매수인이 지정한 운송인에게 인도한 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CPT</td><td>모든 방식</td><td><strong>첫 운송인에게 넘긴 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CIP</td><td>모든 방식</td><td><strong>첫 운송인에게 넘긴 때</strong></td><td>매도인</td><td>매도인, ICC(A)</td><td>매도인</td><td>매수인</td></tr><tr><td>DAP</td><td>모든 방식</td><td>목적지에서 양하 준비를 마친 때</td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>DPU</td><td>모든 방식</td><td>목적지에서 <strong>양하를 마친 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>DDP</td><td>모든 방식</td><td>목적지에서 양하 준비를 마친 때</td><td>매도인</td><td>없음</td><td>매도인</td><td>매도인</td></tr><tr><td>FAS</td><td>해상·내수로</td><td>선적항 선측에 둔 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>FOB</td><td>해상·내수로</td><td>선적항 본선에 적재한 때</td><td>매수인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CFR</td><td>해상·내수로</td><td><strong>선적항 본선에 적재한 때</strong></td><td>매도인</td><td>없음</td><td>매도인</td><td>매수인</td></tr><tr><td>CIF</td><td>해상·내수로</td><td><strong>선적항 본선에 적재한 때</strong></td><td>매도인</td><td>매도인, ICC(C)</td><td>매도인</td><td>매수인</td></tr></tbody></table></div>
 <ul><li>가장 많이 틀리는 부분은 <strong>C 조건</strong>이다. 매도인이 목적지까지 운임을 내지만 위험은 출발지에서 이미 넘어간다. CIF로 샀는데 바다에서 사고가 나면 손해는 매수인 몫이고, 매수인이 보험금을 청구한다.</li><li>"보험 의무 없음"은 상대방에 대한 의무가 없다는 뜻이다. 위험을 지는 쪽은 스스로 보험을 들어야 한다.</li><li>매도인이 도착지에서 짐을 내려 줄 의무를 지는 조건은 <strong>DPU 하나</strong>다.</li></ul></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-2010에서-2020으로-바뀐-점"><h2>2) 2010에서 2020으로 바뀐 점</h2><ol><li><strong>DAT가 DPU로 바뀌었다.</strong> 터미널뿐 아니라 어느 장소든 양하해 인도할 수 있다.</li><li><strong>CIP의 최소 보험이 ICC(C)에서 ICC(A)로 올라갔다.</strong> CIF는 ICC(C) 그대로다. 둘 다 부보금액은 계약금액의 110% 이상이고, 합의로 담보 수준을 바꿀 수 있다.</li><li><strong>FCA에 본선적재 B/L 선택조항이 생겼다.</strong> 당사자가 합의하면 매수인이 운송인에게 본선적재 표시 B/L을 매도인에게 발행하도록 지시한다.</li><li><strong>FCA·DAP·DPU·DDP에서 자기 운송수단</strong>을 쓸 수 있음을 인정했다.</li><li>운송 보안 의무와 비용 배분을 더 분명하게 적었다.</li></ol></section>
 <section class="art-sec" id="sec-3-인코텀즈가-정하지-않는-것"><h2>3) 인코텀즈가 정하지 않는 것</h2><ul><li>소유권 이전 시점</li><li>대금 지급 시기·방법·통화</li><li>계약 위반의 구제수단과 손해배상</li><li>관세 부과, 수출입 금지, 불가항력의 효과</li><li>준거법과 분쟁 해결 방법</li></ul>
 <p>그래서 계약서에는 인코텀즈와 별도로 결제조건, 소유권, 준거법, 중재 조항을 적는다. 표기는 <code>FCA 부산신항 OO터미널, Incoterms 2020</code>처럼 <strong>조건 + 구체적 장소 + 연도</strong> 세 가지를 모두 넣는다.</p></section>
-<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-4-cisg-국제물품매매협약"><h2>4) CISG — 국제물품매매협약</h2><p>정식 이름은 국제물품매매계약에 관한 유엔협약(비엔나, 1980)이다. 당사국은 97개국이고 우리나라는 2005-03-01부터 적용된다. 미국·중국·일본·베트남은 당사국이고, 영국·인도·대만은 당사국 명단에 없다.</p>
 <div class="tbl-wrap"><table><thead><tr><th>주제</th><th>내용</th><th>조문</th></tr></thead><tbody><tr><td>자동 적용</td><td>영업소가 서로 다른 당사국에 있으면 적용. 개인용 구매 등은 제외</td><td>제1조·제2조</td></tr><tr><td>적용 배제</td><td>계약서에 적어 배제하거나 일부를 바꿀 수 있다</td><td>제6조</td></tr><tr><td>계약 성립</td><td>승낙이 청약자에게 도달하면 성립. 실질적으로 바꾼 승낙은 새 청약</td><td>제18조·제19조</td></tr><tr><td>물품 적합성</td><td>수량·품질·종류·포장이 계약에 맞아야 한다</td><td>제35조</td></tr><tr><td>검사와 통지</td><td>가능한 한 짧은 기간에 검사하고, 하자를 안 때부터 합리적 기간에 통지. <strong>늦어도 인도 후 2년</strong></td><td>제38조·제39조</td></tr><tr><td>계약 해제</td><td>상대방의 본질적 계약위반이 있을 때 가능</td><td>제25조·제49조·제64조</td></tr><tr><td>위험 이전</td><td>운송이 있으면 첫 운송인에게 교부한 때. 인코텀즈를 정했으면 그 조건이 우선</td><td>제67조</td></tr><tr><td>손해배상</td><td>예견할 수 있었던 손실과 잃은 이익까지. 손해를 줄일 의무도 있다</td><td>제74조·제77조</td></tr><tr><td>면책</td><td>통제할 수 없는 장애를 증명하면 손해배상 책임을 면한다</td><td>제79조</td></tr></tbody></table></div>
 <p><strong>상법 규정과 다른 점</strong> (상인 사이 매매에 CISG가 적용되지 않고 한국법을 따를 때)</p>
@@ -197,7 +193,6 @@
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 인코텀즈 2010을 써도 되나요?</summary><div class="faq-a">쓸 수 있다. 다만 계약서에 연도를 적어야 한다. 연도가 없으면 DAT·DPU와 CIP 보험 수준에서 다툼이 생긴다.</div></details>
 <details class="faq"><summary>Q. CFR과 CPT는 무엇이 다른가요?</summary><div class="faq-a">둘 다 매도인이 목적지까지 운임을 낸다. 위험은 CFR이 선적항 본선 적재 때, CPT가 첫 운송인에게 넘긴 때 이전된다. 컨테이너와 항공화물에는 CPT를 쓴다.</div></details>
 <details class="faq"><summary>Q. 인코텀즈와 CISG가 다르면 무엇이 우선인가요?</summary><div class="faq-a">당사자가 계약에 넣은 인코텀즈가 우선한다. CISG는 당사자가 다르게 정하지 않은 부분을 채운다(제6조·제9조).</div></details></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
@@ -211,7 +206,8 @@
     <a href="../guides/index.html">실무 가이드</a> ·
     <a href="../about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -240,11 +236,6 @@
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 </body>
 </html>

@@ -78,8 +78,6 @@
   .chip-law { background:#EFE9FB; color:#6D4BC3; }
   .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
   .art-date { font-size:12px; color:var(--ink-3); }
-  .ad-toggle { margin-left:auto; font-size:12px; color:var(--ink-2); display:flex; align-items:center; gap:5px; cursor:pointer; }
-  .ad-toggle input { accent-color:var(--brand); }
   .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
   .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
   .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
@@ -123,12 +121,6 @@
   .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
     font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .calc-cta:hover { background:var(--brand-2); }
-  /* ad slots */
-  .ad-slot { border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-3);
-    text-align:center; padding:18px 12px; margin:16px 0; font-size:12px; }
-  .ad-slot span { display:block; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
-  .ad-slot em { font-style:normal; font-size:11px; }
-  body.no-ads .ad-slot { display:none; }
   /* related */
   .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
   .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
@@ -148,8 +140,12 @@
   .pn b { font-size:13px; }
   .pn:hover { border-color:var(--brand-2); }
 </style>
-<link rel="canonical" href="https://yeoni-sh.github.io/guides/14-customs-act-summary.html">
-<meta property="og:image" content="https://yeoni-sh.github.io/og-cover.svg">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/14-customs-act-summary.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <nav class="site-nav">
@@ -159,6 +155,7 @@
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
       <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </nav>
@@ -169,18 +166,15 @@
       <span class="chip chip-law">법령/무역규범</span>
       <span class="art-no">가이드 14</span>
       <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-26</span>
-      <label class="ad-toggle"><input type="checkbox" id="ad_toggle" checked onchange="document.body.classList.toggle('no-ads', !this.checked)"> 광고 슬롯 미리보기</label>
     </div>
     <h1>관세법 핵심 요약 — 과세가격·세율 순서·신고 기한·가산세와 2027 개정</h1>
     <p class="art-desc">수입신고부터 납부·정정·불복까지 관세법 핵심 조문을 실무 순서로 요약하고, 2026-12-22 공포된 2027년 개정사항을 함께 정리.</p>
     <div class="g-kws" style="margin-top:9px"><span class="kw">#관세법 요약</span><span class="kw">#과세가격 결정방법</span><span class="kw">#관세율 적용순위</span><span class="kw">#관세 가산세</span><span class="kw">#수입신고 기한</span><span class="kw">#경정청구 5년</span></div>
   </header>
-  <div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>디스플레이 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   <main class="art-body">
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-과세의-네-가지-기준-무엇을-얼마에-누가-언제">1) 과세의 네 가지 기준 — 무엇을·얼마에·누가·언제</a></li><li><a href="#sec-2-과세가격-실제-지급가격에-더하고-뺀다">2) 과세가격 — 실제 지급가격에 더하고 뺀다</a></li><li><a href="#sec-3-세율-여러-세율이-겹칠-때의-순서">3) 세율 — 여러 세율이 겹칠 때의 순서</a></li><li><a href="#sec-4-꼭-지켜야-하는-기한">4) 꼭 지켜야 하는 기한</a></li><li><a href="#sec-5-세액이-틀렸을-때-빨리-고칠수록-싸다">5) 세액이 틀렸을 때 — 빨리 고칠수록 싸다</a></li><li><a href="#sec-6-2027년에-바뀌는-내용-법률-제22142호-2026-12-22-공포">6) 2027년에 바뀌는 내용 (법률 제22142호, 2026-12-22 공포)</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-과세의-네-가지-기준-무엇을-얼마에-누가-언제"><h2>1) 과세의 네 가지 기준 — 무엇을·얼마에·누가·언제</h2><div class="tbl-wrap"><table><thead><tr><th>구분</th><th>핵심 내용</th><th>조문</th></tr></thead><tbody><tr><td>과세물건</td><td>수입물품. 수입신고하는 때의 성질과 수량으로 확정</td><td>제14조·제16조</td></tr><tr><td>과세표준</td><td>수입물품의 가격 또는 수량</td><td>제15조</td></tr><tr><td>납세의무자</td><td>원칙은 수입신고하는 때의 화주. 대행수입이면 위탁자</td><td>제19조</td></tr><tr><td>적용 법령</td><td>수입신고 당시의 법령</td><td>제17조</td></tr><tr><td>과세환율</td><td>신고일이 속하는 주의 <strong>전주</strong> 평균을 기초로 관세청장이 정한 율</td><td>제18조</td></tr></tbody></table></div>
 <ul><li>계산기의 고시환율이 매주 바뀌는 근거가 제18조다(10편 참고).</li></ul></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-2-과세가격-실제-지급가격에-더하고-뺀다"><h2>2) 과세가격 — 실제 지급가격에 더하고 뺀다</h2><p>기본은 <strong>1방법(거래가격)</strong>이다. 구매자가 실제로 지급했거나 지급할 가격에 아래 항목을 조정한다(제30조).</p>
 <div class="tbl-wrap"><table><thead><tr><th>더하는 항목(가산)</th><th>빼는 항목(명백히 구분될 때)</th></tr></thead><tbody><tr><td>구매자가 부담하는 수수료·중개료(구매수수료는 제외)</td><td>수입 후 건설·설치·조립·정비·기술지원 비용</td></tr><tr><td>용기 비용, 포장 노무비·자재비</td><td>수입항 도착 후의 운임·보험료</td></tr><tr><td>무료·할인 제공한 금형·재료 등 생산지원비</td><td>국내에서 부과된 관세 등 세금·공과금</td></tr><tr><td>상표권·특허권 등 권리사용료</td><td>연불조건 수입의 연불이자</td></tr><tr><td>전매·사용 수익 중 판매자에게 돌아가는 금액</td><td></td></tr><tr><td><strong>수입항까지의 운임·보험료·운송 관련 비용</strong></td><td></td></tr></tbody></table></div>
 <ul><li>우리나라가 CIF 기준으로 과세하는 근거가 마지막 가산 항목(제30조 제1항 제6호)이다. FOB로 사도 운임·보험료를 더해야 한다.</li><li>1방법을 못 쓰면 순서대로 내려간다: 동종·동질물품(제31조) → 유사물품(제32조) → 국내판매가격(제33조) → 산정가격(제34조) → 합리적 기준(제35조). 납세의무자가 요청하면 산정가격을 국내판매가격보다 먼저 쓸 수 있다.</li><li>판단이 애매하면 신고 전에 <strong>과세가격 사전심사</strong>(제37조)나 <strong>품목분류 사전심사</strong>(제86조)를 신청한다.</li></ul></section>
@@ -189,7 +183,6 @@
 <ul><li>양허한 농림축산물 중 일부는 양허세율이 더 높아도 기본·잠정세율보다 우선한다(제50조 제3항 단서).</li><li><strong>FTA 협정세율은 관세법이 아니라 FTA 관세특례법</strong>으로 적용한다. 원산지증명서와 직접운송 요건을 갖춰야 한다(13편 참고).</li></ul></section>
 <section class="art-sec" id="sec-4-꼭-지켜야-하는-기한"><h2>4) 꼭 지켜야 하는 기한</h2><div class="tbl-wrap"><table><thead><tr><th>할 일</th><th>기한</th><th>조문</th></tr></thead><tbody><tr><td>수입·반송 신고</td><td>보세창고·지정장치장 반입일부터 30일</td><td>제241조 제3항</td></tr><tr><td>관세 납부</td><td>납세신고 수리일부터 15일</td><td>제9조</td></tr><tr><td>즉시반출 후 수입신고</td><td>즉시반출신고일부터 10일</td><td>제253조</td></tr><tr><td>수출물품 적재</td><td>수출신고 수리일부터 30일(연장승인 가능)</td><td>제251조</td></tr><tr><td>재수입면세</td><td>수출신고 수리일부터 2년 안에 재수입</td><td>제99조</td></tr><tr><td>계약과 다른 물품 환급</td><td>수입신고 수리일부터 1년 안에 보세구역 반입 후 수출</td><td>제106조</td></tr><tr><td>서류 보관</td><td>수입 5년 · 수출 3년 · 보세화물 2년</td><td>시행령 제3조</td></tr><tr><td>관세 부과 제척기간</td><td>5년(무신고 수입 7년, 부정 포탈 10년)</td><td>제21조</td></tr><tr><td>과세전적부심사 청구</td><td>과세 통지를 받은 날부터 30일</td><td>제118조</td></tr><tr><td>이의신청·심사청구·심판청구</td><td>처분을 안 날부터 90일</td><td>제121조·제131조·제132조</td></tr></tbody></table></div>
 <ul><li>신고 지연 가산세는 관세청장이 정한 물품 등에만 붙는다. 과세가격의 0.5%(기한 경과 20일 내)·1%(50일 내)·1.5%(80일 내)·2%(그 후)이고 한도는 500만 원이다(시행령 제247조·제248조).</li></ul></section>
-<div class="ad-slot ad-mid" aria-hidden="true"><span>Ad Slot Preview</span><em>인아티클 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
 <section class="art-sec" id="sec-5-세액이-틀렸을-때-빨리-고칠수록-싸다"><h2>5) 세액이 틀렸을 때 — 빨리 고칠수록 싸다</h2><div class="tbl-wrap"><table><thead><tr><th>방법</th><th>언제</th><th>부담</th></tr></thead><tbody><tr><td>정정</td><td>세액 납부 전</td><td>추가 부담 없음</td></tr><tr><td>보정</td><td>신고납부일부터 6개월 이내</td><td>부족세액 + 보정이자(연 3.1%)</td></tr><tr><td>수정신고</td><td>보정기간이 지난 뒤</td><td>부족세액 + 가산세 10% + 지연 1일 0.022%</td></tr><tr><td>경정청구(더 냈을 때)</td><td>최초 납세신고일부터 5년 이내</td><td>돌려받음</td></tr></tbody></table></div>
 <ul><li>수정신고를 스스로 하면 10% 가산세를 깎아 준다. 보정기간이 지난 날부터 6개월 이내 30%, 1년 이내 20%, 1년 6개월 이내 10%다(제42조의2).</li><li>이중송품장처럼 <strong>부정한 방법으로 과소신고하면 가산세가 60%</strong>로 뛴다(제42조 제2항).</li></ul>
 <p>예시로 부족세액 10,000,000원을 비교하면 차이가 분명하다.</p>
@@ -204,7 +197,6 @@
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 보정과 수정신고는 무엇이 다른가요?</summary><div class="faq-a">시기가 다르다. 신고납부일부터 6개월 안에는 보정이고 이자만 낸다. 그 뒤에는 수정신고이고 10% 가산세와 지연 가산세가 붙는다.</div></details>
 <details class="faq"><summary>Q. 해외직구 면세 기준도 관세법에 있나요?</summary><div class="faq-a">관세법 제94조와 시행규칙 제45조에 있다. 자가사용으로 인정되는 물품가격 미화 150달러 이하가 대상이고, 판매용은 해당하지 않는다.</div></details>
 <details class="faq"><summary>Q. 세금을 더 낸 것 같으면 어떻게 하나요?</summary><div class="faq-a">최초 납세신고일부터 5년 안에 세관장에게 경정청구를 한다. 세관장은 2개월 안에 결과를 알려야 한다(제38조의3).</div></details></section>
-<div class="ad-slot" aria-hidden="true"><span>Ad Slot Preview</span><em>본문형 광고 · 시안 확인용 (실제 스크립트 없음)</em></div>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
@@ -218,7 +210,8 @@
     <a href="../guides/index.html">실무 가이드</a> ·
     <a href="../about.html">소개·이용안내</a> ·
     <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="#" data-modal="priv">개인정보처리방침</a>
+    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../contact.html">문의</a>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -247,11 +240,6 @@
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
     <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
-  </div></div>
-  <div class="modal-bg" id="modal_priv" hidden><div class="modal-card" role="dialog" aria-modal="true">
-    <button class="modal-x" data-close aria-label="닫기">✕</button>
-    <h3><span class="k">개인정보처리방침</span><span class="e">Privacy</span></h3>
-    <p><span class="k">계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 서버로 전송되거나 수집되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 본 사이트는 별도의 접속 기록 수집·쿠키 추적 도구를 사용하지 않습니다.</span><span class="e">Values you enter are stored only in your browser's local storage and are not sent to a server. Feedback you choose to send (with type, related tab, version and browser info) is kept in a private GitHub repository for review and may be posted as a public GitHub issue after approval. No third-party tracking cookies are used.</span></p>
   </div></div>
 </body>
 </html>

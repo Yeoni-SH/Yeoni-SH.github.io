@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pallet Loading Guide: How Many Boxes Fit on a 48x40 or EUR Pallet</title>
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html">
+<link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/01-pallet-loading-guide.html">
+<link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html">
+<meta name="description" content="How to calculate boxes per layer, layers per pallet and pallets needed, with worked numbers for 48x40 in, 1200x1000, 1100x1100 and EUR/EPAL pallets.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Logistics &amp; Customs Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pallet Loading Guide: How Many Boxes Fit on a 48x40 or EUR Pallet">
+<meta property="og:description" content="How to calculate boxes per layer, layers per pallet and pallets needed, with worked numbers for 48x40 in, 1200x1000, 1100x1100 and EUR/EPAL pallets.">
+<meta property="og:url" content="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html">
+<meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html" aria-label="Logistics &amp; Customs Calculator"><span class="sn-logo">▦</span><span class="k">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc">Calculator</a>
+      <a href="../guides/index.html" class="sn-guides active">Guides (10)</a>
+      <a href="../about.html" class="sn-about">About</a>
+      <a class="sn-lang" href="../../guides/01-pallet-loading-guide.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">Home</a> › <a href="./index.html">Guides</a> › <span>How many boxes fit on a pallet</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">Loading</span>
+      <span class="art-no">Guide 01</span>
+      <span class="art-date">Data as of 2026-12-20 · Updated 2026-12-26</span>
+    </div>
+    <h1>Pallet Loading Guide: How Many Boxes Fit on a 48x40 or EUR Pallet</h1>
+    <p class="art-desc">How to calculate boxes per layer, layers per pallet and pallets needed, with worked numbers for 48x40 in, 1200x1000, 1100x1100 and EUR/EPAL pallets.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#pallet loading calculator</span><span class="kw">#boxes per pallet</span><span class="kw">#48x40 pallet</span><span class="kw">#1200x1000 pallet</span><span class="kw">#EPAL pallet</span><span class="kw">#pallet stacking pattern</span></div>
+  </header>
+  <main class="art-body">
+  <div class="callout">The same boxes can fill five pallets or eight, depending on the pallet and the pattern. The answer comes from three things: <strong>boxes per layer, number of layers and pallet size</strong>.</div>
+  <nav class="toc"><div class="toc-tit">Contents</div><ol><li><a href="#sec-what-decides-the-pallet-count">What decides the pallet count</a></li><li><a href="#sec-pallet-sizes-compared-box-40-30-25-cm-12-kg-120-boxes">Pallet sizes compared (box 40×30×25 cm, 12 kg, 120 boxes)</a></li><li><a href="#sec-loading-patterns">Loading patterns</a></li><li><a href="#sec-common-mistakes">Common mistakes</a></li><li><a href="#sec-try-it-in-the-calculator">Try it in the calculator</a></li></ol></nav>
+  <section class="art-sec" id="sec-what-decides-the-pallet-count"><h2>What decides the pallet count</h2><ol><li><strong>Outside box size</strong> L×W×H. Use the packed outer size, not the inner size.</li><li><strong>Pallet size</strong>: 1219×1016 mm (48×40 in, North America), 1200×1000 mm, 1100×1100 mm (T11, common in Korea and Japan) or 1200×800 mm (EUR/EPAL).</li><li><strong>Maximum load height</strong>, including the pallet itself, for example 160 cm.</li><li><strong>Pallet weight and load rating</strong>, which change with material and with rental or one-way use.</li></ol>
+<p>The calculation runs in this order.</p>
+<pre><code>Boxes per layer  = best box pattern for the pallet footprint
+Layers           = floor((max load height − pallet height) ÷ box height)
+Boxes per pallet = boxes per layer × layers
+Pallets needed   = ceil(total boxes ÷ boxes per pallet)
+Total height     = pallet height + (box height × layers)</code></pre></section>
+<section class="art-sec" id="sec-pallet-sizes-compared-box-40-30-25-cm-12-kg-120-boxes"><h2>Pallet sizes compared (box 40×30×25 cm, 12 kg, 120 boxes)</h2><p>Plastic rental pallets, maximum load height 160 cm.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Pallet (mm)</th><th>Boxes per layer</th><th>Area used</th><th>Layers</th><th>Boxes per pallet</th><th>Pallets needed</th><th>Total height</th><th>Total weight incl. pallets</th></tr></thead><tbody><tr><td>1100×1100×150 (T11)</td><td>8</td><td>79%</td><td>5</td><td>40</td><td>3</td><td>140 cm</td><td>1,499 kg</td></tr><tr><td>1200×1000×150</td><td>10</td><td>100%</td><td>5</td><td>50</td><td>3 (last one holds 20)</td><td>140 cm</td><td>1,500 kg</td></tr><tr><td>1219×1016×150 (48×40 in)</td><td>10</td><td>97%</td><td>5</td><td>50</td><td>3 (last one holds 20)</td><td>140 cm</td><td>1,511 kg</td></tr><tr><td>1200×800×144 (EUR/EPAL)</td><td>8</td><td>100%</td><td>5</td><td>40</td><td>3</td><td>139.4 cm</td><td>1,484 kg</td></tr></tbody></table></div>
+<ul><li>On the 1100×1100 pallet, two straight columns plus one rotated column give 8 boxes per layer (79%). Straight rows alone give only 6 (60%).</li><li>The gap grows with bigger boxes. For 120 boxes of 50×40×30 cm, the 1100×1100 pallet holds 4 per layer (66%) and needs 8 pallets. The 1200×1000 pallet holds 6 per layer (100%) and needs 5.</li></ul></section>
+<section class="art-sec" id="sec-loading-patterns"><h2>Loading patterns</h2><ul><li><strong>Straight or 90° rotated rows</strong>: every layer faces the same way. Simple, but it often wastes floor area.</li><li><strong>Pinwheel</strong>: the boxes at the four corners turn 90° each, which shrinks the hole in the middle.</li><li><strong>Brick (interlocked) pattern</strong>: odd and even layers are mirrored so the joints do not line up. This helps keep the load from falling apart.</li><li><strong>Mixed sizes by layer</strong>: put the larger, heavier size at the bottom and place a cardboard sheet between sizes to spread the weight.</li></ul></section>
+<section class="art-sec" id="sec-common-mistakes"><h2>Common mistakes</h2><ul><li><strong>Using the inner box size.</strong> Even 5 mm can change the number of boxes per layer.</li><li><strong>Forgetting the pallet height.</strong> A 160 cm limit already includes about 15 cm of pallet.</li><li><strong>Ignoring the load rating.</strong> The calculator warns above 800 kg for one-way plastic, 1,000 kg for rental plastic and one-way wood, and 1,500 kg for rental wood. These are planning values, so check the rating of your own pallet.</li><li><strong>Planning double stacking by height only.</strong> Two 140 cm pallets need 280 cm, which does not fit a 40 ft high cube (269.8 cm inside). The bottom pallet must also carry the weight of the top one.</li><li><strong>Double stacking a loose pattern.</strong> If less than 80% of the area is used, or a gap is 5 cm or wider, the lower boxes can be crushed. Add pads or corner boards.</li></ul></section>
+<section class="art-sec" id="sec-try-it-in-the-calculator"><h2>Try it in the calculator</h2><ul><li><strong>1. Pallet tab</strong>: enter box size, weight and quantity to see patterns, layers, pallets needed, height, CBM and weight in 2D and 3D. Turn on sizes 2 and 3 for mixed pallets. Switch between in·lb and cm·kg at the top.</li><li><strong>2. Container tab</strong>: the pallet result carries over and shows pallets per container and containers needed.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">Run the same numbers in the free calculator</div><a class="calc-cta" href="../index.html?tab=pallet">▶ Open the 1. Pallet tab</a><a class="calc-cta" href="../index.html?tab=container">▶ Open the 2. Container tab</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. Is a 1200×1000 pallet better than 1100×1100?</summary><div class="faq-a">It depends on the box. A 40×30 cm box fills 1200×1000 completely, while the 1100×1100 pallet reaches 79%. If the buyer asks for 48×40 in pallets, the size is already decided.</div></details>
+<details class="faq"><summary>Q. How much does an empty pallet weigh?</summary><div class="faq-a">The calculator starts from typical values such as 19.5 kg for a 1100×1100 rental plastic pallet, 20.0 kg for 1200×1000 and 23.8 kg for 48×40 in. Change the value if your pallet is different.</div></details>
+<details class="faq"><summary>Q. What maximum height should I use?</summary><div class="faq-a">Use the lowest limit on the route: container door, truck or warehouse rack. Inside height is 269.8 cm for a 40 ft high cube dry container.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>Related guides</h2>
+    <div class="rel-grid"><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">Container CBM and real loading capacity</span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">06</span><span class="rel-tit">LCL vs FCL break-even point</span></a><a class="rel-card" href="./09-wood-pallet-ispm15.html"><span class="rel-no">05</span><span class="rel-tit">ISPM 15 rules for wood pallets</span></a></div>
+  </section>
+  <nav class="pn-nav"><span></span><a class="pn next" href="./02-container-cbm-reefer.html"><span>Next →</span><b>Container CBM and real loading capacity</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">Calculator</a> ·
+    <a href="../guides/index.html">Guides</a> ·
+    <a href="../about.html">About</a> ·
+    <a href="../about.html#disclaimer">Disclaimer</a> ·
+    <a href="../privacy.html">Privacy</a> ·
+    <a href="../contact.html">Contact</a>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+</body>
+</html>

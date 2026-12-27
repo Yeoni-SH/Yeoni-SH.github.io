@@ -58,7 +58,7 @@ https://github.com/settings/personal-access-tokens/new 에서 **Fine-grained tok
 
 ### 3. Cloudflare Turnstile(봇 확인) 키 발급
 1. https://dash.cloudflare.com → 무료 계정 가입
-2. **Turnstile** → Add widget → 도메인 `yeoni-sh.github.io` → 모드 **Managed**
+2. **Turnstile** → Add widget → 도메인 `yeonilogi.com`, `www.yeonilogi.com`, `yeoni-sh.github.io` → 모드 **Managed**
 3. **사이트 키**(공개용)와 **비밀 키**를 메모
 
 ### 4. Worker 배포
