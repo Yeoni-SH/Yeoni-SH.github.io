@@ -5,7 +5,7 @@ description: "A simple formula to find the CBM where a 20ft, 40ft or high cube c
 keywords: ["LCL vs FCL", "LCL FCL break even", "LCL vs FCL cost calculator", "when to use FCL", "20ft container cost", "40ft high cube capacity", "how many CBM for FCL"]
 calc_tabs: ["lcl", "container"]
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # LCL vs FCL break-even point
@@ -68,7 +68,7 @@ Box 40×30×25 cm (0.03 CBM). Pallets are 1100×1100 mm, 140 cm high. Floor load
 ## Try it in the calculator
 
 - **2. Container tab**: find how many boxes or pallets really fit in one container.
-- **3. Air / LCL tab**: enter volume and weight to get the LCL total. Put both numbers into the formula above.
+- **4. Air / LCL tab**: enter volume and weight to get the LCL total. Put both numbers into the formula above.
 
 ## FAQ
 
