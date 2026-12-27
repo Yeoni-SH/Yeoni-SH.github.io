@@ -60,8 +60,8 @@ Plastic rental pallets, maximum load height 160 cm.
 
 ## Try it in the calculator
 
-- **1. Pallet tab**: enter box size, weight and quantity to see patterns, layers, pallets needed, height, CBM and weight in 2D and 3D. Turn on sizes 2 and 3 for mixed pallets. Switch between in·lb and cm·kg at the top.
-- **2. Container tab**: the pallet result carries over and shows pallets per container and containers needed.
+- **Pallet tab**: enter box size, weight and quantity to see patterns, layers, pallets needed, height, CBM and weight in 2D and 3D. Turn on sizes 2 and 3 for mixed pallets. Switch between in·lb and cm·kg at the top.
+- **Container tab**: the pallet result carries over and shows pallets per container and containers needed.
 
 ## FAQ
 

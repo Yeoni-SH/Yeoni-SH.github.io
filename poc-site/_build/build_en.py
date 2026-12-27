@@ -6,7 +6,7 @@
   1) en/index.html · en/about.html · en/guides/*.html 을 만들고
   2) 한·영 페이지에 canonical · hreflang · og 태그와 AdSense 스크립트를 넣고
   3) 한·영 privacy.html · contact.html 을 만들고(본문은 site_pages.py)
-  4) sitemap.xml · robots.txt 를 다시 쓴다.
+  4) sitemap.xml · robots.txt · 404.html · 파비콘을 다시 쓴다.
 - CSS는 한국어 페이지의 <style>을 그대로 가져와 서식·폰트가 항상 같다.
 - 여러 번 실행해도 결과가 같다(이미 넣은 태그는 바꿔 넣는다).
 
@@ -17,6 +17,7 @@ import argparse
 import html
 import os
 import re
+import shutil
 
 import site_pages
 from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT
@@ -49,9 +50,10 @@ EN_TAB_GUIDES = {
     'vgm': ['02', '11'], 'freight': ['09'], 'surcharge': ['04', '11'], 'fta': ['04', '16'], 'customs': ['04', '16'], 'truck': ['01', '02'],
     'cost': ['04', '16', '17'], 'export': ['04', '15', '16', '17'],
 }
+# 영문판은 안전운임 탭이 없어 번호가 건너뛰므로 탭 이름만 쓴다
 TAB_LABEL = {
-    'pallet': '1. Pallet', 'container': '2. Container', 'lcl': '9. Air / LCL', 'vgm': '6. VGM',
-    'surcharge': '5. D&D', 'fta': '7. Origin', 'customs': '8. Korea Check', 'truck': '3. Truck', 'cost': 'Import Cost', 'export': 'Export Price',
+    'pallet': 'Pallet', 'container': 'Container', 'lcl': 'Air / LCL', 'vgm': 'VGM',
+    'surcharge': 'D&D', 'fta': 'Origin', 'customs': 'Korea Check', 'truck': 'Truck', 'cost': 'Import Cost', 'export': 'Export Price',
 }
 
 SITE_NAME = 'Logistics & Customs Calculator'
@@ -130,6 +132,14 @@ def head_block(rel, title=None, desc=None, og_type='website'):
     return '<!-- seo:start -->\n' + '\n'.join(out) + '\n<!-- seo:end -->\n'
 
 
+FAVICON_FILES = ('favicon.svg', 'favicon.ico')
+
+
+def favicon_links(prefix):
+    return (f'<link rel="icon" href="{prefix}favicon.ico" sizes="32x32">\n'
+            f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">\n')
+
+
 ADSENSE_RE = re.compile(
     r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"\n'
     r'\s+crossorigin="anonymous"></script>\n?')
@@ -141,8 +151,10 @@ def set_head(page, rel, **kw):
     head = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:image"[^>]*>\n', '', head)
     # AdSense 스크립트는 이미 있으면 지우고 <head> 끝에 한 번만 다시 넣는다
     head = ADSENSE_RE.sub('', head)
+    head = re.sub(r'<link rel="icon"[^>]*>\n', '', head)
+    icon = favicon_links('../' * rel.count('/'))
     ads = '' if os.path.basename(rel) in NO_AD_PAGES else ADSENSE_SCRIPT + '\n'
-    return head + head_block(rel, **kw) + ads + '</head>' + rest
+    return head + icon + head_block(rel, **kw) + ads + '</head>' + rest
 
 
 # ---------------------------------------------------------------- 계산기 언어별 주소
@@ -286,6 +298,10 @@ def build_calc(ko_page):
     body = body.replace('Guides (18)', f'Guides ({len(EN_GUIDES)})')
     body = sub_once(body, '<section class="related-guides" id="related_guides"',
                     CALC_INTRO + '<section class="related-guides" id="related_guides"')
+    # 영문판에 없는 안전운임 탭은 스크립트 실행 전부터 보이지 않게 한다
+    body = sub_once(body, 'data-tab="freight" role="tab">', 'data-tab="freight" role="tab" style="display:none">')
+    body, n = re.subn(r'\n *<option value="freight" data-i18n="tab\.freight">[^<]*</option>', '', body)
+    assert n == 1, "의견개진 '관련 탭'에서 안전운임 항목을 찾지 못했습니다"
     body = re.sub(r'(class="lang-btn) active(" data-lang="ko")', r'\1\2', body)
     body = re.sub(r'(class="lang-btn)(" data-lang="en")', r'\1 active\2', body)
     page = src[:i] + body + src[j:]
@@ -564,18 +580,18 @@ def build_about(css):
   <section class="about-card">
     <h2>What you can do</h2>
     <ul>
-      <li><b>1. Pallet</b>: boxes per layer, layers, pallets needed and mixed sizes, with 2D and 3D views</li>
-      <li><b>2. Container</b>: pallets or loose cartons in six container types, by space and by weight</li>
-      <li><b>3. Truck</b>: pallets or loose cartons per truck for Korean box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit, trucks needed and optional freight link to the cost tabs</li>
-      <li><b>5. D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
-      <li><b>6. VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
-      <li><b>7. Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
-      <li><b>8. Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
-      <li><b>9. Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
+      <li><b>Pallet</b>: boxes per layer, layers, pallets needed and mixed sizes, with 2D and 3D views</li>
+      <li><b>Container</b>: pallets or loose cartons in six container types, by space and by weight</li>
+      <li><b>Truck</b>: pallets or loose cartons per truck for Korean box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit, trucks needed and optional freight link to the cost tabs</li>
+      <li><b>D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
+      <li><b>VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
+      <li><b>Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
+      <li><b>Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
+      <li><b>Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
       <li><b>Import Cost</b>: landed cost for imports into Korea, including duty and VAT</li>
       <li><b>Export Price</b>: unit price from EXW to DDP by markup, margin or target price</li>
     </ul>
-    <p>Tab 4 (Korean trucking tariff) is available in the Korean version only.</p>
+    <p>The Korean trucking tariff tab is available in the Korean version only.</p>
   </section>
 
   <section class="about-card">
@@ -628,6 +644,23 @@ def build_info_pages(site):
               shell('en/' + name, en['title'], en['desc'], css, en['inner']().replace('{email}', email)))
 
 
+def build_404(site):
+    """없는 주소로 왔을 때 GitHub Pages가 보여 주는 안내. 어느 깊이의 주소에서도 열리므로 링크는 모두 '/'로 시작한다."""
+    about = read(os.path.join(site, 'about.html'))
+    i = about.index('<div class="page-wrap">\n') + len('<div class="page-wrap">\n')
+    j = about.index('</div>\n<footer class="site-footer">')
+    page = about[:i] + site_pages.NOT_FOUND['inner']() + '\n' + about[j:]
+    page = sub_once(page, 'class="sn-about active"', 'class="sn-about"')
+    page = sub_once(page, 'href="./en/about.html"', 'href="./en/"')
+    head, rest = page.split('</head>', 1)
+    head = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', head, flags=re.S)
+    head = ADSENSE_RE.sub('', re.sub(r'<link rel="icon"[^>]*>\n|<meta (?:name="description"|property="og:)[^>]*>\n', '', head))
+    head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(site_pages.NOT_FOUND["title"], quote=False)}</title>', head, count=1)
+    page = head + favicon_links('/') + '<meta name="robots" content="noindex">\n</head>' + rest
+    page = page.replace('href="./index.html"', 'href="/"').replace('href="./', 'href="/')
+    write(os.path.join(site, '404.html'), page)
+
+
 # ---------------------------------------------------------------- 한국어 페이지
 def update_korean(site, ko_guides):
     path = os.path.join(site, 'index.html')
@@ -675,6 +708,9 @@ def build(site):
     write(os.path.join(site, 'en', 'about.html'), build_about(style_of(read(os.path.join(site, 'about.html')))))
     write(os.path.join(site, 'en', 'guides', 'index.html'), build_hub(style_of(read(os.path.join(site, 'guides', 'index.html')))))
     build_info_pages(site)
+    build_404(site)
+    for name in FAVICON_FILES:
+        shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), os.path.join(site, name))
     css = style_of(read(os.path.join(site, 'guides', ko_guides[0] + '.html')))
     for g in EN_GUIDES:
         write(os.path.join(site, 'en', 'guides', g + '.html'), build_article(g[:2], css))

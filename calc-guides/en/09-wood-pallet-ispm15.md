@@ -77,7 +77,7 @@ ISPM 15 is a plant health rule, not a hygiene rule. A marked pallet can still be
 
 ## Try it in the calculator
 
-- **1. Pallet tab**: choose plastic or wood and rental or one-way. The empty weight fills in and warnings appear for overload.
+- **Pallet tab**: choose plastic or wood and rental or one-way. The empty weight fills in and warnings appear for overload.
 - **Export Price tab**: add the pallet purchase and treatment cost under export packing.
 
 ## FAQ
