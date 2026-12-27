@@ -4284,6 +4284,7 @@ const I18N = {
     "rf.srcHtml": "<b>환급 기준</b><br>• 간이정액환급률표: 관세청고시 제2025-70호 (2026-01-01 시행 · 4,578품목 · 2026-12-26 확인)<br><br>• 간이정액 요건: 환급특례법 시행규칙 제12조 (연 환급실적 8억원 이하, 원상태 수출분 제외)<br><br>• 환급 신청 기한은 수출신고 수리일부터 5년 · 실제 환급액은 세관 심사로 확정",
     "ph.rfItem": "품명·HSK 검색 (예: 조미김, 2008.99)",
     "report.ftaDutyRow": "8번 원산지결정 결정 관세율 · 연동",
+    "report.ftaExpRow": "8번 원산지결정 판정 결과",
     "fta.title": "원산지결정 조건",
     "fta.agr": "협정 선택 (PSR 기준가격 자동)",
     "fta.basisLbl": "기준가격 유형",
@@ -6021,6 +6022,7 @@ const I18N = {
     "rf.srcHtml": "<b>Drawback basis</b><br>• Flat-rate table: Korea Customs Service Notice No. 2025-70 (effective 2026-01-01 · 4,578 items · checked 2026-12-26)<br><br>• Flat-rate eligibility: Drawback Act Enforcement Rule Art. 12 (up to ₩800M refunds a year, excluding goods exported as imported)<br><br>• Claims are due within 5 years of export clearance · the final amount is decided by customs",
     "ph.rfItem": "Search item or HSK (e.g. 2008.99)",
     "report.ftaDutyRow": "Tab 8 Origin duty rate · link",
+    "report.ftaExpRow": "Tab 8 Origin result",
     "fta.title": "Origin determination inputs",
     "fta.agr": "Agreement (price basis auto)",
     "fta.basisLbl": "Price basis",
@@ -16883,7 +16885,7 @@ function getTabReportData(tab, opts) {
       [t('report.finalQuoteInc', { inc: inc }), txt('e_r_sell_tot')],
       [t('export.buyerDutyRow', { r: val('e_duty') || '0' }), txt('e_buyer_duty')],
       [t('export.ddpRefRow'), txt('e_ddp_ref')],
-      [t('report.ftaDutyRow'), txt('e_fta_badge')]
+      [t('report.ftaExpRow'), txt('e_fta_badge')]
     );
     return {
       title: t('report.expTitle', { inc: inc }),
