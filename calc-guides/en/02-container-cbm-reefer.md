@@ -63,8 +63,8 @@ Box 40×30×25 cm, 12 kg. Pallets are 1100×1100 mm with a total height of 140 c
 
 ## Try it in the calculator
 
-- **2. Container tab**: choose the container and loading mode to see a 3D view, volume and weight use, and the number of containers needed for each type.
-- **1. Pallet tab**: change box, pallet or height here and the container result updates.
+- **Container tab**: choose the container and loading mode to see a 3D view, volume and weight use, and the number of containers needed for each type.
+- **Pallet tab**: change box, pallet or height here and the container result updates.
 
 ## FAQ
 

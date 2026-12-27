@@ -67,8 +67,8 @@ Box 40×30×25 cm (0.03 CBM). Pallets are 1100×1100 mm, 140 cm high. Floor load
 
 ## Try it in the calculator
 
-- **2. Container tab**: find how many boxes or pallets really fit in one container.
-- **9. Air / LCL tab**: enter volume and weight to get the LCL total. Put both numbers into the formula above.
+- **Container tab**: find how many boxes or pallets really fit in one container.
+- **Air / LCL tab**: enter volume and weight to get the LCL total. Put both numbers into the formula above.
 
 ## FAQ
 

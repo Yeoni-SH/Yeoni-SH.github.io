@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-개인정보처리방침(privacy.html) · 문의(contact.html) 본문 — 한국어와 영문.
+개인정보처리방침(privacy.html) · 문의(contact.html) · 없는 주소 안내(404.html) 본문 — 한국어와 영문.
 build_en.py가 소개 페이지의 화면 틀(CSS · 상단 메뉴 · 푸터)에 넣어 페이지로 만든다.
 두 언어의 내용은 항상 같게 고치고, 고친 날에는 PRIVACY_DATE도 바꾼다.
 """
@@ -142,4 +142,18 @@ CONTACT = {
             card('Please note', '    <p>We do not give binding tariff classifications or duty amounts, and we do not act as a customs broker. Confirm these with customs or a licensed broker.</p>'),
         ]),
     },
+}
+
+
+# 없는 주소 안내(404.html). 한 파일이 한·영 주소를 모두 맡으므로 두 언어를 함께 보여 준다.
+BTN = ('display:inline-block;margin:12px 8px 0 0;background:var(--brand);color:#fff;text-decoration:none;'
+       'font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px')
+NOT_FOUND = {
+    'title': '페이지를 찾을 수 없습니다 | 물류·관세 실무 계산기',
+    'inner': lambda: '\n\n'.join([
+        hero('페이지를 찾을 수 없습니다', '주소가 잘못 입력되었거나 옮겨진 페이지입니다. 아래 버튼으로 계산기로 돌아갈 수 있습니다.</p>\n'
+             f'    <p><a href="./index.html" style="{BTN}">계산기로 돌아가기</a><a href="./guides/index.html" style="{BTN}">실무 가이드 보기</a>'),
+        '  <div lang="en">\n' + card('Page not found', '    <p style="margin:0">The address may be mistyped, or the page has moved.</p>\n'
+             f'    <p style="margin:0"><a href="./en/" style="{BTN}">Open the calculator</a><a href="./en/guides/index.html" style="{BTN}">Read the guides</a></p>') + '\n  </div>',
+    ]),
 }
