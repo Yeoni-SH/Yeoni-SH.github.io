@@ -24,12 +24,13 @@ FB_TURNSTILE_SITEKEY = '0x4AAAAAAG5k5XAKPuly-QZa'   # Turnstile 사이트 키(�
 CALC_TAB_NAMES = {
     'pallet': ['1. 팔렛트', 'Pallet'],
     'container': ['2. 컨테이너', 'Container'],
-    'lcl': ['3. 항공/LCL', 'Air/LCL'],
-    'vgm': ['4. VGM', 'VGM'],
-    'freight': ['5. 안전운임', 'Trucking'],
-    'surcharge': ['6. D&D', 'D&D'],
+    'truck': ['3. 화물차', '3. Truck'],
+    'freight': ['4. 안전운임', 'Trucking'],
+    'surcharge': ['5. D&D', 'D&D'],
+    'vgm': ['6. VGM', 'VGM'],
     'fta': ['7. 원산지결정', '7. Origin'],
     'customs': ['8. 세관장확인', '8. Korea Check'],
+    'lcl': ['9. 항공/LCL', 'Air/LCL'],
     'cost': ['수입원가', 'Import Cost'],
     'export': ['수출원가', 'Export Price'],
 }
@@ -81,6 +82,7 @@ TAB_GUIDES = {
     'surcharge': ['04', '06', '12'],
     'fta': ['05', '08', '13'],
     'customs': ['05', '08', '14'],
+    'truck': ['01', '02', '07'],
     'cost': ['05', '10', '13', '14', '16', '17'],
     'export': ['04', '06', '10', '15', '16', '17'],
 }
@@ -695,12 +697,13 @@ def build_about():
     <ul>
       <li><b>1. 팔렛트</b> — 박스 외경·수량·팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열·단수·필요 PLT·총고 계산, 최대 3종 층별 혼적 지원</li>
       <li><b>2. 컨테이너</b> — 6종 컨테이너 내경·용적 기준 팔렛트/까대기 적재 계산(까대기 최대 적재 · 규격별 필요 대수 비교 포함), 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입·수출원가 연동</li>
-      <li><b>3. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤)·최소 1 R/T) 비교</li>
-      <li><b>4. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross·Max Payload·도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
-      <li><b>5. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드·편도·의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입·수출원가 연동</li>
-      <li><b>6. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율·Free Time·보세창고 보관료·터미널 경과보관료) · 수출 터미널 반입규칙(터미널별 반입 허용일수 · 선반입권 vs 외부 ODCY/OFCY 비용·수출 DET 연계 비교)</li>
-      <li><b>7. 원산지결정</b> — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 중 품목별 기준에 맞춰 판정, FTAPASS PSR(251개 HS6 × 21개 협정), 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입·수출원가 연동</li>
+      <li><b>3. 화물차</b> — 국내 탑차·윙바디·냉장냉동탑 1톤~25톤(5톤 축 포함)의 팔렛트 적재 수량, 2단 적재 가능 여부, 적재중량 한도, 필요 대수 비교</li>
+      <li><b>4. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드·편도·의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입·수출원가 연동</li>
+      <li><b>5. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율·Free Time·보세창고 보관료·터미널 경과보관료) · 수출 터미널 반입규칙(터미널별 반입 허용일수 · 선반입권 vs 외부 ODCY/OFCY 비용·수출 DET 연계 비교)</li>
+      <li><b>6. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross·Max Payload·도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
+      <li><b>7. 원산지결정</b> — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 중 품목별 기준에 맞춰 판정, FTAPASS PSR(251개 HS6 × 21개 협정), 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입원가 연동</li>
       <li><b>8. 세관장확인</b> — 한국 수입 시 HS 10단위로 세관장확인 대상 여부·확인기관·필요 서류·절차 조회(관세청고시 제2026-46호), 통합공고에만 있는 수입요건 안내</li>
+      <li><b>9. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤)·최소 1 R/T) 비교</li>
       <li><b>수입원가</b> — CIF 과세가격 → 관세·부가세·통관수수료·내륙비까지 도착원가 산출</li>
       <li><b>수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산, 관세환급 예상치(간이정액·개별 자동 선택) 차감</li>
     </ul>
@@ -726,7 +729,7 @@ def build_about():
     <ul>
       <li>입력값은 브라우저에 자동 저장되어 다음 방문에도 유지됩니다(기기·브라우저별로 별도 저장).</li>
       <li>계산 결과는 <code>PDF 산출서</code>·<code>엑셀(.xls)</code>로 저장하거나, 수입원가·수출원가 탭의 <code>필요정보 요청서</code>로 공급사·포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
-      <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 5. 안전운임 탭이 숨겨지고, <b>in·lb / cm·kg</b> 단위 전환 버튼이 표시됩니다).</li>
+      <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 4. 안전운임 탭이 숨겨지고, <b>in·lb / cm·kg</b> 단위 전환 버튼이 표시됩니다).</li>
       <li>실무 해설은 <a href="./guides/index.html">가이드 18편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
     </ul>
   </section>
@@ -845,11 +848,12 @@ def build_calc_index():
     surcharge: ['04', '06', '12'],
     fta: ['05', '08', '13'],
     customs: ['05', '08', '14'],
+    truck: ['01', '02', '07'],
     cost: ['05', '10', '13', '14', '16', '17'],
     export: ['04', '06', '10', '15', '16', '17']
   }};
   var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}', '14': '{GUIDE_FILES[13]}', '15': '{GUIDE_FILES[14]}', '16': '{GUIDE_FILES[15]}', '17': '{GUIDE_FILES[16]}', '18': '{GUIDE_FILES[17]}' }};
-  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['3. 항공/LCL', 'Air/LCL'], vgm: ['4. VGM', 'VGM'], freight: ['5. 안전운임', 'Trucking'], surcharge: ['6. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], customs: ['8. 세관장확인', '8. Korea Check'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
+  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. 항공/LCL', 'Air/LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], customs: ['8. 세관장확인', '8. Korea Check'], truck: ['3. 화물차', '3. Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
 
   function updateRelatedGuides() {{
     var grid = document.getElementById('rg_grid');

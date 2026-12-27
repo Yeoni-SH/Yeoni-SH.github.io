@@ -5,7 +5,7 @@ keywords: ["관세법 요약", "과세가격 결정방법", "관세율 적용순
 calc_tabs: ["cost", "fta"]
 status: draft
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # 관세법 핵심 요약

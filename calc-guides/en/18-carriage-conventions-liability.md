@@ -5,7 +5,7 @@ description: "How much an airline or shipping line pays for lost cargo: 26 SDR p
 keywords: ["Montreal Convention cargo liability", "26 SDR per kg", "Hague-Visby Rules limitation", "666.67 SDR per package", "cargo claim time limit", "Warsaw Convention", "COGSA 500 per package", "bill of lading liability"]
 calc_tabs: ["lcl", "export"]
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Carrier liability limits: air and sea
@@ -71,7 +71,7 @@ Writing the number of cartons on the bill of lading raises the limit **more than
 
 ## Try it in the calculator
 
-- **3. Air / LCL tab**: compare freight and keep the liability limits in mind for valuable cargo.
+- **9. Air / LCL tab**: compare freight and keep the liability limits in mind for valuable cargo.
 - **Export Price tab**: add cargo insurance to see the real cost of full protection.
 
 ## FAQ
