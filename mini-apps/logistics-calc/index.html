@@ -3622,6 +3622,24 @@ const I18N = {
     "pdf.companyContact": "회사명 / 담당자",
     "pdf.signCheck": "서명 / 확인",
     "pdf.signPlaceholder": "(서명 또는 인)",
+    "pdf.secView": "적재 시뮬레이션",
+    "pdf.vPlan": "평면도",
+    "pdf.vFront": "정면도",
+    "pdf.vDoor": "정면도 (문 쪽)",
+    "pdf.vSide": "측면도",
+    "pdf.v3d": "3D (45° 위에서)",
+    "pdf.vPerPlt": "1PLT {n}",
+    "pdf.vPerCont": "컨테이너 1대분 {n}",
+    "pdf.vPerTruck": "화물차 1대분 {n}",
+    "pdf.vInH": "내부 높이 {h}",
+    "pdf.vLimit": "적재 가능 높이 {h}",
+    "pdf.vMaxH": "최대 적재고 {h}",
+    "pdf.vTotalH": "총고 {h}",
+    "pdf.vFloor": "바닥 1단 · {d}",
+    "pdf.vStraight": "정방향",
+    "pdf.vRot": "90° 회전·눕힘",
+    "pdf.vCargo": "화물",
+    "pdf.vPallet": "팔렛트",
     "pdf.issuedMeta": "발행일시: {d}   |   문서코드: {code}",
     "pdf.issueDate": "발행일: {d}",
     "pdf.seal": "(인)",
@@ -5419,6 +5437,24 @@ const I18N = {
     "pdf.companyContact": "Company / contact",
     "pdf.signCheck": "Signature / confirmation",
     "pdf.signPlaceholder": "(signature or seal)",
+    "pdf.secView": "Loading simulation",
+    "pdf.vPlan": "Plan view",
+    "pdf.vFront": "Front view",
+    "pdf.vDoor": "Door-end view",
+    "pdf.vSide": "Side view",
+    "pdf.v3d": "3D (45° from above)",
+    "pdf.vPerPlt": "{n} per pallet",
+    "pdf.vPerCont": "{n} per container",
+    "pdf.vPerTruck": "{n} per truck",
+    "pdf.vInH": "Inner height {h}",
+    "pdf.vLimit": "Usable height {h}",
+    "pdf.vMaxH": "Max load height {h}",
+    "pdf.vTotalH": "Total height {h}",
+    "pdf.vFloor": "Bottom layer · {d}",
+    "pdf.vStraight": "Straight",
+    "pdf.vRot": "Rotated 90° / on side",
+    "pdf.vCargo": "Cargo",
+    "pdf.vPallet": "Pallet",
     "pdf.issuedMeta": "Issued: {d}   |   Doc code: {code}",
     "pdf.issueDate": "Issued: {d}",
     "pdf.seal": "(seal)",
@@ -8067,26 +8103,51 @@ function make3DProjector(bounds, cam, vw, vh, pad) {
 }
 
 // 팔레트 정면(y=0 변, 평면도의 ▲ 정면과 같은 쪽)을 가리키는 바닥 화살표. 화면을 돌리면 함께 돈다.
-function palletFrontArrow3D(pL, p3d) {
-  const u = 1 / p3d.scale;                       // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
+function palletFrontArrow3D(pL, p3d, texts) {
+  const u = (texts ? 1.5 : 1) / p3d.scale;   // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
   const cx = pL * 0.3, tip = -5 * u, neck = -15 * u, tail = -29 * u;
   const pts = [[0, tip], [7, neck], [2.5, neck], [2.5, tail], [-2.5, tail], [-2.5, neck], [-7, neck]]
     .map(([dx, y]) => p3d.project(cx + dx * u, y, 0).slice(0, 2).map(v => v.toFixed(1)).join(',')).join(' ');
   const [lx, ly] = p3d.project(cx, tail - 6 * u, 0);
   const left = p3d.project(cx, tail, 0)[0] < p3d.project(cx, tip, 0)[0];
-  return `<g class="front-arrow"><polygon points="${pts}" fill="var(--warn)"/>`
+  const arrow = `<polygon points="${pts}" fill="var(--warn)"/>`;
+  // PDF는 글자를 캔버스에 직접 쓰므로(본문과 같은 글꼴) 위치만 넘긴다
+  if (texts) { texts.push({ x: lx, y: ly + 5, s: t('pallet.svg3dFront'), a: left ? 'right' : 'left', b: 1, c: '#D97706' }); return arrow; }
+  return `<g class="front-arrow">${arrow}`
     + `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="700" fill="var(--warn)">${t('pallet.svg3dFront')}</text></g>`;
 }
 
 // 카메라는 항상 위에서 내려다보므로 아래층부터 층별로 그려야 앞뒤가 뒤바뀌지 않는다.
 // 정면이 뒤로 돌아가 화물에 가려지는 시점에서는 화살표를 숨긴다.
-function renderPalletScene3D(cuboids, pL, p3d, totalHmm) {
+function renderPalletScene3D(cuboids, pL, p3d, totalHmm, texts) {
   const layers = new Map();
   cuboids.forEach(c => { const k = Math.round(c.z); layers.has(k) ? layers.get(k).push(c) : layers.set(k, [c]); });
   const boxes = [...layers.keys()].sort((a, b) => a - b).map(k => renderCuboids3D(layers.get(k), p3d)).join('');
   const { cosY, cosP, sinP, scale } = p3d;
   const visible = cosY > 0.05 || (-cosY * 5 * sinP / scale > totalHmm * cosP);
-  return boxes + (visible ? palletFrontArrow3D(pL, p3d) : '');
+  return boxes + (visible ? palletFrontArrow3D(pL, p3d, texts) : '');
+}
+
+// 뒤에 있는 상자부터 그리는 순서. 크기가 다른 블록은 중심 거리만으로 앞뒤를 정하면 뒤 상자가 앞 상자를 덮으므로,
+// 두 상자를 가르는 면(가로·세로·높이)으로 앞뒤를 확정하고, 확정할 수 없는 쌍만 중심 거리 순서를 따른다.
+function sortCuboids3D(cuboids, p3d) {
+  const { project, cosY, sinY, sinP } = p3d;
+  const list = cuboids.map(b => ({ b, d: project(b.x + b.dx * 0.5, b.y + b.dy * 0.5, b.z + b.dz * 0.5)[2] }))
+    .sort((a, b) => b.d - a.d).map(o => o.b);
+  const n = list.length, e = 0.5;
+  if (n < 2 || n > 1600) return list;
+  const behind = (a, b) =>
+    (sinY > 0 ? a.x >= b.x + b.dx - e : a.x + a.dx <= b.x + e) ||
+    (cosY > 0 ? a.y >= b.y + b.dy - e : a.y + a.dy <= b.y + e) ||
+    (sinP > 0 ? a.z + a.dz <= b.z + e : a.z >= b.z + b.dz - e);
+  const seen = new Uint8Array(n), out = [];
+  const visit = i => {
+    seen[i] = 1;
+    for (let j = 0; j < n; j++) if (!seen[j] && behind(list[j], list[i]) && !behind(list[i], list[j])) visit(j);
+    out.push(list[i]);
+  };
+  for (let i = 0; i < n; i++) if (!seen[i]) visit(i);
+  return out;
 }
 
 function renderCuboids3D(cuboids, p3d) {
@@ -8095,13 +8156,8 @@ function renderCuboids3D(cuboids, p3d) {
   const visBack = cosY * cosP > 0.001, visFront = cosY * cosP < -0.001;
   const visLeft = sinY * cosP > 0.001, visRight = sinY * cosP < -0.001;
 
-  const withDepth = cuboids.map(b => {
-    const [,,d] = project(b.x + b.dx * 0.5, b.y + b.dy * 0.5, b.z + b.dz * 0.5);
-    return { b, d };
-  }).sort((a, b) => b.d - a.d);
-
   let out = '';
-  for (const { b } of withDepth) {
+  for (const b of sortCuboids3D(cuboids, p3d)) {
     const { x, y, z, dx, dy, dz, cTop, cSideA, cSideB, cStroke } = b;
     const p = (px, py, pz) => {
       const [sx, sy] = project(px, py, pz);
@@ -8114,6 +8170,7 @@ function renderCuboids3D(cuboids, p3d) {
     if (visRight) out += face(`${p(x+dx,y,z)} ${p(x+dx,y+dy,z)} ${p(x+dx,y+dy,z+dz)} ${p(x+dx,y,z+dz)}`, cSideB);
     if (visFront) out += face(`${p(x,y+dy,z)} ${p(x+dx,y+dy,z)} ${p(x+dx,y+dy,z+dz)} ${p(x,y+dy,z+dz)}`, cSideA);
     if (visTop)   out += face(`${p(x,y,z+dz)} ${p(x+dx,y,z+dz)} ${p(x+dx,y+dy,z+dz)} ${p(x,y+dy,z+dz)}`, cTop);
+    if (b.grid)   out += drawBlockGridLines(b, b.grid[0], b.grid[1], b.grid[2], p3d);
   }
   return out;
 }
@@ -8121,9 +8178,10 @@ function renderCuboids3D(cuboids, p3d) {
 const CAM_FIT = { yaw: -0.68, pitch: 0.46 };
 // 기본 시점(회전 전)에서 대상의 8개 모서리가 뷰포트 안에 꼭 들어오는 배율을 구한다.
 // 이 배율은 회전 중에도 고정되어 화면이 돌릴 때마다 커졌다 작아지지 않는다.
-function fitScaleForBox(hx, hy, hz, vw, vh, pad) {
-  const cosY = Math.cos(CAM_FIT.yaw), sinY = Math.sin(CAM_FIT.yaw);
-  const cosP = Math.cos(CAM_FIT.pitch), sinP = Math.sin(CAM_FIT.pitch);
+function fitScaleForBox(hx, hy, hz, vw, vh, pad, cam) {
+  const c = cam || CAM_FIT;
+  const cosY = Math.cos(c.yaw), sinY = Math.sin(c.yaw);
+  const cosP = Math.cos(c.pitch), sinP = Math.sin(c.pitch);
   let ex = 0, ey = 0;
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
     const x1 = sx * hx * cosY - sy * hy * sinY;
@@ -8141,6 +8199,35 @@ function drawPallet3DSvg(d) {
   renderPallet3D();
 }
 
+function boxColors3D(rot) {
+  return rot
+    ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' }
+    : { cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' };
+}
+function palletBase3D(x, y, z, dx, dy, dz) {
+  const c = palletColors();
+  return { x, y, z, dx, dy, dz, base: true, cTop: c.fill, cSideA: c.fill, cSideB: c.side, cStroke: c.stroke };
+}
+
+/* 1PLT 장면(화면 3D와 PDF 그림이 함께 쓴다). 박스가 maxBoxes를 넘으면 맨 위 단만 낱개로, 아래는 한 덩어리로 그린다 */
+function palletScene3D(d, maxBoxes) {
+  const { pL, pW, pH, chosen, tiers, H } = d;
+  const pHmm = pH * 10, boxHmm = H * 10;
+  const layer = k => ((k % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd)
+    .map(r => ({ x: r.x, y: r.y, z: pHmm + k * boxHmm, dx: r.w, dy: r.h, dz: boxHmm, ...boxColors3D(r.rot) }));
+  const base = palletBase3D(0, 0, 0, pL, pW, pHmm);
+  const cuboids = [base];
+  if (tiers > 0 && chosen.count > 0) {
+    if (chosen.count * tiers <= maxBoxes) {
+      for (let k = 0; k < tiers; k++) cuboids.push(...layer(k));
+    } else {
+      if (tiers > 1) cuboids.push({ x: 0, y: 0, z: pHmm, dx: pL, dy: pW, dz: (tiers - 1) * boxHmm, ...boxColors3D(false), grid: [0, 0, boxHmm] });
+      cuboids.push(...layer(tiers - 1).slice(0, maxBoxes));
+    }
+  }
+  return { cuboids, floor: [base].concat(tiers > 0 ? layer(0) : []), totalHmm: pHmm + tiers * boxHmm };
+}
+
 function renderPallet3D() {
   if (cam3D.pallet.mix) { renderPalletMix3D(); return; }
   const d = cam3D.pallet.data;
@@ -8153,31 +8240,7 @@ function renderPallet3D() {
   const p3d = make3DProjector({ cx0: pL / 2, cy0: pW / 2, cz0: totalHmm / 2, maxDim,
     fitScale: fitScaleForBox(pL / 2, pW / 2, totalHmm / 2, 520, 270, 24) }, cam3D.pallet, 520, 270, 24);
 
-  const cuboids = [];
-  const pltCol = palletColors();
-  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
-
-  const totalBoxes = chosen.count * tiers;
-  if (tiers > 0 && chosen.count > 0) {
-    if (totalBoxes <= 350) {
-      for (let t = 0; t < tiers; t++) {
-        const z = pHmm + t * boxHmm;
-        const layerRects = (t % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd;
-        for (const r of layerRects) {
-          if (r.rot) cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' });
-          else       cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-        }
-      }
-    } else {
-      if (tiers > 1) cuboids.push({ x:0, y:0, z:pHmm, dx:pL, dy:pW, dz:(tiers-1)*boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-      const z = pHmm + (tiers - 1) * boxHmm;
-      const layerRects = ((tiers - 1) % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd;
-      for (const r of layerRects.slice(0, 350)) {
-        if (r.rot) cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' });
-        else cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-      }
-    }
-  }
+  const { cuboids } = palletScene3D(d, 350);
 
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
   html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
@@ -9029,21 +9092,10 @@ function flatBlocks3D(loadedCount, perLayer, unitHmm, usableH, specL, specW) {
   return blocks;
 }
 
-function renderCont3D() {
-  const d = cam3D.cont.data;
-  if (!d) return;
-  const { mode, spec, usableH } = d;
-  const svg = $('c_svg_3d');
-  const maxDim = Math.max(spec.L, spec.W * 2.2, spec.H * 2.2);
-  const p3d = make3DProjector({ cx0: spec.L / 2, cy0: spec.W / 2, cz0: spec.H / 2, maxDim }, cam3D.cont, 520, 225, 22);
-  const { project } = p3d;
-  const pt = (x, y, z) => {
-    const [sx, sy] = project(x, y, z);
-    return `${sx.toFixed(1)},${sy.toFixed(1)}`;
-  };
-
-  let html = `<text x="12" y="17" font-size="11" font-weight="700" fill="var(--ink-2)">${t('cont.svg3dTitle', { name: spec.name })}</text>`;
-  html += `<polygon points="${pt(0,0,0)} ${pt(spec.L,0,0)} ${pt(spec.L,spec.W,0)} ${pt(0,spec.W,0)}" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="1.1"/>`;
+/* 적재함 틀(바닥 + 점선 모서리). 화물보다 먼저 그려 화물이 가려지지 않게 한다 */
+function boxFrame3D(spec, p3d) {
+  const pt = (x, y, z) => p3d.project(x, y, z).slice(0, 2).map(v => v.toFixed(1)).join(',');
+  let html = `<polygon points="${pt(0,0,0)} ${pt(spec.L,0,0)} ${pt(spec.L,spec.W,0)} ${pt(0,spec.W,0)}" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="1.1"/>`;
 
   // Back wireframe edges behind boxes so boxes stay solid and opaque
   const edges = [
@@ -9055,31 +9107,31 @@ function renderCont3D() {
     const pA = pt(...a), pB = pt(...b);
     html += `<line x1="${pA.split(',')[0]}" y1="${pA.split(',')[1]}" x2="${pB.split(',')[0]}" y2="${pB.split(',')[1]}" stroke="var(--cont-stroke)" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.55"/>`;
   });
+  return html;
+}
 
+function zoneCuboids3D(zones, W, usableH) {
+  // 2D 구간 색(cols[1])과 동일한 색을 윗면에 써서 두 화면의 색을 맞춘다
+  return zones.filter(z => z.zoneL > 0 && z.loaded > 0).map(z => ({
+    x: z.x0, y: 0, z: 0, dx: z.zoneL, dy: W, dz: Math.min(usableH, z.tiers * z.boxHmm),
+    cTop: z.cols[1], cSideA: z.cols[2], cSideB: z.cols[2], cStroke: z.cols[3], grid: [z.stepL, z.stepW, z.boxHmm]
+  }));
+}
+
+/* 컨테이너 1대분 화물(화면 3D와 PDF 그림이 함께 쓴다). 박스가 maxBoxes를 넘으면 덩어리 + 칸 선으로 그린다 */
+function contScene3D(d, maxBoxes) {
+  const { mode, spec, usableH } = d;
   const cuboids = [];
-  const gridTasks = [];
 
   if (mode === 'loose_max') {
     for (const k of d.blocks) {
       const b = { x: 0, y: 0, z: k.z, dx: k.dx, dy: spec.W, dz: k.dz, ...(k.o.lay
         ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--boxr-3d-b)', cSideB:'var(--box-fill-rot)', cStroke:'var(--boxr-3d-stroke)' }
         : { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' }) };
-      cuboids.push(b);
-      gridTasks.push({ b, stepX: k.o.a, stepY: k.o.b, stepZ: k.o.h });
+      cuboids.push({ ...b, grid: [k.o.a, k.o.b, k.o.h] });
     }
-    html += renderCuboids3D(cuboids, p3d);
-    for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
   } else if (mode === 'loose_mix') {
-    for (const z of d.zones) {
-      if (z.zoneL <= 0 || z.loaded <= 0) continue;
-      const fillH = Math.min(usableH, z.tiers * z.boxHmm);
-      // 2D 구간 색(cols[1])과 동일한 색을 윗면에 써서 두 화면의 색을 맞춘다
-      const b = { x: z.x0, y: 0, z: 0, dx: z.zoneL, dy: spec.W, dz: fillH, cTop: z.cols[1], cSideA: z.cols[2], cSideB: z.cols[2], cStroke: z.cols[3] };
-      cuboids.push(b);
-      gridTasks.push({ b, stepX: z.stepL, stepY: z.stepW, stepZ: z.boxHmm });
-    }
-    html += renderCuboids3D(cuboids, p3d);
-    for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
+    cuboids.push(...zoneCuboids3D(d.zones, spec.W, usableH));
   } else {
     const { floorPack, layers, loadedCount, pHmm, unitHmm, boxLmm, boxWmm } = d;
     const isPallet = mode === 'pallet';
@@ -9087,7 +9139,6 @@ function renderCont3D() {
     const perLayer = floorPack.count;
     const totalDraw = perLayer * layers;
     const boxCol = { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' };
-    const rotCol = { cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' };
     // 블록으로 몽뚝그려질 때는 "실제로 깔린 바닥 칸"의 다수 방향 색을 쓴다(2D와 같은 기준)
     const loadedFloorCells = isWall
       ? Math.min(perLayer, Math.ceil(loadedCount / Math.max(1, layers)))
@@ -9099,22 +9150,18 @@ function renderCont3D() {
       ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--boxr-3d-b)', cSideB:'var(--box-fill-rot)', cStroke:'var(--boxr-3d-stroke)' }
       : { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' };
     if (layers > 0 && perLayer > 0 && loadedCount > 0) {
-      if (floorPack.rects.length > 0 && totalDraw <= 260) {
+      if (floorPack.rects.length > 0 && totalDraw <= maxBoxes) {
         let drawn = 0;
         const pushBox = (r, t) => {
           const z0 = t * unitHmm;
           if (isPallet) {
-            const pCol = palletColors();
-            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:Math.min(pHmm, unitHmm), cTop:pCol.fill, cSideA:pCol.fill, cSideB:pCol.side, cStroke:pCol.stroke });
+            cuboids.push(palletBase3D(r.x, r.y, z0, r.w, r.h, Math.min(pHmm, unitHmm)));
             if (unitHmm > pHmm) {
               cuboids.push({ x:r.x, y:r.y, z:z0+pHmm, dx:r.w, dy:r.h, dz:unitHmm-pHmm, ...boxCol });
             }
           } else {
             // 2D(--box-fill / --box-fill-rot)와 같은 색을 3D 윗면에 쓴다(라이트·다크 테마 공통)
-            const cCol = r.rot
-              ? ['var(--boxr-3d-top)','var(--box-fill-rot)','var(--boxr-3d-b)','var(--boxr-3d-stroke)']
-              : ['var(--box-3d-top)','var(--box-fill)','var(--box-3d-b)','var(--box-3d-stroke)'];
-            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:unitHmm, cTop:cCol[0], cSideA:cCol[1], cSideB:cCol[2], cStroke:cCol[3] });
+            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:unitHmm, ...boxColors3D(r.rot) });
           }
         };
         if (isWall) {
@@ -9138,29 +9185,42 @@ function renderCont3D() {
             if (drawn >= loadedCount) break;
           }
         }
-        html += renderCuboids3D(cuboids, p3d);
       } else if (isWall) {
         // 최대 높이(wall): 바닥 칸을 세로로 채우므로 바닥 점유 칸수(ceil(개수/층수))만큼 길이를 차지한다
         const usedCells = Math.max(1, Math.min(perLayer, Math.ceil(loadedCount / Math.max(1, layers))));
         const fillL = spec.L * (usedCells / perLayer);
         const fillH = Math.min(usableH, layers * unitHmm);
         const b = { x:0, y:0, z:0, dx:fillL, dy:spec.W, dz:fillH, ...blkCol };
-        cuboids.push(b);
-        html += renderCuboids3D(cuboids, p3d);
-        html += drawBlockGridLines(b, boxLmm || 400, boxWmm || 300, unitHmm, p3d);
+        cuboids.push({ ...b, grid: [boxLmm || 400, boxWmm || 300, unitHmm] });
       } else {
         // 바닥 평평(flat)·팔렛트: 바닥을 가득 채운 층 + 상단 부분층 블록
         const blocks = flatBlocks3D(loadedCount, perLayer, unitHmm, usableH, spec.L, spec.W);
         for (const blk of blocks) {
-          const b = { ...blk, ...blkCol };
-          cuboids.push(b);
-          gridTasks.push({ b, stepX: boxLmm || 400, stepY: boxWmm || 300, stepZ: Math.min(unitHmm, usableH) });
+          cuboids.push({ ...blk, ...blkCol, grid: [boxLmm || 400, boxWmm || 300, Math.min(unitHmm, usableH)] });
         }
-        html += renderCuboids3D(cuboids, p3d);
-        for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
       }
     }
   }
+  return cuboids;
+}
+
+function renderCont3D() {
+  const d = cam3D.cont.data;
+  if (!d) return;
+  const { spec } = d;
+  const svg = $('c_svg_3d');
+  const maxDim = Math.max(spec.L, spec.W * 2.2, spec.H * 2.2);
+  const p3d = make3DProjector({ cx0: spec.L / 2, cy0: spec.W / 2, cz0: spec.H / 2, maxDim }, cam3D.cont, 520, 225, 22);
+  const { project } = p3d;
+  const pt = (x, y, z) => {
+    const [sx, sy] = project(x, y, z);
+    return `${sx.toFixed(1)},${sy.toFixed(1)}`;
+  };
+
+  let html = `<text x="12" y="17" font-size="11" font-weight="700" fill="var(--ink-2)">${t('cont.svg3dTitle', { name: spec.name })}</text>`;
+  html += boxFrame3D(spec, p3d);
+
+  html += renderCuboids3D(contScene3D(d, 260), p3d);
 
   const d00 = pt(spec.L,0,0), d10 = pt(spec.L,spec.W,0), d11 = pt(spec.L,spec.W,spec.H), d01 = pt(spec.L,0,spec.H);
   html += `<polygon points="${d00} ${d10} ${d11} ${d01}" fill="none" stroke="var(--warn)" stroke-width="1.8"/>`;
@@ -16071,7 +16131,7 @@ function planTruckBox(spec, skus, clear, o) {
     // 1대분을 아래층부터 채운다
     const layers = [];
     let left = per, z = 0;
-    r.os.forEach((x, i) => { for (let k = 0; k < (r.plan[i] || 0) && left > 0; k++) { const n = Math.min(left, x.pack.count); layers.push({ pack: x.pack, h: x.h, lay: x.lay, n, z }); left -= n; z += x.h; } });
+    r.os.forEach((x, i) => { for (let k = 0; k < (r.plan[i] || 0) && left > 0; k++) { const n = Math.min(left, x.pack.count); layers.push({ pack: x.pack, a: x.a, b: x.b, h: x.h, lay: x.lay, n, z }); left -= n; z += x.h; } });
     return { box: true, spec, usableH, space, full: r.space, byWt, cap, need, per, kg: per * it.kg, byWeight: space > 0 && byWt < space, layers,
       floor: r.os[0].pack.count, tiers: r.plan.reduce((x, y) => x + y, 0), used: layers.length, fail: need > 0 ? '' : failOf(it) || 'weight' };
   }
@@ -16263,6 +16323,30 @@ function truckBoxSvg(p, g) {
   });
   return h;
 }
+/* 화물차 1대분 화물을 3D 상자로 바꾼다(PDF 그림용). 쌓는 순서는 drawTruckSvg와 같다 */
+function truckScene3D(p, ps, maxBoxes) {
+  if (!p.box) {
+    const floorN = Math.min(p.per, p.pack.count), out = [], base = Math.min(ps.pH * 10, p.hMm);
+    for (let k = 0; k < 2; k++) {
+      p.pack.rects.slice(0, k ? Math.max(0, p.per - p.pack.count) : floorN).forEach(r => {
+        out.push(palletBase3D(r.x, r.y, k * p.hMm, r.w, r.h, base));
+        if (p.hMm > base) out.push({ x: r.x, y: r.y, z: k * p.hMm + base, dx: r.w, dy: r.h, dz: p.hMm - base, ...boxColors3D(false) });
+      });
+    }
+    return out;
+  }
+  if (p.mix) return zoneCuboids3D(p.zones, p.spec.W, p.usableH);
+  if (p.per <= maxBoxes && p.layers.every(l => l.pack.rects.length)) {
+    return p.layers.flatMap(l => l.pack.rects.slice(0, l.n).map(r => ({ x: r.x, y: r.y, z: l.z, dx: r.w, dy: r.h, dz: l.h, ...boxColors3D(l.lay || r.rot) })));
+  }
+  const blocks = [];
+  p.layers.forEach(l => {
+    const last = blocks[blocks.length - 1];
+    if (last && last.pack === l.pack && l.n === l.pack.count) { last.dz += l.h; return; }
+    blocks.push({ pack: l.pack, x: 0, y: 0, z: l.z, dx: p.spec.L * (l.n / l.pack.count), dy: p.spec.W, dz: l.h, ...boxColors3D(l.lay), grid: [l.a, l.b, l.h] });
+  });
+  return blocks;
+}
 function resetTruck() {
   setSegActive('tk_body_grp', 'wing'); setSegActive('tk_mode_grp', 'plt');
   setNumInput('tk_beff', 90); setNumInput('tk_bgap', 0); $('tk_btier').value = ''; $('tk_blay').checked = false;
@@ -16297,7 +16381,8 @@ function getTruckReport() {
       { heading: txt('tk_cmp_title'), rows: r ? r.all.map(x => [truckClsName(x.key) + (x === r.best ? ' (' + t('tk.best') + ')' : ''), fmt(x.p.cap) + ' ' + r.unit + ' · ' + (x.p.need > 0 ? t('tk.kNeed') + ' ' + t('tk.nTruck', { n: fmt(x.p.need) }) : t('tk.noFit')) + ' · ' + r.by(x)]) : [['-', '-']] }
     ],
     notes: [t('tk.repNote1'), t('tk.repNote2')],
-    svgEl: r ? $('tk_svg') : null
+    svgEl: r ? $('tk_svg') : null,
+    scene: pdfTruckScene()
   };
 }
 function initTruck() {
@@ -16992,6 +17077,7 @@ function getTabReportData(tab, opts) {
   if (tab === 'pallet') {
     if (typeof palletMixActive === 'function' && palletMixActive()) return getMixedPalletReport();
     const svgEl = $('p_svg_2d');
+    const scene = forPdf ? pdfPalletScene() : null;
     const patName = currentPatterns[selectedPatternIdx]
       ? `${currentPatterns[selectedPatternIdx].name} (${t('pallet.ctnPerLayer', { n: fmt(currentPatterns[selectedPatternIdx].count) })})`
       : '-';
@@ -17030,12 +17116,13 @@ function getTabReportData(tab, opts) {
       notes: [
         palletMat === 'wood' ? t('report.noteWood') : t('report.notePlastic')
       ],
-      svgEl
+      svgEl, scene
     };
   }
 
   if (tab === 'container') {
     const svgEl = $('c_svg');
+    const scene = forPdf ? pdfContScene() : null;
     const looseBoxes = [[t('cont.boxN', { n: 1 }), 'm1', true], [t('cont.boxN', { n: 2 }), 'm2', !!($('m2_on') && $('m2_on').checked)], [t('cont.boxN', { n: 3 }), 'm3', !!($('m3_on') && $('m3_on').checked)]]
       .filter(it => it[2])
       .map(([name, p]) => `${name} ${val(p + '_l')}×${val(p + '_w')}×${val(p + '_h')}${lenU()} (${val(p + '_kg')}${wtU()} · ${val(p + '_qty')}CTN)`);
@@ -17107,7 +17194,7 @@ function getTabReportData(tab, opts) {
         }] : [])
       ],
       notes: [t('report.noteReefer')],
-      svgEl
+      svgEl, scene
     };
   }
 
@@ -17904,7 +17991,10 @@ function svgToImage(svgEl) {
   return new Promise(resolve => {
     if (!svgEl) return resolve(null);
     try {
-      const cs = getComputedStyle(document.documentElement);
+      // 종이는 항상 흰색이므로 어두운 화면에서도 밝은 화면용 색(첫 :root)을 쓴다
+      const rootRule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
+        .find(r => r.selectorText === ':root' && r.style.getPropertyValue('--box-fill'));
+      const cs = rootRule ? rootRule.style : getComputedStyle(document.documentElement);
       let s = new XMLSerializer().serializeToString(svgEl);
       // viewBox만 있으면 <img>가 300×150 기본 크기로 잡혀 비율이 찌그러지므로,
       // viewBox 크기를 width/height로 명시해 원래 비율대로 래스터화한다.
@@ -17935,6 +18025,177 @@ function svgToImage(svgEl) {
       img.src = url;
     } catch (e) { resolve(null); }
   });
+}
+
+/* ---------- PDF 적재 그림: 평면도 · 정면도 · (측면도) · 3D ----------
+   네 그림 모두 화면 3D와 같은 상자 좌표에서 만든다. 시점은 45° 대각선 · 45° 위로 고정한다(상광 요청 2026-12-27) */
+const PDF_CAM = { yaw: -Math.PI / 4, pitch: Math.PI / 4, zoom: 1 };
+const PDF_MAX_BOXES = 1200;
+
+function pdfPalletScene() {
+  const c = cam3D.pallet, ps = palletState;
+  const m = c.mix, d = c.data;
+  if (!m && !d) return null;
+  const sc = m ? palletMixScene3D(m, PDF_MAX_BOXES) : palletScene3D(d, PDF_MAX_BOXES);
+  const legend = m ? m.layout.activeZones.map(z => [z.s.color.top, z.s.label])
+    : [['var(--box-3d-top)', t('pdf.vStraight')]].concat(sc.cuboids.some(b => b.cTop === 'var(--boxr-3d-top)') ? [['var(--boxr-3d-top)', t('pdf.vRot')]] : []);
+  return {
+    kind: 'pallet', L: ps.pL, W: ps.pW, H: ps.actualH * 10, limitH: ps.maxH * 10,
+    cuboids: sc.cuboids, floor: sc.floor, legend: legend.concat([[palletColors().fill, t('pdf.vPallet')]]),
+    sub: t('pdf.vPerPlt', { n: fmt(ps.perPlt) + ' CTN' })
+  };
+}
+
+function pdfLoadLegend(cuboids, zones, isPlt) {
+  if (zones) return zones.filter(z => z.loaded > 0).map(z => [z.cols[1], (/^\d+$/.test(z.name) ? t('cont.boxN', { n: z.name }) : z.name) + ' ' + fmt(z.loaded) + ' CTN']);
+  if (isPlt) return [['var(--box-3d-top)', t('pdf.vCargo')], [palletColors().fill, t('pdf.vPallet')]];
+  return [['var(--box-3d-top)', t('pdf.vStraight')], ['var(--boxr-3d-top)', t('pdf.vRot')]].filter(x => cuboids.some(b => b.cTop === x[0]));
+}
+
+function pdfContScene() {
+  const d = cam3D.cont.data;
+  if (!d) return null;
+  const { spec, mode } = d, isPlt = mode === 'pallet';
+  const cuboids = contScene3D(d, PDF_MAX_BOXES);
+  const zones = mode === 'loose_mix' ? d.zones : null;
+  const n = zones ? zones.reduce((a, z) => a + z.loaded, 0)
+    : mode === 'loose_max' ? ((lastContMax.all.find(x => x.spec === spec) || { r: { max: 0 } }).r.max) : d.loadedCount;
+  return {
+    kind: 'cont', L: spec.L, W: spec.W, H: spec.H, limitH: d.usableH, cuboids, isPlt, note: d.note, door: 'DOOR',
+    legend: pdfLoadLegend(cuboids, zones, isPlt),
+    sub: spec.name + ' · ' + t('pdf.vPerCont', { n: fmt(n) + (isPlt ? ' PLT' : ' CTN') })
+  };
+}
+
+function pdfTruckScene() {
+  if (!lastTruck) return null;
+  const { p, unit } = lastTruck, { spec } = p;
+  if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) return null;
+  const cuboids = truckScene3D(p, palletState, PDF_MAX_BOXES);
+  return {
+    kind: 'truck', L: spec.L, W: spec.W, H: spec.H, limitH: p.usableH, cuboids, isPlt: !p.box, door: t('tk.svgDoor'),
+    note: p.need > 0 ? '' : t('tk.noFit'), legend: pdfLoadLegend(cuboids, p.mix ? p.zones : null, !p.box),
+    sub: t(TRUCK_BODY_KEY[truckBody()]) + ' ' + truckClsName($('tk_cls').value) + ' · ' + t('pdf.vPerTruck', { n: fmt(p.per) + ' ' + unit })
+  };
+}
+
+/* 한 방향에서 본 그림. view: plan(위) · front(y=0 쪽) · door(문 쪽, x=L). 먼 상자부터 그린다 */
+function pdfOrtho(sc, cuboids, view, ox, oy, k) {
+  const far = { plan: b => b.z + b.dz, front: b => -b.y, door: b => b.x + b.dx }[view];
+  const at = b => view === 'plan' ? [b.x, sc.W - b.y - b.dy, b.dx, b.dy] : view === 'front' ? [b.x, sc.H - b.z - b.dz, b.dx, b.dz] : [b.y, sc.H - b.z - b.dz, b.dy, b.dz];
+  let h = '';
+  [...cuboids].sort((a, b) => far(a) - far(b)).forEach(b => {
+    const [u, v, du, dv] = at(b).map(n => n * k);
+    const x = ox + u, y = oy + v;
+    h += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${du.toFixed(2)}" height="${dv.toFixed(2)}" fill="${b.cTop}" stroke="${b.cStroke}" stroke-width="${Math.min(1, Math.max(0.4, Math.min(du, dv) / 14)).toFixed(2)}"/>`;
+    if (!b.grid) return;
+    const [gx, gy, gz] = b.grid.map(n => n * k);
+    const [su, sv] = view === 'plan' ? [gx, gy] : view === 'front' ? [gx, gz] : [gy, gz];
+    let g = '';
+    // 정면·측면은 바닥부터, 평면은 y=0 변(아래)부터 칸을 나눈다
+    if (su >= 3) for (let q = su; q < du - 0.5; q += su) g += `M${(x + q).toFixed(1)} ${y.toFixed(1)}v${dv.toFixed(1)}`;
+    if (sv >= 3) for (let q = sv; q < dv - 0.5; q += sv) g += `M${x.toFixed(1)} ${(y + dv - q).toFixed(1)}h${du.toFixed(1)}`;
+    if (g) h += `<path d="${g}" fill="none" stroke="${b.cStroke}" stroke-width="0.5" opacity="0.7"/>`;
+  });
+  return h;
+}
+
+/* w×h 칸에 그림을 나란히 놓는다. 글자는 본문과 같은 글꼴로 캔버스에 쓰도록 위치만 돌려준다 */
+function buildPdfViews(sc, w, h) {
+  const texts = [], isPlt = sc.kind === 'pallet', isTruck = sc.kind === 'truck';
+  const legH = 30, top = 36, H = h - legH;
+  const T = (x, y, s, o) => texts.push({ x, y, s, ...o });
+  const title = (x, cw, s, y) => T(x + cw / 2, y || 24, s, { z: 16, b: 1, c: '#0F2236', w: cw - 12 });
+  const cap = (x, cw, y, s) => T(x + cw / 2, y, s, { w: cw - 8 });
+  const line = (x1, y1, x2, y2, c, sw, dash) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${sw}"${dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+  const rect = (x, y, rw, rh, f, s, sw) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+  let svg = '', x3;   // x3 = 3D 칸 시작
+
+  if (isPlt) {
+    const cw = w / 3, capY = H - 8, bot = H - 30;
+    x3 = cw * 2;
+    const refH = Math.max(sc.H, sc.limitH);
+    // 평면도와 정면도는 같은 축척이라 박스 폭이 그대로 맞는다
+    const k = Math.min((cw - 56) / sc.L, (bot - top) / sc.W, (bot - top - 18) / refH);
+    const pw = sc.L * k, px = (cw - pw) / 2, py = top + (bot - top - sc.W * k) / 2;
+    title(0, cw, t('pdf.vPlan'));
+    svg += pdfOrtho(sc, sc.floor, 'plan', px, py, k);
+    cap(0, cw, capY, t('pallet.svgFrontMark') + ' · ' + t('pdf.vFloor', { d: uMmPair(sc.L, sc.W) }));
+    title(cw, cw, t('pdf.vFront'));
+    const fy = bot - sc.H * k, ly = bot - sc.limitH * k;
+    svg += pdfOrtho(sc, sc.cuboids, 'front', cw + px, fy, k);
+    svg += line(cw + px - 14, ly, cw + px + pw + 14, ly, '#D97706', 1.6, 1);
+    T(cw * 1.5, ly - 6, t('pdf.vMaxH', { h: uCm(sc.limitH / 10) }), { c: '#D97706', b: 1, w: cw - 12 });
+    cap(cw, cw, capY, t('pdf.vTotalH', { h: uCm(sc.H / 10) }));
+    svg += line(cw, 0, cw, H, '#E2E8F0', 1);
+  } else {
+    const cw = w * 0.46, dw = w * 0.17, cab = isTruck ? 1500 : 0;
+    x3 = cw + dw;
+    // 왼쪽: 평면도 위, 측면도 아래(같은 축척). 가운데: 문 쪽 정면도
+    const room = H - top - 24 - 30 - (isTruck ? 40 : 28);
+    const k = Math.min((cw - 40) / (sc.L + cab), room / (sc.W + sc.H));
+    const bw = sc.L * k, x = (cw - (sc.L + cab) * k) / 2 + cab * k, ph = sc.W * k, sh = sc.H * k;
+    const slack = Math.max(0, room - ph - sh) / 3;
+    const py = top + slack, sy = py + ph + 24 + 30 + slack;
+    const usedH = sc.H - sc.limitH > 1;
+    title(0, cw, t('pdf.vPlan') + ' · ' + uMmPair(sc.L, sc.W), py - 12);
+    title(0, cw, t('pdf.vSide') + ' · ' + t('pdf.vInH', { h: uCm(sc.H / 10) }), sy - 12);
+    if (cab) {
+      svg += rect(x - cab * k, py + ph * 0.06, cab * k - 4, ph * 0.88, '#E2E8F0', '#475569', 1.2);
+      svg += rect(x - cab * k, sy + sh * 0.2, cab * k - 4, sh * 0.8, '#E2E8F0', '#475569', 1.2);
+      T(x - cab * k / 2 - 2, sy + sh * 0.6 + 4, t('tk.svgCab'), { z: 13, b: 1, w: cab * k - 8 });
+      [0.14, 0.74, 0.86].forEach(f => { svg += `<circle cx="${(x + bw * f).toFixed(1)}" cy="${(sy + sh + 9).toFixed(1)}" r="8" fill="#475569"/>`; });
+    }
+    const frame = (fx, fy, fw, fh) => rect(fx, fy, fw, fh, '#F1F5F9', '#475569', 1.6);
+    const red = (fx, fy, fw, kk) => usedH ? line(fx, fy + (sc.H - sc.limitH) * kk, fx + fw, fy + (sc.H - sc.limitH) * kk, '#DC2626', 1.4, 1) : '';
+    svg += frame(x, py, bw, ph) + pdfOrtho(sc, sc.cuboids, 'plan', x, py, k) + line(x + bw, py, x + bw, py + ph, '#D97706', 4);
+    svg += frame(x, sy, bw, sh) + pdfOrtho(sc, sc.cuboids, 'front', x, sy, k) + line(x + bw, sy, x + bw, sy + sh, '#D97706', 4) + red(x, sy, bw, k);
+    T(x + bw, py + ph + 18, sc.door, { a: 'right', b: 1, c: '#D97706', w: 120 });
+    if (sc.isPlt) {
+      // 평면도 칸 번호. 2단 이상 쌓인 자리는 ×단수
+      const cells = new Map();
+      sc.cuboids.filter(b => b.base).forEach(b => { const q = b.x + '|' + b.y; cells.has(q) ? cells.get(q).n++ : cells.set(q, { b, n: 1 }); });
+      [...cells.values()].forEach(({ b, n }, i) => {
+        if (b.dx * k < 22 || b.dy * k < 16) return;
+        T(x + (b.x + b.dx / 2) * k, py + (sc.W - b.y - b.dy / 2) * k + 5, n > 1 ? '×' + n : String(i + 1), { b: 1, c: '#FFFFFF', w: b.dx * k });
+      });
+    }
+    if (sc.note) T(x + bw / 2, py + ph / 2 + 5, sc.note, { b: 1, c: '#DC2626', w: bw - 8 });
+    const dk = Math.min((dw - 32) / sc.W, (H - top - 70) / sc.H), dx = cw + (dw - sc.W * dk) / 2, dy = top + (H - top - 34 - sc.H * dk) / 2;
+    title(cw, dw, t('pdf.vDoor'));
+    svg += frame(dx, dy, sc.W * dk, sc.H * dk) + pdfOrtho(sc, sc.cuboids, 'door', dx, dy, dk) + rect(dx, dy, sc.W * dk, sc.H * dk, 'none', '#D97706', 2.4) + red(dx, dy, sc.W * dk, dk);
+    if (usedH) T(cw + dw / 2, H - 8, t('pdf.vLimit', { h: uCm(sc.limitH / 10) }), { b: 1, c: '#DC2626', w: dw - 8 });
+    svg += line(cw, 0, cw, H, '#E2E8F0', 1);
+  }
+
+  // 3D: 항상 같은 각도
+  const vw = w - x3, vh = H - top + 8, cab3 = isTruck ? 1500 : 0;
+  const hx = (sc.L + cab3) / 2;
+  const p3d = make3DProjector({ cx0: sc.L / 2 - cab3 / 2, cy0: sc.W / 2, cz0: sc.H / 2,
+    fitScale: fitScaleForBox(hx, sc.W / 2, sc.H / 2, vw, vh, isPlt ? 40 : 16, PDF_CAM) }, PDF_CAM, vw, vh - 12, 0);
+  let g;
+  const t3 = [];
+  if (isPlt) g = renderPalletScene3D(sc.cuboids, sc.L, p3d, sc.H, t3);
+  else {
+    const pt = (x, y, z) => p3d.project(x, y, z).slice(0, 2).map(v => v.toFixed(1)).join(',');
+    g = isTruck ? renderCuboids3D([{ x: -cab3, y: sc.W * 0.06, z: 0, dx: cab3 - 100, dy: sc.W * 0.88, dz: sc.H * 0.8, cTop: '#F1F5F9', cSideA: '#CBD5E1', cSideB: '#E2E8F0', cStroke: '#475569' }], p3d) : '';
+    g += boxFrame3D(sc, p3d) + renderCuboids3D(sc.cuboids, p3d);
+    g += `<polygon points="${pt(sc.L, 0, 0)} ${pt(sc.L, sc.W, 0)} ${pt(sc.L, sc.W, sc.H)} ${pt(sc.L, 0, sc.H)}" fill="none" stroke="#D97706" stroke-width="2.4"/>`;
+    const [lx, ly] = p3d.project(sc.L, sc.W / 2, 0);
+    t3.push({ x: lx + 12, y: ly + 18, s: sc.door, a: 'left', b: 1, c: '#D97706' });
+  }
+  svg += `<g transform="translate(${x3.toFixed(1)} ${top - 4})">${g}</g>` + line(x3, 0, x3, H, '#E2E8F0', 1);
+  t3.forEach(o => T(x3 + o.x, top - 4 + o.y, o.s, { a: o.a, b: o.b, c: o.c, w: 90 }));
+  title(x3, vw, t('pdf.v3d'));
+
+  // 범례
+  svg += line(0, H, w, H, '#E2E8F0', 1);
+  const slot = Math.min(240, (w - 32) / Math.max(1, sc.legend.length));
+  sc.legend.forEach(([c, s], i) => {
+    svg += `<rect x="${(16 + i * slot).toFixed(1)}" y="${H + 9}" width="13" height="13" rx="2" fill="${c}"/>`;
+    T(16 + i * slot + 20, H + 20, s, { a: 'left', w: slot - 28 });
+  });
+  return { svg, texts };
 }
 
 function buildPdfFromJpegDataUrl(dataUrl, wPx, hPx) {
@@ -18062,53 +18323,96 @@ async function downloadCurrentPDF() {
   });
   y += 120;
 
-  const tight = !!rep.tight;
-  const secH = tight ? 28 : 40;
-  const baseFs = tight ? 16 : 19;
-  rep.sections.forEach(sec => {
-    ctx.fillStyle = '#E2E8F0';
-    ctx.fillRect(60, y, W - 120, secH);
-    ctx.fillStyle = '#0F2236';
-    ctx.font = 'bold ' + (tight ? 18 : 21) + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(sec.heading, 76, y + (tight ? 20 : 27));
-    y += secH;
+  // 그림 칸까지 한 장에 들어가도록, 표가 길면 촘촘한 줄 간격으로 다시 그린다
+  const drawSections = tight => {
+    const secH = tight ? 28 : 40;
+    const baseFs = tight ? 16 : 19;
+    rep.sections.forEach(sec => {
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(60, y, W - 120, secH);
+      ctx.fillStyle = '#0F2236';
+      ctx.font = 'bold ' + (tight ? 18 : 21) + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(sec.heading, 76, y + (tight ? 20 : 27));
+      y += secH;
 
-    sec.rows.forEach(([k, v], idx) => {
-      const isLast = idx === sec.rows.length - 1;
-      const cellMaxW = (W - 120) * 0.5 - 24;
-      const vStr = String(v == null ? '' : v);
-      ctx.font = (isLast ? 'bold ' : '') + baseFs + 'px ' + PDF_FONT;
-      const vLines = ctx.measureText(vStr).width <= cellMaxW ? null : wrapText(vStr, cellMaxW, tight ? 13 : 14);
-      if (vLines && vLines.length > 5) { vLines.length = 5; vLines[4] = vLines[4].slice(0, Math.max(1, vLines[4].length - 1)) + '…'; }
-      const rowH = vLines ? Math.max(tight ? 32 : 44, (tight ? 20 : 26) + vLines.length * (tight ? 16 : 20)) : (tight ? 32 : 44);
-      ctx.fillStyle = isLast ? '#F8FAFC' : '#FFFFFF';
-      ctx.fillRect(60, y, W - 120, rowH);
-      ctx.strokeStyle = isLast ? '#0E4A82' : '#E2E8F0';
-      ctx.lineWidth = isLast ? 2 : 1;
-      ctx.beginPath();
-      ctx.moveTo(60, y + rowH);
-      ctx.lineTo(W - 60, y + rowH);
-      ctx.stroke();
+      sec.rows.forEach(([k, v], idx) => {
+        const isLast = idx === sec.rows.length - 1;
+        const cellMaxW = (W - 120) * 0.5 - 24;
+        const vStr = String(v == null ? '' : v);
+        ctx.font = (isLast ? 'bold ' : '') + baseFs + 'px ' + PDF_FONT;
+        const vLines = ctx.measureText(vStr).width <= cellMaxW ? null : wrapText(vStr, cellMaxW, tight ? 13 : 14);
+        if (vLines && vLines.length > 5) { vLines.length = 5; vLines[4] = vLines[4].slice(0, Math.max(1, vLines[4].length - 1)) + '…'; }
+        const rowH = vLines ? Math.max(tight ? 32 : 44, (tight ? 20 : 26) + vLines.length * (tight ? 16 : 20)) : (tight ? 32 : 44);
+        ctx.fillStyle = isLast ? '#F8FAFC' : '#FFFFFF';
+        ctx.fillRect(60, y, W - 120, rowH);
+        ctx.strokeStyle = isLast ? '#0E4A82' : '#E2E8F0';
+        ctx.lineWidth = isLast ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(60, y + rowH);
+        ctx.lineTo(W - 60, y + rowH);
+        ctx.stroke();
 
-      ctx.fillStyle = isLast ? '#0F2236' : '#334155';
-      ctx.textAlign = 'left';
-      ctx.fillText(fitText(k, cellMaxW, baseFs, isLast), 76, y + (tight ? 21 : 30));
+        ctx.fillStyle = isLast ? '#0F2236' : '#334155';
+        ctx.textAlign = 'left';
+        ctx.fillText(fitText(k, cellMaxW, baseFs, isLast), 76, y + (tight ? 21 : 30));
 
-      ctx.fillStyle = isLast ? '#0E4A82' : '#0F2236';
-      ctx.textAlign = 'right';
-      if (!vLines) {
-        ctx.fillText(fitText(vStr, cellMaxW, baseFs, isLast), W - 76, y + (tight ? 21 : 30));
-      } else {
-        ctx.font = (tight ? 13 : 14) + 'px ' + PDF_FONT;
-        vLines.forEach((ln, li) => ctx.fillText(ln, W - 76, y + (tight ? 18 : 24) + li * (tight ? 16 : 20)));
-      }
-      ctx.textAlign = 'left';
-      y += rowH;
+        ctx.fillStyle = isLast ? '#0E4A82' : '#0F2236';
+        ctx.textAlign = 'right';
+        if (!vLines) {
+          ctx.fillText(fitText(vStr, cellMaxW, baseFs, isLast), W - 76, y + (tight ? 21 : 30));
+        } else {
+          ctx.font = (tight ? 13 : 14) + 'px ' + PDF_FONT;
+          vLines.forEach((ln, li) => ctx.fillText(ln, W - 76, y + (tight ? 18 : 24) + li * (tight ? 16 : 20)));
+        }
+        ctx.textAlign = 'left';
+        y += rowH;
+      });
+      y += tight ? 14 : 22;
     });
-    y += tight ? 14 : 22;
-  });
+  };
+  const noteH = rep.notes && rep.notes.length
+    ? 26 + 26 * rep.notes.reduce((n, x) => n + wrapText('• ' + x, W - 160, 17).length, 0) : 0;
+  const viewRoom = () => H - 220 - noteH - 16 - y;
+  const yTable = y;
+  let compact = !!rep.tight;
+  drawSections(compact);
+  if (rep.scene && !compact && viewRoom() < 400) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, yTable, W, H - yTable);
+    y = yTable;
+    compact = true;
+    drawSections(compact);
+  }
 
-  if (rep.svgEl && y < 1340) {
+  if (rep.scene) {
+    const headH = compact ? 28 : 40;
+    const bandH = Math.max(220, Math.min(viewRoom() - headH, rep.scene.kind === 'pallet' ? 430 : 380));
+    ctx.fillStyle = '#E2E8F0';
+    ctx.fillRect(60, y, W - 120, headH);
+    ctx.fillStyle = '#0F2236';
+    ctx.fillText(fitText(t('pdf.secView') + ' · ' + rep.scene.sub, W - 152, compact ? 18 : 21, true), 76, y + (compact ? 20 : 27));
+    y += headH;
+    const views = buildPdfViews(rep.scene, W - 120, bandH);
+    const holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    holder.setAttribute('viewBox', `0 0 ${W - 120} ${bandH}`);
+    holder.innerHTML = views.svg;
+    const img = await svgToImage(holder);
+    if (img) ctx.drawImage(img, 60, y, W - 120, bandH);
+    views.texts.forEach(o => {
+      ctx.textAlign = 'left';
+      const str = fitText(o.s, o.w || 400, o.z || 14, !!o.b);
+      ctx.fillStyle = o.c || '#475569';
+      ctx.textAlign = o.a || 'center';
+      ctx.fillText(str, 60 + o.x, y + o.y);
+    });
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(60, y, W - 120, bandH);
+    y += bandH + 16;
+  }
+
+  if (!rep.scene && rep.svgEl && y < 1340) {
     const img = await svgToImage(rep.svgEl);
     if (img) {
       const maxH = Math.min(280, 1410 - y);
@@ -19466,6 +19770,25 @@ function drawPalletMix3DSvg(layout, ps) {
   renderPalletMix3D();
 }
 
+/* 혼적 대표 1PLT 장면(화면 3D와 PDF 그림이 함께 쓴다) */
+function palletMixScene3D(m, maxBoxes) {
+  var layout = m.layout, ps = m.ps, pHmm = ps.pH * 10;
+  var base = palletBase3D(0, 0, 0, ps.pL, ps.pW, pHmm);
+  var first = layout.repPallet || layout.pallets[0];
+  var boxes = [], floorN = 0;
+  first.layers.forEach(function (ly, k) {
+    var z = layout.zones[ly.zi];
+    (z.pack.rects || []).slice(0, ly.qty).forEach(function (r) {
+      boxes.push({
+        x: r.x, y: r.y, z: pHmm + ly.z0, dx: r.w, dy: r.h, dz: ly.h,
+        cTop: z.s.color.top, cSideA: z.s.color.fill, cSideB: z.s.color.side, cStroke: z.s.color.stroke
+      });
+    });
+    if (k === 0) floorN = boxes.length;
+  });
+  return { cuboids: [base].concat(boxes.slice(0, maxBoxes)), floor: [base].concat(boxes.slice(0, floorN)) };
+}
+
 function renderPalletMix3D() {
   var m = cam3D.pallet.mix;
   if (!m) return;
@@ -19480,25 +19803,8 @@ function renderPalletMix3D() {
     fitScale: fitScaleForBox(pL / 2, pW / 2, totalHmm / 2, 520, 270, 24)
   }, cam3D.pallet, 520, 270, 24);
 
-  var cuboids = [];
-  const pltCol = palletColors();
-  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
-
   var first = layout.repPallet || layout.pallets[0];
-  var drawn = 0;
-  first.layers.forEach(function (ly) {
-    if (drawn >= 420) return;
-    var z = layout.zones[ly.zi];
-    var rects = (z.pack.rects || []).slice(0, ly.qty);
-    for (var i = 0; i < rects.length && drawn < 420; i++) {
-      drawn++;
-      cuboids.push({
-        x: rects[i].x, y: rects[i].y, z: pHmm + ly.z0,
-        dx: rects[i].w, dy: rects[i].h, dz: ly.h,
-        cTop: z.s.color.top, cSideA: z.s.color.fill, cSideB: z.s.color.side, cStroke: z.s.color.stroke
-      });
-    }
-  });
+  var cuboids = palletMixScene3D(m, 420).cuboids;
 
   var html = '<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svg3dTitle', { k: layout.activeZones.length, layers: first.layers.length }) + '</text>';
   html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
@@ -19580,7 +19886,8 @@ function getMixedPalletReport() {
       t('report.noteMix1'),
       t('report.noteMix2')
     ],
-    svgEl: $('p_svg_2d')
+    svgEl: $('p_svg_2d'),
+    scene: pdfPalletScene()
   };
 }
 
