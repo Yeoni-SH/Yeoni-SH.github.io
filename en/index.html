@@ -2266,13 +2266,13 @@
         <div class="fta-rate-note" id="fta_rate_src">-</div>
       </div>
       <div class="sync-banner" id="fta_duty_banner" style="flex-direction:column;align-items:stretch;gap:7px;margin-top:8px">
-        <div style="font-size:12px;font-weight:700;color:var(--ink)">Determined duty rate (applied to cost tabs)</div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink)">Determined duty rate (applied to Import Cost)</div>
         <div class="grid-2" style="gap:6px">
           <div class="field" style="margin:0"><label>Preferential (agreement) rate (%)</label><input id="fta_pref_rate" type="text" data-num="1" inputmode="decimal" value="0" min="0" max="100" step="0.1" oninput="onFtaPrefRateInput()"></div>
           <div class="field" style="margin:0"><label>MFN base rate (% · linked to HS item)</label><input id="fta_mfn_rate" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
         </div>
         <div class="fta-badge" id="fta_duty_decided" style="margin:0;font-size:12px;min-height:34px">-</div>
-        <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>Auto-apply to Import Cost · Export Price</span></label>
+        <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>Auto-apply to Import Cost duty rate</span></label>
         <div class="field-hint" id="fta_duty_hint" style="margin:0">-</div>
       </div>
     </div>
@@ -2302,7 +2302,7 @@
         <div class="row" id="fta_r_bu_row"><span>RVC — Build-up (BU)</span><span id="fta_r_bu">-</span></div>
         <div class="row" id="fta_r_nc_row" style="display:none"><span>RVC — Net Cost (NC)</span><span id="fta_r_nc">-</span></div>
         <div class="row total"><span>Overall verdict</span><span id="fta_r_verdict">-</span></div>
-        <div class="row"><span id="fta_r_duty_lbl">Determined duty rate (applied to cost tabs)</span><span id="fta_r_duty">-</span></div>
+        <div class="row"><span id="fta_r_duty_lbl">Determined duty rate (applied to Import Cost)</span><span id="fta_r_duty">-</span></div>
       </div>
       <div class="warn" id="fta_warn" style="display:none;margin-top:8px"></div>
       <div class="notice" id="fta_notice" data-i18n-html="fta.noticeHtml" style="margin-top:10px"><b>Origin checks</b><br>• If the PSR offers or-alternatives, only the selected rule (or combination) feeds the verdict · enter each non-originating material HS 6-digit to auto-test CC · CTH · CTSH<br><br>• Complementary rules (direct transport · cumulation · de minimis): Korea Customs FTA Portal «FTA at a glance» · direct-transport & de minimis checkboxes feed the final verdict<br><br>• 2026 current & 2027 scheduled preferential rates: FTA Special Act Enforcement Decree annex Excel (retrieved 2026-12-20) · HSK sub-items, quotas & compound rates shown as ranges or «see annex»<br><br>• Basis price: Korea–EU · UK · EFTA · Türkiye · Canada · Israel use EXW · Korea–US · China · ASEAN · RCEP, etc. use FOB (adjusted value)</div>
@@ -2458,13 +2458,17 @@
           <button type="button" class="mini-btn" onclick="adoptContainerToCost()">Load Tab 2 quantity</button>
           <button type="button" class="mini-btn" style="background:var(--surface);color:var(--ink-2);border:1px solid var(--line);" onclick="setTab('container')">View / edit</button>
         </div>
+        <div class="grid-2" style="gap:6px">
+          <div class="field" style="margin:0"><label data-i18n="cont.packLbl">Units per carton (EA/CTN)</label><input id="m_pack" type="text" data-num="1" inputmode="numeric" value="1" min="1" step="1" oninput="onPackInput('cost')"></div>
+          <div class="field" style="margin:0"><label data-i18n="cont.packQtyLbl">Linked quantity (EA)</label><div class="cont-freight-info" id="m_pack_info">-</div></div>
+        </div>
         <div class="grid-2" id="m_cont_frt_row" style="gap:6px">
           <div class="field" style="margin:0"><label>Ocean freight per container (USD)</label><input id="m_cont_frt" type="text" data-num="1" inputmode="decimal" value="" placeholder="e.g. 3,200" data-i18n-placeholder="ph.contFrt" oninput="onContFrtInput('cost')"></div>
           <div class="field" style="margin:0"><label>Helper: total / per-EA freight</label><div class="cont-freight-info" id="m_cont_frt_info">-</div></div>
         </div>
       </div>
       <div class="sync-banner" id="m_lcl_banner" style="margin-bottom:9px">
-        <div id="m_lcl_sync_txt" style="font-size:12px;line-height:1.45">3번 항공/LCL: -</div>
+        <div id="m_lcl_sync_txt" style="font-size:12px;line-height:1.45">3. Air/LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="m_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
           <button type="button" class="mini-btn" onclick="adoptLclToCost()" data-i18n="cont.lclAdopt">Use Tab 3 freight</button>
@@ -2525,6 +2529,7 @@
           <span>Auto (0.2% · min ₩30,000)</span>
         </label>
       </div>
+      <div class="field" style="margin-bottom:9px"><label data-i18n="cost.lclFee">Air/LCL local charges (KRW, not in customs value)</label><input id="m_lcl_fee" type="text" data-num="1" inputmode="numeric" value="0" min="0" step="10000"><input id="m_lcl_fee_prev" type="hidden" value=""></div>
       <div class="sync-banner" id="m_freight_banner" style="margin-bottom:0">
         <div id="m_freight_sync_txt">5. 안전운임: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
@@ -2554,6 +2559,7 @@
         <div class="row"><span>Duty (<span id="m_duty_lbl">8</span>%)</span><span id="m_duty_amt">-</span></div>
         <div class="row"><span>Import VAT <span id="m_vat_lbl">(10% · 매입공제)</span></span><span id="m_vat">-</span></div>
         <div class="row"><span>Domestic inland &amp; charges</span><span id="m_local_amt">-</span></div>
+        <div class="row" id="m_row_lcl_fee" style="display:none"><span data-i18n="cost.lclFeeRow">Air/LCL local charges</span><span id="m_lcl_fee_amt">-</span></div>
         <div class="row"><span>Import customs fee (<span id="m_customs_lbl">0.2% · min ₩30,000</span>)</span><span id="m_customs_amt">-</span></div>
         <div class="row total"><span>Total landed cost (excl. VAT)</span><span id="m_tot_ex">-</span></div>
         <div class="row"><span>Initial cash needed (incl. prepaid VAT)</span><span id="m_tot_cash">-</span></div>
@@ -2577,13 +2583,17 @@
           <button type="button" class="mini-btn" onclick="adoptContainerToExport()">Load Tab 2 quantity</button>
           <button type="button" class="mini-btn" style="background:var(--surface);color:var(--ink-2);border:1px solid var(--line);" onclick="setTab('container')">View / edit</button>
         </div>
+        <div class="grid-2" style="gap:6px">
+          <div class="field" style="margin:0"><label data-i18n="cont.packLbl">Units per carton (EA/CTN)</label><input id="e_pack" type="text" data-num="1" inputmode="numeric" value="1" min="1" step="1" oninput="onPackInput('export')"></div>
+          <div class="field" style="margin:0"><label data-i18n="cont.packQtyLbl">Linked quantity (EA)</label><div class="cont-freight-info" id="e_pack_info">-</div></div>
+        </div>
         <div class="grid-2" id="e_cont_frt_row" style="gap:6px">
           <div class="field" style="margin:0"><label>Ocean freight per container (USD)</label><input id="e_cont_frt" type="text" data-num="1" inputmode="decimal" value="" placeholder="e.g. 3,200" data-i18n-placeholder="ph.contFrt" oninput="onContFrtInput('export')"></div>
           <div class="field" style="margin:0"><label>Helper: total / per-EA freight</label><div class="cont-freight-info" id="e_cont_frt_info">-</div></div>
         </div>
       </div>
       <div class="sync-banner" id="e_lcl_banner" style="margin-bottom:9px">
-        <div id="e_lcl_sync_txt" style="font-size:12px;line-height:1.45">3번 항공/LCL: -</div>
+        <div id="e_lcl_sync_txt" style="font-size:12px;line-height:1.45">3. Air/LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="e_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
           <button type="button" class="mini-btn" onclick="adoptLclToExport()" data-i18n="cont.lclAdopt">Use Tab 3 freight</button>
@@ -2716,7 +2726,7 @@
           <span>Auto (0.15% · min ₩20,000)</span>
         </label>
       </div>
-      <div class="field" id="e_thc_wrap" style="margin-bottom:9px"><label>Port charges THC/B/L (KRW total)</label><input id="e_thc_krw" type="text" data-num="1" inputmode="numeric" value="320,000" min="0" step="10000"></div>
+      <div class="field" id="e_thc_wrap" style="margin-bottom:9px"><label>Port charges THC/B/L (KRW total)</label><input id="e_thc_krw" type="text" data-num="1" inputmode="numeric" value="320,000" min="0" step="10000"><input id="e_thc_prev" type="hidden" value=""></div>
 
       <div class="grid-2" id="e_frt_ins_wrap" style="margin-bottom:9px">
         <div class="field" id="e_frt_wrap"><label id="e_frt_lbl">Sea / Air freight (USD)</label><input id="e_frt" type="text" data-num="1" inputmode="decimal" value="950" min="0" step="10"></div>
@@ -2738,7 +2748,7 @@
       </div>
 
       <div class="grid-2" id="e_duty_group" style="margin-bottom:9px">
-        <div class="field"><label>Importing country (buyer) duty rate (% · FTA rate)</label><input id="e_duty" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
+        <div class="field"><label>Buyer-country duty rate (%, enter manually)</label><input id="e_duty" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
         <div class="field"><label>Buyer estimated duty (per EA)</label><div class="cont-freight-info" id="e_buyer_duty_unit">-</div></div>
       </div>
       <div class="fta-duty-badge" id="e_fta_badge">7. Origin: -</div>
@@ -2797,7 +2807,7 @@
       </div>
 
       <div class="rows" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">
-        <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px">Buyer-country duty · DDP reference (FTA rate)</div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px">Buyer-country duty · DDP reference</div>
         <div class="row"><span id="e_duty_row_lbl">바이어 예상 관세</span><span id="e_buyer_duty">-</span></div>
         <div class="row"><span>DDP reference price (incl. duty &amp; destination, per EA)</span><span id="e_ddp_ref">-</span></div>
       </div>
@@ -4164,6 +4174,15 @@ const I18N = {
     "sur.gri": "GRI (일반 운임 인상분)",
     "cont.linkAdopt": "2번 컨테이너 적재량 불러오기",
     "cont.lclAdopt": "3번 운임 채택",
+    "cont.packLbl": "박스당 입수 (EA/CTN)",
+    "cont.packQtyLbl": "연동 수량 (EA)",
+    "cont.packInfo": "{ctn} CTN × {n} = {ea} EA",
+    "cont.lclLinkNone": "3번 항공/LCL: -",
+    "cont.lclLinkInfo": "3번 항공/LCL 최적: {mode} · 운임 ${usd} + 국내 부대비용 {fee}원",
+    "cost.lclFee": "항공·LCL 국내 부대비용 (원, 과세가격 제외)",
+    "cost.lclFeeRow": "항공·LCL 국내 부대비용",
+    "fta.badgeExpPass": "7. 원산지결정: {agr} {verdict} → 상대국 협정세율을 확인해 직접 입력",
+    "fta.badgeExpFail": "7. 원산지결정: {agr} {verdict} → 상대국 기본세율(MFN)을 확인해 직접 입력",
     "cont.linkAdoptDm": "2번 컨테이너 조건 불러오기",
     "cont.viewEdit": "조회·변경",
     "cont.linkInfo": "2번 컨테이너: {spec} × {n}대 · 총 {tot} CTN · 최대 {cap} {unit}/대",
@@ -4182,10 +4201,10 @@ const I18N = {
     "sur.pcOff": "×1",
     "sur.pcTitle": "컨테이너 단위 부대비용 (× 컨테이너 대수)",
     "sur.pcHint": "각 항목의 ×1/×대 버튼으로 컨테이너 단위 부대비용(× 컨테이너 대수)을 켜고 끌 수 있습니다.",
-    "fta.dutyTitle": "결정 관세율 (수입·수출원가 자동 반영)",
+    "fta.dutyTitle": "결정 관세율 (수입원가 자동 반영)",
     "fta.prefRate": "적용(협정) 관세율 (%)",
     "fta.mfnRate": "기본 관세율 (MFN, % · HS 품목 연동)",
-    "fta.dutyLink": "수입·수출원가 관세율 자동 반영",
+    "fta.dutyLink": "수입원가 관세율 자동 반영",
     "fta.dutyDecidedPass": "{agr} 적격 → 협정세율 {rate}% 적용",
     "fta.dutyDecidedFail": "{agr} 미충족 → MFN {rate}% 적용",
     "fta.dutyVal": "{rate}% · {src}",
@@ -4195,7 +4214,7 @@ const I18N = {
     "fta.dutyHintHs": "HS '{name}' 기본 관세율 {duty}% 자동 반영 · 협정세율은 관세율표 확인 후 입력 (기본 0%)",
     "fta.rowPref": "적용(협정) 관세율",
     "fta.rowMfn": "기본 관세율 (MFN)",
-    "fta.rowDuty": "결정 관세율 (수입·수출원가 반영)",
+    "fta.rowDuty": "결정 관세율 (수입원가 반영)",
     "fta.verdictPassShort": "적격",
     "fta.verdictFailShort": "미충족",
     "fta.badgeNone": "7. 원산지결정: -",
@@ -4203,10 +4222,10 @@ const I18N = {
     "fta.badgeCore": "7. 원산지결정: {agr} {verdict} → 결정 {rate}%",
     "fta.badgeOffSuffix": "자동 반영 꺼짐 · 현재 {cur}% (직접 입력)",
     "fta.badgeDiffSuffix": "현재 {cur}% (직접 입력)",
-    "export.dutyLbl": "수입국(바이어) 관세율 (%, FTA 결정세율)",
+    "export.dutyLbl": "수입국(바이어) 관세율 (%, 직접 입력)",
     "export.buyerDutyUnitLbl": "바이어 예상 관세 부담 (EA당)",
     "export.buyerDutyRow": "바이어 예상 관세 ({r}%)",
-    "export.buyerBoxTitle": "바이어 수입국 관세 · DDP 참고 (FTA 결정세율)",
+    "export.buyerBoxTitle": "바이어 수입국 관세 · DDP 참고",
     "export.ddpRefRow": "DDP 참고 단가 (관세·도착비 포함, EA)",
     "rf.title": "관세환급 (예상치)",
     "rf.trade": "거래 형태",
@@ -5892,6 +5911,15 @@ const I18N = {
     "sur.gri": "GRI (General Rate Increase)",
     "cont.linkAdopt": "Load Tab 2 quantity",
     "cont.lclAdopt": "Use Tab 3 freight",
+    "cont.packLbl": "Units per carton (EA/CTN)",
+    "cont.packQtyLbl": "Linked quantity (EA)",
+    "cont.packInfo": "{ctn} CTN × {n} = {ea} EA",
+    "cont.lclLinkNone": "3. Air/LCL: -",
+    "cont.lclLinkInfo": "3. Air/LCL best: {mode} · freight ${usd} + local charges ₩{fee}",
+    "cost.lclFee": "Air/LCL local charges (KRW, not in customs value)",
+    "cost.lclFeeRow": "Air/LCL local charges",
+    "fta.badgeExpPass": "7. Origin: {agr} {verdict} → enter the buyer country's FTA rate",
+    "fta.badgeExpFail": "7. Origin: {agr} {verdict} → enter the buyer country's MFN rate",
     "cont.linkAdoptDm": "Load Tab 2 container",
     "cont.viewEdit": "View / edit",
     "cont.linkInfo": "Tab 2 container: {spec} × {n} · {tot} CTN total · max {cap} {unit}/cont",
@@ -5910,10 +5938,10 @@ const I18N = {
     "sur.pcOff": "×1",
     "sur.pcTitle": "Per-container surcharge (× container count)",
     "sur.pcHint": "Use the ×1/×CT button on each row to apply the container count to per-container surcharges.",
-    "fta.dutyTitle": "Determined duty rate (applied to cost tabs)",
+    "fta.dutyTitle": "Determined duty rate (applied to Import Cost)",
     "fta.prefRate": "Preferential (agreement) rate (%)",
     "fta.mfnRate": "MFN base rate (% · linked to HS item)",
-    "fta.dutyLink": "Auto-apply to Import Cost · Export Price",
+    "fta.dutyLink": "Auto-apply to Import Cost duty rate",
     "fta.dutyDecidedPass": "{agr} qualified → {rate}% preferential duty applied",
     "fta.dutyDecidedFail": "{agr} not qualified → MFN {rate}% duty applied",
     "fta.dutyVal": "{rate}% · {src}",
@@ -5923,7 +5951,7 @@ const I18N = {
     "fta.dutyHintHs": "HS '{name}' MFN {duty}% linked · enter the preferential rate from the tariff schedule (default 0%)",
     "fta.rowPref": "Preferential rate",
     "fta.rowMfn": "MFN base rate",
-    "fta.rowDuty": "Determined duty rate (applied to cost tabs)",
+    "fta.rowDuty": "Determined duty rate (applied to Import Cost)",
     "fta.verdictPassShort": "Qualified",
     "fta.verdictFailShort": "Not qualified",
     "fta.badgeNone": "7. Origin: -",
@@ -5931,10 +5959,10 @@ const I18N = {
     "fta.badgeCore": "7. Origin: {agr} {verdict} → {rate}% determined",
     "fta.badgeOffSuffix": "auto-apply off · currently {cur}% (manual)",
     "fta.badgeDiffSuffix": "currently {cur}% (manual)",
-    "export.dutyLbl": "Importing country (buyer) duty rate (% · FTA rate)",
+    "export.dutyLbl": "Buyer-country duty rate (%, enter manually)",
     "export.buyerDutyUnitLbl": "Buyer estimated duty (per EA)",
     "export.buyerDutyRow": "Buyer estimated duty ({r}%)",
-    "export.buyerBoxTitle": "Buyer-country duty · DDP reference (FTA rate)",
+    "export.buyerBoxTitle": "Buyer-country duty · DDP reference",
     "export.ddpRefRow": "DDP reference price (incl. duty & destination, per EA)",
     "rf.title": "Korea duty drawback (estimate)",
     "rf.trade": "Trade type",
@@ -9106,6 +9134,7 @@ function resetCost() {
   if ($('m_cont_frt')) $('m_cont_frt').value = '';
   if (typeof onDutyManualEdit === 'function') onDutyManualEdit();
   setNumInput('m_local', 350000); setNumInput('m_sell', 24000);
+  setNumInput('m_pack', 1); setNumInput('m_lcl_fee', 0); $('m_lcl_fee_prev').value = '';
   if ($('m_hs_search')) $('m_hs_search').value = '';
   if ($('m_hs_info')) $('m_hs_info').innerHTML = '';
   if ($('m_hs_cat')) $('m_hs_cat').value = '';
@@ -9256,12 +9285,13 @@ function calcLcl() {
     $('l_hero_sub').textContent = t('lcl.heroSub', { lose, frac: costFraction(lo / maxTot), saving: fmt(maxTot - lo) });
   }
   const bestMode = (airTot > 0 && (lclTot <= 0 || airTot <= lclTot)) ? 'air' : 'lcl';
-  const bestUsd = fx > 0 ? ((bestMode === 'air' ? airTot : lclTot) / fx) : 0;
+  // 원가 탭에는 국제운임(USD)과 국내 부대비용(원)을 따로 넘긴다. 부대비용은 과세가격에 들어가지 않는다
+  const bestFrt = bestMode === 'air' ? airFrt : lclFrt;
   window._lastLclInfo = {
-    airUsd: fx > 0 ? airTot / fx : 0,
-    lclUsd: fx > 0 ? lclTot / fx : 0,
     bestMode,
-    bestUsd: Math.round(bestUsd * 100) / 100
+    bestTot: bestMode === 'air' ? airTot : lclTot,
+    bestUsd: Math.round(bestFrt / fx * 100) / 100,
+    feeKrw: Math.round(bestMode === 'air' ? airFee : lclFee)
   };
   if (typeof updateLclLinkInfo === 'function') updateLclLinkInfo();
 }
@@ -9281,6 +9311,7 @@ function calcCost() {
   const frt = Math.max(0, nval('m_frt') || 0);
   const dutyRate = Math.max(0, nval('m_duty') || 0) / 100;
   const local = Math.max(0, nval('m_local') || 0);
+  const lclFee = Math.max(0, nval('m_lcl_fee') || 0);
   const sell = Math.max(0, nval('m_sell') || 0);
 
   const goodsUsd = price * qty;
@@ -9299,7 +9330,7 @@ function calcCost() {
   const vatRate = (typeof window._mVatRate === 'number' ? window._mVatRate : 0.1);
   const vatAmt = floor10((cifKrw + dutyAmt) * vatRate);
 
-  const totEx = cifKrw + dutyAmt + local + customsAmt;
+  const totEx = cifKrw + dutyAmt + local + lclFee + customsAmt;
   const unitEx = totEx / qty;
   const unitIn = (totEx + vatAmt) / qty;
 
@@ -9318,6 +9349,8 @@ function calcCost() {
   $('m_duty_amt').textContent = won(dutyAmt);
   $('m_vat').textContent = won(vatAmt);
   $('m_local_amt').textContent = won(local);
+  $('m_row_lcl_fee').style.display = lclFee > 0 ? '' : 'none';
+  $('m_lcl_fee_amt').textContent = won(lclFee);
   if ($('m_vat_lbl')) $('m_vat_lbl').textContent = vatRate > 0
     ? t('cost.vatLblRate', { r: Math.round(vatRate * 100) })
     : t('cost.vatLblZero');
@@ -9329,7 +9362,7 @@ function calcCost() {
   // 7번 FTA 탭 연동용 최신 수입원가 스냅샷 (goodsKrw = 수입원재료 대금 = VNM 연동값)
   window._lastImpCostBreakdown = {
     inc, fx, price, qty, goodsUsd, goodsKrw: goodsUsd * fx, cifUsd, cifKrw,
-    dutyRate, dutyAmt, vatRate, vatAmt, local, customsAmt, totEx, unitEx, unitIn,
+    dutyRate, dutyAmt, vatRate, vatAmt, local, lclFee, customsAmt, totEx, unitEx, unitIn,
     sell, sellEx, margin, marginPct
   };
   try { if (typeof ftaAutoSyncOnCalc === 'function') ftaAutoSyncOnCalc(); } catch (e) {}
@@ -9463,14 +9496,14 @@ function resetExport() {
   setNumInput('e_pack_krw', 250000);
   setNumInput('e_inland_krw', 350000);
   setNumInput('e_customs_krw', 55000);
-  setNumInput('e_thc_krw', 320000);
+  setNumInput('e_thc_krw', 320000); $('e_thc_prev').value = '';
+  setNumInput('e_pack', 1);
   setNumInput('e_frt', 950);
   if ($('e_cont_frt')) $('e_cont_frt').value = '';
   setNumInput('e_ins_rate', 0.35);
   setNumInput('e_dest', 400);
   setNumInput('e_dest_tax', 10);
   if ($('e_duty')) setNumInput('e_duty', 8);
-  if (typeof onDutyManualEdit === 'function') onDutyManualEdit();
   $('e_margin_mode').value = 'markup';
   setNumInput('e_margin_val', 20);
   if ($('e_hs_search')) $('e_hs_search').value = '';
@@ -9741,7 +9774,7 @@ function calcExport() {
   $('e_cmp_cfr').textContent = cmpUnit(cCfr, false);
   $('e_cmp_cif').textContent = cmpUnit(cCfr, true);
 
-  // 9번 바이어(수입국) 관세율 · DDP 참고 (7번 FTA 결정세율 연동)
+  // 수출원가 바이어(수입국) 관세율 · DDP 참고 (상대국 세율이라 직접 입력)
   const eDutyRate = Math.max(0, nval('e_duty') || 0) / 100;
   const buyerDutyBaseKrw = cifSellKrw;
   const buyerDutyKrw = buyerDutyBaseKrw * eDutyRate;
@@ -10164,8 +10197,9 @@ function restoreAutoLinks(scope) {
   set(p + '_auto_cont', true);
   set(p + '_auto_lcl', false);
   set(p + '_auto_freight', true);
-  if (containerInfoValid()) setNumInput(p + '_qty', Math.round(window._lastContainerInfo.totalQty));
+  if (containerInfoValid()) setNumInput(p + '_qty', linkedQtyEa(scope));
   if (window._lastFreightEx > 0) setNumInput(scope === 'cost' ? 'm_local' : 'e_inland_krw', linkedInlandFreight());
+  updatePackInfo(scope);
   updateContainerFreightHint(scope);
 }
 
@@ -10197,6 +10231,25 @@ function containerInfoText() {
   const info = window._lastContainerInfo;
   if (!containerInfoValid()) return t('cont.linkNoFit');
   return t('cont.linkInfo', { spec: info.specName, n: info.contCount, tot: fmt(info.totalQty), cap: fmt(info.capQty), unit: info.capUnit });
+}
+/* 2번 탭 수량은 박스(CTN), 원가 탭 수량은 낱개(EA)다. 박스당 입수를 곱해 넘긴다 */
+function packPerCtn(scope) {
+  return Math.max(1, Math.floor(nval(scope === 'cost' ? 'm_pack' : 'e_pack') || 1));
+}
+function linkedQtyEa(scope) {
+  return Math.round(window._lastContainerInfo.totalQty) * packPerCtn(scope);
+}
+function updatePackInfo(scope) {
+  const el = $(scope === 'cost' ? 'm_pack_info' : 'e_pack_info');
+  if (!el) return;
+  el.textContent = containerInfoValid()
+    ? t('cont.packInfo', { ctn: fmt(window._lastContainerInfo.totalQty), n: fmt(packPerCtn(scope)), ea: fmt(linkedQtyEa(scope)) })
+    : '-';
+}
+function onPackInput(scope) {
+  const auto = $(scope === 'cost' ? 'm_auto_cont' : 'e_auto_cont');
+  if (auto && auto.checked && containerInfoValid()) setNumInput(scope === 'cost' ? 'm_qty' : 'e_qty', linkedQtyEa(scope));
+  updatePackInfo(scope);
 }
 function contFreightState(scope) {
   const info = window._lastContainerInfo;
@@ -10246,43 +10299,59 @@ function updateContainerLinkInfo() {
   if (window._calcReady && !window._suppressAutoSync && containerInfoValid()) {
     const info = window._lastContainerInfo;
     if ($('m_auto_cont') && $('m_auto_cont').checked && info.totalQty > 0) {
-      setNumInput('m_qty', Math.round(info.totalQty));
+      setNumInput('m_qty', linkedQtyEa('cost'));
       const sc = contFreightState('cost');
       if (contFrtAllowed('cost') && sc.rate > 0) setNumInput('m_frt', Math.round(sc.total * 100) / 100);
       // 5번 내륙운임 연동이 꺼져 있어도 바뀐 수량·운임이 결과에 바로 반영되게 다시 계산한다
       calcCost();
     }
     if ($('e_auto_cont') && $('e_auto_cont').checked && info.totalQty > 0) {
-      setNumInput('e_qty', Math.round(info.totalQty));
+      setNumInput('e_qty', linkedQtyEa('export'));
       const se = contFreightState('export');
       if (contFrtAllowed('export') && se.rate > 0) setNumInput('e_frt', Math.round(se.total * 100) / 100);
       calcExport();
     }
   }
+  updatePackInfo('cost');
+  updatePackInfo('export');
   updateContainerFreightHint('cost');
   updateContainerFreightHint('export');
 }
 function updateLclLinkInfo() {
   const info = window._lastLclInfo;
-  const en = isEn();
-  const txt = (!info || info.bestUsd <= 0)
-    ? (en ? '3. Air/LCL: -' : '3번 항공/LCL: -')
-    : (en
-      ? `3. Air/LCL best: ${info.bestMode === 'air' ? '✈️ Air' : '🚢 LCL'} $${fmt(info.bestUsd)}`
-      : `3번 항공/LCL 최적: ${info.bestMode === 'air' ? '✈️ 항공' : '🚢 LCL'} $${fmt(info.bestUsd)}`);
+  const txt = (!info || !(info.bestTot > 0))
+    ? t('cont.lclLinkNone')
+    : t('cont.lclLinkInfo', { mode: info.bestMode === 'air' ? '✈️ ' + t('lcl.airName') : '🚢 ' + t('lcl.seaName'), usd: fmt2(info.bestUsd), fee: fmt(info.feeKrw) });
   if ($('m_lcl_sync_txt')) $('m_lcl_sync_txt').textContent = txt;
   if ($('e_lcl_sync_txt')) $('e_lcl_sync_txt').textContent = txt;
-  if (window._calcReady && !window._suppressAutoSync && info && info.bestUsd > 0) {
+  if (window._calcReady && !window._suppressAutoSync && info && info.bestTot > 0) {
     if ($('m_auto_lcl') && $('m_auto_lcl').checked) applyLclFreight('cost');
     if ($('e_auto_lcl') && $('e_auto_lcl').checked) applyLclFreight('export');
   }
 }
-/* 3번 탭 최적 운임(USD)을 본 운임 칸에 넣는다. 운임 칸은 결제통화와 무관하게 USD이고,
+/* 3번 탭 국내 부대비용이 들어가는 칸: 수입은 전용 칸, 수출은 항구 부대비(THC·B/L) 칸.
+   *_prev에는 연동 직전 값을 두었다가 컨테이너 운임으로 바꾸면 되돌린다 (빈 값 = 연동 안 됨) */
+function lclFeeIds(scope) {
+  return scope === 'cost' ? ['m_lcl_fee', 'm_lcl_fee_prev'] : ['e_thc_krw', 'e_thc_prev'];
+}
+function linkLclFee(scope, fee) {
+  const [id, prev] = lclFeeIds(scope);
+  if ($(prev).value === '') $(prev).value = String(nval(id) || 0);
+  setNumInput(id, fee);
+}
+function releaseLclFee(scope) {
+  const [id, prev] = lclFeeIds(scope);
+  if ($(prev).value === '') return;
+  setNumInput(id, Number($(prev).value) || 0);
+  $(prev).value = '';
+}
+/* 3번 탭 최적 운임(USD)은 본 운임 칸에, 국내 부대비용(원)은 부대비용 칸에 넣는다. 운임 칸은 결제통화와 무관하게 USD이고,
    운임을 따로 더하지 않는 조건(수입 CFR·CIF / 수출 EXW~FOB)에서는 반영하지 않는다 */
 function applyLclFreight(scope) {
   const info = window._lastLclInfo;
-  if (!info || info.bestUsd <= 0 || !contFrtAllowed(scope)) return false;
+  if (!info || !(info.bestTot > 0) || !contFrtAllowed(scope)) return false;
   setNumInput(scope === 'cost' ? 'm_frt' : 'e_frt', info.bestUsd);
+  linkLclFee(scope, info.feeKrw);
   clearContFrtRate(scope);
   if (scope === 'cost') calcCost(); else calcExport();
   return true;
@@ -10295,6 +10364,7 @@ function onContFrtInput(scope) {
     // 컨테이너 운임을 쓰기로 했으므로 3번 탭 자동 반영은 끈다 (나중에 덮어쓰지 않게)
     const autoLcl = $(scope === 'cost' ? 'm_auto_lcl' : 'e_auto_lcl');
     if (autoLcl) autoLcl.checked = false;
+    releaseLclFee(scope);
     const total = Math.round(s.total * 100) / 100;
     if (scope === 'cost') setNumInput('m_frt', total);
     else setNumInput('e_frt', total);
@@ -10305,7 +10375,7 @@ function onContFrtInput(scope) {
 function adoptContainerToCost() {
   const info = window._lastContainerInfo;
   if (!containerInfoValid()) { updateContainerFreightHint('cost'); return; }
-  setNumInput('m_qty', Math.round(info.totalQty));
+  setNumInput('m_qty', linkedQtyEa('cost'));
   const s = contFreightState('cost');
   if (contFrtAllowed('cost') && s.rate > 0) setNumInput('m_frt', Math.round(s.total * 100) / 100);
   updateContainerFreightHint('cost');
@@ -10315,7 +10385,7 @@ function adoptContainerToCost() {
 function adoptContainerToExport() {
   const info = window._lastContainerInfo;
   if (!containerInfoValid()) { updateContainerFreightHint('export'); return; }
-  setNumInput('e_qty', Math.round(info.totalQty));
+  setNumInput('e_qty', linkedQtyEa('export'));
   const s = contFreightState('export');
   if (contFrtAllowed('export') && s.rate > 0) setNumInput('e_frt', Math.round(s.total * 100) / 100);
   updateContainerFreightHint('export');
@@ -14162,7 +14232,8 @@ function ftaAutoSyncOnCalc() {
   } catch (e) {}
 }
 
-/* ---------- 7번 FTA 결정 관세율 → 8·9번 자동 반영 ---------- */
+/* ---------- 7번 FTA 결정 관세율 → 수입원가 자동 반영 ----------
+   7번 세율은 한국 수입세율이다. 수출원가의 상대국 관세율에는 넣지 않고 판정 결과만 안내한다 */
 var ftaDutyState = { applying: false };
 window._ftaDutyInfo = null;
 
@@ -14212,21 +14283,19 @@ function calcFtaDuty(ag, pass) {
   }
   if (!ftaDutyState.applying) {
     var link = $('fta_duty_link');
-    if (link && link.checked) applyFtaDutyToCostExport(rate);
+    if (link && link.checked) applyFtaDutyToCost(rate);
     else syncFtaDutyBadges();
   }
   return info;
 }
-function applyFtaDutyToCostExport(rate) {
+function applyFtaDutyToCost(rate) {
   if (ftaDutyState.applying) return;
   var r = Math.max(0, Number(rate) || 0);
   ftaDutyState.applying = true;
-  var changedCost = false, changedExp = false;
+  var changedCost = false;
   try {
     if ($('m_duty') && Math.abs((nval('m_duty') || 0) - r) > 1e-9) { setNumInput('m_duty', r); changedCost = true; }
-    if ($('e_duty') && Math.abs((nval('e_duty') || 0) - r) > 1e-9) { setNumInput('e_duty', r); changedExp = true; }
     if (changedCost) calcCost();
-    if (changedExp) calcExport();
     saveInputs();
   } finally {
     ftaDutyState.applying = false;
@@ -14240,8 +14309,12 @@ function syncFtaDutyBadges() {
     var el = $(id); if (!el) return;
     if (!info) { el.textContent = t('fta.badgeNone'); el.className = 'fta-duty-badge'; return; }
     var verdictShort = t(info.pass ? 'fta.verdictPassShort' : 'fta.verdictFailShort');
-    var curId = id === 'm_fta_badge' ? 'm_duty' : 'e_duty';
-    var cur = Math.max(0, nval(curId) || 0);
+    if (id === 'e_fta_badge') {
+      el.textContent = t(info.pass ? 'fta.badgeExpPass' : 'fta.badgeExpFail', { agr: info.agrName, verdict: verdictShort });
+      el.className = 'fta-duty-badge';
+      return;
+    }
+    var cur = Math.max(0, nval('m_duty') || 0);
     var txt;
     if (!link) {
       txt = t('fta.badgeCore', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) }) + ' · ' + t('fta.badgeOffSuffix', { cur: fmtNum(cur) });
@@ -16142,7 +16215,6 @@ document.querySelectorAll('#panel-export input, #panel-export select').forEach(e
   if (el.id === 'e_cur') return;
   el.addEventListener('input', () => {
     if (el.id === 'e_customs_krw' && $('e_customs_auto')) $('e_customs_auto').checked = false;
-    if (el.id === 'e_duty' && typeof onDutyManualEdit === 'function') onDutyManualEdit();
     if (el.id === 'e_frt') clearContFrtRate('export');
     if (el.id === 'e_inc' && !contFrtAllowed('export')) clearContFrtRate('export');
     saveInputs(); calcExport();
@@ -16195,9 +16267,13 @@ window._calcReady = true;
   const el = $(id);
   if (el) el.addEventListener('change', () => { saveInputs(); if (el.checked && typeof fn === 'function') fn(); });
 });
-[['m_qty','m_auto_cont'],['e_qty','e_auto_cont'],['m_frt','m_auto_lcl'],['e_frt','e_auto_lcl'],['m_local','m_auto_freight'],['e_inland_krw','e_auto_freight']].forEach(([inp, chk]) => {
+[['m_qty','m_auto_cont'],['e_qty','e_auto_cont'],['m_frt','m_auto_lcl'],['e_frt','e_auto_lcl'],['m_lcl_fee','m_auto_lcl'],['e_thc_krw','e_auto_lcl'],['m_local','m_auto_freight'],['e_inland_krw','e_auto_freight']].forEach(([inp, chk]) => {
   const iEl = $(inp), cEl = $(chk);
   if (iEl && cEl) iEl.addEventListener('input', () => { if (cEl.checked) { cEl.checked = false; saveInputs(); } });
+});
+// 부대비용 칸을 직접 고치면 그 값이 사용자 값이므로 되돌릴 이전 값을 지운다
+[['m_lcl_fee', 'm_lcl_fee_prev'], ['e_thc_krw', 'e_thc_prev']].forEach(([id, prev]) => {
+  $(id).addEventListener('input', () => { $(prev).value = ''; saveInputs(); });
 });
 // 3번 탭 첫 화면: 저장된 값이 없으면 1번 탭의 화물 제원으로 채워 바로 비교가 되게 한다
 try {
@@ -16777,6 +16853,7 @@ function getTabReportData(tab, opts) {
           rows: [
             [t('report.incFx'), t('report.incFxVal', { inc: val('m_inc'), fx: val('m_fx') })],
             [t('report.priceQty'), `USD ${val('m_price')} / ${val('m_qty')} EA`],
+            ...(packPerCtn('cost') > 1 ? [[t('cont.packLbl'), val('m_pack')]] : []),
             [t('report.frtDuty'), `${val('m_inc') === 'CIF' ? t('report.cifNoAdd') : 'USD ' + val('m_frt')} / ${val('m_duty')}%`],
             [t('report.ftaDutyRow'), txt('m_fta_badge')],
             [t('report.localSell'), t('report.localSellVal', { a: fmt(nval('m_local')), b: fmt(nval('m_sell')) })],
@@ -16790,6 +16867,7 @@ function getTabReportData(tab, opts) {
             [t('report.dutyRow', { r: val('m_duty') }), txt('m_duty_amt')],
             [t('report.vatRow', { lbl: txt('m_vat_lbl') }), txt('m_vat')],
             [t('cost.localRow'), txt('m_local_amt')],
+            ...(nval('m_lcl_fee') > 0 ? [[t('cost.lclFeeRow'), txt('m_lcl_fee_amt')]] : []),
             [t('report.importFeeLbl'), txt('m_customs_amt')],
             [t('cost.totEx'), txt('m_tot_ex')],
             [t('cost.totCash'), txt('m_tot_cash')],
@@ -16837,6 +16915,7 @@ function getTabReportData(tab, opts) {
             [t('report.expTerm1'), t('report.expTerm1Val', { inc: inc, cur: val('e_cur'), fx: val('e_fx'), jpy: val('e_cur') === 'JPY' ? t('report.jpyNote') : '' })],
             ...(val('e_cur') === 'USD' ? [] : [[t('report.usdFxRow'), t('report.usdFxVal', { v: fmtInputVal(window._lastExpUsdFx || usdFreightFxDefault()) })]]),
             [t('report.unitCostQty'), t('report.unitCostQtyVal', { v: fmt(nval('e_unit_krw')), q: val('e_qty') })],
+            ...(packPerCtn('export') > 1 ? [[t('cont.packLbl'), val('e_pack')]] : []),
             [t('export.marginMode'), `${marginModeLabel(val('e_margin_mode'))} (${val('e_margin_val')}${val('e_margin_mode') === 'target' ? ' ' + val('e_cur') : '%'})`]
           ]
         },
@@ -17880,7 +17959,7 @@ function getImportRequestForm() {
         heading: '2. 포장·물류 스펙',
         rows: [
           reqRow('박스(CTN) 외경 L×W×H (mm)', '내경 아닌 외경 기준', ''),
-          reqRow('1박스 입수량 (EA/CTN)', '1박스당 입수 수량', ''),
+          reqRow('1박스 입수량 (EA/CTN)', '1박스당 입수 수량', packPerCtn('cost') > 1 ? val('m_pack') : ''),
           reqRow('총 박스 수 (CTN)', '전체 박스 수', ''),
           reqRow('박스 중량 G.W. / N.W. (kg)', '1박스 기준', ''),
           reqRow('팔렛트 적재 여부 / 규격 / 재질', '1200×1000 / 1219×1016(48"×40") / 미적재 · 플라스틱 / 목재', ''),
@@ -18019,7 +18098,7 @@ function getImportRequestFormEn() {
         heading: '2. Packing & logistics specs',
         rows: [
           reqRow('Box (CTN) outer L×W×H (mm)', 'Outer dimensions, not inner', ''),
-          reqRow('Pieces per box (EA/CTN)', 'Quantity per carton', ''),
+          reqRow('Pieces per box (EA/CTN)', 'Quantity per carton', packPerCtn('cost') > 1 ? val('m_pack') : ''),
           reqRow('Total boxes (CTN)', 'Total number of cartons', ''),
           reqRow('Box G.W. / N.W. (kg)', 'Per box', ''),
           reqRow('Palletized? / pallet size / material', '1200×1000 / 1219×1016 (48"×40") / floor-loaded · plastic / wood', ''),
