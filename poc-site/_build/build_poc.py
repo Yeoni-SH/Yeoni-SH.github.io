@@ -16,6 +16,11 @@ SRC_CALC = os.path.join(ROOT, 'mini-apps/logistics-calc/index.html')
 SRC_GUIDES = os.path.join(ROOT, 'calc-guides')
 OUT = os.path.join(ROOT, 'poc-site')
 
+# 의견개진 중계 서버 (feedback-relay/README.md 참고). Worker 배포 후 두 값을 채우고 다시 빌드한다.
+# 비어 있으면 [검토 후 등록하기] 버튼이 숨겨지고 메일·GitHub·복사 버튼만 보인다.
+FB_RELAY_URL = 'https://calc-feedback-relay.seserea2.workers.dev'
+FB_TURNSTILE_SITEKEY = '0x4AAAAAAG5k5XAKPuly-QZa'   # Turnstile 사이트 키(공개용). 비밀 키는 Worker에만 둔다.
+
 CALC_TAB_NAMES = {
     'pallet': ['1. 팔렛트', 'Pallet'],
     'container': ['2. 컨테이너', 'Container'],
@@ -730,7 +735,7 @@ def build_about():
 
   <section class="about-card">
     <h2>개인정보처리방침</h2>
-    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 광고 쿠키, 문의 메일 처리, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
+    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 광고 쿠키, 문의 메일 처리, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
   </section>
 </div>
 {site_footer('about')}
@@ -937,6 +942,14 @@ def build_calc_index():
     fb_card = '<section class="fb-card" id="fb_card"'
     assert out.count(fb_card) == 1
     out = out.replace(fb_card, related_html + '\n\n' + fb_card, 1)
+    # 의견개진 중계 서버: 웹 빌드에만 주소·Turnstile 키를 넣는다 (미니앱 화면은 출처가 달라 사용하지 않음)
+    if FB_RELAY_URL:
+        relay_src = "const FB_RELAY_URL = '';"
+        assert out.count(relay_src) == 1
+        out = out.replace(relay_src, f"const FB_RELAY_URL = '{FB_RELAY_URL}';", 1)
+        ts_src = "const FB_TURNSTILE_SITEKEY = '';"
+        assert out.count(ts_src) == 1
+        out = out.replace(ts_src, f"const FB_TURNSTILE_SITEKEY = '{FB_TURNSTILE_SITEKEY}';", 1)
     out = out.replace('<div class="made-by">', footer_html + '\n\n<div class="made-by">', 1)
     # 웹 정적 환경에서는 메일 버튼을 실제 mailto 링크로 내보낸다(미니앱 화면은 mailto를 열지 못함)
     mail_btn = '<button type="button" class="fb-btn primary" id="fb_mail_btn" onclick="openFeedbackMail()" data-i18n="fb.btnMail">메일로 보내기</button>'
