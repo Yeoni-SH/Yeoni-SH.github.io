@@ -60,7 +60,7 @@ Rates are **examples only**. Air: USD 4.80 freight + 1.20 surcharge + 0.25 fees 
 
 ## Try it in the calculator
 
-- **4. Air / LCL tab**: enter weight, volume and your quoted rates to see both totals, the difference and the billing basis. You can load the cargo from the Pallet tab. Freight is entered in USD and local charges in Korean won (KRW), so convert local charges at the exchange rate shown there.
+- **9. Air / LCL tab**: enter weight, volume and your quoted rates to see both totals, the difference and the billing basis. You can load the cargo from the Pallet tab. Freight is entered in USD and local charges in Korean won (KRW), so convert local charges at the exchange rate shown there.
 
 ## FAQ
 

@@ -50,8 +50,8 @@ EN_TAB_GUIDES = {
     'cost': ['04', '16', '17'], 'export': ['04', '15', '16', '17'],
 }
 TAB_LABEL = {
-    'pallet': '1. Pallet', 'container': '2. Container', 'lcl': '4. Air / LCL', 'vgm': '5. VGM',
-    'surcharge': '7. D&D', 'fta': '8. Origin', 'customs': '9. Korea Check', 'truck': '3. Truck', 'cost': 'Import Cost', 'export': 'Export Price',
+    'pallet': '1. Pallet', 'container': '2. Container', 'lcl': '9. Air / LCL', 'vgm': '4. VGM',
+    'surcharge': '6. D&D', 'fta': '7. Origin', 'customs': '8. Korea Check', 'truck': '3. Truck', 'cost': 'Import Cost', 'export': 'Export Price',
 }
 
 SITE_NAME = 'Logistics & Customs Calculator'
@@ -567,15 +567,15 @@ def build_about(css):
       <li><b>1. Pallet</b>: boxes per layer, layers, pallets needed and mixed sizes, with 2D and 3D views</li>
       <li><b>2. Container</b>: pallets or loose cartons in six container types, by space and by weight</li>
       <li><b>3. Truck</b>: pallets per truck for Korean box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit and trucks needed</li>
-      <li><b>4. Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
-      <li><b>5. VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
-      <li><b>7. D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
-      <li><b>8. Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
-      <li><b>9. Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
+      <li><b>4. VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
+      <li><b>6. D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
+      <li><b>7. Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
+      <li><b>8. Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
+      <li><b>9. Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
       <li><b>Import Cost</b>: landed cost for imports into Korea, including duty and VAT</li>
       <li><b>Export Price</b>: unit price from EXW to DDP by markup, margin or target price</li>
     </ul>
-    <p>Tab 6 (Korean trucking tariff) is available in the Korean version only.</p>
+    <p>Tab 5 (Korean trucking tariff) is available in the Korean version only.</p>
   </section>
 
   <section class="about-card">

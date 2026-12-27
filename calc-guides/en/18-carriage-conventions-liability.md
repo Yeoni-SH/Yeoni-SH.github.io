@@ -71,7 +71,7 @@ Writing the number of cartons on the bill of lading raises the limit **more than
 
 ## Try it in the calculator
 
-- **4. Air / LCL tab**: compare freight and keep the liability limits in mind for valuable cargo.
+- **9. Air / LCL tab**: compare freight and keep the liability limits in mind for valuable cargo.
 - **Export Price tab**: add cargo insurance to see the real cost of full protection.
 
 ## FAQ
