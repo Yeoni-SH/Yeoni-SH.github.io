@@ -4514,7 +4514,7 @@ const I18N = {
     "vg.rowPayloadOver": "초과 {o}",
     "vg.roadOk": "적합 · 여유 {m}",
     "vg.roadOver": "과적 · {o} 초과",
-    "vg.limitNoteKr": "국내 도로법 운행제한: 차량 총중량 40톤 (40,000 kg) 초과 금지 — 축하중·축간거리 제한은 별도 확인",
+    "vg.limitNoteKr": "국내 도로법 운행제한: 차량 총중량 40톤 초과 금지 — 축하중·축간거리 제한은 별도 확인",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "1·2번 탭에서 불러오거나 직접 입력하세요",
     "vg.syncInfoPal": "1번 탭 연동: 내품 {v} · 팔렛트 자중 {p}",
@@ -6335,7 +6335,7 @@ const I18N = {
     "vg.rowPayloadOver": "Over by {o}",
     "vg.roadOk": "OK · margin {m}",
     "vg.roadOver": "Overweight · over {o}",
-    "vg.limitNoteKr": "KR Road Act: gross vehicle weight limit 40 t (40,000 kg) — check axle and wheelbase limits separately",
+    "vg.limitNoteKr": "KR Road Act: gross vehicle weight limit 40 t — check axle and wheelbase limits separately",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "Load from the Pallet or Container tab or enter directly",
     "vg.syncInfoPal": "Linked from the Pallet tab: cargo {v} · pallet tare {p}",
@@ -10178,11 +10178,11 @@ function syncCargoToFreight(isAuto) {
   if (lastContainerWeight && lastContainerWeight.firstContKg > 0) {
     kg = lastContainerWeight.firstContKg;
     srcLabel = lastContainerWeight.contCount > 1
-      ? `2번 탭 1대당 내품중량(자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`
-      : `2번 탭 내품중량(자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`;
+      ? `2번 탭 1대당 내품중량(자중 제외) ${fmt(kg)} kg 연동`
+      : `2번 탭 내품중량(자중 제외) ${fmt(kg)} kg 연동`;
   } else if (palletState && palletState.cargoKg > 0) {
     kg = Math.round(palletState.cargoKg);
-    srcLabel = `1번 탭 내품중량(팔렛트 자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`;
+    srcLabel = `1번 탭 내품중량(팔렛트 자중 제외) ${fmt(kg)} kg 연동`;
   }
   // 컨테이너 규격(20FT/40FT)도 2번 탭을 따라간다. 같은 규격이면 4번에서 직접 고른 값을 건드리지 않는다.
   if (lastContainerWeight && lastContainerWeight.size && $('f_size')) {
@@ -17921,7 +17921,7 @@ function getTabReportData(tab, opts) {
           ['운송 형태', fTripLabel],
           ['선택 구간', txt('f_route_txt')],
           ['적용 운임 주체', fTierLabel],
-          ['컨테이너 규격 / 내품 중량', `${selTxt('f_size')} / ${val('f_ton')} kg (${(nval('f_ton')/1000).toFixed(2)}톤)`],
+          ['컨테이너 규격 / 내품 중량', `${selTxt('f_size')} / ${val('f_ton')} kg`],
           ['① 기본 내륙 운임 (안전운임)', txt('f_base_sel')]
         ]
       },
