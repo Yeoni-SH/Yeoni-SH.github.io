@@ -55,6 +55,7 @@
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
@@ -66,7 +67,9 @@
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
   .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
   .about-card p, .about-card li { font-size:13px; color:var(--ink); }
-  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card ul { list-style:none; padding-left:0; }
+  .about-card ol { padding-left:20px; }
+  .about-card li + li { margin-top:6px; }
   .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
   .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
@@ -145,12 +148,14 @@
 
   <section class="about-card" id="disclaimer">
     <h2>Disclaimer</h2>
-    <p>The calculator and guides are for reference only and are not legal or customs advice. Results depend on your entries and on the data available when the page was published. Confirm current rates and rules with customs, your carrier or your forwarder before any transaction. The author accepts no liability for losses or disputes that result from using them.</p>
+    <p>The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</p>
+    <p>Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</p>
+    <p><b>To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</b></p>
   </section>
 
   <section class="about-card" id="privacy">
     <h2>Privacy policy</h2>
-    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, contact emails and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
+    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, how feedback is handled and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
   </section>
 </div>
 <footer class="site-footer">

@@ -55,6 +55,7 @@
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
@@ -66,7 +67,9 @@
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
   .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
   .about-card p, .about-card li { font-size:13px; color:var(--ink); }
-  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card ul { list-style:none; padding-left:0; }
+  .about-card ol { padding-left:20px; }
+  .about-card li + li { margin-top:6px; }
   .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
   .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
@@ -142,7 +145,9 @@
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
-    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률·세무·통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성·완전성·최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액·가산세·운임 차액 등)와 거래 상대방 등 제3자와의 분쟁·소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
   </div></div>
 </body>
 </html>

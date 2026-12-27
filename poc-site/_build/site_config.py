@@ -8,7 +8,11 @@ canonical · hreflang · og · sitemap.xml · robots.txt 의 절대 주소가 �
 SITE_BASE = 'https://yeonilogi.com'
 
 # 계산기·소개·가이드 목록 페이지의 sitemap 수정일. 화면이 바뀌면 함께 고친다.
-SITE_UPDATED = '2026-12-27'
+SITE_UPDATED = '2026-12-28'
+
+# 개인정보 관련 요청을 받는 연락처(개인정보 보호법 제30조 제1항 제6호).
+# 개인정보처리방침 7항에만 표시한다. 일반 문의는 의견개진 코너로만 받는다(상광 요청 2026-12-27).
+PRIVACY_EMAIL = 'seserea2@naver.com'
 
 # Google AdSense 게시자 ID · 로더 스크립트 · ads.txt
 # 스크립트는 공개 HTML(한·영 계산기·소개·가이드)의 <head>에 한 번만 들어간다(피클 미니앱 · 개인정보처리방침 · 문의 제외).

@@ -9,6 +9,7 @@ poc-site 빌드 스크립트
 import re, os, html, json
 
 import build_en
+import site_pages
 from site_config import SITE_BASE, ADS_TXT
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -17,7 +18,7 @@ SRC_GUIDES = os.path.join(ROOT, 'calc-guides')
 OUT = os.path.join(ROOT, 'poc-site')
 
 # 의견개진 중계 서버 (feedback-relay/README.md 참고). Worker 배포 후 두 값을 채우고 다시 빌드한다.
-# 비어 있으면 [검토 후 등록하기] 버튼이 숨겨지고 메일·GitHub·복사 버튼만 보인다.
+# 비어 있으면 [검토 후 등록하기] 버튼이 숨겨지고 GitHub·복사 버튼만 보인다.
 FB_RELAY_URL = 'https://calc-feedback-relay.seserea2.workers.dev'
 FB_TURNSTILE_SITEKEY = '0x4AAAAAAG5k5XAKPuly-QZa'   # Turnstile 사이트 키(공개용). 비밀 키는 Worker에만 둔다.
 
@@ -259,11 +260,11 @@ MODAL_SCRIPT = '''
 })();
 </script>'''
 
-MODALS = '''
+MODALS = f'''
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
-    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+{site_pages.disclaimer_modal()}
   </div></div>'''
 
 
@@ -335,6 +336,7 @@ SITE_CSS = '''
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
@@ -458,7 +460,9 @@ ABOUT_CSS = '''
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
   .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
   .about-card p, .about-card li { font-size:13px; color:var(--ink); }
-  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card ul { list-style:none; padding-left:0; }
+  .about-card ol { padding-left:20px; }
+  .about-card li + li { margin-top:6px; }
   .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
   .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
@@ -736,12 +740,12 @@ def build_about():
 
   <section class="about-card">
     <h2>면책조항</h2>
-    <p>본 계산기와 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</p>
+{site_pages.disclaimer_card('ko')}
   </section>
 
   <section class="about-card">
     <h2>개인정보처리방침</h2>
-    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 광고 쿠키, 문의 메일 처리, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
+    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 광고 쿠키, 의견 처리 방식, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
   </section>
 </div>
 {site_footer('about')}
@@ -797,6 +801,7 @@ def build_calc_index():
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   .e { display:none; }
@@ -899,32 +904,8 @@ def build_calc_index():
       var __ap = applyLanguage;
       applyLanguage = function (r) {{ __ap(r); try {{ updateRelatedGuides(); }} catch (e) {{}} }};
     }}
-    /* 웹(정적 사이트) 전용: 메일 버튼을 mailto 링크로 동작시킨다 */
-    if (typeof updateFeedbackLinks === 'function') {{
-      var __ufl = updateFeedbackLinks;
-      updateFeedbackLinks = function () {{
-        __ufl();
-        var a = document.getElementById('fb_mail_btn');
-        if (a && a.tagName === 'A') a.setAttribute('href', feedbackMailURL());
-      }};
-      try {{ updateFeedbackLinks(); }} catch (e) {{}}
-    }}
     updateRelatedGuides();
   }} catch (e) {{ console.warn('poc integration', e); }}
-
-  /* 웹 전용 메일 링크 클릭: 메시지가 비어 있으면 이동을 막고 안내한다 */
-  window.onFeedbackMailLinkClick = function (ev) {{
-    try {{
-      updateFeedbackLinks();
-      if (!feedbackMessage()) {{
-        showFeedbackEmpty();
-        if (ev) ev.preventDefault();
-        return false;
-      }}
-      setFeedbackStatus('fb.statusMailReady', 'ok');
-    }} catch (e) {{}}
-    return true;
-  }};
 
   /* 푸터 모달 */
   document.addEventListener('click', function (e) {{
@@ -959,11 +940,6 @@ def build_calc_index():
         assert out.count(ts_src) == 1
         out = out.replace(ts_src, f"const FB_TURNSTILE_SITEKEY = '{FB_TURNSTILE_SITEKEY}';", 1)
     out = out.replace('<div class="made-by">', footer_html + '\n\n<div class="made-by">', 1)
-    # 웹 정적 환경에서는 메일 버튼을 실제 mailto 링크로 내보낸다(미니앱 화면은 mailto를 열지 못함)
-    mail_btn = '<button type="button" class="fb-btn primary" id="fb_mail_btn" onclick="openFeedbackMail()" data-i18n="fb.btnMail">메일로 보내기</button>'
-    mail_link = '<a class="fb-btn primary" id="fb_mail_btn" href="mailto:seserea2@naver.com" onclick="return onFeedbackMailLinkClick(event)" data-i18n="fb.btnMail">메일로 보내기</a>'
-    assert out.count(mail_btn) == 1
-    out = out.replace(mail_btn, mail_link, 1)
     out = out.replace('</body>', inject_js + '\n</body>', 1)
     return out
 

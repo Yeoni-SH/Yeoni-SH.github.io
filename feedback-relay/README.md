@@ -89,4 +89,4 @@ FB_TURNSTILE_SITEKEY = '<3번의 사이트 키>'
 - 요약을 바로 보고 싶으면 접수함 → Actions → "일일 검토 요약" → Run workflow
 - 차단어 추가: `wrangler.toml`의 `BLOCK_WORDS`에 쉼표로 추가 후 `npx wrangler deploy`
 - 횟수 제한 변경: `wrangler.toml`의 `simple = { limit = 3, period = 60 }` (period는 10 또는 60초만 가능)
-- 피클 미니앱 화면은 출처가 달라 중계 서버를 쓰지 않습니다. 그 화면에서는 기존 메일·GitHub·복사 버튼만 보입니다.
+- 피클 미니앱 화면은 출처가 달라 중계 서버를 쓰지 않습니다. 그 화면에서는 GitHub·복사 버튼만 보입니다.

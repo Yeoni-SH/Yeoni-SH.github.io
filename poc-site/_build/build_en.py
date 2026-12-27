@@ -20,7 +20,7 @@ import re
 import shutil
 
 import site_pages
-from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT
+from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT, PRIVACY_EMAIL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC_KO = os.path.join(ROOT, 'calc-guides')
@@ -606,26 +606,19 @@ def build_about(css):
 
   <section class="about-card" id="disclaimer">
     <h2>Disclaimer</h2>
-    <p>The calculator and guides are for reference only and are not legal or customs advice. Results depend on your entries and on the data available when the page was published. Confirm current rates and rules with customs, your carrier or your forwarder before any transaction. The author accepts no liability for losses or disputes that result from using them.</p>
+{site_pages.disclaimer_card('en')}
   </section>
 
   <section class="about-card" id="privacy">
     <h2>Privacy policy</h2>
-    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, contact emails and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
+    <p>Sizes, prices and company names you enter are stored only in your browser (localStorage and sessionStorage). They are not sent to the operator. Advertising cookies, how feedback is handled and your choices are explained in the <a href="./privacy.html">privacy policy</a>. To reach us, see the <a href="./contact.html">contact page</a>.</p>
   </section>'''
     return shell('en/about.html', ABOUT_TITLE, ABOUT_DESC, css, inner)
 
 
 # ---------------------------------------------------------------- 개인정보처리방침 · 문의
-def contact_link(site):
-    """문의 메일은 계산기 의견개진 코너의 메일 링크 한 곳에서만 관리하고 여기서 읽어 쓴다."""
-    m = re.search(r'id="fb_mail_btn" href="mailto:([^"?]+)"', read(os.path.join(site, 'index.html')))
-    assert m, '계산기에서 문의 메일 링크를 찾지 못했습니다'
-    return f'<a href="mailto:{m.group(1)}">{m.group(1)}</a>'
-
-
 def build_info_pages(site):
-    email = contact_link(site)
+    email = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'  # 개인정보처리방침 7항에만 쓴다
     about = read(os.path.join(site, 'about.html'))
     css = style_of(about)
     for name, page in (('privacy.html', site_pages.PRIVACY), ('contact.html', site_pages.CONTACT)):

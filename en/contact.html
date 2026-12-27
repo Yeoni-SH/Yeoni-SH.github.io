@@ -55,6 +55,7 @@
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
@@ -66,7 +67,9 @@
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
   .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
   .about-card p, .about-card li { font-size:13px; color:var(--ink); }
-  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card ul { list-style:none; padding-left:0; }
+  .about-card ol { padding-left:20px; }
+  .about-card li + li { margin-top:6px; }
   .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
   .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
@@ -83,12 +86,12 @@
 <link rel="alternate" hreflang="ko" href="https://yeonilogi.com/contact.html">
 <link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/contact.html">
 <link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/contact.html">
-<meta name="description" content="Contact the Logistics &amp; Customs Calculator to report an error, suggest a feature, request data or make a privacy request.">
+<meta name="description" content="Use the feedback form in the Logistics &amp; Customs Calculator to report an error, suggest a feature or request data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Logistics &amp; Customs Calculator">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Contact | Logistics &amp; Customs Calculator">
-<meta property="og:description" content="Contact the Logistics &amp; Customs Calculator to report an error, suggest a feature, request data or make a privacy request.">
+<meta property="og:description" content="Use the feedback form in the Logistics &amp; Customs Calculator to report an error, suggest a feature or request data.">
 <meta property="og:url" content="https://yeonilogi.com/en/contact.html">
 <meta property="og:image" content="https://yeonilogi.com/en/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -111,21 +114,14 @@
 <div class="page-wrap">
   <header class="about-card about-hero">
     <h1>Contact</h1>
-    <p>Error reports, feature ideas and data requests are welcome.</p>
+    <p>Error reports, feature ideas and data requests are welcome through the feedback form.</p>
   </header>
 
   <section class="about-card">
-    <h2>Email</h2>
-    <p><a href="mailto:seserea2@naver.com">seserea2@naver.com</a></p>
-    <p>Messages go directly to the operator, Yeoni. Use the same address for privacy requests.</p>
-  </section>
-
-  <section class="about-card">
-    <h2>Other ways</h2>
-    <ul>
-      <li><b>Feedback form</b>: at the <a href="./index.html#fb_card">bottom of the calculator</a>, choose a type and a tab, and the email is prepared for you.</li>
-      <li><b>GitHub issue</b>: <a href="https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new" target="_blank" rel="noopener noreferrer">open an issue</a> (GitHub sign-in required, and the content is public)</li>
-    </ul>
+    <h2>Feedback form</h2>
+    <p>At the bottom of the calculator, choose a type and a tab, then write your message. No email address or GitHub account is needed.</p>
+    <p>The operator, Yeoni, reviews every message. Approved messages are posted as public GitHub issues. We do not send individual replies.</p>
+    <p><a href="./index.html#fb_card" style="display:inline-block;margin:12px 8px 0 0;background:var(--brand);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px">Send feedback</a></p>
   </section>
 
   <section class="about-card">
@@ -140,6 +136,7 @@
   <section class="about-card">
     <h2>Please note</h2>
     <p>We do not give binding tariff classifications or duty amounts, and we do not act as a customs broker. Confirm these with customs or a licensed broker.</p>
+    <p>For privacy requests, use the contact in section 7 of the <a href="./privacy.html">privacy policy</a>.</p>
   </section>
 </div>
 <footer class="site-footer">
