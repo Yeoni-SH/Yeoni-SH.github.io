@@ -582,7 +582,7 @@ def build_about(css):
     <ul>
       <li><b>Pallet</b>: boxes per layer, layers, pallets needed and mixed sizes, with 2D and 3D views</li>
       <li><b>Container</b>: pallets or loose cartons in six container types, by space and by weight</li>
-      <li><b>Truck</b>: pallets or loose cartons per truck for Korean box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit, trucks needed and optional freight link to the cost tabs</li>
+      <li><b>Truck</b>: pallets or loose cartons per truck for Korean open-bed, box, wing and reefer trucks from 1 t to 25 t, with double stacking, payload limit, trucks needed and optional freight link to the cost tabs</li>
       <li><b>D&amp;D</b>: demurrage, detention and storage for Korean ports</li>
       <li><b>VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
       <li><b>Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>

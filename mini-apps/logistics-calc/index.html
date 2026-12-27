@@ -323,6 +323,7 @@
     background: var(--bg); border: 1px solid var(--line); padding: 3px; border-radius: 10px;
   }
   .seg-group.three { grid-template-columns: repeat(3, 1fr); }
+  .seg-group.four { grid-template-columns: repeat(4, 1fr); }
   .seg-btn {
     border: 0; background: transparent; color: var(--ink-2); font-family: var(--sans);
     font-size: 12px; font-weight: 600; padding: 6px 4px; border-radius: 8px; cursor: pointer;
@@ -1305,7 +1306,8 @@
       </div>
       <div class="field" style="margin-bottom:9px">
         <label data-i18n="tk.body">차체 종류</label>
-        <div class="seg-group three" id="tk_body_grp">
+        <div class="seg-group four" id="tk_body_grp">
+          <button type="button" class="seg-btn" data-val="cargo" data-i18n="tk.bCargo">카고</button>
           <button type="button" class="seg-btn" data-val="top" data-i18n="tk.bTop">탑차</button>
           <button type="button" class="seg-btn active" data-val="wing" data-i18n="tk.bWing">윙바디</button>
           <button type="button" class="seg-btn" data-val="cold" data-i18n="tk.bCold">냉장·냉동탑</button>
@@ -1380,7 +1382,7 @@
   <div class="faq">
     <details>
       <summary data-i18n="tk.faqSum">실무 가이드: 차종 선택·제원 편차·냉동탑 주의점</summary>
-      <p data-i18n-html="tk.faqHtml">· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.</p>
+      <p data-i18n-html="tk.faqHtml">· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>카고(짐칸 개방)</strong>: 옆과 위에서 지게차·크레인으로 실을 수 있지만 비를 맞기 쉬워 덮개와 결박이 필요합니다. 화물 높이는 지상 4m(고시 노선 4.2m)를 넘을 수 없습니다.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.</p>
     </details>
   </div>
 </section>
@@ -3627,6 +3629,8 @@ const I18N = {
     "pdf.vFront": "정면도",
     "pdf.vDoor": "정면도 (문 쪽)",
     "pdf.vSide": "측면도",
+    "pdf.vRear": "정면도 (뒤쪽)",
+    "pdf.vOpenH": "바닥 위 최대 {h}",
     "pdf.v3d": "3D (45° 위에서)",
     "pdf.vPerPlt": "1PLT {n}",
     "pdf.vPerCont": "컨테이너 1대분 {n}",
@@ -3723,6 +3727,10 @@ const I18N = {
     "tk.krOnly": "한국 국내 화물차 기준입니다. 다른 나라 차량은 적재함 치수를 직접 넣으세요.",
     "tk.goPallet": "팔렛트 수정",
     "tk.body": "차체 종류",
+    "tk.bCargo": "카고",
+    "tk.srcCargo": "기본값: 현대차 카고 제원표와 운송사 자료를 대조한 값입니다. 높이는 지상 4m 제한에서 적재함 바닥 높이를 뺀 최대치이니, 실제 싣는 높이로 낮춰 쓰세요.",
+    "tk.wLaw": "적재함 높이가 {h}를 넘으면 지상 4m 제한(도로교통법 시행령 제22조)을 넘을 수 있습니다.",
+    "tk.svgTail": "뒤판",
     "tk.bTop": "탑차",
     "tk.bWing": "윙바디",
     "tk.bCold": "냉장·냉동탑",
@@ -3794,7 +3802,7 @@ const I18N = {
     "tk.byFloor": "바닥 부족",
     "tk.noticeHtml": "<b>계산 기준</b><br>• 1대 최대: 바닥 팔렛트 수 × 단수와 최대 적재중량 중 작은 쪽. 추천은 가장 적은 대수 중 가장 작은 톤급입니다.<br><br>• 박스 상차(까대기): 1단 박스 수 × 층수에 적재율(기본 90%)을 곱합니다. 불룩한 박스와 작업 공간을 감안한 값이고, 100%로 올리면 이론상 최대 수량입니다.<br><br>• 최대 적재중량: 도로교통법 시행령 제22조는 적재중량의 110%까지 허용하지만, 단속 기준이므로 계산은 100%로 합니다.<br><br>• 도로 운행 제한: 총중량 40톤, 축하중 10톤 초과 금지(도로법 시행령 제79조). 무거운 화물은 한쪽 축에 몰리지 않게 나눠 싣습니다.",
     "tk.faqSum": "실무 가이드: 차종 선택·제원 편차·냉동탑 주의점",
-    "tk.faqHtml": "· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.",
+    "tk.faqHtml": "· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>카고(짐칸 개방)</strong>: 옆과 위에서 지게차·크레인으로 실을 수 있지만 비를 맞기 쉬워 덮개와 결박이 필요합니다. 화물 높이는 지상 4m(고시 노선 4.2m)를 넘을 수 없습니다.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.",
     "tk.repTitle": "화물차 팔렛트 적재 산출서",
     "tk.repSheet": "3_화물차",
     "tk.repIn": "화물차 조건",
@@ -5442,6 +5450,8 @@ const I18N = {
     "pdf.vFront": "Front view",
     "pdf.vDoor": "Door-end view",
     "pdf.vSide": "Side view",
+    "pdf.vRear": "Rear view",
+    "pdf.vOpenH": "Max {h} above bed",
     "pdf.v3d": "3D (45° from above)",
     "pdf.vPerPlt": "{n} per pallet",
     "pdf.vPerCont": "{n} per container",
@@ -5538,6 +5548,10 @@ const I18N = {
     "tk.krOnly": "Based on trucks used inside Korea. For other countries, enter your own cargo box size.",
     "tk.goPallet": "Edit pallet",
     "tk.body": "Body type",
+    "tk.bCargo": "Open bed",
+    "tk.srcCargo": "Default: Hyundai cargo truck specs checked against carrier data. The height is the most allowed under Korea's 4 m limit above ground, less the bed floor height. Lower it to your real stacking height.",
+    "tk.wLaw": "A height above {h} may break the 4 m limit above ground (Road Traffic Act Enforcement Decree, Art. 22).",
+    "tk.svgTail": "TAIL",
     "tk.bTop": "Box",
     "tk.bWing": "Wing",
     "tk.bCold": "Reefer",
@@ -5609,7 +5623,7 @@ const I18N = {
     "tk.byFloor": "Too small",
     "tk.noticeHtml": "<b>How it is worked out</b><br>• Max per truck: floor pallets × tiers, or max payload, whichever is smaller. The best pick is the smallest class among those needing the fewest trucks.<br><br>• Loose cartons: cartons per tier × tiers × load rate (90% by default). The rate allows for bulging cartons and working space. Set 100% for the theoretical maximum.<br><br>• Max payload: Korean law allows up to 110% of the rated payload (Road Traffic Act Enforcement Decree, Art. 22). That is an enforcement limit, so this tab uses 100%.<br><br>• Road limits: 40 t gross weight and 10 t per axle (Road Act Enforcement Decree, Art. 79). Spread heavy cargo so it does not sit on one axle.",
     "tk.faqSum": "Practical guide: choosing a truck, size differences, reefer notes",
-    "tk.faqHtml": "· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with the standard 9.1 m box and 18 PLT with the long 10.1 to 10.2 m box. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. The 11 t, 18 t and 25 t classes all use a box of about 9.5 m, or 16 PLT.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.",
+    "tk.faqHtml": "· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with the standard 9.1 m box and 18 PLT with the long 10.1 to 10.2 m box. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Open bed</strong>: forklifts and cranes can load from the side or top, but the cargo needs a tarp and lashing. The load may not rise more than 4 m above ground (4.2 m on designated roads).<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. The 11 t, 18 t and 25 t classes all use a box of about 9.5 m, or 16 PLT.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.",
     "tk.repTitle": "Truck Pallet Loading Report",
     "tk.repSheet": "Truck",
     "tk.repIn": "Truck setup",
@@ -16051,7 +16065,15 @@ function calcVgm() {
    m = 현대차 2026년 마이티·포터2 특장차 제원표, c = 운송사 공개 제원을 2곳 이상 대조한 대표값(값이 갈리면 작은 쪽)
    대조 자료: 국대로지스틱스·배차킹·sendy·loadplan·1577-5854·아이트럭, 등록 적재량은 트럭통 매물
    11l = 11톤 롱(장축, 1100 팔렛트 18장). 적재중량은 공개 범위 9~11톤의 가운데 값. 냉장·냉동은 11톤 이상 모두 16장 기준이라 롱을 두지 않는다 (상광 확인 2026-12-27) */
+/* 카고(짐칸 개방)의 높이 = 지상 4m(도로교통법 시행령 제22조) - 적재함 바닥 높이(상면지상고).
+   치수는 현대차 카고 제원표(포터2, 마이티 2026-08, 파비스 2025-04, 엑시언트 2025)와 국대로지스틱스 표를 대조했다.
+   11톤 이상은 폭 2,340(엑시언트), 18톤 길이와 적재중량은 자료 중 작은 쪽 또는 다른 차체와 같은 값(c) */
 const TRUCK_SPECS = {
+  cargo: {
+    '1': [2860, 1630, 3220, 1000, 'm'], '2.5': [4340, 1960, 2970, 2500, 'm'], '3.5': [4850, 2060, 2950, 3500, 'm'],
+    '3.5w': [4850, 2280, 2935, 3500, 'm'], '5': [6250, 2280, 2840, 5000, 'm'], '5x': [7400, 2350, 2770, 8000, 'm'],
+    '11': [9100, 2340, 2800, 11000, 'c'], '11l': [10100, 2340, 2800, 10000, 'c'], '18': [9250, 2340, 2570, 14000, 'c'], '25': [10100, 2340, 2570, 22000, 'c']
+  },
   top: {
     '1': [2830, 1670, 1580, 1000, 'c'], '2.5': [4330, 1960, 1850, 2400, 'm'], '3.5': [4900, 2100, 2100, 3400, 'm'],
     '3.5w': [5100, 2270, 2200, 2600, 'c'], '5': [6200, 2300, 2300, 5000, 'c'], '5x': [7300, 2230, 2400, 8000, 'c'],
@@ -16070,7 +16092,7 @@ const TRUCK_SPECS = {
 };
 const TRUCK_KEYS = ['1', '2.5', '3.5', '3.5w', '5', '5x', '11', '11l', '18', '25'];
 function truckKeys(body) { return TRUCK_KEYS.filter(k => TRUCK_SPECS[body][k]); }
-const TRUCK_BODY_KEY = { top: 'tk.bTop', wing: 'tk.bWing', cold: 'tk.bCold' };
+const TRUCK_BODY_KEY = { cargo: 'tk.bCargo', top: 'tk.bTop', wing: 'tk.bWing', cold: 'tk.bCold' };
 let lastTruck = null;
 function truckBody() { return segVal('tk_body_grp', 'wing'); }
 function truckClsName(k) { return t('tk.c' + k.replace('.', '_')); }
@@ -16157,7 +16179,7 @@ function calcTruck() {
   $('tk_go').textContent = t(box ? 'tk.goBox' : 'tk.goPallet');
   $('tk_k2_lbl').textContent = t(box && skus.length > 1 ? 'tk.kCapMix' : 'tk.kCap');
   $('tk_k3_lbl').textContent = t(box ? 'tk.kTiers' : 'tk.kStack');
-  $('tk_src').textContent = t(edited ? 'tk.srcEdited' : base.src === 'm' ? 'tk.srcMaker' : 'tk.srcCarrier');
+  $('tk_src').textContent = t(edited ? 'tk.srcEdited' : body === 'cargo' ? 'tk.srcCargo' : base.src === 'm' ? 'tk.srcMaker' : 'tk.srcCarrier');
   $('tk_cmp_title').textContent = t('tk.cmpTitle', { b: t(TRUCK_BODY_KEY[body]) });
   const pltOk = !!(ps && ps.plts > 0 && ps.perPlt > 0);
   const set = (id, v) => { $(id).textContent = v; };
@@ -16211,6 +16233,7 @@ function calcTruck() {
   set('tk_cap', fmt(p.cap) + ' ' + unit);
   set('tk_wt', p.need > 0 ? uKg(p.kg) : '-');
   set('tk_wt_sub', p.need > 0 ? t('tk.wtSub', { m: uKg(spec.maxKg), p: (p.kg / spec.maxKg * 100).toFixed(0) }) : '-');
+  if (body === 'cargo' && spec.H > base.H + 1) warns.push(t('tk.wLaw', { h: uMm(base.H) }));
   $('tk_warn').style.display = warns.length ? '' : 'none';
   $('tk_warn').className = 'warn' + (p.need > 0 ? '' : ' bad');
   $('tk_warn').innerHTML = warns.map(w => '• ' + w).join('<br>');
@@ -16230,8 +16253,8 @@ function calcTruck() {
   $('tk_cmp').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('tk.colCls')}</th><th>${t(p.mix ? 'cont.planColPer' : 'tk.colCap')}</th><th>${t('tk.colNeed')}</th><th>${t('tk.colBy')}</th></tr></thead><tbody>`
     + all.map(x => `<tr class="${x.key === key ? 'cur' : ''}"><td>${truckClsName(x.key)}${x === best ? ` <span class="plan-best">${t('tk.best')}</span>` : ''}</td><td>${fmt(x.p.cap)} ${unit}<br><span style="font-size:12px;font-weight:500;color:var(--ink-2)">${sub(x)}</span></td><td>${x.p.need > 0 ? t('tk.nTruck', { n: fmt(x.p.need) }) : '-'}</td><td class="${x.p.need > 0 && !x.p.byWeight ? '' : 'by-wt'}">${by(x)}</td></tr>`).join('')
     + '</tbody></table>';
-  lastTruck = { p, all, best, by, unit, skus };
-  drawTruckSvg(p, ps);
+  lastTruck = { p, key, open: body === 'cargo', all, best, by, unit, skus };
+  drawTruckSvg(p, ps, truckRig(key, spec, body === 'cargo'));
   updateTruckLink();
 }
 /* 3번 → 수입·수출원가: 체크한 탭에만 운임 총액(1대당 운임 × 필요 대수)을 넣는다. 기본은 꺼짐.
@@ -16254,24 +16277,153 @@ function updateTruckLink() {
 }
 function truckBoxList(skus) { return skus.map(k => t('tk.bsyncOne', { d: mixDimTxt(k), kg: uKg(k.kg, 1), n: fmt(k.qty) })).join(' / '); }
 /* 위: 평면도(팔렛트의 진한 테두리 = 2단), 아래: 측면도. 1단을 먼저 채우고 나머지를 앞쪽부터 위층에 올린다 */
-function drawTruckSvg(p, ps) {
+/* ---------- 화물차 겉모습(화면 측면·평면도, PDF 측면·정면·3D가 함께 쓴다) ----------
+   톤급별 [바닥 지상고, 적재함 앞 여유(캡 포함), 캡 길이, 바닥에서 캡 지붕까지, 바퀴 반지름, 앞바퀴 위치[], 뒷바퀴 위치[](적재함 길이 비율)] · mm
+   현대차 카고 제원표(포터2·마이티 2026-08·파비스 2025-04·엑시언트 2025)의 상면지상고·전장·전고·축간거리·구동방식을 참고했다.
+   바퀴 축 수: 5톤까지 2축, 5톤 축 6×2 3축, 11톤·18톤 6×4 3축, 25톤 10×4 5축. 그림용이라 계산에는 쓰지 않는다 */
+const TRUCK_RIG = {
+  '1': [780, 2150, 2000, 1190, 320, [-930], [0.6]],
+  '2.5': [1030, 2100, 1900, 1310, 375, [-960], [0.57]],
+  '3.5': [1050, 2100, 1900, 1310, 375, [-960], [0.6]],
+  '3.5w': [1065, 2100, 1900, 1310, 385, [-960], [0.6]],
+  '5': [1160, 2450, 2150, 1700, 430, [-1100], [0.61]],
+  '5x': [1230, 2450, 2150, 1660, 440, [-1100], [0.63, 0.79]],
+  '11': [1200, 2600, 2300, 2050, 500, [-1200], [0.62, 0.765]],
+  '11l': [1200, 2600, 2300, 2050, 500, [-1200], [0.64, 0.77]],
+  '18': [1430, 2600, 2300, 1900, 530, [-1200], [0.63, 0.77]],
+  '25': [1430, 2600, 2300, 1900, 530, [-1200, 750], [0.54, 0.675, 0.81]]
+};
+const TRUCK_GATE = { '1': 355, '2.5': 380, '3.5': 380 };   // 카고 옆판 높이. 나머지는 400
+function truckRig(key, spec, open) {
+  const [ground, zone, cabL, top, r, front, rear] = TRUCK_RIG[key] || TRUCK_RIG['5'];
+  return { ground, zone, cabL, r, open, top: Math.min(top, spec.H), gate: TRUCK_GATE[key] || 400,
+    x0: -zone, x1: cabL - zone, bot: -ground + r * 0.75, front, axles: front.concat(rear.map(f => f * spec.L)) };
+}
+const RIG_COL = { body: '#F8FAFC', shade: '#CBD5E1', roof: '#E2E8F0', line: '#475569', glass: '#334155', glare: '#94A3B8', dark: '#334155', tire: '#1F2937', rim: '#D1D5DB', hub: '#6B7280' };
+/* 캡 옆모습의 점(앞쪽이 u=0, 바닥이 v=0). 앞유리가 살짝 누운 캡오버형 */
+const CAB_SHAPE = [[0.04, 0], [0, 0.1], [0, 0.46], [0.11, 0.93], [0.19, 1], [1, 1], [1, 0]];
+const CAB_WINDOW = [[0.2, 0.52], [0.27, 0.87], [0.7, 0.87], [0.7, 0.52]];
+const CAB_GLARE = [[0.3, 0.52], [0.37, 0.87], [0.43, 0.87], [0.36, 0.52]];
+const CAB_SHIELD = [[0.004, 0.49], [0.105, 0.91], [0.155, 0.91], [0.07, 0.49]];
+function rigPoint(rig, [u, v]) { return [rig.x0 + u * rig.cabL, rig.bot + v * (rig.top - rig.bot)]; }
+
+/* 측면도: 적재함 바닥이 y=fy, 적재함 앞이 x=ox, k = px/mm. 적재함보다 먼저 그린다 */
+function truckSideSvg(rig, L, ox, fy, k) {
+  const X = x => (ox + x * k).toFixed(1), Y = z => (fy - z * k).toFixed(1), N = v => (v * k).toFixed(1), C = RIG_COL;
+  const poly = (pts, fill, st) => `<polygon points="${pts.map(q => { const [x, z] = rigPoint(rig, q); return X(x) + ',' + Y(z); }).join(' ')}" fill="${fill}" stroke="${st || C.line}" stroke-width="1" stroke-linejoin="round"/>`;
+  const box = (x, z, w, h, fill, rx, st) => `<rect x="${X(x)}" y="${Y(z + h)}" width="${N(w)}" height="${N(h)}" rx="${rx || 0}" fill="${fill}"${st ? ` stroke="${st}" stroke-width="0.8"` : ''}/>`;
+  const at = (u, v) => rigPoint(rig, [u, v]), cabH = rig.top - rig.bot;
+  const seg = (a, b) => { const p = at(...a), q = at(...b); return `<path d="M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}" stroke="${C.line}" stroke-width="0.8" fill="none"/>`; };
+  const g = rig.ground, r = rig.r;
+  let h = `<path d="M${X(rig.x0 - 150)} ${Y(-g)}H${X(L + 150)}" stroke="var(--cont-stroke)" stroke-width="1" opacity="0.6"/>`;
+  // 차대, 연료통, 뒤 범퍼와 후미등
+  h += box(rig.x0 + 400, -g * 0.27, L - rig.x0 - 500, g * 0.22, C.dark);
+  const f = Math.max(rig.front[rig.front.length - 1] + r * 1.4, 100), b = rig.axles[rig.front.length] - r * 1.4;
+  const tank = Math.max(0, Math.min(1500, (b - f) * 0.55));
+  if (tank > 300) h += box(f + 80, -g * 0.27 - r * 0.95, tank, r * 0.95, '#94A3B8', 2, C.line);
+  h += box(L - 130, -g * 0.62, 90, g * 0.5, C.dark) + box(L - 60, -g * 0.36, 60, g * 0.16, '#DC2626');
+  // 캡
+  h += poly(CAB_SHAPE, C.body);
+  h += box(rig.x0 + rig.cabL * 0.02, rig.bot, rig.cabL * 0.98, cabH * 0.09, C.dark);
+  h += poly(CAB_SHIELD, C.glass) + poly(CAB_WINDOW, C.glass) + poly(CAB_GLARE, C.glare, 'none');
+  h += seg([0.17, 0.12], [0.17, 0.5]) + seg([0.76, 0.12], [0.76, 0.92]) + seg([0.17, 0.5], [0.76, 0.5]);
+  h += box(...at(0.64, 0.43), 130, 45, C.line, 1);
+  h += box(...at(0.005, 0.13), rig.cabL * 0.07, cabH * 0.08, '#FDE68A', 1, C.line);
+  h += box(...at(-0.055, 0.56), rig.cabL * 0.05, cabH * 0.24, C.dark, 1);
+  // 카고는 캡과 짐칸 사이에 앞 보호대가 있다
+  if (rig.open) h += box(-90, 0, 90, Math.min(rig.top, 1500), C.shade, 0, C.line);
+  // 바퀴: 휠하우스 → 타이어 → 휠 → 허브 → 볼트
+  rig.axles.forEach(x => {
+    const cx = X(x), cy = Y(-g + r), c = (q, fill, ex) => `<circle cx="${cx}" cy="${cy}" r="${N(r * q)}" fill="${fill}"${ex || ''}/>`;
+    if (x < rig.x1) h += c(1.18, C.dark);
+    h += c(1, C.tire, ' stroke="var(--cont-stroke)" stroke-width="0.6"') + c(0.62, C.rim) + c(0.5, '#9CA3AF') + c(0.24, C.hub);
+    if (r * k > 7) for (let i = 0; i < 8; i++) h += `<circle cx="${(+cx + Math.cos(i * Math.PI / 4) * r * k * 0.38).toFixed(1)}" cy="${(+cy + Math.sin(i * Math.PI / 4) * r * k * 0.38).toFixed(1)}" r="${N(r * 0.055)}" fill="${C.tire}"/>`;
+  });
+  return h;
+}
+/* 카고 옆판(w: mm). 화물이 비치게 화물 위에 덧그린다 */
+function truckGateSvg(rig, w, x, fy, k) {
+  const n = Math.max(1, Math.round(w / 2400)), gh = rig.gate * k;
+  let h = `<rect x="${x.toFixed(1)}" y="${(fy - gh).toFixed(1)}" width="${(w * k).toFixed(1)}" height="${gh.toFixed(1)}" fill="#CBD5E1" fill-opacity="0.55" stroke="#475569" stroke-width="1.1"/>`;
+  for (let i = 1; i < n; i++) h += `<path d="M${(x + w * k * i / n).toFixed(1)} ${(fy - gh).toFixed(1)}v${gh.toFixed(1)}" stroke="#475569" stroke-width="1.1"/>`;
+  return h;
+}
+/* 평면도: 앞유리·지붕·사이드미러. oy = 적재함 위쪽 변 */
+function truckTopSvg(rig, W, ox, oy, k) {
+  const C = RIG_COL, X = x => (ox + x * k).toFixed(1), y0 = oy + W * k * 0.03, ch = W * k * 0.94, L = rig.cabL;
+  const quad = (a, b, i, j, fill) => `<polygon points="${X(rig.x0 + a)},${(y0 + i).toFixed(1)} ${X(rig.x0 + b)},${(y0 + j).toFixed(1)} ${X(rig.x0 + b)},${(y0 + ch - j).toFixed(1)} ${X(rig.x0 + a)},${(y0 + ch - i).toFixed(1)}" fill="${fill}" stroke="${C.line}" stroke-width="0.8"/>`;
+  const R = (x, y, w, h, f, rx) => `<rect x="${X(x)}" y="${y.toFixed(1)}" width="${(w * k).toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${f}" stroke="${C.line}" stroke-width="1"/>`;
+  let h = R(rig.x1 - 50, oy + W * k * 0.3, -rig.x1 + 50, W * k * 0.4, C.dark, 0);
+  [y0 - 5, y0 + ch].forEach(y => { h += R(rig.x0 + L * 0.06, y, L * 0.09, 5, C.dark, 1); });
+  h += R(rig.x0, y0, L, ch, C.body, 4) + quad(L * 0.035, L * 0.16, ch * 0.05, ch * 0.1, C.glass) + R(rig.x0 + L * 0.2, y0 + ch * 0.07, L * 0.74, ch * 0.86, C.roof, 3);
+  h += R(rig.x0 + L * 0.42, y0 + ch * 0.33, L * 0.2, ch * 0.34, C.body, 2);
+  if (rig.open) h += R(-90, oy, 90, W * k, C.shade, 0);
+  return h;
+}
+/* 뒤에서 본 하부: 바퀴, 범퍼, 후미등, 번호판 */
+function truckRearSvg(rig, W, x, fy, k) {
+  const C = RIG_COL, g = rig.ground, tw = 270;
+  const B = (u, z, w, h, f, rx) => `<rect x="${(x + u * k).toFixed(1)}" y="${(fy - (z + h) * k).toFixed(1)}" width="${(w * k).toFixed(1)}" height="${(h * k).toFixed(1)}" rx="${rx || 0}" fill="${f}"/>`;
+  let h = '';
+  [40, 65 + tw, W - 40 - tw, W - 65 - tw * 2].forEach(u => { h += B(u, -g, tw, Math.min(rig.r * 2, g * 0.94), C.tire, 2); });
+  h += B(0, -g * 0.2, W, g * 0.2, C.dark) + B(60, -g * 0.62, W - 120, g * 0.16, '#64748B', 1);
+  [60, W - 360].forEach(u => { h += B(u, -g * 0.42, 300, g * 0.17, '#DC2626', 1) + B(u > W / 2 ? u + 200 : u, -g * 0.42, 100, g * 0.17, '#F59E0B', 1); });
+  return h + B(W / 2 - 260, -g * 0.43, 520, g * 0.19, '#FACC15', 1);
+}
+/* 3D: 바퀴·차대·캡. 적재함 틀과 화물보다 먼저 그린다(PDF 고정 시점: 옆면·뒷면·지붕이 보인다) */
+function truckRig3D(rig, L, W, p3d) {
+  const C = RIG_COL, P = q => p3d.project(q[0], q[1], q[2]).slice(0, 2).map(v => v.toFixed(1)).join(',');
+  const face = (pts, fill, sw) => `<polygon points="${pts.map(P).join(' ')}" fill="${fill}" stroke="${C.line}" stroke-width="${sw === undefined ? 0.8 : sw}" stroke-linejoin="round"/>`;
+  const g = rig.ground, r = rig.r;
+  const disc = (x, y, q, fill) => face([...Array(28)].map((_, i) => [x + Math.cos(i * Math.PI / 14) * r * q, y, -g + r + Math.sin(i * Math.PI / 14) * r * q]), fill, 0);
+  const wheel = (x, y) => {
+    let h = '';
+    for (let i = 12; i >= 0; i--) h += disc(x, y + i * 22, 1, C.tire);
+    return h + disc(x, y, 0.62, C.rim) + disc(x, y, 0.5, '#9CA3AF') + disc(x, y, 0.24, C.hub);
+  };
+  const cub = (x, y, z, dx, dy, dz, a, b, c) => renderCuboids3D([{ x, y, z, dx, dy, dz, cTop: a, cSideA: b, cSideB: c, cStroke: C.line }], p3d);
+  const y0 = W * 0.03, y1 = W * 0.97, cabH = rig.top - rig.bot;
+  let h = face([[rig.x0, -60, -g], [L + 60, -60, -g], [L + 60, W + 60, -g], [rig.x0, W + 60, -g]], '#E5EAF0', 0);
+  rig.axles.forEach(x => { h += wheel(x, W - 320); });
+  h += cub(rig.x0 + 400, W * 0.22, -g * 0.3, L - rig.x0 - 400, W * 0.56, g * 0.28, C.dark, C.dark, C.dark);
+  rig.axles.filter(x => x > rig.x1).forEach(x => { h += wheel(x, 40); });
+  h += cub(L - 90, 60, -g * 0.62, 80, W - 120, g * 0.18, '#94A3B8', '#64748B', '#475569');
+  [[80, 380], [W - 380, W - 80]].forEach(([a, b]) => { h += face([[L, a, -g * 0.3], [L, b, -g * 0.3], [L, b, -g * 0.1], [L, a, -g * 0.1]], '#DC2626'); });
+  // 캡: 보이는 윗면·뒷면 → 옆면 → 창과 문
+  const s = CAB_SHAPE.map(q => rigPoint(rig, q)), side = pts => pts.map(q => { const [x, z] = rigPoint(rig, q); return [x, y0, z]; });
+  const strip = (a, b, fill) => face([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], fill);
+  h += strip(s[2], s[3], C.glass) + strip(s[3], s[4], C.roof) + strip(s[4], s[5], C.roof) + strip(s[5], s[6], C.shade);
+  h += face(side(CAB_SHAPE), C.body) + face(side([[0.02, 0], [0.02, 0.09], [1, 0.09], [1, 0]]), C.dark, 0);
+  h += face(side(CAB_WINDOW), C.glass) + face(side(CAB_GLARE), C.glare, 0);
+  h += face(side([[0.17, 0.12], [0.17, 0.5], [0.76, 0.5], [0.76, 0.12]]), 'none');
+  h += face(side([[0.62, 0.42], [0.62, 0.445], [0.7, 0.445], [0.7, 0.42]]), C.line, 0);
+  h += face(side([[0.005, 0.13], [0.005, 0.21], [0.08, 0.21], [0.08, 0.13]]), '#FDE68A');
+  h += cub(rig.x0 + rig.cabL * 0.03, y0 - 170, rig.bot + cabH * 0.56, 90, 130, cabH * 0.24, C.dark, C.dark, C.dark);
+  rig.axles.filter(x => x <= rig.x1).forEach(x => { h += disc(x, y0, 1.18, C.dark) + disc(x, y0, 1, C.tire) + disc(x, y0, 0.62, C.rim) + disc(x, y0, 0.5, '#9CA3AF') + disc(x, y0, 0.24, C.hub); });
+  if (rig.open) h += cub(-90, 0, 0, 90, W, Math.min(rig.top, 1500), C.roof, C.shade, C.shade);
+  return h;
+}
+
+function drawTruckSvg(p, ps, rig) {
   const { spec } = p;
   if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) { $('tk_svg').innerHTML = ''; return; }
-  const sc = Math.min(440 / spec.L, 130 / spec.W, 130 / spec.H);
-  const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw) / 2 + 21, oy = 26, sy = oy + ch + 32;
+  const sc = Math.min(486 / (spec.L + rig.zone + 100), 130 / spec.W, 140 / spec.H);
+  const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw + (rig.zone + 100) * sc) / 2, oy = 26, sy = oy + ch + 32;
   const R = (x, y, w, h, fill, stroke, sw, extra) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, w).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra || ''}/>`;
   const TX = (x, y, s, a, c, z) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${z || 11}" font-weight="700" fill="${c}">${s}</text>`;
-  let h = TX(ox, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
-  h += R(ox - 42, oy + ch * 0.08, 39, ch * 0.84, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
-  h += TX(ox + cw, oy - 9, t('tk.svgDoor'), 'end', 'var(--warn)');
-  h += TX(ox, sy - 9, t('tk.svgSide', { u: uCm(p.usableH / 10) }), 'start', 'var(--ink-2)');
-  h += R(ox - 42, sy + sh * 0.25, 39, sh * 0.75, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + TX(ox - 22.5, sy + sh * 0.6, t('tk.svgCab'), 'middle', 'var(--ink-2)');
-  h += R(ox, sy, cw, sh, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  const lx = Math.min(ox, ox + cw - 210);   // 짧은 적재함은 제목이 뒷문 글자와 겹치지 않게 왼쪽으로 당긴다
+  let h = TX(lx, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
+  h += truckTopSvg(rig, spec.W, ox, oy, sc) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  h += TX(ox + cw, oy - 9, t(rig.open ? 'tk.svgTail' : 'tk.svgDoor'), 'end', 'var(--warn)');
+  h += TX(lx, sy - 9, t('tk.svgSide', { u: uCm(p.usableH / 10) }), 'start', 'var(--ink-2)');
+  h += truckSideSvg(rig, spec.L, ox, sy + sh, sc);
+  // 카고는 벽이 없으므로 4m 제한 높이까지를 점선으로만 표시한다
+  h += rig.open ? R(ox, sy, cw, sh, 'none', 'var(--cont-stroke)', 1, 'stroke-dasharray="3 3" stroke-opacity="0.7"') : R(ox, sy, cw, sh, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
   h += p.box ? truckBoxSvg(p, { sc, ox, oy, sy, ch, sh, R, TX }) : truckPalletSvg(p, ps, { sc, ox, oy, sy, sh, R, TX });
   const lineY = sy + sh - p.usableH * sc;
   h += `<line x1="${ox}" y1="${lineY.toFixed(1)}" x2="${(ox + cw).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="var(--bad)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-  [0.16, 0.76, 0.88].forEach(f => { h += `<circle cx="${(ox + cw * f).toFixed(1)}" cy="${(sy + sh + 9).toFixed(1)}" r="7" fill="var(--cont-stroke)"/>`; });
-  $('tk_svg').setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + 22)}`);
+  if (rig.open) h += truckGateSvg(rig, spec.L, ox, sy + sh, sc) + `<path d="M${ox.toFixed(1)} ${(sy + sh).toFixed(1)}h${cw.toFixed(1)}" stroke="var(--cont-stroke)" stroke-width="2.4"/>`;
+  $('tk_svg').setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + rig.ground * sc + 8)}`);
   $('tk_svg').innerHTML = h;
 }
 function truckPalletSvg(p, ps, g) {
@@ -18069,11 +18221,11 @@ function pdfContScene() {
 
 function pdfTruckScene() {
   if (!lastTruck) return null;
-  const { p, unit } = lastTruck, { spec } = p;
+  const { p, unit, key, open } = lastTruck, { spec } = p;
   if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) return null;
   const cuboids = truckScene3D(p, palletState, PDF_MAX_BOXES);
   return {
-    kind: 'truck', L: spec.L, W: spec.W, H: spec.H, limitH: p.usableH, cuboids, isPlt: !p.box, door: t('tk.svgDoor'),
+    kind: 'truck', L: spec.L, W: spec.W, H: spec.H, limitH: p.usableH, cuboids, isPlt: !p.box, door: t(open ? 'tk.svgTail' : 'tk.svgDoor'), rig: truckRig(key, spec, open),
     note: p.need > 0 ? '' : t('tk.noFit'), legend: pdfLoadLegend(cuboids, p.mix ? p.zones : null, !p.box),
     sub: t(TRUCK_BODY_KEY[truckBody()]) + ' ' + truckClsName($('tk_cls').value) + ' · ' + t('pdf.vPerTruck', { n: fmt(p.per) + ' ' + unit })
   };
@@ -18102,7 +18254,7 @@ function pdfOrtho(sc, cuboids, view, ox, oy, k) {
 
 /* w×h 칸에 그림을 나란히 놓는다. 글자는 본문과 같은 글꼴로 캔버스에 쓰도록 위치만 돌려준다 */
 function buildPdfViews(sc, w, h) {
-  const texts = [], isPlt = sc.kind === 'pallet', isTruck = sc.kind === 'truck';
+  const texts = [], isPlt = sc.kind === 'pallet';
   const legH = 30, top = 36, H = h - legH;
   const T = (x, y, s, o) => texts.push({ x, y, s, ...o });
   const title = (x, cw, s, y) => T(x + cw / 2, y || 24, s, { z: 16, b: 1, c: '#0F2236', w: cw - 12 });
@@ -18129,27 +18281,26 @@ function buildPdfViews(sc, w, h) {
     cap(cw, cw, capY, t('pdf.vTotalH', { h: uCm(sc.H / 10) }));
     svg += line(cw, 0, cw, H, '#E2E8F0', 1);
   } else {
-    const cw = w * 0.46, dw = w * 0.17, cab = isTruck ? 1500 : 0;
+    const cw = w * 0.46, dw = w * 0.17, rig = sc.rig, cab = rig ? rig.zone + 150 : 0, under = rig ? rig.ground : 0;
     x3 = cw + dw;
     // 왼쪽: 평면도 위, 측면도 아래(같은 축척). 가운데: 문 쪽 정면도
-    const room = H - top - 24 - 30 - (isTruck ? 40 : 28);
-    const k = Math.min((cw - 40) / (sc.L + cab), room / (sc.W + sc.H));
+    const room = H - top - 24 - 30 - (rig ? 8 : 28);
+    const k = Math.min((cw - 40) / (sc.L + cab), room / (sc.W + sc.H + under));
     const bw = sc.L * k, x = (cw - (sc.L + cab) * k) / 2 + cab * k, ph = sc.W * k, sh = sc.H * k;
-    const slack = Math.max(0, room - ph - sh) / 3;
+    const slack = Math.max(0, room - ph - sh - under * k) / 3;
     const py = top + slack, sy = py + ph + 24 + 30 + slack;
     const usedH = sc.H - sc.limitH > 1;
     title(0, cw, t('pdf.vPlan') + ' · ' + uMmPair(sc.L, sc.W), py - 12);
-    title(0, cw, t('pdf.vSide') + ' · ' + t('pdf.vInH', { h: uCm(sc.H / 10) }), sy - 12);
-    if (cab) {
-      svg += rect(x - cab * k, py + ph * 0.06, cab * k - 4, ph * 0.88, '#E2E8F0', '#475569', 1.2);
-      svg += rect(x - cab * k, sy + sh * 0.2, cab * k - 4, sh * 0.8, '#E2E8F0', '#475569', 1.2);
-      T(x - cab * k / 2 - 2, sy + sh * 0.6 + 4, t('tk.svgCab'), { z: 13, b: 1, w: cab * k - 8 });
-      [0.14, 0.74, 0.86].forEach(f => { svg += `<circle cx="${(x + bw * f).toFixed(1)}" cy="${(sy + sh + 9).toFixed(1)}" r="8" fill="#475569"/>`; });
-    }
+    title(0, cw, t('pdf.vSide') + ' · ' + t(rig && rig.open ? 'pdf.vOpenH' : 'pdf.vInH', { h: uCm(sc.H / 10) }), sy - 12);
+    if (rig) svg += truckTopSvg(rig, sc.W, x, py, k) + truckSideSvg(rig, sc.L, x, sy + sh, k);
     const frame = (fx, fy, fw, fh) => rect(fx, fy, fw, fh, '#F1F5F9', '#475569', 1.6);
+    // 카고는 벽이 없으므로 옆과 뒤는 4m 제한 높이까지 점선으로만 표시한다
+    const open = !!(rig && rig.open), doorH = open ? rig.gate : sc.H;
+    const wall = (fx, fy, fw, fh) => open ? `<rect x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>` : frame(fx, fy, fw, fh);
+    const gate = (gw, fx, fy, kk) => open ? truckGateSvg(rig, gw, fx, fy, kk) + line(fx, fy, fx + gw * kk, fy, '#475569', 2.4) : '';
     const red = (fx, fy, fw, kk) => usedH ? line(fx, fy + (sc.H - sc.limitH) * kk, fx + fw, fy + (sc.H - sc.limitH) * kk, '#DC2626', 1.4, 1) : '';
     svg += frame(x, py, bw, ph) + pdfOrtho(sc, sc.cuboids, 'plan', x, py, k) + line(x + bw, py, x + bw, py + ph, '#D97706', 4);
-    svg += frame(x, sy, bw, sh) + pdfOrtho(sc, sc.cuboids, 'front', x, sy, k) + line(x + bw, sy, x + bw, sy + sh, '#D97706', 4) + red(x, sy, bw, k);
+    svg += wall(x, sy, bw, sh) + pdfOrtho(sc, sc.cuboids, 'front', x, sy, k) + gate(sc.L, x, sy + sh, k) + line(x + bw, sy + sh - doorH * k, x + bw, sy + sh, '#D97706', 4) + red(x, sy, bw, k);
     T(x + bw, py + ph + 18, sc.door, { a: 'right', b: 1, c: '#D97706', w: 120 });
     if (sc.isPlt) {
       // 평면도 칸 번호. 2단 이상 쌓인 자리는 ×단수
@@ -18161,27 +18312,31 @@ function buildPdfViews(sc, w, h) {
       });
     }
     if (sc.note) T(x + bw / 2, py + ph / 2 + 5, sc.note, { b: 1, c: '#DC2626', w: bw - 8 });
-    const dk = Math.min((dw - 32) / sc.W, (H - top - 70) / sc.H), dx = cw + (dw - sc.W * dk) / 2, dy = top + (H - top - 34 - sc.H * dk) / 2;
-    title(cw, dw, t('pdf.vDoor'));
-    svg += frame(dx, dy, sc.W * dk, sc.H * dk) + pdfOrtho(sc, sc.cuboids, 'door', dx, dy, dk) + rect(dx, dy, sc.W * dk, sc.H * dk, 'none', '#D97706', 2.4) + red(dx, dy, sc.W * dk, dk);
+    const dk = Math.min((dw - 32) / sc.W, (H - top - 50) / (sc.H + under)), dx = cw + (dw - sc.W * dk) / 2, dy = top + (H - top - 34 - (sc.H + under) * dk) / 2;
+    title(cw, dw, t(open ? 'pdf.vRear' : 'pdf.vDoor'));
+    if (rig) svg += truckRearSvg(rig, sc.W, dx, dy + sc.H * dk, dk);
+    svg += wall(dx, dy, sc.W * dk, sc.H * dk) + pdfOrtho(sc, sc.cuboids, 'door', dx, dy, dk) + gate(sc.W, dx, dy + sc.H * dk, dk) + rect(dx, dy + (sc.H - doorH) * dk, sc.W * dk, doorH * dk, 'none', '#D97706', 2.4) + red(dx, dy, sc.W * dk, dk);
     if (usedH) T(cw + dw / 2, H - 8, t('pdf.vLimit', { h: uCm(sc.limitH / 10) }), { b: 1, c: '#DC2626', w: dw - 8 });
     svg += line(cw, 0, cw, H, '#E2E8F0', 1);
   }
 
   // 3D: 항상 같은 각도
-  const vw = w - x3, vh = H - top + 8, cab3 = isTruck ? 1500 : 0;
+  const vw = w - x3, vh = H - top + 8, rig3 = sc.rig, cab3 = rig3 ? rig3.zone : 0, low = rig3 ? rig3.ground : 0;
   const hx = (sc.L + cab3) / 2;
-  const p3d = make3DProjector({ cx0: sc.L / 2 - cab3 / 2, cy0: sc.W / 2, cz0: sc.H / 2,
-    fitScale: fitScaleForBox(hx, sc.W / 2, sc.H / 2, vw, vh, isPlt ? 40 : 16, PDF_CAM) }, PDF_CAM, vw, vh - 12, 0);
+  const p3d = make3DProjector({ cx0: sc.L / 2 - cab3 / 2, cy0: sc.W / 2, cz0: (sc.H - low) / 2,
+    fitScale: fitScaleForBox(hx, sc.W / 2, (sc.H + low) / 2, vw, vh, isPlt ? 40 : 16, PDF_CAM) }, PDF_CAM, vw, vh - 12, 0);
   let g;
   const t3 = [];
   if (isPlt) g = renderPalletScene3D(sc.cuboids, sc.L, p3d, sc.H, t3);
   else {
     const pt = (x, y, z) => p3d.project(x, y, z).slice(0, 2).map(v => v.toFixed(1)).join(',');
-    g = isTruck ? renderCuboids3D([{ x: -cab3, y: sc.W * 0.06, z: 0, dx: cab3 - 100, dy: sc.W * 0.88, dz: sc.H * 0.8, cTop: '#F1F5F9', cSideA: '#CBD5E1', cSideB: '#E2E8F0', cStroke: '#475569' }], p3d) : '';
-    g += boxFrame3D(sc, p3d) + renderCuboids3D(sc.cuboids, p3d);
-    g += `<polygon points="${pt(sc.L, 0, 0)} ${pt(sc.L, sc.W, 0)} ${pt(sc.L, sc.W, sc.H)} ${pt(sc.L, 0, sc.H)}" fill="none" stroke="#D97706" stroke-width="2.4"/>`;
-    const [lx, ly] = p3d.project(sc.L, sc.W / 2, 0);
+    const open3 = !!(rig3 && rig3.open), dh = open3 ? rig3.gate : sc.H;
+    g = rig3 ? truckRig3D(rig3, sc.L, sc.W, p3d) : '';
+    // 카고는 옆판 높이까지만 틀을 그리고, 앞쪽 옆판과 뒤판은 화물이 비치게 화물 위에 덧그린다
+    g += boxFrame3D({ L: sc.L, W: sc.W, H: dh }, p3d) + renderCuboids3D(sc.cuboids, p3d);
+    if (open3) g += `<polygon points="${pt(0, 0, 0)} ${pt(sc.L, 0, 0)} ${pt(sc.L, 0, dh)} ${pt(0, 0, dh)}" fill="#CBD5E1" fill-opacity="0.55" stroke="#475569" stroke-width="1.1"/>`;
+    g += `<polygon points="${pt(sc.L, 0, 0)} ${pt(sc.L, sc.W, 0)} ${pt(sc.L, sc.W, dh)} ${pt(sc.L, 0, dh)}" fill="${open3 ? '#CBD5E1' : 'none'}" fill-opacity="0.55" stroke="#D97706" stroke-width="2.4"/>`;
+    const [lx, ly] = p3d.project(sc.L, sc.W / 2, -low);
     t3.push({ x: lx + 12, y: ly + 18, s: sc.door, a: 'left', b: 1, c: '#D97706' });
   }
   svg += `<g transform="translate(${x3.toFixed(1)} ${top - 4})">${g}</g>` + line(x3, 0, x3, H, '#E2E8F0', 1);
