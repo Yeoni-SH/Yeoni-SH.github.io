@@ -59,7 +59,7 @@ ISPM 15 is a plant health rule, not a hygiene rule. A marked pallet can still be
 
 | Site | Usual practice |
 | --- | --- |
-| Food (HACCP) | As a rule, keep wood pallets out of the HACCP building and store them in a separate building. Move goods onto plastic pallets before they go in. |
+| Food (HACCP) | As a rule, keep wood pallets out of the HACCP building and store them in a separate building. Move goods onto plastic pallets before they go in. Storage for outer-packed goods may allow same-day use by agreement, but it is not recommended. |
 | Pharma (GMP) | Plastic is recommended. Keep wood away from products, ingredients and packaging materials. |
 | Medical devices (GMP) | Protect packs from damage, moisture and contamination. Plastic is recommended, above all for sterile goods. |
 
