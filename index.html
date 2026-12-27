@@ -179,16 +179,35 @@
     .tabs .tab-btn.tab-final { grid-column: span 9; }
     .tabs.lang-en .tab-btn.tab-final { grid-column: span 8; }
   }
+  /* 누르는 버튼으로 보이도록 테두리·그림자·화살표를 둔다. 화살표: 다른 탭은 오른쪽(이동), 보고 있는 탭은 아래(펼침) */
   .tab-btn {
-    border: 0; background: transparent; color: var(--ink-2); font-family: var(--sans);
+    border: 1px solid var(--result-border); background: var(--result-bg); color: var(--result-ink); font-family: var(--sans);
     font-size: 13px; font-weight: 600; letter-spacing: -0.015em;
-    padding: 9px 4px; border-radius: 10px; cursor: pointer;
-    transition: background .15s, color .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding: 8px 4px; border-radius: 10px; cursor: pointer; box-shadow: 0 1px 2px rgba(14, 74, 130, 0.14);
+    transition: background .15s, color .15s, border-color .15s, box-shadow .15s, transform .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .tab-btn.active { background: var(--brand); color: #fff; font-weight: 700; }
-  .tabs .tab-btn.tab-final { font-size: 14.5px; padding: 11px 4px; letter-spacing: -0.015em; }
-  .tab-btn.tab-final { font-weight: 800; color: var(--brand); background: rgba(15, 76, 129, 0.06); }
+  .tab-btn::after {
+    content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 6px; vertical-align: 2px;
+    border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .55;
+    transition: transform .15s, opacity .15s;
+  }
+  .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; box-shadow: none; }
+  .tab-btn.active::after { transform: translateY(-2px) rotate(135deg); opacity: .9; }
+  .tabs .tab-btn.tab-final { font-size: 14.5px; padding: 10px 4px; letter-spacing: -0.015em; }
+  .tab-btn.tab-final { font-weight: 800; background: var(--result-shade); }
   .tab-btn.tab-final.active { background: var(--brand); color: #fff; font-weight: 800; }
+  @media (hover: hover) {
+    .tab-btn:not(.active):hover { border-color: var(--brand-2); box-shadow: 0 3px 8px rgba(14, 74, 130, 0.2); transform: translateY(-1px); }
+    .tab-btn:not(.active):hover::after { transform: translateX(2px) rotate(45deg); opacity: 1; }
+  }
+  .tab-btn:not(.active):active { background: var(--result-border); box-shadow: none; transform: none; }
+  .tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 1px; }
+
+  /* 수출원가는 수입원가(파랑)와 구분되도록 녹색 계열로 둔다 */
+  :root { --exp: #0F766E; --exp-bg: #E3F4F1; --exp-line: #9FD3CB; }
+  @media (prefers-color-scheme: dark) { :root { --exp: #2DD4BF; --exp-bg: #12302F; --exp-line: #23605A; } }
+  .tabs .tab-btn.tab-final[data-tab="export"] { color: var(--exp); background: var(--exp-bg); border-color: var(--exp-line); }
+  .tabs .tab-btn.tab-final[data-tab="export"].active { color: #fff; background: #0F766E; border-color: #0F766E; }
 
   .panel { display: none; }
   .panel.active { display: block; }
@@ -335,6 +354,7 @@
     background: var(--bg); border: 1px solid var(--line); padding: 3px; border-radius: 10px;
   }
   .seg-group.three { grid-template-columns: repeat(3, 1fr); }
+  .seg-group.four { grid-template-columns: repeat(4, 1fr); }
   .seg-btn {
     border: 0; background: transparent; color: var(--ink-2); font-family: var(--sans);
     font-size: 12px; font-weight: 600; padding: 6px 4px; border-radius: 8px; cursor: pointer;
@@ -935,7 +955,7 @@
     </div>
     <div class="brand-text">
       <h1>물류·관세 실무 계산기</h1>
-      <div class="sub">팔렛트·컨테이너 3D · 항공/LCL · 수입·수출원가 · D&D·VGM·FTA</div>
+      <div class="sub">적재·운임·관세를 반영한 정확한 수출입원가 산출</div>
     </div>
   </div>
   <div class="header-side">
@@ -1389,7 +1409,8 @@
       </div>
       <div class="field" style="margin-bottom:9px">
         <label data-i18n="tk.body">차체 종류</label>
-        <div class="seg-group three" id="tk_body_grp">
+        <div class="seg-group four" id="tk_body_grp">
+          <button type="button" class="seg-btn" data-val="cargo" data-i18n="tk.bCargo">카고</button>
           <button type="button" class="seg-btn" data-val="top" data-i18n="tk.bTop">탑차</button>
           <button type="button" class="seg-btn active" data-val="wing" data-i18n="tk.bWing">윙바디</button>
           <button type="button" class="seg-btn" data-val="cold" data-i18n="tk.bCold">냉장·냉동탑</button>
@@ -1464,7 +1485,7 @@
   <div class="faq">
     <details>
       <summary data-i18n="tk.faqSum">실무 가이드: 차종 선택·제원 편차·냉동탑 주의점</summary>
-      <p data-i18n-html="tk.faqHtml">· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.</p>
+      <p data-i18n-html="tk.faqHtml">· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>카고(짐칸 개방)</strong>: 옆과 위에서 지게차·크레인으로 실을 수 있지만 비를 맞기 쉬워 덮개와 결박이 필요합니다. 화물 높이는 지상 4m(고시 노선 4.2m)를 넘을 수 없습니다.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.</p>
     </details>
   </div>
 </section>
@@ -2286,10 +2307,26 @@
         <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>수입원가 관세율 자동 반영</span></label>
         <div class="field-hint" id="fta_duty_hint" style="margin:0">-</div>
       </div>
+      <div class="sync-banner" id="fta_ex_banner" style="flex-direction:column;align-items:stretch;gap:7px;margin-top:8px;border-left-color:var(--accent)">
+        <div style="font-size:12px;font-weight:700;color:var(--ink)" data-i18n="fta.exTitle">수출 시 상대국 세율 (수출원가 반영용)</div>
+        <div class="grid-3" style="gap:6px">
+          <div class="field" style="margin:0"><label data-i18n="fta.exPref">협정세율 (%)</label><input id="fta_ex_pref" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+          <div class="field" style="margin:0"><label data-i18n="fta.exMfn">기본세율 (%)</label><input id="fta_ex_mfn" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+          <div class="field" style="margin:0"><label data-i18n="fta.exVat">부가세율 (%)</label><input id="fta_ex_vat" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+        </div>
+        <div class="field-hint" style="margin:0" data-i18n="fta.exHint">위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음 · 상대국 관세율표 확인 후 입력 · 원산지 충족이면 협정세율, 미충족이면 기본세율 반영</div>
+      </div>
     </div>
 
     <div class="card card-result">
-      <div class="card-title"><span>원산지결정 결과</span></div>
+      <div class="card-title">
+        <span>원산지결정 결과</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button type="button" class="reset-btn" onclick="applyFtaToCost()" style="color:var(--brand-2);border-color:var(--brand-2)" data-i18n="fta.toCost">수입원가 반영</button>
+          <button type="button" class="reset-btn" onclick="applyFtaToExport()" style="color:var(--accent);border-color:var(--accent)" data-i18n="fta.toExport">수출원가 반영</button>
+        </div>
+      </div>
+      <div class="warn" id="fta_apply_msg" role="status" style="display:none;margin-bottom:8px" data-i18n="fta.exNeed">상대국 세율을 먼저 입력하세요. 원산지 충족이면 협정세율, 미충족이면 기본세율이 필요합니다.</div>
       <div class="kpi-grid" style="grid-template-columns:1fr">
         <div class="kpi">
           <div class="k-label">원산지 기준 판정</div>
@@ -2314,6 +2351,8 @@
         <div class="row" id="fta_r_nc_row" style="display:none"><span>RVC — 순원가법 (Net Cost, NC)</span><span id="fta_r_nc">-</span></div>
         <div class="row total"><span>종합 판정</span><span id="fta_r_verdict">-</span></div>
         <div class="row"><span id="fta_r_duty_lbl">결정 관세율 (수입원가 반영)</span><span id="fta_r_duty">-</span></div>
+        <div class="row"><span data-i18n="fta.rowVat">수입 부가세율 (수입원가 반영)</span><span id="fta_r_vat">-</span></div>
+        <div class="row"><span data-i18n="fta.rowExDuty">상대국 관세율 (수출원가 반영)</span><span id="fta_r_ex_duty">-</span></div>
       </div>
       <div class="warn" id="fta_warn" style="display:none;margin-top:8px"></div>
       <div class="notice" id="fta_notice" data-i18n-html="fta.noticeHtml" style="margin-top:10px"><b>원산지결정 체크</b><br>• PSR이 「또는(or)」 대안이면 선택 기준(또는 결합기준) 입력만 판정 반영 · 비원산지 원재료 HS 6단위 입력 시 CC·CTH·CTSH 자동 판정<br><br>• 보완적 규정(직접운송·누적·미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 기준 · 직접운송 확인·미소기준 특례 체크는 최종 판정 반영<br><br>• 2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본(2026-12-20 조회) · 10단위 HSK·쿼터·복합세율은 범위 또는 「별표 참조」<br><br>• 기준가격: 한-EU·영·EFTA·튀르키예·캐나다·이스라엘 EXW(공장도가격) · 한-미·중·아세안·RCEP 등 FOB(조정가치)</div>
@@ -2978,7 +3017,7 @@ try {
 const I18N = {
   ko: {
     'app.title': '물류·관세 실무 계산기',
-    'app.sub': '팔렛트·컨테이너 3D · 항공/LCL · 수입·수출원가 · D&D·VGM·FTA',
+    'app.sub': '적재·운임·관세를 반영한 정확한 수출입원가 산출',
     'app.badge': 'v7.3',
     'tab.pallet': '1. 팔렛트',
     'tab.container': '2. 컨테이너',
@@ -3733,6 +3772,26 @@ const I18N = {
     "pdf.companyContact": "회사명 / 담당자",
     "pdf.signCheck": "서명 / 확인",
     "pdf.signPlaceholder": "(서명 또는 인)",
+    "pdf.secView": "적재 시뮬레이션",
+    "pdf.vPlan": "평면도",
+    "pdf.vFront": "정면도",
+    "pdf.vDoor": "정면도 (문 쪽)",
+    "pdf.vSide": "측면도",
+    "pdf.vRear": "정면도 (뒤쪽)",
+    "pdf.vOpenH": "바닥 위 최대 {h}",
+    "pdf.v3d": "3D (45° 위에서)",
+    "pdf.vPerPlt": "1PLT {n}",
+    "pdf.vPerCont": "컨테이너 1대분 {n}",
+    "pdf.vPerTruck": "화물차 1대분 {n}",
+    "pdf.vInH": "내부 높이 {h}",
+    "pdf.vLimit": "적재 가능 높이 {h}",
+    "pdf.vMaxH": "최대 적재고 {h}",
+    "pdf.vTotalH": "총고 {h}",
+    "pdf.vFloor": "바닥 1단 · {d}",
+    "pdf.vStraight": "정방향",
+    "pdf.vRot": "90° 회전·눕힘",
+    "pdf.vCargo": "화물",
+    "pdf.vPallet": "팔렛트",
     "pdf.issuedMeta": "발행일시: {d}   |   문서코드: {code}",
     "pdf.issueDate": "발행일: {d}",
     "pdf.seal": "(인)",
@@ -3816,6 +3875,10 @@ const I18N = {
     "tk.krOnly": "한국 국내 화물차 기준입니다. 다른 나라 차량은 적재함 치수를 직접 넣으세요.",
     "tk.goPallet": "팔렛트 수정",
     "tk.body": "차체 종류",
+    "tk.bCargo": "카고",
+    "tk.srcCargo": "기본값: 현대차 카고 제원표와 운송사 자료를 대조한 값입니다. 높이는 지상 4m 제한에서 적재함 바닥 높이를 뺀 최대치이니, 실제 싣는 높이로 낮춰 쓰세요.",
+    "tk.wLaw": "적재함 높이가 {h}를 넘으면 지상 4m 제한(도로교통법 시행령 제22조)을 넘을 수 있습니다.",
+    "tk.svgTail": "뒤판",
     "tk.bTop": "탑차",
     "tk.bWing": "윙바디",
     "tk.bCold": "냉장·냉동탑",
@@ -3887,7 +3950,7 @@ const I18N = {
     "tk.byFloor": "바닥 부족",
     "tk.noticeHtml": "<b>계산 기준</b><br>• 1대 최대: 바닥 팔렛트 수 × 단수와 최대 적재중량 중 작은 쪽. 추천은 가장 적은 대수 중 가장 작은 톤급입니다.<br><br>• 박스 상차(까대기): 1단 박스 수 × 층수에 적재율(기본 90%)을 곱합니다. 불룩한 박스와 작업 공간을 감안한 값이고, 100%로 올리면 이론상 최대 수량입니다.<br><br>• 최대 적재중량: 도로교통법 시행령 제22조는 적재중량의 110%까지 허용하지만, 단속 기준이므로 계산은 100%로 합니다.<br><br>• 도로 운행 제한: 총중량 40톤, 축하중 10톤 초과 금지(도로법 시행령 제79조). 무거운 화물은 한쪽 축에 몰리지 않게 나눠 싣습니다.",
     "tk.faqSum": "실무 가이드: 차종 선택·제원 편차·냉동탑 주의점",
-    "tk.faqHtml": "· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.",
+    "tk.faqHtml": "· <strong>제원 편차</strong>: 같은 톤급도 연식·특장사마다 다릅니다. 11톤은 일반 9.1m면 16 PLT, 롱(장축) 10.1~10.2m면 18 PLT이고, 5톤 축은 7.3m면 12 PLT, 8m대면 14 PLT입니다(1100×1100 기준). 배차할 때 적재함 길이를 꼭 확인하세요.<br><br>· <strong>카고(짐칸 개방)</strong>: 옆과 위에서 지게차·크레인으로 실을 수 있지만 비를 맞기 쉬워 덮개와 결박이 필요합니다. 화물 높이는 지상 4m(고시 노선 4.2m)를 넘을 수 없습니다.<br><br>· <strong>적재중량</strong>: 톤급 이름과 등록증의 최대 적재량은 다릅니다. 윙·냉동 장비가 무거울수록 줄어들어 25톤 윙바디는 약 18~23톤입니다.<br><br>· <strong>냉장·냉동탑</strong>: 단열재 두께만큼 안쪽 폭과 높이가 좁습니다. 냉기가 돌도록 천장과 벽 쪽 여유를 남기세요. 11톤·18톤·25톤급 모두 적재함 9.5m 안팎, 16 PLT를 기준으로 합니다.<br><br>· <strong>윙바디 높이</strong>: 날개 장치 때문에 실제로 쓸 수 있는 높이가 표기보다 10cm가량 낮아 상부 여유 기본값을 100mm로 뒀습니다.<br><br>· <strong>1톤·2.5톤·3.5톤(일반 폭)</strong>: 폭이 좁아 1100 팔렛트는 한 줄만 실립니다. 두 줄은 3.5톤 광폭부터입니다.",
     "tk.repTitle": "화물차 팔렛트 적재 산출서",
     "tk.repSheet": "3_화물차",
     "tk.repIn": "화물차 조건",
@@ -4312,6 +4375,20 @@ const I18N = {
     "fta.rowDuty": "결정 관세율 (수입원가 반영)",
     "fta.verdictPassShort": "적격",
     "fta.verdictFailShort": "미충족",
+    "fta.toCost": "수입원가 반영",
+    "fta.toExport": "수출원가 반영",
+    "fta.exTitle": "수출 시 상대국 세율 (수출원가 반영용)",
+    "fta.exPref": "협정세율 (%)",
+    "fta.exMfn": "기본세율 (%)",
+    "fta.exVat": "부가세율 (%)",
+    "fta.exHint": "위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음 · 상대국 관세율표 확인 후 입력 · 원산지 충족이면 협정세율, 미충족이면 기본세율 반영",
+    "fta.exNeed": "상대국 세율을 먼저 입력하세요. 원산지 충족이면 협정세율, 미충족이면 기본세율이 필요합니다.",
+    "fta.exNone": "미입력",
+    "fta.exVatSuffix": " · 부가세 {vat}%",
+    "fta.rowVat": "수입 부가세율 (수입원가 반영)",
+    "fta.rowExDuty": "상대국 관세율 (수출원가 반영)",
+    "fta.vatItem": "{vat}% · {name}",
+    "fta.vatKeep": "{vat}% · 수입원가 현재값 유지",
     "fta.badgeNone": "7. 원산지결정: -",
     "fta.badgeLinked": "7. 원산지결정: {agr} {verdict} → {rate}% 적용",
     "fta.badgeCore": "7. 원산지결정: {agr} {verdict} → 결정 {rate}%",
@@ -4586,7 +4663,7 @@ const I18N = {
     "vg.rowPayloadOver": "초과 {o}",
     "vg.roadOk": "적합 · 여유 {m}",
     "vg.roadOver": "과적 · {o} 초과",
-    "vg.limitNoteKr": "국내 도로법 운행제한: 차량 총중량 40톤 (40,000 kg) 초과 금지 — 축하중·축간거리 제한은 별도 확인",
+    "vg.limitNoteKr": "국내 도로법 운행제한: 차량 총중량 40톤 초과 금지 — 축하중·축간거리 제한은 별도 확인",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "1·2번 탭에서 불러오거나 직접 입력하세요",
     "vg.syncInfoPal": "1번 탭 연동: 내품 {v} · 팔렛트 자중 {p}",
@@ -4789,7 +4866,7 @@ const I18N = {
   },
   en: {
     'app.title': 'Logistics & Customs Calculator',
-    'app.sub': 'Pallet & Container 3D · Air/LCL · Import/Export Cost · D&D · VGM · FTA',
+    'app.sub': 'Accurate import and export costs, from loading and freight to duty',
     'app.badge': 'v7.3',
     'tab.pallet': 'Pallet',
     'tab.container': 'Container',
@@ -5538,6 +5615,26 @@ const I18N = {
     "pdf.companyContact": "Company / contact",
     "pdf.signCheck": "Signature / confirmation",
     "pdf.signPlaceholder": "(signature or seal)",
+    "pdf.secView": "Loading simulation",
+    "pdf.vPlan": "Plan view",
+    "pdf.vFront": "Front view",
+    "pdf.vDoor": "Door-end view",
+    "pdf.vSide": "Side view",
+    "pdf.vRear": "Rear view",
+    "pdf.vOpenH": "Max {h} above bed",
+    "pdf.v3d": "3D (45° from above)",
+    "pdf.vPerPlt": "{n} per pallet",
+    "pdf.vPerCont": "{n} per container",
+    "pdf.vPerTruck": "{n} per truck",
+    "pdf.vInH": "Inner height {h}",
+    "pdf.vLimit": "Usable height {h}",
+    "pdf.vMaxH": "Max load height {h}",
+    "pdf.vTotalH": "Total height {h}",
+    "pdf.vFloor": "Bottom layer · {d}",
+    "pdf.vStraight": "Straight",
+    "pdf.vRot": "Rotated 90° / on side",
+    "pdf.vCargo": "Cargo",
+    "pdf.vPallet": "Pallet",
     "pdf.issuedMeta": "Issued: {d}   |   Doc code: {code}",
     "pdf.issueDate": "Issued: {d}",
     "pdf.seal": "(seal)",
@@ -5621,6 +5718,10 @@ const I18N = {
     "tk.krOnly": "Based on trucks used inside Korea. For other countries, enter your own cargo box size.",
     "tk.goPallet": "Edit pallet",
     "tk.body": "Body type",
+    "tk.bCargo": "Open bed",
+    "tk.srcCargo": "Default: Hyundai cargo truck specs checked against carrier data. The height is the most allowed under Korea's 4 m limit above ground, less the bed floor height. Lower it to your real stacking height.",
+    "tk.wLaw": "A height above {h} may break the 4 m limit above ground (Road Traffic Act Enforcement Decree, Art. 22).",
+    "tk.svgTail": "TAIL",
     "tk.bTop": "Box",
     "tk.bWing": "Wing",
     "tk.bCold": "Reefer",
@@ -5692,7 +5793,7 @@ const I18N = {
     "tk.byFloor": "Too small",
     "tk.noticeHtml": "<b>How it is worked out</b><br>• Max per truck: floor pallets × tiers, or max payload, whichever is smaller. The best pick is the smallest class among those needing the fewest trucks.<br><br>• Loose cartons: cartons per tier × tiers × load rate (90% by default). The rate allows for bulging cartons and working space. Set 100% for the theoretical maximum.<br><br>• Max payload: Korean law allows up to 110% of the rated payload (Road Traffic Act Enforcement Decree, Art. 22). That is an enforcement limit, so this tab uses 100%.<br><br>• Road limits: 40 t gross weight and 10 t per axle (Road Act Enforcement Decree, Art. 79). Spread heavy cargo so it does not sit on one axle.",
     "tk.faqSum": "Practical guide: choosing a truck, size differences, reefer notes",
-    "tk.faqHtml": "· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with the standard 9.1 m box and 18 PLT with the long 10.1 to 10.2 m box. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. The 11 t, 18 t and 25 t classes all use a box of about 9.5 m, or 16 PLT.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.",
+    "tk.faqHtml": "· <strong>Sizes vary</strong>: trucks of the same class differ by year and body builder. An 11 t truck holds 16 PLT with the standard 9.1 m box and 18 PLT with the long 10.1 to 10.2 m box. A 5 t truck with an extra axle holds 12 PLT at 7.3 m and 14 PLT at about 8 m (1100×1100 pallets). Always confirm the box length when booking.<br><br>· <strong>Open bed</strong>: forklifts and cranes can load from the side or top, but the cargo needs a tarp and lashing. The load may not rise more than 4 m above ground (4.2 m on designated roads).<br><br>· <strong>Payload</strong>: the class name is not the registered payload. Heavy wing or cooling equipment lowers it, so a 25 t wing truck carries about 18 to 23 t.<br><br>· <strong>Reefer</strong>: insulation makes the inside narrower and lower. Leave space at the ceiling and walls for cold air. The 11 t, 18 t and 25 t classes all use a box of about 9.5 m, or 16 PLT.<br><br>· <strong>Wing height</strong>: the wing mechanism takes about 10 cm of the listed height, so the default top clearance is 100 mm.<br><br>· <strong>1 t, 2.5 t and 3.5 t (standard width)</strong>: narrow boxes take one row of 1100 pallets. Two rows start from the 3.5 t wide body.",
     "tk.repTitle": "Truck Pallet Loading Report",
     "tk.repSheet": "Truck",
     "tk.repIn": "Truck setup",
@@ -6117,6 +6218,20 @@ const I18N = {
     "fta.rowDuty": "Determined duty rate (applied to Import Cost)",
     "fta.verdictPassShort": "Qualified",
     "fta.verdictFailShort": "Not qualified",
+    "fta.toCost": "Apply to Import Cost",
+    "fta.toExport": "Apply to Export Price",
+    "fta.exTitle": "Buyer-country rates (for Export Price)",
+    "fta.exPref": "FTA rate (%)",
+    "fta.exMfn": "MFN rate (%)",
+    "fta.exVat": "VAT rate (%)",
+    "fta.exHint": "The determined rate above is an import-side rate and is not used for exports · Enter rates from the buyer country's tariff schedule · FTA rate applies if origin is met, MFN rate if not",
+    "fta.exNeed": "Enter the buyer-country rate first: the FTA rate if origin is met, the MFN rate if not.",
+    "fta.exNone": "Not entered",
+    "fta.exVatSuffix": " · VAT {vat}%",
+    "fta.rowVat": "Import VAT rate (applied to Import Cost)",
+    "fta.rowExDuty": "Buyer-country duty rate (applied to Export Price)",
+    "fta.vatItem": "{vat}% · {name}",
+    "fta.vatKeep": "{vat}% · current Import Cost value kept",
     "fta.badgeNone": "Origin: -",
     "fta.badgeLinked": "Origin: {agr} {verdict} → {rate}% applied",
     "fta.badgeCore": "Origin: {agr} {verdict} → {rate}% determined",
@@ -6391,7 +6506,7 @@ const I18N = {
     "vg.rowPayloadOver": "Over by {o}",
     "vg.roadOk": "OK · margin {m}",
     "vg.roadOver": "Overweight · over {o}",
-    "vg.limitNoteKr": "KR Road Act: gross vehicle weight limit 40 t (40,000 kg) — check axle and wheelbase limits separately",
+    "vg.limitNoteKr": "KR Road Act: gross vehicle weight limit 40 t — check axle and wheelbase limits separately",
     "vg.limitNoteUs": "US DOT Federal gross vehicle weight limit: 80,000 lb (36,287 kg) on the Interstate System — axle and bridge-formula limits may also apply",
     "vg.syncInfoNone": "Load from the Pallet or Container tab or enter directly",
     "vg.syncInfoPal": "Linked from the Pallet tab: cargo {v} · pallet tare {p}",
@@ -7510,7 +7625,10 @@ function applyContView() {
 
 const savedTab = (() => { try { return sessionStorage.getItem('lc_tab_v4') || 'pallet'; } catch (e) { return 'pallet'; } })();
 function setTab(name) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === name);
+    b.setAttribute('aria-selected', String(b.dataset.tab === name));
+  });
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
   try { sessionStorage.setItem('lc_tab_v4', name); } catch (e) {}
   if (typeof syncRequestBar === 'function') syncRequestBar();
@@ -8190,26 +8308,51 @@ function make3DProjector(bounds, cam, vw, vh, pad) {
 }
 
 // 팔레트 정면(y=0 변, 평면도의 ▲ 정면과 같은 쪽)을 가리키는 바닥 화살표. 화면을 돌리면 함께 돈다.
-function palletFrontArrow3D(pL, p3d) {
-  const u = 1 / p3d.scale;                       // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
+function palletFrontArrow3D(pL, p3d, texts) {
+  const u = (texts ? 1.5 : 1) / p3d.scale;   // 화면 1px에 해당하는 mm (확대해도 화살표 크기 유지)
   const cx = pL * 0.3, tip = -5 * u, neck = -15 * u, tail = -29 * u;
   const pts = [[0, tip], [7, neck], [2.5, neck], [2.5, tail], [-2.5, tail], [-2.5, neck], [-7, neck]]
     .map(([dx, y]) => p3d.project(cx + dx * u, y, 0).slice(0, 2).map(v => v.toFixed(1)).join(',')).join(' ');
   const [lx, ly] = p3d.project(cx, tail - 6 * u, 0);
   const left = p3d.project(cx, tail, 0)[0] < p3d.project(cx, tip, 0)[0];
-  return `<g class="front-arrow"><polygon points="${pts}" fill="var(--warn)"/>`
+  const arrow = `<polygon points="${pts}" fill="var(--warn)"/>`;
+  // PDF는 글자를 캔버스에 직접 쓰므로(본문과 같은 글꼴) 위치만 넘긴다
+  if (texts) { texts.push({ x: lx, y: ly + 5, s: t('pallet.svg3dFront'), a: left ? 'right' : 'left', b: 1, c: '#D97706' }); return arrow; }
+  return `<g class="front-arrow">${arrow}`
     + `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" font-weight="700" fill="var(--warn)">${t('pallet.svg3dFront')}</text></g>`;
 }
 
 // 카메라는 항상 위에서 내려다보므로 아래층부터 층별로 그려야 앞뒤가 뒤바뀌지 않는다.
 // 정면이 뒤로 돌아가 화물에 가려지는 시점에서는 화살표를 숨긴다.
-function renderPalletScene3D(cuboids, pL, p3d, totalHmm) {
+function renderPalletScene3D(cuboids, pL, p3d, totalHmm, texts) {
   const layers = new Map();
   cuboids.forEach(c => { const k = Math.round(c.z); layers.has(k) ? layers.get(k).push(c) : layers.set(k, [c]); });
   const boxes = [...layers.keys()].sort((a, b) => a - b).map(k => renderCuboids3D(layers.get(k), p3d)).join('');
   const { cosY, cosP, sinP, scale } = p3d;
   const visible = cosY > 0.05 || (-cosY * 5 * sinP / scale > totalHmm * cosP);
-  return boxes + (visible ? palletFrontArrow3D(pL, p3d) : '');
+  return boxes + (visible ? palletFrontArrow3D(pL, p3d, texts) : '');
+}
+
+// 뒤에 있는 상자부터 그리는 순서. 크기가 다른 블록은 중심 거리만으로 앞뒤를 정하면 뒤 상자가 앞 상자를 덮으므로,
+// 두 상자를 가르는 면(가로·세로·높이)으로 앞뒤를 확정하고, 확정할 수 없는 쌍만 중심 거리 순서를 따른다.
+function sortCuboids3D(cuboids, p3d) {
+  const { project, cosY, sinY, sinP } = p3d;
+  const list = cuboids.map(b => ({ b, d: project(b.x + b.dx * 0.5, b.y + b.dy * 0.5, b.z + b.dz * 0.5)[2] }))
+    .sort((a, b) => b.d - a.d).map(o => o.b);
+  const n = list.length, e = 0.5;
+  if (n < 2 || n > 1600) return list;
+  const behind = (a, b) =>
+    (sinY > 0 ? a.x >= b.x + b.dx - e : a.x + a.dx <= b.x + e) ||
+    (cosY > 0 ? a.y >= b.y + b.dy - e : a.y + a.dy <= b.y + e) ||
+    (sinP > 0 ? a.z + a.dz <= b.z + e : a.z >= b.z + b.dz - e);
+  const seen = new Uint8Array(n), out = [];
+  const visit = i => {
+    seen[i] = 1;
+    for (let j = 0; j < n; j++) if (!seen[j] && behind(list[j], list[i]) && !behind(list[i], list[j])) visit(j);
+    out.push(list[i]);
+  };
+  for (let i = 0; i < n; i++) if (!seen[i]) visit(i);
+  return out;
 }
 
 function renderCuboids3D(cuboids, p3d) {
@@ -8218,13 +8361,8 @@ function renderCuboids3D(cuboids, p3d) {
   const visBack = cosY * cosP > 0.001, visFront = cosY * cosP < -0.001;
   const visLeft = sinY * cosP > 0.001, visRight = sinY * cosP < -0.001;
 
-  const withDepth = cuboids.map(b => {
-    const [,,d] = project(b.x + b.dx * 0.5, b.y + b.dy * 0.5, b.z + b.dz * 0.5);
-    return { b, d };
-  }).sort((a, b) => b.d - a.d);
-
   let out = '';
-  for (const { b } of withDepth) {
+  for (const b of sortCuboids3D(cuboids, p3d)) {
     const { x, y, z, dx, dy, dz, cTop, cSideA, cSideB, cStroke } = b;
     const p = (px, py, pz) => {
       const [sx, sy] = project(px, py, pz);
@@ -8237,6 +8375,7 @@ function renderCuboids3D(cuboids, p3d) {
     if (visRight) out += face(`${p(x+dx,y,z)} ${p(x+dx,y+dy,z)} ${p(x+dx,y+dy,z+dz)} ${p(x+dx,y,z+dz)}`, cSideB);
     if (visFront) out += face(`${p(x,y+dy,z)} ${p(x+dx,y+dy,z)} ${p(x+dx,y+dy,z+dz)} ${p(x,y+dy,z+dz)}`, cSideA);
     if (visTop)   out += face(`${p(x,y,z+dz)} ${p(x+dx,y,z+dz)} ${p(x+dx,y+dy,z+dz)} ${p(x,y+dy,z+dz)}`, cTop);
+    if (b.grid)   out += drawBlockGridLines(b, b.grid[0], b.grid[1], b.grid[2], p3d);
   }
   return out;
 }
@@ -8244,9 +8383,10 @@ function renderCuboids3D(cuboids, p3d) {
 const CAM_FIT = { yaw: -0.68, pitch: 0.46 };
 // 기본 시점(회전 전)에서 대상의 8개 모서리가 뷰포트 안에 꼭 들어오는 배율을 구한다.
 // 이 배율은 회전 중에도 고정되어 화면이 돌릴 때마다 커졌다 작아지지 않는다.
-function fitScaleForBox(hx, hy, hz, vw, vh, pad) {
-  const cosY = Math.cos(CAM_FIT.yaw), sinY = Math.sin(CAM_FIT.yaw);
-  const cosP = Math.cos(CAM_FIT.pitch), sinP = Math.sin(CAM_FIT.pitch);
+function fitScaleForBox(hx, hy, hz, vw, vh, pad, cam) {
+  const c = cam || CAM_FIT;
+  const cosY = Math.cos(c.yaw), sinY = Math.sin(c.yaw);
+  const cosP = Math.cos(c.pitch), sinP = Math.sin(c.pitch);
   let ex = 0, ey = 0;
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
     const x1 = sx * hx * cosY - sy * hy * sinY;
@@ -8264,6 +8404,35 @@ function drawPallet3DSvg(d) {
   renderPallet3D();
 }
 
+function boxColors3D(rot) {
+  return rot
+    ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' }
+    : { cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' };
+}
+function palletBase3D(x, y, z, dx, dy, dz) {
+  const c = palletColors();
+  return { x, y, z, dx, dy, dz, base: true, cTop: c.fill, cSideA: c.fill, cSideB: c.side, cStroke: c.stroke };
+}
+
+/* 1PLT 장면(화면 3D와 PDF 그림이 함께 쓴다). 박스가 maxBoxes를 넘으면 맨 위 단만 낱개로, 아래는 한 덩어리로 그린다 */
+function palletScene3D(d, maxBoxes) {
+  const { pL, pW, pH, chosen, tiers, H } = d;
+  const pHmm = pH * 10, boxHmm = H * 10;
+  const layer = k => ((k % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd)
+    .map(r => ({ x: r.x, y: r.y, z: pHmm + k * boxHmm, dx: r.w, dy: r.h, dz: boxHmm, ...boxColors3D(r.rot) }));
+  const base = palletBase3D(0, 0, 0, pL, pW, pHmm);
+  const cuboids = [base];
+  if (tiers > 0 && chosen.count > 0) {
+    if (chosen.count * tiers <= maxBoxes) {
+      for (let k = 0; k < tiers; k++) cuboids.push(...layer(k));
+    } else {
+      if (tiers > 1) cuboids.push({ x: 0, y: 0, z: pHmm, dx: pL, dy: pW, dz: (tiers - 1) * boxHmm, ...boxColors3D(false), grid: [0, 0, boxHmm] });
+      cuboids.push(...layer(tiers - 1).slice(0, maxBoxes));
+    }
+  }
+  return { cuboids, floor: [base].concat(tiers > 0 ? layer(0) : []), totalHmm: pHmm + tiers * boxHmm };
+}
+
 function renderPallet3D() {
   if (cam3D.pallet.mix) { renderPalletMix3D(); return; }
   const d = cam3D.pallet.data;
@@ -8276,31 +8445,7 @@ function renderPallet3D() {
   const p3d = make3DProjector({ cx0: pL / 2, cy0: pW / 2, cz0: totalHmm / 2, maxDim,
     fitScale: fitScaleForBox(pL / 2, pW / 2, totalHmm / 2, 520, 270, 24) }, cam3D.pallet, 520, 270, 24);
 
-  const cuboids = [];
-  const pltCol = palletColors();
-  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
-
-  const totalBoxes = chosen.count * tiers;
-  if (tiers > 0 && chosen.count > 0) {
-    if (totalBoxes <= 350) {
-      for (let t = 0; t < tiers; t++) {
-        const z = pHmm + t * boxHmm;
-        const layerRects = (t % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd;
-        for (const r of layerRects) {
-          if (r.rot) cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' });
-          else       cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-        }
-      }
-    } else {
-      if (tiers > 1) cuboids.push({ x:0, y:0, z:pHmm, dx:pL, dy:pW, dz:(tiers-1)*boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-      const z = pHmm + (tiers - 1) * boxHmm;
-      const layerRects = ((tiers - 1) % 2 === 1 && chosen.interlock) ? chosen.rectsEven : chosen.rectsOdd;
-      for (const r of layerRects.slice(0, 350)) {
-        if (r.rot) cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' });
-        else cuboids.push({ x:r.x, y:r.y, z, dx:r.w, dy:r.h, dz:boxHmm, cTop:'var(--box-3d-top)', cSideA:'var(--box-fill)', cSideB:'var(--box-3d-b)', cStroke:'var(--box-3d-stroke)' });
-      }
-    }
-  }
+  const { cuboids } = palletScene3D(d, 350);
 
   let html = `<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">${t('pallet.svg3dTitle', { name: chosen.name })}</text>`;
   html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
@@ -9152,21 +9297,10 @@ function flatBlocks3D(loadedCount, perLayer, unitHmm, usableH, specL, specW) {
   return blocks;
 }
 
-function renderCont3D() {
-  const d = cam3D.cont.data;
-  if (!d) return;
-  const { mode, spec, usableH } = d;
-  const svg = $('c_svg_3d');
-  const maxDim = Math.max(spec.L, spec.W * 2.2, spec.H * 2.2);
-  const p3d = make3DProjector({ cx0: spec.L / 2, cy0: spec.W / 2, cz0: spec.H / 2, maxDim }, cam3D.cont, 520, 225, 22);
-  const { project } = p3d;
-  const pt = (x, y, z) => {
-    const [sx, sy] = project(x, y, z);
-    return `${sx.toFixed(1)},${sy.toFixed(1)}`;
-  };
-
-  let html = `<text x="12" y="17" font-size="11" font-weight="700" fill="var(--ink-2)">${t('cont.svg3dTitle', { name: spec.name })}</text>`;
-  html += `<polygon points="${pt(0,0,0)} ${pt(spec.L,0,0)} ${pt(spec.L,spec.W,0)} ${pt(0,spec.W,0)}" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="1.1"/>`;
+/* 적재함 틀(바닥 + 점선 모서리). 화물보다 먼저 그려 화물이 가려지지 않게 한다 */
+function boxFrame3D(spec, p3d) {
+  const pt = (x, y, z) => p3d.project(x, y, z).slice(0, 2).map(v => v.toFixed(1)).join(',');
+  let html = `<polygon points="${pt(0,0,0)} ${pt(spec.L,0,0)} ${pt(spec.L,spec.W,0)} ${pt(0,spec.W,0)}" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="1.1"/>`;
 
   // Back wireframe edges behind boxes so boxes stay solid and opaque
   const edges = [
@@ -9178,31 +9312,31 @@ function renderCont3D() {
     const pA = pt(...a), pB = pt(...b);
     html += `<line x1="${pA.split(',')[0]}" y1="${pA.split(',')[1]}" x2="${pB.split(',')[0]}" y2="${pB.split(',')[1]}" stroke="var(--cont-stroke)" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.55"/>`;
   });
+  return html;
+}
 
+function zoneCuboids3D(zones, W, usableH) {
+  // 2D 구간 색(cols[1])과 동일한 색을 윗면에 써서 두 화면의 색을 맞춘다
+  return zones.filter(z => z.zoneL > 0 && z.loaded > 0).map(z => ({
+    x: z.x0, y: 0, z: 0, dx: z.zoneL, dy: W, dz: Math.min(usableH, z.tiers * z.boxHmm),
+    cTop: z.cols[1], cSideA: z.cols[2], cSideB: z.cols[2], cStroke: z.cols[3], grid: [z.stepL, z.stepW, z.boxHmm]
+  }));
+}
+
+/* 컨테이너 1대분 화물(화면 3D와 PDF 그림이 함께 쓴다). 박스가 maxBoxes를 넘으면 덩어리 + 칸 선으로 그린다 */
+function contScene3D(d, maxBoxes) {
+  const { mode, spec, usableH } = d;
   const cuboids = [];
-  const gridTasks = [];
 
   if (mode === 'loose_max') {
     for (const k of d.blocks) {
       const b = { x: 0, y: 0, z: k.z, dx: k.dx, dy: spec.W, dz: k.dz, ...(k.o.lay
         ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--boxr-3d-b)', cSideB:'var(--box-fill-rot)', cStroke:'var(--boxr-3d-stroke)' }
         : { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' }) };
-      cuboids.push(b);
-      gridTasks.push({ b, stepX: k.o.a, stepY: k.o.b, stepZ: k.o.h });
+      cuboids.push({ ...b, grid: [k.o.a, k.o.b, k.o.h] });
     }
-    html += renderCuboids3D(cuboids, p3d);
-    for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
   } else if (mode === 'loose_mix') {
-    for (const z of d.zones) {
-      if (z.zoneL <= 0 || z.loaded <= 0) continue;
-      const fillH = Math.min(usableH, z.tiers * z.boxHmm);
-      // 2D 구간 색(cols[1])과 동일한 색을 윗면에 써서 두 화면의 색을 맞춘다
-      const b = { x: z.x0, y: 0, z: 0, dx: z.zoneL, dy: spec.W, dz: fillH, cTop: z.cols[1], cSideA: z.cols[2], cSideB: z.cols[2], cStroke: z.cols[3] };
-      cuboids.push(b);
-      gridTasks.push({ b, stepX: z.stepL, stepY: z.stepW, stepZ: z.boxHmm });
-    }
-    html += renderCuboids3D(cuboids, p3d);
-    for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
+    cuboids.push(...zoneCuboids3D(d.zones, spec.W, usableH));
   } else {
     const { floorPack, layers, loadedCount, pHmm, unitHmm, boxLmm, boxWmm } = d;
     const isPallet = mode === 'pallet';
@@ -9210,7 +9344,6 @@ function renderCont3D() {
     const perLayer = floorPack.count;
     const totalDraw = perLayer * layers;
     const boxCol = { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' };
-    const rotCol = { cTop:'var(--boxr-3d-top)', cSideA:'var(--box-fill-rot)', cSideB:'var(--boxr-3d-b)', cStroke:'var(--boxr-3d-stroke)' };
     // 블록으로 몽뚝그려질 때는 "실제로 깔린 바닥 칸"의 다수 방향 색을 쓴다(2D와 같은 기준)
     const loadedFloorCells = isWall
       ? Math.min(perLayer, Math.ceil(loadedCount / Math.max(1, layers)))
@@ -9222,22 +9355,18 @@ function renderCont3D() {
       ? { cTop:'var(--boxr-3d-top)', cSideA:'var(--boxr-3d-b)', cSideB:'var(--box-fill-rot)', cStroke:'var(--boxr-3d-stroke)' }
       : { cTop:'var(--box-3d-top)', cSideA:'var(--box-3d-b)', cSideB:'var(--box-fill)', cStroke:'var(--box-3d-stroke)' };
     if (layers > 0 && perLayer > 0 && loadedCount > 0) {
-      if (floorPack.rects.length > 0 && totalDraw <= 260) {
+      if (floorPack.rects.length > 0 && totalDraw <= maxBoxes) {
         let drawn = 0;
         const pushBox = (r, t) => {
           const z0 = t * unitHmm;
           if (isPallet) {
-            const pCol = palletColors();
-            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:Math.min(pHmm, unitHmm), cTop:pCol.fill, cSideA:pCol.fill, cSideB:pCol.side, cStroke:pCol.stroke });
+            cuboids.push(palletBase3D(r.x, r.y, z0, r.w, r.h, Math.min(pHmm, unitHmm)));
             if (unitHmm > pHmm) {
               cuboids.push({ x:r.x, y:r.y, z:z0+pHmm, dx:r.w, dy:r.h, dz:unitHmm-pHmm, ...boxCol });
             }
           } else {
             // 2D(--box-fill / --box-fill-rot)와 같은 색을 3D 윗면에 쓴다(라이트·다크 테마 공통)
-            const cCol = r.rot
-              ? ['var(--boxr-3d-top)','var(--box-fill-rot)','var(--boxr-3d-b)','var(--boxr-3d-stroke)']
-              : ['var(--box-3d-top)','var(--box-fill)','var(--box-3d-b)','var(--box-3d-stroke)'];
-            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:unitHmm, cTop:cCol[0], cSideA:cCol[1], cSideB:cCol[2], cStroke:cCol[3] });
+            cuboids.push({ x:r.x, y:r.y, z:z0, dx:r.w, dy:r.h, dz:unitHmm, ...boxColors3D(r.rot) });
           }
         };
         if (isWall) {
@@ -9261,29 +9390,42 @@ function renderCont3D() {
             if (drawn >= loadedCount) break;
           }
         }
-        html += renderCuboids3D(cuboids, p3d);
       } else if (isWall) {
         // 최대 높이(wall): 바닥 칸을 세로로 채우므로 바닥 점유 칸수(ceil(개수/층수))만큼 길이를 차지한다
         const usedCells = Math.max(1, Math.min(perLayer, Math.ceil(loadedCount / Math.max(1, layers))));
         const fillL = spec.L * (usedCells / perLayer);
         const fillH = Math.min(usableH, layers * unitHmm);
         const b = { x:0, y:0, z:0, dx:fillL, dy:spec.W, dz:fillH, ...blkCol };
-        cuboids.push(b);
-        html += renderCuboids3D(cuboids, p3d);
-        html += drawBlockGridLines(b, boxLmm || 400, boxWmm || 300, unitHmm, p3d);
+        cuboids.push({ ...b, grid: [boxLmm || 400, boxWmm || 300, unitHmm] });
       } else {
         // 바닥 평평(flat)·팔렛트: 바닥을 가득 채운 층 + 상단 부분층 블록
         const blocks = flatBlocks3D(loadedCount, perLayer, unitHmm, usableH, spec.L, spec.W);
         for (const blk of blocks) {
-          const b = { ...blk, ...blkCol };
-          cuboids.push(b);
-          gridTasks.push({ b, stepX: boxLmm || 400, stepY: boxWmm || 300, stepZ: Math.min(unitHmm, usableH) });
+          cuboids.push({ ...blk, ...blkCol, grid: [boxLmm || 400, boxWmm || 300, Math.min(unitHmm, usableH)] });
         }
-        html += renderCuboids3D(cuboids, p3d);
-        for (const gt of gridTasks) html += drawBlockGridLines(gt.b, gt.stepX, gt.stepY, gt.stepZ, p3d);
       }
     }
   }
+  return cuboids;
+}
+
+function renderCont3D() {
+  const d = cam3D.cont.data;
+  if (!d) return;
+  const { spec } = d;
+  const svg = $('c_svg_3d');
+  const maxDim = Math.max(spec.L, spec.W * 2.2, spec.H * 2.2);
+  const p3d = make3DProjector({ cx0: spec.L / 2, cy0: spec.W / 2, cz0: spec.H / 2, maxDim }, cam3D.cont, 520, 225, 22);
+  const { project } = p3d;
+  const pt = (x, y, z) => {
+    const [sx, sy] = project(x, y, z);
+    return `${sx.toFixed(1)},${sy.toFixed(1)}`;
+  };
+
+  let html = `<text x="12" y="17" font-size="11" font-weight="700" fill="var(--ink-2)">${t('cont.svg3dTitle', { name: spec.name })}</text>`;
+  html += boxFrame3D(spec, p3d);
+
+  html += renderCuboids3D(contScene3D(d, 260), p3d);
 
   const d00 = pt(spec.L,0,0), d10 = pt(spec.L,spec.W,0), d11 = pt(spec.L,spec.W,spec.H), d01 = pt(spec.L,0,spec.H);
   html += `<polygon points="${d00} ${d10} ${d11} ${d01}" fill="none" stroke="var(--warn)" stroke-width="1.8"/>`;
@@ -10211,11 +10353,11 @@ function syncCargoToFreight(isAuto) {
   if (lastContainerWeight && lastContainerWeight.firstContKg > 0) {
     kg = lastContainerWeight.firstContKg;
     srcLabel = lastContainerWeight.contCount > 1
-      ? `2번 탭 1대당 내품중량(자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`
-      : `2번 탭 내품중량(자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`;
+      ? `2번 탭 1대당 내품중량(자중 제외) ${fmt(kg)} kg 연동`
+      : `2번 탭 내품중량(자중 제외) ${fmt(kg)} kg 연동`;
   } else if (palletState && palletState.cargoKg > 0) {
     kg = Math.round(palletState.cargoKg);
-    srcLabel = `1번 탭 내품중량(팔렛트 자중 제외) ${fmt(kg)} kg (${(kg / 1000).toFixed(2)}t) 연동`;
+    srcLabel = `1번 탭 내품중량(팔렛트 자중 제외) ${fmt(kg)} kg 연동`;
   }
   // 컨테이너 규격(20FT/40FT)도 2번 탭을 따라간다. 같은 규격이면 4번에서 직접 고른 값을 건드리지 않는다.
   if (lastContainerWeight && lastContainerWeight.size && $('f_size')) {
@@ -16074,6 +16216,13 @@ function calcFtaDuty(ag, pass) {
   if ($('fta_r_duty')) {
     $('fta_r_duty').textContent = t('fta.dutyVal', { rate: fmtNum(rate), src: t(pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') });
   }
+  var ex = ftaExportRates(info.pass);
+  if ($('fta_r_ex_duty')) {
+    $('fta_r_ex_duty').textContent = ex.duty === null ? t('fta.exNone')
+      : t('fta.dutyVal', { rate: fmtNum(ex.duty), src: t(pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') }) + (ex.vat === null ? '' : t('fta.exVatSuffix', { vat: fmtNum(ex.vat) }));
+  }
+  if (ex.duty !== null && $('fta_apply_msg')) $('fta_apply_msg').style.display = 'none';
+  syncFtaVatRow();
   if ($('fta_duty_hint')) {
     var hsIt = ftaFindHsItemForDuty();
     $('fta_duty_hint').textContent = hsIt
@@ -16101,6 +16250,63 @@ function applyFtaDutyToCost(rate) {
   }
   syncFtaDutyBadges();
 }
+/* 상대국 세율: 판정 결과에 맞는 칸을 고른다. 비어 있으면 null (0%와 구분) */
+function ftaExportRates(pass) {
+  function pick(id) { var el = $(id); return el && String(el.value).trim() !== '' ? Math.max(0, nval(id) || 0) : null; }
+  return { duty: pick(pass ? 'fta_ex_pref' : 'fta_ex_mfn'), vat: pick('fta_ex_vat') };
+}
+/* 수입원가로 넘길 품목. 같은 HS 6단위에 품목이 여럿이고 이름으로 고르지 않았으면 부가세를 정할 수 없어 null */
+function ftaItemForCost() {
+  if (isEn()) return null;
+  var d = ftaHs6Raw();
+  if (!d) return null;
+  var same = HS_PRESETS.filter(function (p) { return ftaHsDigits(p.hs) === d; });
+  var cur = ftaPresetOfScope('cost');
+  if (cur && same.indexOf(cur) >= 0) return cur;
+  var q = (($('fta_hs_search') && $('fta_hs_search').value) || '').trim();
+  return same.find(function (p) { return p.name === q || hsDisplayName(p) === q; }) || (same.length === 1 ? same[0] : null);
+}
+function syncFtaVatRow() {
+  if (!$('fta_r_vat')) return;
+  var item = ftaItemForCost();
+  var cur = (typeof window._mVatRate === 'number' ? window._mVatRate : 0.1) * 100;
+  $('fta_r_vat').textContent = item ? t('fta.vatItem', { vat: fmtNum(item.vat), name: hsDisplayName(item) }) : t('fta.vatKeep', { vat: fmtNum(cur) });
+}
+/* 7번 결과 → 수입원가: 관세율과 품목(부가세율)을 넘기고 자동 반영을 켠다 */
+function applyFtaToCost() {
+  calcFta();
+  var info = window._ftaDutyInfo;
+  if (!info) return;
+  var rate = info.rate, item = ftaItemForCost();
+  if ($('fta_duty_link')) $('fta_duty_link').checked = true;
+  if (item && _hsSel.cost !== item.name) {
+    // 품목을 넘기는 동안 7번 탭의 HS·협정세율 입력값이 되돌아가지 않게 막는다
+    var manual = ftaHsState.manual;
+    ftaHsState.manual = true;
+    try { applyHsItem('cost', item); } finally { ftaHsState.manual = manual; syncFtaHsLinkInfo(); }
+  }
+  applyFtaDutyToCost(rate);
+  syncFtaVatRow();
+  setTab('cost');
+}
+/* 7번 결과 → 수출원가: 상대국 관세율(e_duty)과 DDP 관세·세금율(e_dest_tax = 관세 + (1 + 관세) × 부가세) */
+function applyFtaToExport() {
+  calcFta();
+  var info = window._ftaDutyInfo;
+  if (!info) return;
+  var ex = ftaExportRates(info.pass);
+  if (ex.duty === null) {
+    if ($('fta_apply_msg')) $('fta_apply_msg').style.display = '';
+    var el = $(info.pass ? 'fta_ex_pref' : 'fta_ex_mfn');
+    if (el) el.focus();
+    return;
+  }
+  setNumInput('e_duty', ex.duty);
+  if (ex.vat !== null) setNumInput('e_dest_tax', Math.round((ex.duty + (100 + ex.duty) * ex.vat / 100) * 100) / 100);
+  saveInputs();
+  calcExport();
+  setTab('export');
+}
 function syncFtaDutyBadges() {
   var info = window._ftaDutyInfo;
   var link = $('fta_duty_link') && $('fta_duty_link').checked;
@@ -16109,6 +16315,13 @@ function syncFtaDutyBadges() {
     if (!info) { el.textContent = t('fta.badgeNone'); el.className = 'fta-duty-badge'; return; }
     var verdictShort = t(info.pass ? 'fta.verdictPassShort' : 'fta.verdictFailShort');
     if (id === 'e_fta_badge') {
+      var exRate = ftaExportRates(info.pass).duty, exCur = Math.max(0, nval('e_duty') || 0);
+      if (exRate !== null) {
+        var same = Math.abs(exCur - exRate) < 1e-9, p = { agr: info.agrName, verdict: verdictShort, rate: fmtNum(exRate) };
+        el.textContent = same ? t('fta.badgeLinked', p) : t('fta.badgeCore', p) + ' · ' + t('fta.badgeDiffSuffix', { cur: fmtNum(exCur) });
+        el.className = 'fta-duty-badge' + (same ? (info.pass ? ' ok' : ' miss') : '');
+        return;
+      }
       el.textContent = t(info.pass ? 'fta.badgeExpPass' : 'fta.badgeExpFail', { agr: info.agrName, verdict: verdictShort });
       el.className = 'fta-duty-badge';
       return;
@@ -16328,6 +16541,8 @@ function resetFta() {
   if ($('fta_pref_rate')) $('fta_pref_rate').value = '0';
   if ($('fta_mfn_rate')) $('fta_mfn_rate').value = '8';
   if ($('fta_duty_link')) $('fta_duty_link').checked = false;
+  ['fta_ex_pref', 'fta_ex_mfn', 'fta_ex_vat'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+  if ($('fta_apply_msg')) $('fta_apply_msg').style.display = 'none';
   window._ftaDutyInfo = null;
   if ($('fta_duty_hint')) $('fta_duty_hint').textContent = t('fta.dutyHint');
   if ($('fta_hs6')) $('fta_hs6').value = '';
@@ -17597,7 +17812,15 @@ function calcVgm() {
    m = 현대차 2026년 마이티·포터2 특장차 제원표, c = 운송사 공개 제원을 2곳 이상 대조한 대표값(값이 갈리면 작은 쪽)
    대조 자료: 국대로지스틱스·배차킹·sendy·loadplan·1577-5854·아이트럭, 등록 적재량은 트럭통 매물
    11l = 11톤 롱(장축, 1100 팔렛트 18장). 적재중량은 공개 범위 9~11톤의 가운데 값. 냉장·냉동은 11톤 이상 모두 16장 기준이라 롱을 두지 않는다 (상광 확인 2026-12-27) */
+/* 카고(짐칸 개방)의 높이 = 지상 4m(도로교통법 시행령 제22조) - 적재함 바닥 높이(상면지상고).
+   치수는 현대차 카고 제원표(포터2, 마이티 2026-08, 파비스 2025-04, 엑시언트 2025)와 국대로지스틱스 표를 대조했다.
+   11톤 이상은 폭 2,340(엑시언트), 18톤 길이와 적재중량은 자료 중 작은 쪽 또는 다른 차체와 같은 값(c) */
 const TRUCK_SPECS = {
+  cargo: {
+    '1': [2860, 1630, 3220, 1000, 'm'], '2.5': [4340, 1960, 2970, 2500, 'm'], '3.5': [4850, 2060, 2950, 3500, 'm'],
+    '3.5w': [4850, 2280, 2935, 3500, 'm'], '5': [6250, 2280, 2840, 5000, 'm'], '5x': [7400, 2350, 2770, 8000, 'm'],
+    '11': [9100, 2340, 2800, 11000, 'c'], '11l': [10100, 2340, 2800, 10000, 'c'], '18': [9250, 2340, 2570, 14000, 'c'], '25': [10100, 2340, 2570, 22000, 'c']
+  },
   top: {
     '1': [2830, 1670, 1580, 1000, 'c'], '2.5': [4330, 1960, 1850, 2400, 'm'], '3.5': [4900, 2100, 2100, 3400, 'm'],
     '3.5w': [5100, 2270, 2200, 2600, 'c'], '5': [6200, 2300, 2300, 5000, 'c'], '5x': [7300, 2230, 2400, 8000, 'c'],
@@ -17616,7 +17839,7 @@ const TRUCK_SPECS = {
 };
 const TRUCK_KEYS = ['1', '2.5', '3.5', '3.5w', '5', '5x', '11', '11l', '18', '25'];
 function truckKeys(body) { return TRUCK_KEYS.filter(k => TRUCK_SPECS[body][k]); }
-const TRUCK_BODY_KEY = { top: 'tk.bTop', wing: 'tk.bWing', cold: 'tk.bCold' };
+const TRUCK_BODY_KEY = { cargo: 'tk.bCargo', top: 'tk.bTop', wing: 'tk.bWing', cold: 'tk.bCold' };
 let lastTruck = null;
 function truckBody() { return segVal('tk_body_grp', 'wing'); }
 function truckClsName(k) { return t('tk.c' + k.replace('.', '_')); }
@@ -17677,7 +17900,7 @@ function planTruckBox(spec, skus, clear, o) {
     // 1대분을 아래층부터 채운다
     const layers = [];
     let left = per, z = 0;
-    r.os.forEach((x, i) => { for (let k = 0; k < (r.plan[i] || 0) && left > 0; k++) { const n = Math.min(left, x.pack.count); layers.push({ pack: x.pack, h: x.h, lay: x.lay, n, z }); left -= n; z += x.h; } });
+    r.os.forEach((x, i) => { for (let k = 0; k < (r.plan[i] || 0) && left > 0; k++) { const n = Math.min(left, x.pack.count); layers.push({ pack: x.pack, a: x.a, b: x.b, h: x.h, lay: x.lay, n, z }); left -= n; z += x.h; } });
     return { box: true, spec, usableH, space, full: r.space, byWt, cap, need, per, kg: per * it.kg, byWeight: space > 0 && byWt < space, layers,
       floor: r.os[0].pack.count, tiers: r.plan.reduce((x, y) => x + y, 0), used: layers.length, fail: need > 0 ? '' : failOf(it) || 'weight' };
   }
@@ -17703,7 +17926,7 @@ function calcTruck() {
   $('tk_go').textContent = t(box ? 'tk.goBox' : 'tk.goPallet');
   $('tk_k2_lbl').textContent = t(box && skus.length > 1 ? 'tk.kCapMix' : 'tk.kCap');
   $('tk_k3_lbl').textContent = t(box ? 'tk.kTiers' : 'tk.kStack');
-  $('tk_src').textContent = t(edited ? 'tk.srcEdited' : base.src === 'm' ? 'tk.srcMaker' : 'tk.srcCarrier');
+  $('tk_src').textContent = t(edited ? 'tk.srcEdited' : body === 'cargo' ? 'tk.srcCargo' : base.src === 'm' ? 'tk.srcMaker' : 'tk.srcCarrier');
   $('tk_cmp_title').textContent = t('tk.cmpTitle', { b: t(TRUCK_BODY_KEY[body]) });
   const pltOk = !!(ps && ps.plts > 0 && ps.perPlt > 0);
   const set = (id, v) => { $(id).textContent = v; };
@@ -17757,6 +17980,7 @@ function calcTruck() {
   set('tk_cap', fmt(p.cap) + ' ' + unit);
   set('tk_wt', p.need > 0 ? uKg(p.kg) : '-');
   set('tk_wt_sub', p.need > 0 ? t('tk.wtSub', { m: uKg(spec.maxKg), p: (p.kg / spec.maxKg * 100).toFixed(0) }) : '-');
+  if (body === 'cargo' && spec.H > base.H + 1) warns.push(t('tk.wLaw', { h: uMm(base.H) }));
   $('tk_warn').style.display = warns.length ? '' : 'none';
   $('tk_warn').className = 'warn' + (p.need > 0 ? '' : ' bad');
   $('tk_warn').innerHTML = warns.map(w => '• ' + w).join('<br>');
@@ -17776,8 +18000,8 @@ function calcTruck() {
   $('tk_cmp').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('tk.colCls')}</th><th>${t(p.mix ? 'cont.planColPer' : 'tk.colCap')}</th><th>${t('tk.colNeed')}</th><th>${t('tk.colBy')}</th></tr></thead><tbody>`
     + all.map(x => `<tr class="${x.key === key ? 'cur' : ''}"><td>${truckClsName(x.key)}${x === best ? ` <span class="plan-best">${t('tk.best')}</span>` : ''}</td><td>${fmt(x.p.cap)} ${unit}<br><span style="font-size:12px;font-weight:500;color:var(--ink-2)">${sub(x)}</span></td><td>${x.p.need > 0 ? t('tk.nTruck', { n: fmt(x.p.need) }) : '-'}</td><td class="${x.p.need > 0 && !x.p.byWeight ? '' : 'by-wt'}">${by(x)}</td></tr>`).join('')
     + '</tbody></table>';
-  lastTruck = { p, all, best, by, unit, skus };
-  drawTruckSvg(p, ps);
+  lastTruck = { p, key, open: body === 'cargo', all, best, by, unit, skus };
+  drawTruckSvg(p, ps, truckRig(key, spec, body === 'cargo'));
   updateTruckLink();
 }
 /* 3번 → 수입·수출원가: 체크한 탭에만 운임 총액(1대당 운임 × 필요 대수)을 넣는다. 기본은 꺼짐.
@@ -17800,24 +18024,153 @@ function updateTruckLink() {
 }
 function truckBoxList(skus) { return skus.map(k => t('tk.bsyncOne', { d: mixDimTxt(k), kg: uKg(k.kg, 1), n: fmt(k.qty) })).join(' / '); }
 /* 위: 평면도(팔렛트의 진한 테두리 = 2단), 아래: 측면도. 1단을 먼저 채우고 나머지를 앞쪽부터 위층에 올린다 */
-function drawTruckSvg(p, ps) {
+/* ---------- 화물차 겉모습(화면 측면·평면도, PDF 측면·정면·3D가 함께 쓴다) ----------
+   톤급별 [바닥 지상고, 적재함 앞 여유(캡 포함), 캡 길이, 바닥에서 캡 지붕까지, 바퀴 반지름, 앞바퀴 위치[], 뒷바퀴 위치[](적재함 길이 비율)] · mm
+   현대차 카고 제원표(포터2·마이티 2026-08·파비스 2025-04·엑시언트 2025)의 상면지상고·전장·전고·축간거리·구동방식을 참고했다.
+   바퀴 축 수: 5톤까지 2축, 5톤 축 6×2 3축, 11톤·18톤 6×4 3축, 25톤 10×4 5축. 그림용이라 계산에는 쓰지 않는다 */
+const TRUCK_RIG = {
+  '1': [780, 2150, 2000, 1190, 320, [-930], [0.6]],
+  '2.5': [1030, 2100, 1900, 1310, 375, [-960], [0.57]],
+  '3.5': [1050, 2100, 1900, 1310, 375, [-960], [0.6]],
+  '3.5w': [1065, 2100, 1900, 1310, 385, [-960], [0.6]],
+  '5': [1160, 2450, 2150, 1700, 430, [-1100], [0.61]],
+  '5x': [1230, 2450, 2150, 1660, 440, [-1100], [0.63, 0.79]],
+  '11': [1200, 2600, 2300, 2050, 500, [-1200], [0.62, 0.765]],
+  '11l': [1200, 2600, 2300, 2050, 500, [-1200], [0.64, 0.77]],
+  '18': [1430, 2600, 2300, 1900, 530, [-1200], [0.63, 0.77]],
+  '25': [1430, 2600, 2300, 1900, 530, [-1200, 750], [0.54, 0.675, 0.81]]
+};
+const TRUCK_GATE = { '1': 355, '2.5': 380, '3.5': 380 };   // 카고 옆판 높이. 나머지는 400
+function truckRig(key, spec, open) {
+  const [ground, zone, cabL, top, r, front, rear] = TRUCK_RIG[key] || TRUCK_RIG['5'];
+  return { ground, zone, cabL, r, open, top: Math.min(top, spec.H), gate: TRUCK_GATE[key] || 400,
+    x0: -zone, x1: cabL - zone, bot: -ground + r * 0.75, front, axles: front.concat(rear.map(f => f * spec.L)) };
+}
+const RIG_COL = { body: '#F8FAFC', shade: '#CBD5E1', roof: '#E2E8F0', line: '#475569', glass: '#334155', glare: '#94A3B8', dark: '#334155', tire: '#1F2937', rim: '#D1D5DB', hub: '#6B7280' };
+/* 캡 옆모습의 점(앞쪽이 u=0, 바닥이 v=0). 앞유리가 살짝 누운 캡오버형 */
+const CAB_SHAPE = [[0.04, 0], [0, 0.1], [0, 0.46], [0.11, 0.93], [0.19, 1], [1, 1], [1, 0]];
+const CAB_WINDOW = [[0.2, 0.52], [0.27, 0.87], [0.7, 0.87], [0.7, 0.52]];
+const CAB_GLARE = [[0.3, 0.52], [0.37, 0.87], [0.43, 0.87], [0.36, 0.52]];
+const CAB_SHIELD = [[0.004, 0.49], [0.105, 0.91], [0.155, 0.91], [0.07, 0.49]];
+function rigPoint(rig, [u, v]) { return [rig.x0 + u * rig.cabL, rig.bot + v * (rig.top - rig.bot)]; }
+
+/* 측면도: 적재함 바닥이 y=fy, 적재함 앞이 x=ox, k = px/mm. 적재함보다 먼저 그린다 */
+function truckSideSvg(rig, L, ox, fy, k) {
+  const X = x => (ox + x * k).toFixed(1), Y = z => (fy - z * k).toFixed(1), N = v => (v * k).toFixed(1), C = RIG_COL;
+  const poly = (pts, fill, st) => `<polygon points="${pts.map(q => { const [x, z] = rigPoint(rig, q); return X(x) + ',' + Y(z); }).join(' ')}" fill="${fill}" stroke="${st || C.line}" stroke-width="1" stroke-linejoin="round"/>`;
+  const box = (x, z, w, h, fill, rx, st) => `<rect x="${X(x)}" y="${Y(z + h)}" width="${N(w)}" height="${N(h)}" rx="${rx || 0}" fill="${fill}"${st ? ` stroke="${st}" stroke-width="0.8"` : ''}/>`;
+  const at = (u, v) => rigPoint(rig, [u, v]), cabH = rig.top - rig.bot;
+  const seg = (a, b) => { const p = at(...a), q = at(...b); return `<path d="M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}" stroke="${C.line}" stroke-width="0.8" fill="none"/>`; };
+  const g = rig.ground, r = rig.r;
+  let h = `<path d="M${X(rig.x0 - 150)} ${Y(-g)}H${X(L + 150)}" stroke="var(--cont-stroke)" stroke-width="1" opacity="0.6"/>`;
+  // 차대, 연료통, 뒤 범퍼와 후미등
+  h += box(rig.x0 + 400, -g * 0.27, L - rig.x0 - 500, g * 0.22, C.dark);
+  const f = Math.max(rig.front[rig.front.length - 1] + r * 1.4, 100), b = rig.axles[rig.front.length] - r * 1.4;
+  const tank = Math.max(0, Math.min(1500, (b - f) * 0.55));
+  if (tank > 300) h += box(f + 80, -g * 0.27 - r * 0.95, tank, r * 0.95, '#94A3B8', 2, C.line);
+  h += box(L - 130, -g * 0.62, 90, g * 0.5, C.dark) + box(L - 60, -g * 0.36, 60, g * 0.16, '#DC2626');
+  // 캡
+  h += poly(CAB_SHAPE, C.body);
+  h += box(rig.x0 + rig.cabL * 0.02, rig.bot, rig.cabL * 0.98, cabH * 0.09, C.dark);
+  h += poly(CAB_SHIELD, C.glass) + poly(CAB_WINDOW, C.glass) + poly(CAB_GLARE, C.glare, 'none');
+  h += seg([0.17, 0.12], [0.17, 0.5]) + seg([0.76, 0.12], [0.76, 0.92]) + seg([0.17, 0.5], [0.76, 0.5]);
+  h += box(...at(0.64, 0.43), 130, 45, C.line, 1);
+  h += box(...at(0.005, 0.13), rig.cabL * 0.07, cabH * 0.08, '#FDE68A', 1, C.line);
+  h += box(...at(-0.055, 0.56), rig.cabL * 0.05, cabH * 0.24, C.dark, 1);
+  // 카고는 캡과 짐칸 사이에 앞 보호대가 있다
+  if (rig.open) h += box(-90, 0, 90, Math.min(rig.top, 1500), C.shade, 0, C.line);
+  // 바퀴: 휠하우스 → 타이어 → 휠 → 허브 → 볼트
+  rig.axles.forEach(x => {
+    const cx = X(x), cy = Y(-g + r), c = (q, fill, ex) => `<circle cx="${cx}" cy="${cy}" r="${N(r * q)}" fill="${fill}"${ex || ''}/>`;
+    if (x < rig.x1) h += c(1.18, C.dark);
+    h += c(1, C.tire, ' stroke="var(--cont-stroke)" stroke-width="0.6"') + c(0.62, C.rim) + c(0.5, '#9CA3AF') + c(0.24, C.hub);
+    if (r * k > 7) for (let i = 0; i < 8; i++) h += `<circle cx="${(+cx + Math.cos(i * Math.PI / 4) * r * k * 0.38).toFixed(1)}" cy="${(+cy + Math.sin(i * Math.PI / 4) * r * k * 0.38).toFixed(1)}" r="${N(r * 0.055)}" fill="${C.tire}"/>`;
+  });
+  return h;
+}
+/* 카고 옆판(w: mm). 화물이 비치게 화물 위에 덧그린다 */
+function truckGateSvg(rig, w, x, fy, k) {
+  const n = Math.max(1, Math.round(w / 2400)), gh = rig.gate * k;
+  let h = `<rect x="${x.toFixed(1)}" y="${(fy - gh).toFixed(1)}" width="${(w * k).toFixed(1)}" height="${gh.toFixed(1)}" fill="#CBD5E1" fill-opacity="0.55" stroke="#475569" stroke-width="1.1"/>`;
+  for (let i = 1; i < n; i++) h += `<path d="M${(x + w * k * i / n).toFixed(1)} ${(fy - gh).toFixed(1)}v${gh.toFixed(1)}" stroke="#475569" stroke-width="1.1"/>`;
+  return h;
+}
+/* 평면도: 앞유리·지붕·사이드미러. oy = 적재함 위쪽 변 */
+function truckTopSvg(rig, W, ox, oy, k) {
+  const C = RIG_COL, X = x => (ox + x * k).toFixed(1), y0 = oy + W * k * 0.03, ch = W * k * 0.94, L = rig.cabL;
+  const quad = (a, b, i, j, fill) => `<polygon points="${X(rig.x0 + a)},${(y0 + i).toFixed(1)} ${X(rig.x0 + b)},${(y0 + j).toFixed(1)} ${X(rig.x0 + b)},${(y0 + ch - j).toFixed(1)} ${X(rig.x0 + a)},${(y0 + ch - i).toFixed(1)}" fill="${fill}" stroke="${C.line}" stroke-width="0.8"/>`;
+  const R = (x, y, w, h, f, rx) => `<rect x="${X(x)}" y="${y.toFixed(1)}" width="${(w * k).toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${f}" stroke="${C.line}" stroke-width="1"/>`;
+  let h = R(rig.x1 - 50, oy + W * k * 0.3, -rig.x1 + 50, W * k * 0.4, C.dark, 0);
+  [y0 - 5, y0 + ch].forEach(y => { h += R(rig.x0 + L * 0.06, y, L * 0.09, 5, C.dark, 1); });
+  h += R(rig.x0, y0, L, ch, C.body, 4) + quad(L * 0.035, L * 0.16, ch * 0.05, ch * 0.1, C.glass) + R(rig.x0 + L * 0.2, y0 + ch * 0.07, L * 0.74, ch * 0.86, C.roof, 3);
+  h += R(rig.x0 + L * 0.42, y0 + ch * 0.33, L * 0.2, ch * 0.34, C.body, 2);
+  if (rig.open) h += R(-90, oy, 90, W * k, C.shade, 0);
+  return h;
+}
+/* 뒤에서 본 하부: 바퀴, 범퍼, 후미등, 번호판 */
+function truckRearSvg(rig, W, x, fy, k) {
+  const C = RIG_COL, g = rig.ground, tw = 270;
+  const B = (u, z, w, h, f, rx) => `<rect x="${(x + u * k).toFixed(1)}" y="${(fy - (z + h) * k).toFixed(1)}" width="${(w * k).toFixed(1)}" height="${(h * k).toFixed(1)}" rx="${rx || 0}" fill="${f}"/>`;
+  let h = '';
+  [40, 65 + tw, W - 40 - tw, W - 65 - tw * 2].forEach(u => { h += B(u, -g, tw, Math.min(rig.r * 2, g * 0.94), C.tire, 2); });
+  h += B(0, -g * 0.2, W, g * 0.2, C.dark) + B(60, -g * 0.62, W - 120, g * 0.16, '#64748B', 1);
+  [60, W - 360].forEach(u => { h += B(u, -g * 0.42, 300, g * 0.17, '#DC2626', 1) + B(u > W / 2 ? u + 200 : u, -g * 0.42, 100, g * 0.17, '#F59E0B', 1); });
+  return h + B(W / 2 - 260, -g * 0.43, 520, g * 0.19, '#FACC15', 1);
+}
+/* 3D: 바퀴·차대·캡. 적재함 틀과 화물보다 먼저 그린다(PDF 고정 시점: 옆면·뒷면·지붕이 보인다) */
+function truckRig3D(rig, L, W, p3d) {
+  const C = RIG_COL, P = q => p3d.project(q[0], q[1], q[2]).slice(0, 2).map(v => v.toFixed(1)).join(',');
+  const face = (pts, fill, sw) => `<polygon points="${pts.map(P).join(' ')}" fill="${fill}" stroke="${C.line}" stroke-width="${sw === undefined ? 0.8 : sw}" stroke-linejoin="round"/>`;
+  const g = rig.ground, r = rig.r;
+  const disc = (x, y, q, fill) => face([...Array(28)].map((_, i) => [x + Math.cos(i * Math.PI / 14) * r * q, y, -g + r + Math.sin(i * Math.PI / 14) * r * q]), fill, 0);
+  const wheel = (x, y) => {
+    let h = '';
+    for (let i = 12; i >= 0; i--) h += disc(x, y + i * 22, 1, C.tire);
+    return h + disc(x, y, 0.62, C.rim) + disc(x, y, 0.5, '#9CA3AF') + disc(x, y, 0.24, C.hub);
+  };
+  const cub = (x, y, z, dx, dy, dz, a, b, c) => renderCuboids3D([{ x, y, z, dx, dy, dz, cTop: a, cSideA: b, cSideB: c, cStroke: C.line }], p3d);
+  const y0 = W * 0.03, y1 = W * 0.97, cabH = rig.top - rig.bot;
+  let h = face([[rig.x0, -60, -g], [L + 60, -60, -g], [L + 60, W + 60, -g], [rig.x0, W + 60, -g]], '#E5EAF0', 0);
+  rig.axles.forEach(x => { h += wheel(x, W - 320); });
+  h += cub(rig.x0 + 400, W * 0.22, -g * 0.3, L - rig.x0 - 400, W * 0.56, g * 0.28, C.dark, C.dark, C.dark);
+  rig.axles.filter(x => x > rig.x1).forEach(x => { h += wheel(x, 40); });
+  h += cub(L - 90, 60, -g * 0.62, 80, W - 120, g * 0.18, '#94A3B8', '#64748B', '#475569');
+  [[80, 380], [W - 380, W - 80]].forEach(([a, b]) => { h += face([[L, a, -g * 0.3], [L, b, -g * 0.3], [L, b, -g * 0.1], [L, a, -g * 0.1]], '#DC2626'); });
+  // 캡: 보이는 윗면·뒷면 → 옆면 → 창과 문
+  const s = CAB_SHAPE.map(q => rigPoint(rig, q)), side = pts => pts.map(q => { const [x, z] = rigPoint(rig, q); return [x, y0, z]; });
+  const strip = (a, b, fill) => face([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], fill);
+  h += strip(s[2], s[3], C.glass) + strip(s[3], s[4], C.roof) + strip(s[4], s[5], C.roof) + strip(s[5], s[6], C.shade);
+  h += face(side(CAB_SHAPE), C.body) + face(side([[0.02, 0], [0.02, 0.09], [1, 0.09], [1, 0]]), C.dark, 0);
+  h += face(side(CAB_WINDOW), C.glass) + face(side(CAB_GLARE), C.glare, 0);
+  h += face(side([[0.17, 0.12], [0.17, 0.5], [0.76, 0.5], [0.76, 0.12]]), 'none');
+  h += face(side([[0.62, 0.42], [0.62, 0.445], [0.7, 0.445], [0.7, 0.42]]), C.line, 0);
+  h += face(side([[0.005, 0.13], [0.005, 0.21], [0.08, 0.21], [0.08, 0.13]]), '#FDE68A');
+  h += cub(rig.x0 + rig.cabL * 0.03, y0 - 170, rig.bot + cabH * 0.56, 90, 130, cabH * 0.24, C.dark, C.dark, C.dark);
+  rig.axles.filter(x => x <= rig.x1).forEach(x => { h += disc(x, y0, 1.18, C.dark) + disc(x, y0, 1, C.tire) + disc(x, y0, 0.62, C.rim) + disc(x, y0, 0.5, '#9CA3AF') + disc(x, y0, 0.24, C.hub); });
+  if (rig.open) h += cub(-90, 0, 0, 90, W, Math.min(rig.top, 1500), C.roof, C.shade, C.shade);
+  return h;
+}
+
+function drawTruckSvg(p, ps, rig) {
   const { spec } = p;
   if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) { $('tk_svg').innerHTML = ''; return; }
-  const sc = Math.min(440 / spec.L, 130 / spec.W, 130 / spec.H);
-  const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw) / 2 + 21, oy = 26, sy = oy + ch + 32;
+  const sc = Math.min(486 / (spec.L + rig.zone + 100), 130 / spec.W, 140 / spec.H);
+  const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw + (rig.zone + 100) * sc) / 2, oy = 26, sy = oy + ch + 32;
   const R = (x, y, w, h, fill, stroke, sw, extra) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, w).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra || ''}/>`;
   const TX = (x, y, s, a, c, z) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${z || 11}" font-weight="700" fill="${c}">${s}</text>`;
-  let h = TX(ox, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
-  h += R(ox - 42, oy + ch * 0.08, 39, ch * 0.84, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
-  h += TX(ox + cw, oy - 9, t('tk.svgDoor'), 'end', 'var(--warn)');
-  h += TX(ox, sy - 9, t('tk.svgSide', { u: uCm(p.usableH / 10) }), 'start', 'var(--ink-2)');
-  h += R(ox - 42, sy + sh * 0.25, 39, sh * 0.75, 'var(--surface-2)', 'var(--cont-stroke)', 1.2) + TX(ox - 22.5, sy + sh * 0.6, t('tk.svgCab'), 'middle', 'var(--ink-2)');
-  h += R(ox, sy, cw, sh, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  const lx = Math.min(ox, ox + cw - 210);   // 짧은 적재함은 제목이 뒷문 글자와 겹치지 않게 왼쪽으로 당긴다
+  let h = TX(lx, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
+  h += truckTopSvg(rig, spec.W, ox, oy, sc) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
+  h += TX(ox + cw, oy - 9, t(rig.open ? 'tk.svgTail' : 'tk.svgDoor'), 'end', 'var(--warn)');
+  h += TX(lx, sy - 9, t('tk.svgSide', { u: uCm(p.usableH / 10) }), 'start', 'var(--ink-2)');
+  h += truckSideSvg(rig, spec.L, ox, sy + sh, sc);
+  // 카고는 벽이 없으므로 4m 제한 높이까지를 점선으로만 표시한다
+  h += rig.open ? R(ox, sy, cw, sh, 'none', 'var(--cont-stroke)', 1, 'stroke-dasharray="3 3" stroke-opacity="0.7"') : R(ox, sy, cw, sh, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
   h += p.box ? truckBoxSvg(p, { sc, ox, oy, sy, ch, sh, R, TX }) : truckPalletSvg(p, ps, { sc, ox, oy, sy, sh, R, TX });
   const lineY = sy + sh - p.usableH * sc;
   h += `<line x1="${ox}" y1="${lineY.toFixed(1)}" x2="${(ox + cw).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="var(--bad)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-  [0.16, 0.76, 0.88].forEach(f => { h += `<circle cx="${(ox + cw * f).toFixed(1)}" cy="${(sy + sh + 9).toFixed(1)}" r="7" fill="var(--cont-stroke)"/>`; });
-  $('tk_svg').setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + 22)}`);
+  if (rig.open) h += truckGateSvg(rig, spec.L, ox, sy + sh, sc) + `<path d="M${ox.toFixed(1)} ${(sy + sh).toFixed(1)}h${cw.toFixed(1)}" stroke="var(--cont-stroke)" stroke-width="2.4"/>`;
+  $('tk_svg').setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + rig.ground * sc + 8)}`);
   $('tk_svg').innerHTML = h;
 }
 function truckPalletSvg(p, ps, g) {
@@ -17869,6 +18222,30 @@ function truckBoxSvg(p, g) {
   });
   return h;
 }
+/* 화물차 1대분 화물을 3D 상자로 바꾼다(PDF 그림용). 쌓는 순서는 drawTruckSvg와 같다 */
+function truckScene3D(p, ps, maxBoxes) {
+  if (!p.box) {
+    const floorN = Math.min(p.per, p.pack.count), out = [], base = Math.min(ps.pH * 10, p.hMm);
+    for (let k = 0; k < 2; k++) {
+      p.pack.rects.slice(0, k ? Math.max(0, p.per - p.pack.count) : floorN).forEach(r => {
+        out.push(palletBase3D(r.x, r.y, k * p.hMm, r.w, r.h, base));
+        if (p.hMm > base) out.push({ x: r.x, y: r.y, z: k * p.hMm + base, dx: r.w, dy: r.h, dz: p.hMm - base, ...boxColors3D(false) });
+      });
+    }
+    return out;
+  }
+  if (p.mix) return zoneCuboids3D(p.zones, p.spec.W, p.usableH);
+  if (p.per <= maxBoxes && p.layers.every(l => l.pack.rects.length)) {
+    return p.layers.flatMap(l => l.pack.rects.slice(0, l.n).map(r => ({ x: r.x, y: r.y, z: l.z, dx: r.w, dy: r.h, dz: l.h, ...boxColors3D(l.lay || r.rot) })));
+  }
+  const blocks = [];
+  p.layers.forEach(l => {
+    const last = blocks[blocks.length - 1];
+    if (last && last.pack === l.pack && l.n === l.pack.count) { last.dz += l.h; return; }
+    blocks.push({ pack: l.pack, x: 0, y: 0, z: l.z, dx: p.spec.L * (l.n / l.pack.count), dy: p.spec.W, dz: l.h, ...boxColors3D(l.lay), grid: [l.a, l.b, l.h] });
+  });
+  return blocks;
+}
 function resetTruck() {
   setSegActive('tk_body_grp', 'wing'); setSegActive('tk_mode_grp', 'plt');
   setNumInput('tk_beff', 90); setNumInput('tk_bgap', 0); $('tk_btier').value = ''; $('tk_blay').checked = false;
@@ -17903,7 +18280,8 @@ function getTruckReport() {
       { heading: txt('tk_cmp_title'), rows: r ? r.all.map(x => [truckClsName(x.key) + (x === r.best ? ' (' + t('tk.best') + ')' : ''), fmt(x.p.cap) + ' ' + r.unit + ' · ' + (x.p.need > 0 ? t('tk.kNeed') + ' ' + t('tk.nTruck', { n: fmt(x.p.need) }) : t('tk.noFit')) + ' · ' + r.by(x)]) : [['-', '-']] }
     ],
     notes: [t('tk.repNote1'), t('tk.repNote2')],
-    svgEl: r ? $('tk_svg') : null
+    svgEl: r ? $('tk_svg') : null,
+    scene: pdfTruckScene()
   };
 }
 function initTruck() {
@@ -18594,6 +18972,7 @@ function getTabReportData(tab, opts) {
   if (tab === 'pallet') {
     if (typeof palletMixActive === 'function' && palletMixActive()) return getMixedPalletReport();
     const svgEl = $('p_svg_2d');
+    const scene = forPdf ? pdfPalletScene() : null;
     const patName = currentPatterns[selectedPatternIdx]
       ? `${currentPatterns[selectedPatternIdx].name} (${t('pallet.ctnPerLayer', { n: fmt(currentPatterns[selectedPatternIdx].count) })})`
       : '-';
@@ -18632,12 +19011,13 @@ function getTabReportData(tab, opts) {
       notes: [
         palletMat === 'wood' ? t('report.noteWood') : t('report.notePlastic')
       ],
-      svgEl
+      svgEl, scene
     };
   }
 
   if (tab === 'container') {
     const svgEl = $('c_svg');
+    const scene = forPdf ? pdfContScene() : null;
     const looseBoxes = [[t('cont.boxN', { n: 1 }), 'm1', true], [t('cont.boxN', { n: 2 }), 'm2', !!($('m2_on') && $('m2_on').checked)], [t('cont.boxN', { n: 3 }), 'm3', !!($('m3_on') && $('m3_on').checked)]]
       .filter(it => it[2])
       .map(([name, p]) => `${name} ${val(p + '_l')}×${val(p + '_w')}×${val(p + '_h')}${lenU()} (${val(p + '_kg')}${wtU()} · ${val(p + '_qty')}CTN)`);
@@ -18709,7 +19089,7 @@ function getTabReportData(tab, opts) {
         }] : [])
       ],
       notes: [t('report.noteReefer')],
-      svgEl
+      svgEl, scene
     };
   }
 
@@ -19113,6 +19493,7 @@ function getTabReportData(tab, opts) {
     ftaRows.push([t('fta.rowMfn'), mfnTxt]);
     ftaRows.push([t('fta.rowRate'), txt('fta_r_rate')]);
     ftaRows.push([t('fta.rowDuty'), txt('fta_r_duty')]);
+    ftaRows.push([t('fta.rowExDuty'), txt('fta_r_ex_duty')]);
 
     const compRows = [];
     if (rule && !rule.na) {
@@ -19218,7 +19599,8 @@ function getTabReportData(tab, opts) {
             [t('fta.rowVerdict'), txt('fta_r_verdict')],
             [t('fta.rowRate'), txt('fta_r_rate')],
             [t('fta.rowPrefMfn'), prefTxt + ' / ' + mfnTxt],
-            [t('fta.rowDuty'), txt('fta_r_duty')]
+            [t('fta.rowDuty'), txt('fta_r_duty')],
+            [t('fta.rowExDuty'), txt('fta_r_ex_duty')]
           ] },
           { heading: t('report.secFtaComp'), rows: compPdf },
           { heading: t('report.secFtaRate'), rows: rateRows.slice(0, 3) },
@@ -19268,7 +19650,7 @@ function getTabReportData(tab, opts) {
           ['운송 형태', fTripLabel],
           ['선택 구간', txt('f_route_txt')],
           ['적용 운임 주체', fTierLabel],
-          ['컨테이너 규격 / 내품 중량', `${selTxt('f_size')} / ${val('f_ton')} kg (${(nval('f_ton')/1000).toFixed(2)}톤)`],
+          ['컨테이너 규격 / 내품 중량', `${selTxt('f_size')} / ${val('f_ton')} kg`],
           ['① 기본 내륙 운임 (안전운임)', txt('f_base_sel')]
         ]
       },
@@ -19506,7 +19888,10 @@ function svgToImage(svgEl) {
   return new Promise(resolve => {
     if (!svgEl) return resolve(null);
     try {
-      const cs = getComputedStyle(document.documentElement);
+      // 종이는 항상 흰색이므로 어두운 화면에서도 밝은 화면용 색(첫 :root)을 쓴다
+      const rootRule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
+        .find(r => r.selectorText === ':root' && r.style.getPropertyValue('--box-fill'));
+      const cs = rootRule ? rootRule.style : getComputedStyle(document.documentElement);
       let s = new XMLSerializer().serializeToString(svgEl);
       // viewBox만 있으면 <img>가 300×150 기본 크기로 잡혀 비율이 찌그러지므로,
       // viewBox 크기를 width/height로 명시해 원래 비율대로 래스터화한다.
@@ -19537,6 +19922,180 @@ function svgToImage(svgEl) {
       img.src = url;
     } catch (e) { resolve(null); }
   });
+}
+
+/* ---------- PDF 적재 그림: 평면도 · 정면도 · (측면도) · 3D ----------
+   네 그림 모두 화면 3D와 같은 상자 좌표에서 만든다. 시점은 45° 대각선 · 45° 위로 고정한다(상광 요청 2026-12-27) */
+const PDF_CAM = { yaw: -Math.PI / 4, pitch: Math.PI / 4, zoom: 1 };
+const PDF_MAX_BOXES = 1200;
+
+function pdfPalletScene() {
+  const c = cam3D.pallet, ps = palletState;
+  const m = c.mix, d = c.data;
+  if (!m && !d) return null;
+  const sc = m ? palletMixScene3D(m, PDF_MAX_BOXES) : palletScene3D(d, PDF_MAX_BOXES);
+  const legend = m ? m.layout.activeZones.map(z => [z.s.color.top, z.s.label])
+    : [['var(--box-3d-top)', t('pdf.vStraight')]].concat(sc.cuboids.some(b => b.cTop === 'var(--boxr-3d-top)') ? [['var(--boxr-3d-top)', t('pdf.vRot')]] : []);
+  return {
+    kind: 'pallet', L: ps.pL, W: ps.pW, H: ps.actualH * 10, limitH: ps.maxH * 10,
+    cuboids: sc.cuboids, floor: sc.floor, legend: legend.concat([[palletColors().fill, t('pdf.vPallet')]]),
+    sub: t('pdf.vPerPlt', { n: fmt(ps.perPlt) + ' CTN' })
+  };
+}
+
+function pdfLoadLegend(cuboids, zones, isPlt) {
+  if (zones) return zones.filter(z => z.loaded > 0).map(z => [z.cols[1], (/^\d+$/.test(z.name) ? t('cont.boxN', { n: z.name }) : z.name) + ' ' + fmt(z.loaded) + ' CTN']);
+  if (isPlt) return [['var(--box-3d-top)', t('pdf.vCargo')], [palletColors().fill, t('pdf.vPallet')]];
+  return [['var(--box-3d-top)', t('pdf.vStraight')], ['var(--boxr-3d-top)', t('pdf.vRot')]].filter(x => cuboids.some(b => b.cTop === x[0]));
+}
+
+function pdfContScene() {
+  const d = cam3D.cont.data;
+  if (!d) return null;
+  const { spec, mode } = d, isPlt = mode === 'pallet';
+  const cuboids = contScene3D(d, PDF_MAX_BOXES);
+  const zones = mode === 'loose_mix' ? d.zones : null;
+  const n = zones ? zones.reduce((a, z) => a + z.loaded, 0)
+    : mode === 'loose_max' ? ((lastContMax.all.find(x => x.spec === spec) || { r: { max: 0 } }).r.max) : d.loadedCount;
+  return {
+    kind: 'cont', L: spec.L, W: spec.W, H: spec.H, limitH: d.usableH, cuboids, isPlt, note: d.note, door: 'DOOR',
+    legend: pdfLoadLegend(cuboids, zones, isPlt),
+    sub: spec.name + ' · ' + t('pdf.vPerCont', { n: fmt(n) + (isPlt ? ' PLT' : ' CTN') })
+  };
+}
+
+function pdfTruckScene() {
+  if (!lastTruck) return null;
+  const { p, unit, key, open } = lastTruck, { spec } = p;
+  if (!(spec.L > 0 && spec.W > 0 && spec.H > 0)) return null;
+  const cuboids = truckScene3D(p, palletState, PDF_MAX_BOXES);
+  return {
+    kind: 'truck', L: spec.L, W: spec.W, H: spec.H, limitH: p.usableH, cuboids, isPlt: !p.box, door: t(open ? 'tk.svgTail' : 'tk.svgDoor'), rig: truckRig(key, spec, open),
+    note: p.need > 0 ? '' : t('tk.noFit'), legend: pdfLoadLegend(cuboids, p.mix ? p.zones : null, !p.box),
+    sub: t(TRUCK_BODY_KEY[truckBody()]) + ' ' + truckClsName($('tk_cls').value) + ' · ' + t('pdf.vPerTruck', { n: fmt(p.per) + ' ' + unit })
+  };
+}
+
+/* 한 방향에서 본 그림. view: plan(위) · front(y=0 쪽) · door(문 쪽, x=L). 먼 상자부터 그린다 */
+function pdfOrtho(sc, cuboids, view, ox, oy, k) {
+  const far = { plan: b => b.z + b.dz, front: b => -b.y, door: b => b.x + b.dx }[view];
+  const at = b => view === 'plan' ? [b.x, sc.W - b.y - b.dy, b.dx, b.dy] : view === 'front' ? [b.x, sc.H - b.z - b.dz, b.dx, b.dz] : [b.y, sc.H - b.z - b.dz, b.dy, b.dz];
+  let h = '';
+  [...cuboids].sort((a, b) => far(a) - far(b)).forEach(b => {
+    const [u, v, du, dv] = at(b).map(n => n * k);
+    const x = ox + u, y = oy + v;
+    h += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${du.toFixed(2)}" height="${dv.toFixed(2)}" fill="${b.cTop}" stroke="${b.cStroke}" stroke-width="${Math.min(1, Math.max(0.4, Math.min(du, dv) / 14)).toFixed(2)}"/>`;
+    if (!b.grid) return;
+    const [gx, gy, gz] = b.grid.map(n => n * k);
+    const [su, sv] = view === 'plan' ? [gx, gy] : view === 'front' ? [gx, gz] : [gy, gz];
+    let g = '';
+    // 정면·측면은 바닥부터, 평면은 y=0 변(아래)부터 칸을 나눈다
+    if (su >= 3) for (let q = su; q < du - 0.5; q += su) g += `M${(x + q).toFixed(1)} ${y.toFixed(1)}v${dv.toFixed(1)}`;
+    if (sv >= 3) for (let q = sv; q < dv - 0.5; q += sv) g += `M${x.toFixed(1)} ${(y + dv - q).toFixed(1)}h${du.toFixed(1)}`;
+    if (g) h += `<path d="${g}" fill="none" stroke="${b.cStroke}" stroke-width="0.5" opacity="0.7"/>`;
+  });
+  return h;
+}
+
+/* w×h 칸에 그림을 나란히 놓는다. 글자는 본문과 같은 글꼴로 캔버스에 쓰도록 위치만 돌려준다 */
+function buildPdfViews(sc, w, h) {
+  const texts = [], isPlt = sc.kind === 'pallet';
+  const legH = 30, top = 36, H = h - legH;
+  const T = (x, y, s, o) => texts.push({ x, y, s, ...o });
+  const title = (x, cw, s, y) => T(x + cw / 2, y || 24, s, { z: 16, b: 1, c: '#0F2236', w: cw - 12 });
+  const cap = (x, cw, y, s) => T(x + cw / 2, y, s, { w: cw - 8 });
+  const line = (x1, y1, x2, y2, c, sw, dash) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${sw}"${dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+  const rect = (x, y, rw, rh, f, s, sw) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+  let svg = '', x3;   // x3 = 3D 칸 시작
+
+  if (isPlt) {
+    const cw = w / 3, capY = H - 8, bot = H - 30;
+    x3 = cw * 2;
+    const refH = Math.max(sc.H, sc.limitH);
+    // 평면도와 정면도는 같은 축척이라 박스 폭이 그대로 맞는다
+    const k = Math.min((cw - 56) / sc.L, (bot - top) / sc.W, (bot - top - 18) / refH);
+    const pw = sc.L * k, px = (cw - pw) / 2, py = top + (bot - top - sc.W * k) / 2;
+    title(0, cw, t('pdf.vPlan'));
+    svg += pdfOrtho(sc, sc.floor, 'plan', px, py, k);
+    cap(0, cw, capY, t('pallet.svgFrontMark') + ' · ' + t('pdf.vFloor', { d: uMmPair(sc.L, sc.W) }));
+    title(cw, cw, t('pdf.vFront'));
+    const fy = bot - sc.H * k, ly = bot - sc.limitH * k;
+    svg += pdfOrtho(sc, sc.cuboids, 'front', cw + px, fy, k);
+    svg += line(cw + px - 14, ly, cw + px + pw + 14, ly, '#D97706', 1.6, 1);
+    T(cw * 1.5, ly - 6, t('pdf.vMaxH', { h: uCm(sc.limitH / 10) }), { c: '#D97706', b: 1, w: cw - 12 });
+    cap(cw, cw, capY, t('pdf.vTotalH', { h: uCm(sc.H / 10) }));
+    svg += line(cw, 0, cw, H, '#E2E8F0', 1);
+  } else {
+    const cw = w * 0.46, dw = w * 0.17, rig = sc.rig, cab = rig ? rig.zone + 150 : 0, under = rig ? rig.ground : 0;
+    x3 = cw + dw;
+    // 왼쪽: 평면도 위, 측면도 아래(같은 축척). 가운데: 문 쪽 정면도
+    const room = H - top - 24 - 30 - (rig ? 8 : 28);
+    const k = Math.min((cw - 40) / (sc.L + cab), room / (sc.W + sc.H + under));
+    const bw = sc.L * k, x = (cw - (sc.L + cab) * k) / 2 + cab * k, ph = sc.W * k, sh = sc.H * k;
+    const slack = Math.max(0, room - ph - sh - under * k) / 3;
+    const py = top + slack, sy = py + ph + 24 + 30 + slack;
+    const usedH = sc.H - sc.limitH > 1;
+    title(0, cw, t('pdf.vPlan') + ' · ' + uMmPair(sc.L, sc.W), py - 12);
+    title(0, cw, t('pdf.vSide') + ' · ' + t(rig && rig.open ? 'pdf.vOpenH' : 'pdf.vInH', { h: uCm(sc.H / 10) }), sy - 12);
+    if (rig) svg += truckTopSvg(rig, sc.W, x, py, k) + truckSideSvg(rig, sc.L, x, sy + sh, k);
+    const frame = (fx, fy, fw, fh) => rect(fx, fy, fw, fh, '#F1F5F9', '#475569', 1.6);
+    // 카고는 벽이 없으므로 옆과 뒤는 4m 제한 높이까지 점선으로만 표시한다
+    const open = !!(rig && rig.open), doorH = open ? rig.gate : sc.H;
+    const wall = (fx, fy, fw, fh) => open ? `<rect x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>` : frame(fx, fy, fw, fh);
+    const gate = (gw, fx, fy, kk) => open ? truckGateSvg(rig, gw, fx, fy, kk) + line(fx, fy, fx + gw * kk, fy, '#475569', 2.4) : '';
+    const red = (fx, fy, fw, kk) => usedH ? line(fx, fy + (sc.H - sc.limitH) * kk, fx + fw, fy + (sc.H - sc.limitH) * kk, '#DC2626', 1.4, 1) : '';
+    svg += frame(x, py, bw, ph) + pdfOrtho(sc, sc.cuboids, 'plan', x, py, k) + line(x + bw, py, x + bw, py + ph, '#D97706', 4);
+    svg += wall(x, sy, bw, sh) + pdfOrtho(sc, sc.cuboids, 'front', x, sy, k) + gate(sc.L, x, sy + sh, k) + line(x + bw, sy + sh - doorH * k, x + bw, sy + sh, '#D97706', 4) + red(x, sy, bw, k);
+    T(x + bw, py + ph + 18, sc.door, { a: 'right', b: 1, c: '#D97706', w: 120 });
+    if (sc.isPlt) {
+      // 평면도 칸 번호. 2단 이상 쌓인 자리는 ×단수
+      const cells = new Map();
+      sc.cuboids.filter(b => b.base).forEach(b => { const q = b.x + '|' + b.y; cells.has(q) ? cells.get(q).n++ : cells.set(q, { b, n: 1 }); });
+      [...cells.values()].forEach(({ b, n }, i) => {
+        if (b.dx * k < 22 || b.dy * k < 16) return;
+        T(x + (b.x + b.dx / 2) * k, py + (sc.W - b.y - b.dy / 2) * k + 5, n > 1 ? '×' + n : String(i + 1), { b: 1, c: '#FFFFFF', w: b.dx * k });
+      });
+    }
+    if (sc.note) T(x + bw / 2, py + ph / 2 + 5, sc.note, { b: 1, c: '#DC2626', w: bw - 8 });
+    const dk = Math.min((dw - 32) / sc.W, (H - top - 50) / (sc.H + under)), dx = cw + (dw - sc.W * dk) / 2, dy = top + (H - top - 34 - (sc.H + under) * dk) / 2;
+    title(cw, dw, t(open ? 'pdf.vRear' : 'pdf.vDoor'));
+    if (rig) svg += truckRearSvg(rig, sc.W, dx, dy + sc.H * dk, dk);
+    svg += wall(dx, dy, sc.W * dk, sc.H * dk) + pdfOrtho(sc, sc.cuboids, 'door', dx, dy, dk) + gate(sc.W, dx, dy + sc.H * dk, dk) + rect(dx, dy + (sc.H - doorH) * dk, sc.W * dk, doorH * dk, 'none', '#D97706', 2.4) + red(dx, dy, sc.W * dk, dk);
+    if (usedH) T(cw + dw / 2, H - 8, t('pdf.vLimit', { h: uCm(sc.limitH / 10) }), { b: 1, c: '#DC2626', w: dw - 8 });
+    svg += line(cw, 0, cw, H, '#E2E8F0', 1);
+  }
+
+  // 3D: 항상 같은 각도
+  const vw = w - x3, vh = H - top + 8, rig3 = sc.rig, cab3 = rig3 ? rig3.zone : 0, low = rig3 ? rig3.ground : 0;
+  const hx = (sc.L + cab3) / 2;
+  const p3d = make3DProjector({ cx0: sc.L / 2 - cab3 / 2, cy0: sc.W / 2, cz0: (sc.H - low) / 2,
+    fitScale: fitScaleForBox(hx, sc.W / 2, (sc.H + low) / 2, vw, vh, isPlt ? 40 : 16, PDF_CAM) }, PDF_CAM, vw, vh - 12, 0);
+  let g;
+  const t3 = [];
+  if (isPlt) g = renderPalletScene3D(sc.cuboids, sc.L, p3d, sc.H, t3);
+  else {
+    const pt = (x, y, z) => p3d.project(x, y, z).slice(0, 2).map(v => v.toFixed(1)).join(',');
+    const open3 = !!(rig3 && rig3.open), dh = open3 ? rig3.gate : sc.H;
+    g = rig3 ? truckRig3D(rig3, sc.L, sc.W, p3d) : '';
+    // 카고는 옆판 높이까지만 틀을 그리고, 앞쪽 옆판과 뒤판은 화물이 비치게 화물 위에 덧그린다
+    g += boxFrame3D({ L: sc.L, W: sc.W, H: dh }, p3d) + renderCuboids3D(sc.cuboids, p3d);
+    if (open3) g += `<polygon points="${pt(0, 0, 0)} ${pt(sc.L, 0, 0)} ${pt(sc.L, 0, dh)} ${pt(0, 0, dh)}" fill="#CBD5E1" fill-opacity="0.55" stroke="#475569" stroke-width="1.1"/>`;
+    g += `<polygon points="${pt(sc.L, 0, 0)} ${pt(sc.L, sc.W, 0)} ${pt(sc.L, sc.W, dh)} ${pt(sc.L, 0, dh)}" fill="${open3 ? '#CBD5E1' : 'none'}" fill-opacity="0.55" stroke="#D97706" stroke-width="2.4"/>`;
+    const [lx, ly] = p3d.project(sc.L, sc.W / 2, -low);
+    t3.push({ x: lx + 12, y: ly + 18, s: sc.door, a: 'left', b: 1, c: '#D97706' });
+  }
+  svg += `<g transform="translate(${x3.toFixed(1)} ${top - 4})">${g}</g>` + line(x3, 0, x3, H, '#E2E8F0', 1);
+  t3.forEach(o => T(x3 + o.x, top - 4 + o.y, o.s, { a: o.a, b: o.b, c: o.c, w: 90 }));
+  title(x3, vw, t('pdf.v3d'));
+
+  // 범례
+  svg += line(0, H, w, H, '#E2E8F0', 1);
+  const slot = Math.min(240, (w - 32) / Math.max(1, sc.legend.length));
+  sc.legend.forEach(([c, s], i) => {
+    svg += `<rect x="${(16 + i * slot).toFixed(1)}" y="${H + 9}" width="13" height="13" rx="2" fill="${c}"/>`;
+    T(16 + i * slot + 20, H + 20, s, { a: 'left', w: slot - 28 });
+  });
+  return { svg, texts };
 }
 
 function buildPdfFromJpegDataUrl(dataUrl, wPx, hPx) {
@@ -19664,53 +20223,96 @@ async function downloadCurrentPDF() {
   });
   y += 120;
 
-  const tight = !!rep.tight;
-  const secH = tight ? 28 : 40;
-  const baseFs = tight ? 16 : 19;
-  rep.sections.forEach(sec => {
-    ctx.fillStyle = '#E2E8F0';
-    ctx.fillRect(60, y, W - 120, secH);
-    ctx.fillStyle = '#0F2236';
-    ctx.font = 'bold ' + (tight ? 18 : 21) + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(sec.heading, 76, y + (tight ? 20 : 27));
-    y += secH;
+  // 그림 칸까지 한 장에 들어가도록, 표가 길면 촘촘한 줄 간격으로 다시 그린다
+  const drawSections = tight => {
+    const secH = tight ? 28 : 40;
+    const baseFs = tight ? 16 : 19;
+    rep.sections.forEach(sec => {
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(60, y, W - 120, secH);
+      ctx.fillStyle = '#0F2236';
+      ctx.font = 'bold ' + (tight ? 18 : 21) + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(sec.heading, 76, y + (tight ? 20 : 27));
+      y += secH;
 
-    sec.rows.forEach(([k, v], idx) => {
-      const isLast = idx === sec.rows.length - 1;
-      const cellMaxW = (W - 120) * 0.5 - 24;
-      const vStr = String(v == null ? '' : v);
-      ctx.font = (isLast ? 'bold ' : '') + baseFs + 'px ' + PDF_FONT;
-      const vLines = ctx.measureText(vStr).width <= cellMaxW ? null : wrapText(vStr, cellMaxW, tight ? 13 : 14);
-      if (vLines && vLines.length > 5) { vLines.length = 5; vLines[4] = vLines[4].slice(0, Math.max(1, vLines[4].length - 1)) + '…'; }
-      const rowH = vLines ? Math.max(tight ? 32 : 44, (tight ? 20 : 26) + vLines.length * (tight ? 16 : 20)) : (tight ? 32 : 44);
-      ctx.fillStyle = isLast ? '#F8FAFC' : '#FFFFFF';
-      ctx.fillRect(60, y, W - 120, rowH);
-      ctx.strokeStyle = isLast ? '#0E4A82' : '#E2E8F0';
-      ctx.lineWidth = isLast ? 2 : 1;
-      ctx.beginPath();
-      ctx.moveTo(60, y + rowH);
-      ctx.lineTo(W - 60, y + rowH);
-      ctx.stroke();
+      sec.rows.forEach(([k, v], idx) => {
+        const isLast = idx === sec.rows.length - 1;
+        const cellMaxW = (W - 120) * 0.5 - 24;
+        const vStr = String(v == null ? '' : v);
+        ctx.font = (isLast ? 'bold ' : '') + baseFs + 'px ' + PDF_FONT;
+        const vLines = ctx.measureText(vStr).width <= cellMaxW ? null : wrapText(vStr, cellMaxW, tight ? 13 : 14);
+        if (vLines && vLines.length > 5) { vLines.length = 5; vLines[4] = vLines[4].slice(0, Math.max(1, vLines[4].length - 1)) + '…'; }
+        const rowH = vLines ? Math.max(tight ? 32 : 44, (tight ? 20 : 26) + vLines.length * (tight ? 16 : 20)) : (tight ? 32 : 44);
+        ctx.fillStyle = isLast ? '#F8FAFC' : '#FFFFFF';
+        ctx.fillRect(60, y, W - 120, rowH);
+        ctx.strokeStyle = isLast ? '#0E4A82' : '#E2E8F0';
+        ctx.lineWidth = isLast ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(60, y + rowH);
+        ctx.lineTo(W - 60, y + rowH);
+        ctx.stroke();
 
-      ctx.fillStyle = isLast ? '#0F2236' : '#334155';
-      ctx.textAlign = 'left';
-      ctx.fillText(fitText(k, cellMaxW, baseFs, isLast), 76, y + (tight ? 21 : 30));
+        ctx.fillStyle = isLast ? '#0F2236' : '#334155';
+        ctx.textAlign = 'left';
+        ctx.fillText(fitText(k, cellMaxW, baseFs, isLast), 76, y + (tight ? 21 : 30));
 
-      ctx.fillStyle = isLast ? '#0E4A82' : '#0F2236';
-      ctx.textAlign = 'right';
-      if (!vLines) {
-        ctx.fillText(fitText(vStr, cellMaxW, baseFs, isLast), W - 76, y + (tight ? 21 : 30));
-      } else {
-        ctx.font = (tight ? 13 : 14) + 'px ' + PDF_FONT;
-        vLines.forEach((ln, li) => ctx.fillText(ln, W - 76, y + (tight ? 18 : 24) + li * (tight ? 16 : 20)));
-      }
-      ctx.textAlign = 'left';
-      y += rowH;
+        ctx.fillStyle = isLast ? '#0E4A82' : '#0F2236';
+        ctx.textAlign = 'right';
+        if (!vLines) {
+          ctx.fillText(fitText(vStr, cellMaxW, baseFs, isLast), W - 76, y + (tight ? 21 : 30));
+        } else {
+          ctx.font = (tight ? 13 : 14) + 'px ' + PDF_FONT;
+          vLines.forEach((ln, li) => ctx.fillText(ln, W - 76, y + (tight ? 18 : 24) + li * (tight ? 16 : 20)));
+        }
+        ctx.textAlign = 'left';
+        y += rowH;
+      });
+      y += tight ? 14 : 22;
     });
-    y += tight ? 14 : 22;
-  });
+  };
+  const noteH = rep.notes && rep.notes.length
+    ? 26 + 26 * rep.notes.reduce((n, x) => n + wrapText('• ' + x, W - 160, 17).length, 0) : 0;
+  const viewRoom = () => H - 220 - noteH - 16 - y;
+  const yTable = y;
+  let compact = !!rep.tight;
+  drawSections(compact);
+  if (rep.scene && !compact && viewRoom() < 400) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, yTable, W, H - yTable);
+    y = yTable;
+    compact = true;
+    drawSections(compact);
+  }
 
-  if (rep.svgEl && y < 1340) {
+  if (rep.scene) {
+    const headH = compact ? 28 : 40;
+    const bandH = Math.max(220, Math.min(viewRoom() - headH, rep.scene.kind === 'pallet' ? 430 : 380));
+    ctx.fillStyle = '#E2E8F0';
+    ctx.fillRect(60, y, W - 120, headH);
+    ctx.fillStyle = '#0F2236';
+    ctx.fillText(fitText(t('pdf.secView') + ' · ' + rep.scene.sub, W - 152, compact ? 18 : 21, true), 76, y + (compact ? 20 : 27));
+    y += headH;
+    const views = buildPdfViews(rep.scene, W - 120, bandH);
+    const holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    holder.setAttribute('viewBox', `0 0 ${W - 120} ${bandH}`);
+    holder.innerHTML = views.svg;
+    const img = await svgToImage(holder);
+    if (img) ctx.drawImage(img, 60, y, W - 120, bandH);
+    views.texts.forEach(o => {
+      ctx.textAlign = 'left';
+      const str = fitText(o.s, o.w || 400, o.z || 14, !!o.b);
+      ctx.fillStyle = o.c || '#475569';
+      ctx.textAlign = o.a || 'center';
+      ctx.fillText(str, 60 + o.x, y + o.y);
+    });
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(60, y, W - 120, bandH);
+    y += bandH + 16;
+  }
+
+  if (!rep.scene && rep.svgEl && y < 1340) {
     const img = await svgToImage(rep.svgEl);
     if (img) {
       const maxH = Math.min(280, 1410 - y);
@@ -21068,6 +21670,25 @@ function drawPalletMix3DSvg(layout, ps) {
   renderPalletMix3D();
 }
 
+/* 혼적 대표 1PLT 장면(화면 3D와 PDF 그림이 함께 쓴다) */
+function palletMixScene3D(m, maxBoxes) {
+  var layout = m.layout, ps = m.ps, pHmm = ps.pH * 10;
+  var base = palletBase3D(0, 0, 0, ps.pL, ps.pW, pHmm);
+  var first = layout.repPallet || layout.pallets[0];
+  var boxes = [], floorN = 0;
+  first.layers.forEach(function (ly, k) {
+    var z = layout.zones[ly.zi];
+    (z.pack.rects || []).slice(0, ly.qty).forEach(function (r) {
+      boxes.push({
+        x: r.x, y: r.y, z: pHmm + ly.z0, dx: r.w, dy: r.h, dz: ly.h,
+        cTop: z.s.color.top, cSideA: z.s.color.fill, cSideB: z.s.color.side, cStroke: z.s.color.stroke
+      });
+    });
+    if (k === 0) floorN = boxes.length;
+  });
+  return { cuboids: [base].concat(boxes.slice(0, maxBoxes)), floor: [base].concat(boxes.slice(0, floorN)) };
+}
+
 function renderPalletMix3D() {
   var m = cam3D.pallet.mix;
   if (!m) return;
@@ -21082,25 +21703,8 @@ function renderPalletMix3D() {
     fitScale: fitScaleForBox(pL / 2, pW / 2, totalHmm / 2, 520, 270, 24)
   }, cam3D.pallet, 520, 270, 24);
 
-  var cuboids = [];
-  const pltCol = palletColors();
-  cuboids.push({ x:0, y:0, z:0, dx:pL, dy:pW, dz:pHmm, cTop:pltCol.fill, cSideA:pltCol.fill, cSideB:pltCol.side, cStroke:pltCol.stroke });
-
   var first = layout.repPallet || layout.pallets[0];
-  var drawn = 0;
-  first.layers.forEach(function (ly) {
-    if (drawn >= 420) return;
-    var z = layout.zones[ly.zi];
-    var rects = (z.pack.rects || []).slice(0, ly.qty);
-    for (var i = 0; i < rects.length && drawn < 420; i++) {
-      drawn++;
-      cuboids.push({
-        x: rects[i].x, y: rects[i].y, z: pHmm + ly.z0,
-        dx: rects[i].w, dy: rects[i].h, dz: ly.h,
-        cTop: z.s.color.top, cSideA: z.s.color.fill, cSideB: z.s.color.side, cStroke: z.s.color.stroke
-      });
-    }
-  });
+  var cuboids = palletMixScene3D(m, 420).cuboids;
 
   var html = '<text x="12" y="18" font-size="11" font-weight="700" fill="var(--ink-2)">' + t('mix.svg3dTitle', { k: layout.activeZones.length, layers: first.layers.length }) + '</text>';
   html += renderPalletScene3D(cuboids, pL, p3d, totalHmm);
@@ -21182,7 +21786,8 @@ function getMixedPalletReport() {
       t('report.noteMix1'),
       t('report.noteMix2')
     ],
-    svgEl: $('p_svg_2d')
+    svgEl: $('p_svg_2d'),
+    scene: pdfPalletScene()
   };
 }
 
