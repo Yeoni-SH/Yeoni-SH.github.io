@@ -1248,16 +1248,16 @@
         <div class="field"><label>총 부피 (CBM)</label><input id="l_cbm" type="text" data-num="1" inputmode="decimal" value="12" min="0" step="0.1"></div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
-        <div class="field"><label>적용 환율 (원/USD)</label><input id="l_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500"></div>
+        <div class="field"><label>적용 환율 (원/USD)</label><input id="l_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500"></div>
         <div class="field"><label>항공 부피중량 (CBM × 166.67)</label><div class="static-val" id="l_volkg">-</div></div>
       </div>
       <div class="fx-bar" id="l_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
-        <button type="button" class="fx-pill active" id="l_fx_customs_btn" data-fx="customs" onclick="setFxMode('lcl','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="l_fx_customs_btn" data-fx="customs" onclick="setFxMode('lcl','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="l_fx_plan_btn" data-fx="plan" onclick="setFxMode('lcl','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('lcl','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="l_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-note" id="l_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (USD)</div>
+        <div class="fx-note" id="l_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD)</div>
       </div>
 
       <div class="sec-lbl"><span class="tag accent">AIR</span> 항공 운임·부대비</div>
@@ -1754,7 +1754,7 @@
           <div class="field" style="margin-bottom:2px">
             <label>환율 (원/USD · 고시환율)</label>
             <div style="display:flex;gap:6px">
-              <input id="dm_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1;min-width:0">
+              <input id="dm_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500" style="flex:1;min-width:0">
               <button type="button" class="mini-btn" onclick="applyDemFxCustoms()">고시환율 적용</button>
             </div>
             <div class="field-hint" id="dm_fx_note">관세청 고시환율 연동</div>
@@ -1917,7 +1917,7 @@
               <div class="field">
                 <label for="eg_det_fx" data-i18n="eg.detFx">환율 (원/USD)</label>
                 <div style="display:flex;flex-wrap:wrap;gap:6px">
-                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
+                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
                   <button type="button" class="mini-btn" onclick="egApplyCustomsFx()" data-i18n="eg.fxBtn">고시환율</button>
                 </div>
               </div>
@@ -2229,15 +2229,15 @@
             <option value="EXW">EXW (픽업·운임·보험 가산)</option>
           </select>
         </div>
-        <div class="field"><label>과세환율 (원/USD)</label><input id="m_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="500"></div>
+        <div class="field"><label>과세환율 (원/USD)</label><input id="m_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500"></div>
       </div>
       <div class="fx-bar" id="m_fx_bar">
         <span class="fx-bar-lbl">과세환율 선택</span>
-        <button type="button" class="fx-pill active" id="m_fx_customs_btn" data-fx="customs" onclick="setFxMode('cost','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="m_fx_customs_btn" data-fx="customs" onclick="setFxMode('cost','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="m_fx_plan_btn" data-fx="plan" onclick="setFxMode('cost','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('cost','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="m_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-note" id="m_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (수입 과세환율)</div>
+        <div class="fx-note" id="m_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (수입 과세환율)</div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
         <div class="field"><label>EA당 단가 (USD)</label><input id="m_price" type="text" data-num="1" inputmode="decimal" value="8.5" min="0" step="0.1"></div>
@@ -2361,16 +2361,16 @@
             <option value="CNY">CNY (¥)</option>
           </select>
         </div>
-        <div class="field"><label id="e_fx_lbl">적용 환율 (원/USD)</label><input id="e_fx" type="text" data-num="1" inputmode="decimal" value="1,337.88" min="100" step="1"></div>
+        <div class="field"><label id="e_fx_lbl">적용 환율 (원/USD)</label><input id="e_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="100" step="1"></div>
       </div>
       <div class="fx-bar" id="e_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
-        <button type="button" class="fx-pill active" id="e_fx_customs_btn" data-fx="customs" onclick="setFxMode('export','customs')">관세청 고시 (1,337.88)</button>
+        <button type="button" class="fx-pill active" id="e_fx_customs_btn" data-fx="customs" onclick="setFxMode('export','customs')">관세청 고시 (1,338.48)</button>
         <button type="button" class="fx-pill" id="e_fx_plan_btn" data-fx="plan" onclick="setFxMode('export','plan')">사업계획 (1,400)</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('export','manual')">직접입력</button>
         <div class="fx-plan-wrap"><span>계획</span><input id="e_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
-        <div class="fx-plan-wrap" id="e_usd_fx_wrap" style="display:none;margin-left:0"><span>운임 USD</span><input id="e_usd_fx" type="text" data-num="1" inputmode="decimal" value="1,339" title="국제운임 USD 환산 환율 (원/USD) · 기본값 = 관세청 고시 USD + 2원 절사 · 언제든 수정 가능" data-i18n-title="export.usdFxTitle"><span>원</span></div>
-        <div class="fx-note" id="e_fx_note">관세청 고시환율 기간: 2026-12-20 ~ 12-26 (USD 수출환율)</div>
+        <div class="fx-plan-wrap" id="e_usd_fx_wrap" style="display:none;margin-left:0"><span>운임 USD</span><input id="e_usd_fx" type="text" data-num="1" inputmode="decimal" value="1,340" title="국제운임 USD 환산 환율 (원/USD) · 기본값 = 관세청 고시 USD + 2원 절사 · 언제든 수정 가능" data-i18n-title="export.usdFxTitle"><span>원</span></div>
+        <div class="fx-note" id="e_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD 수출환율)</div>
       </div>
 
       <div class="grid-2" style="margin-bottom:9px">
@@ -8727,9 +8727,9 @@ function calcCost() {
   try { if (typeof updateContainerFreightHint === 'function') updateContainerFreightHint('cost'); } catch (e) {}
 }
 
-const CUSTOMS_FX_PERIOD = '2026-12-20 ~ 12-26';
-const CUSTOMS_FX = { USD: 1337.88, EUR: 1436.60, JPY: 827.09, CNY: 199.60 };
-const EXP_FX_DEFAULT = { USD: 1337.88, EUR: 1436.60, JPY: 827.09, CNY: 199.60 };
+const CUSTOMS_FX_PERIOD = '2026-12-27 ~ 2027-01-02';
+const CUSTOMS_FX = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
+const EXP_FX_DEFAULT = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
 // 사업계획 고정환율: 원가탭에서 '사업계획'을 누르면 이 값으로 고정한다 (EUR은 기존 계획값 유지)
 const PLAN_FX = { USD: 1400, EUR: 1500, JPY: 920, CNY: 187 };
 let planFxRates = { ...PLAN_FX };
