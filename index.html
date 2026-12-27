@@ -190,6 +190,12 @@
   .tab-btn.tab-final { font-weight: 800; color: var(--brand); background: rgba(15, 76, 129, 0.06); }
   .tab-btn.tab-final.active { background: var(--brand); color: #fff; font-weight: 800; }
 
+  /* 수출원가는 수입원가(파랑)와 구분되도록 녹색 계열로 둔다 */
+  :root { --exp: #0F766E; --exp-bg: #E3F4F1; --exp-line: #9FD3CB; }
+  @media (prefers-color-scheme: dark) { :root { --exp: #2DD4BF; --exp-bg: #12302F; --exp-line: #23605A; } }
+  .tabs .tab-btn.tab-final[data-tab="export"] { color: var(--exp); background: var(--exp-bg); border-color: var(--exp-line); }
+  .tabs .tab-btn.tab-final[data-tab="export"].active { color: #fff; background: #0F766E; border-color: #0F766E; }
+
   .panel { display: none; }
   .panel.active { display: block; }
 
@@ -2286,10 +2292,26 @@
         <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>수입원가 관세율 자동 반영</span></label>
         <div class="field-hint" id="fta_duty_hint" style="margin:0">-</div>
       </div>
+      <div class="sync-banner" id="fta_ex_banner" style="flex-direction:column;align-items:stretch;gap:7px;margin-top:8px;border-left-color:var(--accent)">
+        <div style="font-size:12px;font-weight:700;color:var(--ink)" data-i18n="fta.exTitle">수출 시 상대국 세율 (수출원가 반영용)</div>
+        <div class="grid-3" style="gap:6px">
+          <div class="field" style="margin:0"><label data-i18n="fta.exPref">협정세율 (%)</label><input id="fta_ex_pref" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+          <div class="field" style="margin:0"><label data-i18n="fta.exMfn">기본세율 (%)</label><input id="fta_ex_mfn" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+          <div class="field" style="margin:0"><label data-i18n="fta.exVat">부가세율 (%)</label><input id="fta_ex_vat" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
+        </div>
+        <div class="field-hint" style="margin:0" data-i18n="fta.exHint">위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음 · 상대국 관세율표 확인 후 입력 · 원산지 충족이면 협정세율, 미충족이면 기본세율 반영</div>
+      </div>
     </div>
 
     <div class="card card-result">
-      <div class="card-title"><span>원산지결정 결과</span></div>
+      <div class="card-title">
+        <span>원산지결정 결과</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button type="button" class="reset-btn" onclick="applyFtaToCost()" style="color:var(--brand-2);border-color:var(--brand-2)" data-i18n="fta.toCost">수입원가 반영</button>
+          <button type="button" class="reset-btn" onclick="applyFtaToExport()" style="color:var(--accent);border-color:var(--accent)" data-i18n="fta.toExport">수출원가 반영</button>
+        </div>
+      </div>
+      <div class="warn" id="fta_apply_msg" role="status" style="display:none;margin-bottom:8px" data-i18n="fta.exNeed">상대국 세율을 먼저 입력하세요. 원산지 충족이면 협정세율, 미충족이면 기본세율이 필요합니다.</div>
       <div class="kpi-grid" style="grid-template-columns:1fr">
         <div class="kpi">
           <div class="k-label">원산지 기준 판정</div>
@@ -2314,6 +2336,8 @@
         <div class="row" id="fta_r_nc_row" style="display:none"><span>RVC — 순원가법 (Net Cost, NC)</span><span id="fta_r_nc">-</span></div>
         <div class="row total"><span>종합 판정</span><span id="fta_r_verdict">-</span></div>
         <div class="row"><span id="fta_r_duty_lbl">결정 관세율 (수입원가 반영)</span><span id="fta_r_duty">-</span></div>
+        <div class="row"><span data-i18n="fta.rowVat">수입 부가세율 (수입원가 반영)</span><span id="fta_r_vat">-</span></div>
+        <div class="row"><span data-i18n="fta.rowExDuty">상대국 관세율 (수출원가 반영)</span><span id="fta_r_ex_duty">-</span></div>
       </div>
       <div class="warn" id="fta_warn" style="display:none;margin-top:8px"></div>
       <div class="notice" id="fta_notice" data-i18n-html="fta.noticeHtml" style="margin-top:10px"><b>원산지결정 체크</b><br>• PSR이 「또는(or)」 대안이면 선택 기준(또는 결합기준) 입력만 판정 반영 · 비원산지 원재료 HS 6단위 입력 시 CC·CTH·CTSH 자동 판정<br><br>• 보완적 규정(직접운송·누적·미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 기준 · 직접운송 확인·미소기준 특례 체크는 최종 판정 반영<br><br>• 2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본(2026-12-20 조회) · 10단위 HSK·쿼터·복합세율은 범위 또는 「별표 참조」<br><br>• 기준가격: 한-EU·영·EFTA·튀르키예·캐나다·이스라엘 EXW(공장도가격) · 한-미·중·아세안·RCEP 등 FOB(조정가치)</div>
@@ -4304,6 +4328,20 @@ const I18N = {
     "fta.rowDuty": "결정 관세율 (수입원가 반영)",
     "fta.verdictPassShort": "적격",
     "fta.verdictFailShort": "미충족",
+    "fta.toCost": "수입원가 반영",
+    "fta.toExport": "수출원가 반영",
+    "fta.exTitle": "수출 시 상대국 세율 (수출원가 반영용)",
+    "fta.exPref": "협정세율 (%)",
+    "fta.exMfn": "기본세율 (%)",
+    "fta.exVat": "부가세율 (%)",
+    "fta.exHint": "위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음 · 상대국 관세율표 확인 후 입력 · 원산지 충족이면 협정세율, 미충족이면 기본세율 반영",
+    "fta.exNeed": "상대국 세율을 먼저 입력하세요. 원산지 충족이면 협정세율, 미충족이면 기본세율이 필요합니다.",
+    "fta.exNone": "미입력",
+    "fta.exVatSuffix": " · 부가세 {vat}%",
+    "fta.rowVat": "수입 부가세율 (수입원가 반영)",
+    "fta.rowExDuty": "상대국 관세율 (수출원가 반영)",
+    "fta.vatItem": "{vat}% · {name}",
+    "fta.vatKeep": "{vat}% · 수입원가 현재값 유지",
     "fta.badgeNone": "7. 원산지결정: -",
     "fta.badgeLinked": "7. 원산지결정: {agr} {verdict} → {rate}% 적용",
     "fta.badgeCore": "7. 원산지결정: {agr} {verdict} → 결정 {rate}%",
@@ -6101,6 +6139,20 @@ const I18N = {
     "fta.rowDuty": "Determined duty rate (applied to Import Cost)",
     "fta.verdictPassShort": "Qualified",
     "fta.verdictFailShort": "Not qualified",
+    "fta.toCost": "Apply to Import Cost",
+    "fta.toExport": "Apply to Export Price",
+    "fta.exTitle": "Buyer-country rates (for Export Price)",
+    "fta.exPref": "FTA rate (%)",
+    "fta.exMfn": "MFN rate (%)",
+    "fta.exVat": "VAT rate (%)",
+    "fta.exHint": "The determined rate above is an import-side rate and is not used for exports · Enter rates from the buyer country's tariff schedule · FTA rate applies if origin is met, MFN rate if not",
+    "fta.exNeed": "Enter the buyer-country rate first: the FTA rate if origin is met, the MFN rate if not.",
+    "fta.exNone": "Not entered",
+    "fta.exVatSuffix": " · VAT {vat}%",
+    "fta.rowVat": "Import VAT rate (applied to Import Cost)",
+    "fta.rowExDuty": "Buyer-country duty rate (applied to Export Price)",
+    "fta.vatItem": "{vat}% · {name}",
+    "fta.vatKeep": "{vat}% · current Import Cost value kept",
     "fta.badgeNone": "Origin: -",
     "fta.badgeLinked": "Origin: {agr} {verdict} → {rate}% applied",
     "fta.badgeCore": "Origin: {agr} {verdict} → {rate}% determined",
@@ -14571,6 +14623,13 @@ function calcFtaDuty(ag, pass) {
   if ($('fta_r_duty')) {
     $('fta_r_duty').textContent = t('fta.dutyVal', { rate: fmtNum(rate), src: t(pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') });
   }
+  var ex = ftaExportRates(info.pass);
+  if ($('fta_r_ex_duty')) {
+    $('fta_r_ex_duty').textContent = ex.duty === null ? t('fta.exNone')
+      : t('fta.dutyVal', { rate: fmtNum(ex.duty), src: t(pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') }) + (ex.vat === null ? '' : t('fta.exVatSuffix', { vat: fmtNum(ex.vat) }));
+  }
+  if (ex.duty !== null && $('fta_apply_msg')) $('fta_apply_msg').style.display = 'none';
+  syncFtaVatRow();
   if ($('fta_duty_hint')) {
     var hsIt = ftaFindHsItemForDuty();
     $('fta_duty_hint').textContent = hsIt
@@ -14598,6 +14657,63 @@ function applyFtaDutyToCost(rate) {
   }
   syncFtaDutyBadges();
 }
+/* 상대국 세율: 판정 결과에 맞는 칸을 고른다. 비어 있으면 null (0%와 구분) */
+function ftaExportRates(pass) {
+  function pick(id) { var el = $(id); return el && String(el.value).trim() !== '' ? Math.max(0, nval(id) || 0) : null; }
+  return { duty: pick(pass ? 'fta_ex_pref' : 'fta_ex_mfn'), vat: pick('fta_ex_vat') };
+}
+/* 수입원가로 넘길 품목. 같은 HS 6단위에 품목이 여럿이고 이름으로 고르지 않았으면 부가세를 정할 수 없어 null */
+function ftaItemForCost() {
+  if (isEn()) return null;
+  var d = ftaHs6Raw();
+  if (!d) return null;
+  var same = HS_PRESETS.filter(function (p) { return ftaHsDigits(p.hs) === d; });
+  var cur = ftaPresetOfScope('cost');
+  if (cur && same.indexOf(cur) >= 0) return cur;
+  var q = (($('fta_hs_search') && $('fta_hs_search').value) || '').trim();
+  return same.find(function (p) { return p.name === q || hsDisplayName(p) === q; }) || (same.length === 1 ? same[0] : null);
+}
+function syncFtaVatRow() {
+  if (!$('fta_r_vat')) return;
+  var item = ftaItemForCost();
+  var cur = (typeof window._mVatRate === 'number' ? window._mVatRate : 0.1) * 100;
+  $('fta_r_vat').textContent = item ? t('fta.vatItem', { vat: fmtNum(item.vat), name: hsDisplayName(item) }) : t('fta.vatKeep', { vat: fmtNum(cur) });
+}
+/* 7번 결과 → 수입원가: 관세율과 품목(부가세율)을 넘기고 자동 반영을 켠다 */
+function applyFtaToCost() {
+  calcFta();
+  var info = window._ftaDutyInfo;
+  if (!info) return;
+  var rate = info.rate, item = ftaItemForCost();
+  if ($('fta_duty_link')) $('fta_duty_link').checked = true;
+  if (item && _hsSel.cost !== item.name) {
+    // 품목을 넘기는 동안 7번 탭의 HS·협정세율 입력값이 되돌아가지 않게 막는다
+    var manual = ftaHsState.manual;
+    ftaHsState.manual = true;
+    try { applyHsItem('cost', item); } finally { ftaHsState.manual = manual; syncFtaHsLinkInfo(); }
+  }
+  applyFtaDutyToCost(rate);
+  syncFtaVatRow();
+  setTab('cost');
+}
+/* 7번 결과 → 수출원가: 상대국 관세율(e_duty)과 DDP 관세·세금율(e_dest_tax = 관세 + (1 + 관세) × 부가세) */
+function applyFtaToExport() {
+  calcFta();
+  var info = window._ftaDutyInfo;
+  if (!info) return;
+  var ex = ftaExportRates(info.pass);
+  if (ex.duty === null) {
+    if ($('fta_apply_msg')) $('fta_apply_msg').style.display = '';
+    var el = $(info.pass ? 'fta_ex_pref' : 'fta_ex_mfn');
+    if (el) el.focus();
+    return;
+  }
+  setNumInput('e_duty', ex.duty);
+  if (ex.vat !== null) setNumInput('e_dest_tax', Math.round((ex.duty + (100 + ex.duty) * ex.vat / 100) * 100) / 100);
+  saveInputs();
+  calcExport();
+  setTab('export');
+}
 function syncFtaDutyBadges() {
   var info = window._ftaDutyInfo;
   var link = $('fta_duty_link') && $('fta_duty_link').checked;
@@ -14606,6 +14722,13 @@ function syncFtaDutyBadges() {
     if (!info) { el.textContent = t('fta.badgeNone'); el.className = 'fta-duty-badge'; return; }
     var verdictShort = t(info.pass ? 'fta.verdictPassShort' : 'fta.verdictFailShort');
     if (id === 'e_fta_badge') {
+      var exRate = ftaExportRates(info.pass).duty, exCur = Math.max(0, nval('e_duty') || 0);
+      if (exRate !== null) {
+        var same = Math.abs(exCur - exRate) < 1e-9, p = { agr: info.agrName, verdict: verdictShort, rate: fmtNum(exRate) };
+        el.textContent = same ? t('fta.badgeLinked', p) : t('fta.badgeCore', p) + ' · ' + t('fta.badgeDiffSuffix', { cur: fmtNum(exCur) });
+        el.className = 'fta-duty-badge' + (same ? (info.pass ? ' ok' : ' miss') : '');
+        return;
+      }
       el.textContent = t(info.pass ? 'fta.badgeExpPass' : 'fta.badgeExpFail', { agr: info.agrName, verdict: verdictShort });
       el.className = 'fta-duty-badge';
       return;
@@ -14825,6 +14948,8 @@ function resetFta() {
   if ($('fta_pref_rate')) $('fta_pref_rate').value = '0';
   if ($('fta_mfn_rate')) $('fta_mfn_rate').value = '8';
   if ($('fta_duty_link')) $('fta_duty_link').checked = false;
+  ['fta_ex_pref', 'fta_ex_mfn', 'fta_ex_vat'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+  if ($('fta_apply_msg')) $('fta_apply_msg').style.display = 'none';
   window._ftaDutyInfo = null;
   if ($('fta_duty_hint')) $('fta_duty_hint').textContent = t('fta.dutyHint');
   if ($('fta_hs6')) $('fta_hs6').value = '';
@@ -17614,6 +17739,7 @@ function getTabReportData(tab, opts) {
     ftaRows.push([t('fta.rowMfn'), mfnTxt]);
     ftaRows.push([t('fta.rowRate'), txt('fta_r_rate')]);
     ftaRows.push([t('fta.rowDuty'), txt('fta_r_duty')]);
+    ftaRows.push([t('fta.rowExDuty'), txt('fta_r_ex_duty')]);
 
     const compRows = [];
     if (rule && !rule.na) {
@@ -17719,7 +17845,8 @@ function getTabReportData(tab, opts) {
             [t('fta.rowVerdict'), txt('fta_r_verdict')],
             [t('fta.rowRate'), txt('fta_r_rate')],
             [t('fta.rowPrefMfn'), prefTxt + ' / ' + mfnTxt],
-            [t('fta.rowDuty'), txt('fta_r_duty')]
+            [t('fta.rowDuty'), txt('fta_r_duty')],
+            [t('fta.rowExDuty'), txt('fta_r_ex_duty')]
           ] },
           { heading: t('report.secFtaComp'), rows: compPdf },
           { heading: t('report.secFtaRate'), rows: rateRows.slice(0, 3) },
