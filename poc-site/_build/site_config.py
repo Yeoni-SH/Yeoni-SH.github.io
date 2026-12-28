@@ -23,3 +23,10 @@ ADSENSE_SCRIPT = (
     '     crossorigin="anonymous"></script>'
 )
 ADS_TXT = f'google.com, {ADSENSE_PUBLISHER_ID}, DIRECT, f08c47fec0942fa0\n'
+
+# GoatCounter 방문 분석 — 계정 이름(https://계정이름.goatcounter.com). 쿠키를 쓰지 않는다.
+# 스크립트는 한·영 모든 공개 페이지의 <head>에 한 번만 들어간다(피클 미니앱 제외).
+STATS_CODE = 'yeonilogi'
+STATS_SCRIPT = (
+    f'<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://{STATS_CODE}.goatcounter.com/count"></script>'
+)
