@@ -22,9 +22,13 @@ Cloudflare Worker "calc-feedback-relay" ─(2차 필터)
    │  운영자가 라벨을 단다 (3차 = 사람 승인)
    ├─ `검토대기` → 읽었지만 판단 보류 (`검토전` 자동 제거)
    ├─ `승인`   → GitHub Action이 공개 저장소에 이슈로 게시 → 접수함 이슈에 링크 댓글 → 닫힘
-   └─ `비채택` → 비채택 댓글 → 닫힘 (공개되지 않음, 접수함에만 보관)
+   └─ `비채택` → 비채택 댓글 → 닫힘 (공개되지 않음)
+   │
+   └─ 닫힌 날부터 90일 뒤 삭제 (`cleanup.yml`)
 ```
 
+- 공개 이슈에는 브라우저 정보·언어·화면 크기를 싣지 않습니다(`review.yml`이 게시 직전에 지움).
+- 보유 기간 90일은 개인정보처리방침 2항·8항과 같은 값입니다. 바꾸려면 `cleanup.yml`의 `KEEP_DAYS`와 `site_pages.py`(한·영)를 함께 고칩니다.
 - 승인 전에 접수함 이슈의 제목·본문을 고치면 **고친 내용 그대로** 게시됩니다.
 - 자동 필터가 잘못 거른 글은 다시 열고 `비채택`·`자동필터` 라벨을 지운 뒤 `승인`을 달면 게시됩니다.
 
@@ -36,12 +40,13 @@ Cloudflare Worker "calc-feedback-relay" ─(2차 필터)
 | `wrangler.toml` | Cloudflare Worker | 설정 (접수함 이름, 허용 출처, 분당 횟수 제한) |
 | `inbox-repo/.github/workflows/review.yml` | **접수함 저장소**에 복사 | 검토대기 / 승인 / 비채택 처리 |
 | `inbox-repo/.github/workflows/daily-summary.yml` | **접수함 저장소**에 복사 | 매일 저녁 8시 "검토전 n건 · 검토대기 n건" 요약 |
+| `inbox-repo/.github/workflows/cleanup.yml` | **접수함 저장소**에 복사 | 닫힌 지 90일 지난 의견 삭제 |
 
 ## 설치 순서 (상광 님이 하실 일, 약 20분)
 
 ### 1. 접수함 저장소 만들기
 1. https://github.com/new → 이름 `calc-feedback-inbox`, **Private** 선택 → 만들기
-2. 이 폴더의 `inbox-repo/.github/workflows/` 안 파일 2개(`review.yml`, `daily-summary.yml`)를 접수함 저장소의 같은 경로에 올리기
+2. 이 폴더의 `inbox-repo/.github/workflows/` 안 파일 3개(`review.yml`, `daily-summary.yml`, `cleanup.yml`)를 접수함 저장소의 같은 경로에 올리기
 3. 접수함 저장소 → Issues → Labels에서 라벨 10개 만들기:
    `요약` · `검토전` · `검토대기` · `승인` · `비채택` · `자동필터` · `기능제안` · `버그` · `데이터요청` · `기타`
    (공개 저장소 `Yeoni-SH.github.io`에도 `기능제안` · `버그` · `데이터요청` · `기타` 4개를 만들어 두면 게시될 때 분류 라벨이 붙습니다)
@@ -53,6 +58,8 @@ https://github.com/settings/personal-access-tokens/new 에서 **Fine-grained tok
 |---|---|---|---|
 | ① 접수용 | `calc-feedback-inbox` 만 | Issues: Read and write | Cloudflare Worker 비밀 변수 `GITHUB_TOKEN` |
 | ② 게시용 | `Yeoni-SH.github.io` 만 | Issues: Read and write | 접수함 저장소 → Settings → Secrets and variables → Actions → `PUBLIC_REPO_TOKEN` |
+
+(선택) 90일 자동 삭제까지 맡기려면 접수함 저장소를 관리할 수 있는 토큰을 접수함 저장소의 비밀 변수 `INBOX_DELETE_TOKEN`으로 넣습니다. 없으면 `cleanup.yml`이 실패로 끝나면서 지울 이슈 번호를 알려 주므로, 그 이슈를 열어 오른쪽 아래 **Delete issue**로 지웁니다.
 
 유효기간은 1년 정도로 두고, 만료 전에 새로 발급해 같은 이름으로 바꿔 넣으면 됩니다.
 

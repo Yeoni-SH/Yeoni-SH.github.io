@@ -14,6 +14,11 @@ SITE_UPDATED = '2026-12-28'
 # 개인정보처리방침 7항에만 표시한다. 일반 문의는 의견개진 코너로만 받는다(상광 요청 2026-12-27).
 PRIVACY_EMAIL = 'seserea2@naver.com'
 
+# 개인정보처리방침 7항에 표시하는 보호책임자 이름(한·영). 실명으로 바꿀 때는 이 두 줄만 고친다.
+# 개인정보 보호법 제30조 제1항 제6호는 보호책임자의 성명 또는 담당 부서의 명칭과 연락처를 적도록 한다.
+PRIVACY_OFFICER_KO = '운영자 Yeoni'
+PRIVACY_OFFICER_EN = 'Yeoni (site operator)'
+
 # Google AdSense 게시자 ID · 로더 스크립트 · ads.txt
 # 스크립트는 공개 HTML(한·영 계산기·소개·가이드)의 <head>에 한 번만 들어간다(피클 미니앱 · 개인정보처리방침 · 문의 제외).
 ADSENSE_PUBLISHER_ID = 'pub-5990051991007008'
