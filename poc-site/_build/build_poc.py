@@ -876,7 +876,7 @@ def build_calc_index():
       if (!g) return;
       html += '<a class="rg-card" href="guides/' + LC_SLUGS[no] + '.html">' +
         '<span class="rg-no">' + no + '</span>' +
-        '<span class="rg-t"><b>' + (en ? g.e : g.t) + '</b><span>' + (en ? 'Linked tab · ' + label : label + ' 탭 연동') + '</span></span></a>';
+        '<span class="rg-t"><b>' + (en ? g.e : g.t) + '</b><span>' + (en ? 'Linked tab: ' + label : label + ' 탭 연동') + '</span></span></a>';
     }});
     grid.innerHTML = html;
   }}
