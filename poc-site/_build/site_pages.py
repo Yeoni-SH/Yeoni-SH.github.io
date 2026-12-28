@@ -12,6 +12,7 @@ GOOGLE_PARTNER = 'https://policies.google.com/technologies/partner-sites'
 ADS_SETTINGS = 'https://adssettings.google.com'
 ABOUT_ADS = 'https://www.aboutads.info/choices/'
 GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
+STATS_PRIVACY = 'https://www.goatcounter.com/privacy'
 
 
 def ext(url, label):
@@ -86,15 +87,17 @@ PRIVACY = {
                 f'<b>쿠키 거부</b>: 브라우저 설정에서 쿠키를 차단하거나 지울 수 있습니다. 차단해도 계산기는 쓸 수 있습니다.',
                 f'자세한 내용: {ext(GOOGLE_ADS, "Google 광고와 쿠키")} · {ext(GOOGLE_PARTNER, "파트너 사이트의 정보를 Google이 사용하는 방법")}')),
             card('4. 접속 기록',
-                 f'    <p>사이트는 GitHub Pages에서 제공됩니다. GitHub는 보안을 위해 방문자의 IP 주소를 기록하고 보관합니다({ext(GITHUB_PRIVACY, "GitHub 개인정보 보호정책")}). 운영자는 이 기록을 받지 않으며, 별도의 방문 분석 도구를 쓰지 않습니다.</p>'),
+                 f'    <p>사이트는 GitHub Pages에서 제공됩니다. GitHub는 보안을 위해 방문자의 IP 주소를 기록하고 보관합니다({ext(GITHUB_PRIVACY, "GitHub 개인정보 보호정책")}). 운영자는 이 기록을 받지 않습니다.</p>\n' + items(
+                     '<b>방문 통계</b>: 사이트 개선을 위해 방문 분석 도구 GoatCounter를 사용합니다. 방문한 페이지와 시각, 유입 경로, 브라우저·운영체제, 화면 크기, 언어, 국가(일부 국가는 지역), 계산기에서 누른 탭 이름을 집계합니다. 계산기 입력값은 보내지 않습니다.',
+                     f'<b>쿠키·IP 주소</b>: GoatCounter는 방문 통계에 쿠키를 쓰지 않습니다. IP 주소와 브라우저 정보는 중복 방문을 가려내기 위해 최대 8시간 메모리에서만 처리하고 저장하지 않습니다({ext(STATS_PRIVACY, "GoatCounter 개인정보 보호정책")}).')),
             card('5. 제3자 제공과 국외 처리',
-                 '    <p>운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 위 3·4항의 정보는 Google과 GitHub가, 2항의 의견개진 정보는 Cloudflare와 GitHub가 처리하며, 미국 등 국외 서버에서 처리될 수 있습니다.</p>'),
+                 '    <p>운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 3항의 광고 정보는 Google이, 4항의 접속 기록은 GitHub가, 2항의 의견개진 정보는 Cloudflare와 GitHub가, 4항의 방문 통계는 GoatCounter(서버: 독일·핀란드)가 처리하며, 미국·유럽 등 국외 서버에서 처리될 수 있습니다.</p>'),
             card('6. 이용자의 권리',
                  '    <p>보내신 문의에 담긴 개인정보의 열람·정정·삭제·처리정지를 요청할 수 있습니다. 아래 7항의 연락처로 요청하시면 처리합니다.</p>'),
             card('7. 개인정보 보호 담당',
                  '    <p>운영자 Yeoni · {email}</p>\n    <p>개인정보 침해 상담은 개인정보침해신고센터(국번 없이 118)에서도 받을 수 있습니다.</p>'),
             card('8. 변경 안내',
-                 '    <p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 표시합니다.</p>\n    <p>2026-12-28: 일반 문의 창구를 의견개진 코너로 통일하고, 메일은 개인정보 관련 요청에만 쓰도록 바꿨습니다.</p>'),
+                 '    <p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 표시합니다.</p>\n    <p>2026-12-28: 일반 문의 창구를 의견개진 코너로 통일하고, 메일은 개인정보 관련 요청에만 쓰도록 바꿨습니다. 쿠키를 쓰지 않는 방문 통계 도구(GoatCounter)를 추가했습니다.</p>'),
         ]),
     },
     'en': {
@@ -120,15 +123,17 @@ PRIVACY = {
                 '<b>Refuse cookies</b>: you can block or delete cookies in your browser settings. The calculator still works.',
                 f'More information: {ext(GOOGLE_ADS, "Google advertising and cookies")} · {ext(GOOGLE_PARTNER, "How Google uses information from partner sites")}')),
             card('4. Access logs',
-                 f'    <p>The site is hosted on GitHub Pages. GitHub logs and stores visitor IP addresses for security purposes ({ext(GITHUB_PRIVACY, "GitHub Privacy Statement")}). The operator does not receive these logs and does not use a separate analytics tool.</p>'),
+                 f'    <p>The site is hosted on GitHub Pages. GitHub logs and stores visitor IP addresses for security purposes ({ext(GITHUB_PRIVACY, "GitHub Privacy Statement")}). The operator does not receive these logs.</p>\n' + items(
+                     '<b>Visitor statistics</b>: the site uses GoatCounter to see how it is used and improve it. It counts pages visited and when, referring sites, browser and operating system, screen size, language, country (region for some countries) and the names of calculator tabs clicked. Calculator entries are not sent.',
+                     f'<b>Cookies and IP addresses</b>: GoatCounter does not use cookies for these statistics. Your IP address and browser information are held in memory for up to 8 hours to recognize repeat visits and are not stored ({ext(STATS_PRIVACY, "GoatCounter privacy policy")}).')),
             card('5. Third parties and transfers',
-                 '    <p>The operator does not sell your personal information or give it to third parties. Google and GitHub process the information in sections 3 and 4, and Cloudflare and GitHub process feedback-form data in section 2; this may happen in the United States or other countries.</p>'),
+                 '    <p>The operator does not sell your personal information or give it to third parties. Google processes the advertising data in section 3, GitHub the access logs in section 4, GoatCounter the visitor statistics in section 4 (servers in Germany and Finland), and Cloudflare and GitHub the feedback-form data in section 2; this may happen in the United States, Europe or other countries.</p>'),
             card('6. Your rights',
                  '    <p>You can ask to access, correct, delete or stop the use of personal information in messages you sent us. Send your request to the contact in section 7.</p>'),
             card('7. Privacy contact',
                  '    <p>Operator: Yeoni · {email}</p>'),
             card('8. Changes',
-                 '    <p>If this policy changes, the changes and the new effective date will be shown on this page.</p>\n    <p>2026-12-28: general inquiries now go through the feedback form only. Email is used only for privacy requests.</p>'),
+                 '    <p>If this policy changes, the changes and the new effective date will be shown on this page.</p>\n    <p>2026-12-28: general inquiries now go through the feedback form only. Email is used only for privacy requests. A cookie-free visitor statistics tool (GoatCounter) was added.</p>'),
         ]),
     },
 }

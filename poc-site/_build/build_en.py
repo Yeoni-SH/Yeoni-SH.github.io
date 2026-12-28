@@ -4,7 +4,7 @@
 영문판(/en/) · 검색엔진 태그 빌드 스크립트
 - 한국어 사이트 폴더(index.html, about.html, guides/*.html)와 calc-guides/en/*.md 를 읽어
   1) en/index.html · en/about.html · en/guides/*.html 을 만들고
-  2) 한·영 페이지에 canonical · hreflang · og 태그와 AdSense 스크립트를 넣고
+  2) 한·영 페이지에 canonical · hreflang · og 태그와 AdSense · 방문 분석 스크립트를 넣고
   3) 한·영 privacy.html · contact.html 을 만들고(본문은 site_pages.py)
   4) sitemap.xml · robots.txt · 404.html · 파비콘을 다시 쓴다.
 - CSS는 한국어 페이지의 <style>을 그대로 가져와 서식·폰트가 항상 같다.
@@ -20,7 +20,7 @@ import re
 import shutil
 
 import site_pages
-from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT, PRIVACY_EMAIL
+from site_config import SITE_BASE, SITE_UPDATED, ADSENSE_SCRIPT, STATS_SCRIPT, PRIVACY_EMAIL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC_KO = os.path.join(ROOT, 'calc-guides')
@@ -145,16 +145,19 @@ ADSENSE_RE = re.compile(
     r'\s+crossorigin="anonymous"></script>\n?')
 
 
+STATS_RE = re.compile(r'<script async src="https://gc\.zgo\.at/count\.js"[^>]*></script>\n')
+
+
 def set_head(page, rel, **kw):
     head, rest = page.split('</head>', 1)
     head = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', head, flags=re.S)
     head = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:image"[^>]*>\n', '', head)
     # AdSense 스크립트는 이미 있으면 지우고 <head> 끝에 한 번만 다시 넣는다
-    head = ADSENSE_RE.sub('', head)
+    head = STATS_RE.sub('', ADSENSE_RE.sub('', head))
     head = re.sub(r'<link rel="icon"[^>]*>\n', '', head)
     icon = favicon_links('../' * rel.count('/'))
     ads = '' if os.path.basename(rel) in NO_AD_PAGES else ADSENSE_SCRIPT + '\n'
-    return head + icon + head_block(rel, **kw) + ads + '</head>' + rest
+    return head + icon + head_block(rel, **kw) + ads + STATS_SCRIPT + '\n</head>' + rest
 
 
 # ---------------------------------------------------------------- 계산기 언어별 주소
@@ -198,7 +201,21 @@ def lang_scripts(page_lang):
 }})();
 </script>
 '''
-    return first, last
+    return first, last + tab_stats_script(page_lang)
+
+
+def tab_stats_script(page_lang):
+    """다른 탭을 누를 때마다 방문 분석 도구에 탭 이름만 보낸다. 계산기 입력값은 보내지 않는다."""
+    label = '탭' if page_lang == 'ko' else 'EN tab'
+    return f'''<script id="tab_stats">
+/* 탭 사용 기록: 누른 탭의 이름만 보낸다(입력값은 보내지 않는다). 이미 열린 탭은 세지 않는다 */
+document.addEventListener('click', function (e) {{
+  var b = e.target.closest('.tab-btn');
+  if (!b || b.classList.contains('active') || !window.goatcounter || !goatcounter.count) return;
+  goatcounter.count({{ path: 'tab-{page_lang}-' + b.dataset.tab, title: '{label}: ' + b.textContent.trim(), event: true, no_session: true }});
+}}, true);
+</script>
+'''
 
 
 def html_js(s):
@@ -206,7 +223,7 @@ def html_js(s):
 
 
 def add_lang_scripts(page, page_lang):
-    page = re.sub(r'<script id="lang_(?:route|switch)">.*?</script>\n', '', page, flags=re.S)
+    page = re.sub(r'<script id="(?:lang_route|lang_switch|tab_stats)">.*?</script>\n', '', page, flags=re.S)
     first, last = lang_scripts(page_lang)
     page = sub_once(page, '<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n' + first)
     i = page.rindex('</body>')
@@ -647,9 +664,9 @@ def build_404(site):
     page = sub_once(page, 'href="./en/about.html"', 'href="./en/"')
     head, rest = page.split('</head>', 1)
     head = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', head, flags=re.S)
-    head = ADSENSE_RE.sub('', re.sub(r'<link rel="icon"[^>]*>\n|<meta (?:name="description"|property="og:)[^>]*>\n', '', head))
+    head = STATS_RE.sub('', ADSENSE_RE.sub('', re.sub(r'<link rel="icon"[^>]*>\n|<meta (?:name="description"|property="og:)[^>]*>\n', '', head)))
     head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(site_pages.NOT_FOUND["title"], quote=False)}</title>', head, count=1)
-    page = head + favicon_links('/') + '<meta name="robots" content="noindex">\n</head>' + rest
+    page = head + favicon_links('/') + '<meta name="robots" content="noindex">\n' + STATS_SCRIPT + '\n</head>' + rest
     page = page.replace('href="./index.html"', 'href="/"').replace('href="./', 'href="/')
     write(os.path.join(site, '404.html'), page)
 
