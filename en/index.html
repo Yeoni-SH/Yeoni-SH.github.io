@@ -2320,7 +2320,7 @@
         <div style="font-size:12px;font-weight:700;color:var(--ink)">Determined duty rate (applied to Import Cost)</div>
         <div class="grid-2" style="gap:6px">
           <div class="field" style="margin:0"><label>Preferential (agreement) rate (%)</label><input id="fta_pref_rate" type="text" data-num="1" inputmode="decimal" value="0" min="0" max="100" step="0.1" oninput="onFtaPrefRateInput()"></div>
-          <div class="field" style="margin:0"><label>MFN rate (base/WTO, % · linked to HS item)</label><input id="fta_mfn_rate" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
+          <div class="field" style="margin:0"><label>MFN rate (base/WTO) (%)</label><input id="fta_mfn_rate" type="text" data-num="1" inputmode="decimal" value="8" min="0" max="100" step="0.1"></div>
         </div>
         <div class="fta-badge" id="fta_duty_decided" style="margin:0;font-size:12px;min-height:34px">-</div>
         <label class="chk-row chk-compact" style="margin:0;background:var(--surface)"><input type="checkbox" id="fta_duty_link"><span>Auto-apply to Import Cost duty rate</span></label>
@@ -2333,7 +2333,7 @@
           <div class="field" style="margin:0"><label data-i18n="fta.exMfn">MFN rate (%)</label><input id="fta_ex_mfn" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
           <div class="field" style="margin:0"><label data-i18n="fta.exVat">VAT rate (%)</label><input id="fta_ex_vat" type="text" data-num="1" inputmode="decimal" value="" min="0" max="100" step="0.1"></div>
         </div>
-        <div class="field-hint" style="margin:0" data-i18n="fta.exHint">The determined rate above is an import-side rate and is not used for exports · Enter rates from the buyer country's tariff schedule · FTA rate applies if origin is met, MFN rate if not</div>
+        <div class="field-hint" style="margin:0" data-i18n="fta.exHint">The determined rate above is an import-side rate and is not used for exports. Enter rates from the buyer country's tariff schedule. FTA rate applies if origin is met, MFN rate if not</div>
       </div>
     </div>
 
@@ -4396,27 +4396,27 @@ const I18N = {
     "sur.pcHint": "각 항목의 ×1/×대 버튼으로 컨테이너 단위 부대비용(× 컨테이너 대수)을 켜고 끌 수 있습니다.",
     "fta.dutyTitle": "결정 관세율 (수입원가 자동 반영)",
     "fta.prefRate": "적용(협정) 관세율 (%)",
-    "fta.mfnRate": "기본·WTO 관세율 (MFN, % · HS 품목 연동)",
+    "fta.mfnRate": "기본/WTO 관세율 (%)",
     "fta.dutyLink": "수입원가 관세율 자동 반영",
-    "fta.dutyDecidedMfn": "{agr} 적격이나 기본·WTO 세율이 더 낮음 → {rate}% 적용 (협정세율 {pref}%)",
-    "fta.dutySrcMfnLow": "기본·WTO 세율 (협정세율보다 낮음)",
-    "fta.dutyHintWto": "HS '{name}' 기본세율 {base}%에 우선해 WTO 협정세율 {duty}% 자동 반영 (WTO 회원국산 기준) · 협정세율은 관세율표 확인 후 입력",
+    "fta.dutyDecidedMfn": "{agr} 적격이나 기본/WTO 세율이 더 낮음 → {rate}% 적용 (협정세율 {pref}%)",
+    "fta.dutySrcMfnLow": "기본/WTO 세율 (협정세율보다 낮음)",
+    "fta.dutyHintWto": "HS '{name}' 기본세율 {base}%에 우선해 WTO 협정세율 {duty}% 자동 반영 (WTO 회원국산 기준). 협정세율은 관세율표 확인 후 입력",
     "report.wtoFirst": "기본세율에 우선해 WTO 협정세율 적용",
     "fta.dutyDecidedPass": "{agr} 적격 → 협정세율 {rate}% 적용",
-    "fta.dutyDecidedNone": "{agr} 적격이나 협정세율 미양허 → 기본·WTO 세율 {rate}% 적용",
-    "fta.dutyDecidedComplex": "{agr} 적격이나 쿼터·복합세율 품목 → 기본·WTO 세율 {rate}% 우선 적용 (별표 확인 후 협정세율 직접 입력)",
-    "fta.dutySrcNoPref": "기본·WTO 세율 (협정세율 없음·별표 확인)",
-    "fta.dutyDecidedNeed": "이 HS·협정의 세율 자료가 없습니다 → 세율을 직접 입력하면 수입원가에 반영됩니다",
+    "fta.dutyDecidedNone": "{agr} 적격이나 협정세율 미양허 → 기본/WTO 세율 {rate}% 적용",
+    "fta.dutyDecidedComplex": "{agr} 적격이나 쿼터/복합세율 품목 → 기본/WTO 세율 {rate}% 우선 적용 (별표 확인 후 협정세율 직접 입력)",
+    "fta.dutySrcNoPref": "기본/WTO 세율 (협정세율 없음, 별표 확인)",
+    "fta.dutyDecidedNeed": "이 HS/협정의 세율 자료가 없습니다 → 세율을 직접 입력하면 수입원가에 반영됩니다",
     "fta.dutyNeed": "세율 입력 필요",
-    "fta.badgeNeed": "7. 원산지결정: {agr} 세율 입력 필요 · 현재 {cur}% 유지",
+    "fta.badgeNeed": "7. 원산지결정: {agr} 세율 입력 필요, 현재 {cur}% 유지",
     "fta.dutyDecidedFail": "{agr} 미충족 → MFN {rate}% 적용",
-    "fta.dutyVal": "{rate}% · {src}",
+    "fta.dutyVal": "{rate}%, {src}",
     "fta.dutySrcPref": "협정세율 (원산지 충족)",
     "fta.dutySrcMfn": "MFN 세율 (원산지 미충족)",
-    "fta.dutyHint": "협정세율은 관세율표(FTA-PASS·관세청 FTA포털) 확인 후 입력 (빈칸이면 반영 안 함) · MFN은 HS 품목 선택 시 자동",
-    "fta.dutyHintHs": "HS '{name}' 기본 관세율 {duty}% 자동 반영 · 협정세율은 관세율표 확인 후 입력",
+    "fta.dutyHint": "협정세율은 관세율표(FTA-PASS/관세청 FTA포털) 확인 후 입력 (빈칸이면 반영 안 함). 기본/WTO 관세율(MFN)은 HS 품목 선택 시 자동",
+    "fta.dutyHintHs": "HS '{name}' 기본 관세율 {duty}% 자동 반영. 협정세율은 관세율표 확인 후 입력",
     "fta.rowPref": "적용(협정) 관세율",
-    "fta.rowMfn": "기본·WTO 관세율 (MFN)",
+    "fta.rowMfn": "기본/WTO 관세율 (MFN)",
     "fta.rowDuty": "결정 관세율 (수입원가 반영)",
     "fta.verdictPassShort": "적격",
     "fta.verdictFailShort": "미충족",
@@ -4426,18 +4426,18 @@ const I18N = {
     "fta.exPref": "협정세율 (%)",
     "fta.exMfn": "기본세율 (%)",
     "fta.exVat": "부가세율 (%)",
-    "fta.exHint": "위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음 · 상대국 관세율표 확인 후 입력 · 원산지 충족이면 협정세율, 미충족이면 기본세율 반영",
+    "fta.exHint": "위 결정 관세율은 한국 수입세율이라 수출에는 쓰지 않음. 상대국 관세율표 확인 후 입력. 원산지 충족이면 협정세율, 미충족이면 기본세율 반영",
     "fta.exNeed": "상대국 세율을 먼저 입력하세요. 원산지 충족이면 협정세율, 미충족이면 기본세율이 필요합니다.",
     "fta.exNone": "미입력",
-    "fta.exVatSuffix": " · 부가세 {vat}%",
+    "fta.exVatSuffix": ", 부가세 {vat}%",
     "fta.rowVat": "수입 부가세율 (수입원가 반영)",
     "fta.rowExDuty": "상대국 관세율 (수출원가 반영)",
-    "fta.vatItem": "{vat}% · {name}",
-    "fta.vatKeep": "{vat}% · 수입원가 현재값 유지",
+    "fta.vatItem": "{vat}%, {name}",
+    "fta.vatKeep": "{vat}%, 수입원가 현재값 유지",
     "fta.badgeNone": "7. 원산지결정: -",
     "fta.badgeLinked": "7. 원산지결정: {agr} {verdict} → {rate}% 적용",
     "fta.badgeCore": "7. 원산지결정: {agr} {verdict} → 결정 {rate}%",
-    "fta.badgeOffSuffix": "자동 반영 꺼짐 · 현재 {cur}% (직접 입력)",
+    "fta.badgeOffSuffix": "자동 반영 꺼짐, 현재 {cur}% (직접 입력)",
     "fta.badgeDiffSuffix": "현재 {cur}% (직접 입력)",
     "export.dutyLbl": "수입국(바이어) 관세율 (%, 직접 입력)",
     "export.buyerDutyUnitLbl": "바이어 예상 관세 부담 (EA당)",
@@ -4914,7 +4914,7 @@ const I18N = {
     "report.secFtaRate": "3. 2026 실행세율 vs 2027 예정 협정세율",
     "fta.compSrcLbl": "출처",
     "fta.rateSrcLbl": "세율 출처",
-    "fta.rowPrefMfn": "협정세율(2026) / 기본·WTO 세율(MFN)",
+    "fta.rowPrefMfn": "협정세율(2026) / MFN 세율",
     "fta.rowRvcDetail": "RVC 산출 (BD · BU · MaxNOM · NC)",
     "fta.rowBaseVnm": "기준가격 · VNM",
     "fta.rateColRow": "2026 열 / 2027 열",
@@ -6265,25 +6265,25 @@ const I18N = {
     "sur.pcHint": "Use the ×1/×CT button on each row to apply the container count to per-container surcharges.",
     "fta.dutyTitle": "Determined duty rate (applied to Import Cost)",
     "fta.prefRate": "Preferential (agreement) rate (%)",
-    "fta.mfnRate": "MFN rate (base/WTO, % · linked to HS item)",
+    "fta.mfnRate": "MFN rate (base/WTO) (%)",
     "fta.dutyLink": "Auto-apply to Import Cost duty rate",
     "fta.dutyDecidedMfn": "{agr} qualified, but the MFN rate is lower → {rate}% applied (preferential {pref}%)",
     "fta.dutySrcMfnLow": "MFN (lower than the preferential rate)",
-    "fta.dutyHintWto": "HS '{name}' WTO rate {duty}% linked ahead of the {base}% base rate (WTO member origin) · enter the preferential rate from the tariff schedule",
+    "fta.dutyHintWto": "HS '{name}' WTO rate {duty}% linked ahead of the {base}% base rate (WTO member origin). Enter the preferential rate from the tariff schedule",
     "report.wtoFirst": "WTO rate applied ahead of the base rate",
     "fta.dutyDecidedPass": "{agr} qualified → {rate}% preferential duty applied",
     "fta.dutyDecidedNone": "{agr} qualified, but no preferential rate is conceded → MFN {rate}% applied",
     "fta.dutyDecidedComplex": "{agr} qualified, but the item has a quota or compound rate → MFN {rate}% applied for now (check the annex and enter the preferential rate)",
-    "fta.dutySrcNoPref": "MFN (no preferential rate · check the annex)",
+    "fta.dutySrcNoPref": "MFN (no preferential rate, check the annex)",
     "fta.dutyDecidedNeed": "No rate data for this HS code and agreement → enter the rate to apply it to Import Cost",
     "fta.dutyNeed": "Rate needed",
-    "fta.badgeNeed": "Origin: {agr} rate needed · keeping {cur}%",
+    "fta.badgeNeed": "Origin: {agr} rate needed, keeping {cur}%",
     "fta.dutyDecidedFail": "{agr} not qualified → MFN {rate}% duty applied",
-    "fta.dutyVal": "{rate}% · {src}",
+    "fta.dutyVal": "{rate}%, {src}",
     "fta.dutySrcPref": "Preferential (origin met)",
     "fta.dutySrcMfn": "MFN base (origin not met)",
-    "fta.dutyHint": "Preferential rate: enter from the tariff schedule (FTA-PASS · Korea Customs FTA portal) (not applied if blank) · MFN auto-filled by HS item",
-    "fta.dutyHintHs": "HS '{name}' MFN {duty}% linked · enter the preferential rate from the tariff schedule",
+    "fta.dutyHint": "Preferential rate: enter from the tariff schedule (FTA-PASS, Korea Customs FTA portal), not applied if blank. MFN auto-filled by HS item",
+    "fta.dutyHintHs": "HS '{name}' MFN {duty}% linked. Enter the preferential rate from the tariff schedule",
     "fta.rowPref": "Preferential rate",
     "fta.rowMfn": "MFN rate (base/WTO)",
     "fta.rowDuty": "Determined duty rate (applied to Import Cost)",
@@ -6295,18 +6295,18 @@ const I18N = {
     "fta.exPref": "FTA rate (%)",
     "fta.exMfn": "MFN rate (%)",
     "fta.exVat": "VAT rate (%)",
-    "fta.exHint": "The determined rate above is an import-side rate and is not used for exports · Enter rates from the buyer country's tariff schedule · FTA rate applies if origin is met, MFN rate if not",
+    "fta.exHint": "The determined rate above is an import-side rate and is not used for exports. Enter rates from the buyer country's tariff schedule. FTA rate applies if origin is met, MFN rate if not",
     "fta.exNeed": "Enter the buyer-country rate first: the FTA rate if origin is met, the MFN rate if not.",
     "fta.exNone": "Not entered",
-    "fta.exVatSuffix": " · VAT {vat}%",
+    "fta.exVatSuffix": ", VAT {vat}%",
     "fta.rowVat": "Import VAT rate (applied to Import Cost)",
     "fta.rowExDuty": "Buyer-country duty rate (applied to Export Price)",
-    "fta.vatItem": "{vat}% · {name}",
-    "fta.vatKeep": "{vat}% · current Import Cost value kept",
+    "fta.vatItem": "{vat}%, {name}",
+    "fta.vatKeep": "{vat}%, current Import Cost value kept",
     "fta.badgeNone": "Origin: -",
     "fta.badgeLinked": "Origin: {agr} {verdict} → {rate}% applied",
     "fta.badgeCore": "Origin: {agr} {verdict} → {rate}% determined",
-    "fta.badgeOffSuffix": "auto-apply off · currently {cur}% (manual)",
+    "fta.badgeOffSuffix": "auto-apply off, currently {cur}% (manual)",
     "fta.badgeDiffSuffix": "currently {cur}% (manual)",
     "export.dutyLbl": "Buyer-country duty rate (%, enter manually)",
     "export.buyerDutyUnitLbl": "Buyer estimated duty (per EA)",
@@ -16392,9 +16392,9 @@ function calcFtaDuty(ag, pass) {
   var prefRate = Math.max(0, nval('fta_pref_rate') || 0);
   var mfnRate = Math.max(0, nval('fta_mfn_rate') || 0);
   var prefBlank = String($('fta_pref_rate').value).trim() === '', mfnBlank = String($('fta_mfn_rate').value).trim() === '';
-  // 협정세율이 기본·WTO 세율보다 높으면 낮은 쪽을 쓴다 (FTA관세특례법 제5조)
+  // 협정세율이 기본/WTO 세율보다 높으면 낮은 쪽을 쓴다 (FTA관세특례법 제5조)
   var mfnLower = pass && !prefBlank && !mfnBlank && mfnRate < prefRate;
-  // 미양허·쿼터·복합세율이라 협정세율 칸을 기본·WTO 세율로 채운 경우. 협정세율로 표시하지 않는다
+  // 미양허·쿼터·복합세율이라 협정세율 칸을 기본/WTO 세율로 채운 경우. 협정세율로 표시하지 않는다
   var noPref = pass && !mfnLower && !ftaRateState.manual ? ftaRateState.noPref : '';
   var rate = pass && !mfnLower ? prefRate : mfnRate;
   // 필요한 세율 칸이 비어 있으면 0%로 보지 않고, 입력할 때까지 수입원가에 넘기지 않는다
@@ -16516,7 +16516,7 @@ function syncFtaDutyBadges() {
       var exRate = ftaExportRates(info.pass).duty, exCur = Math.max(0, nval('e_duty') || 0);
       if (exRate !== null) {
         var same = Math.abs(exCur - exRate) < 1e-9, p = { agr: info.agrName, verdict: verdictShort, rate: fmtNum(exRate) };
-        el.textContent = same ? t('fta.badgeLinked', p) : t('fta.badgeCore', p) + ' · ' + t('fta.badgeDiffSuffix', { cur: fmtNum(exCur) });
+        el.textContent = same ? t('fta.badgeLinked', p) : t('fta.badgeCore', p) + ', ' + t('fta.badgeDiffSuffix', { cur: fmtNum(exCur) });
         el.className = 'fta-duty-badge' + (same ? (info.pass ? ' ok' : ' miss') : '');
         return;
       }
@@ -16530,10 +16530,10 @@ function syncFtaDutyBadges() {
       txt = t('fta.badgeNeed', { agr: info.agrName, cur: fmtNum(cur) });
       el.className = 'fta-duty-badge';
     } else if (!link) {
-      txt = t('fta.badgeCore', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) }) + ' · ' + t('fta.badgeOffSuffix', { cur: fmtNum(cur) });
+      txt = t('fta.badgeCore', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) }) + ', ' + t('fta.badgeOffSuffix', { cur: fmtNum(cur) });
       el.className = 'fta-duty-badge';
     } else if (Math.abs(cur - info.rate) > 1e-9) {
-      txt = t('fta.badgeCore', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) }) + ' · ' + t('fta.badgeDiffSuffix', { cur: fmtNum(cur) });
+      txt = t('fta.badgeCore', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) }) + ', ' + t('fta.badgeDiffSuffix', { cur: fmtNum(cur) });
       el.className = 'fta-duty-badge';
     } else {
       txt = t('fta.badgeLinked', { agr: info.agrName, verdict: verdictShort, rate: fmtNum(info.rate) });
@@ -17474,7 +17474,7 @@ function applyFtaRateAuto(force) {
   var pp = ftaRatePart(cur);
   if (pp) fill = pp[1];
   else if (cur === 'x' || String(cur).indexOf('c:') === 0) {
-    // 협정세율을 숫자로 정할 수 없으면 기본·WTO 세율을 넣는다. 비워 두면 0%나 이전 품목 세율이 수입원가로 넘어간다
+    // 협정세율을 숫자로 정할 수 없으면 기본/WTO 세율을 넣는다. 비워 두면 0%나 이전 품목 세율이 수입원가로 넘어간다
     fill = Math.max(0, nval('fta_mfn_rate') || 0);
     ftaRateState.noPref = cur === 'x' ? 'none' : 'complex';
   }
