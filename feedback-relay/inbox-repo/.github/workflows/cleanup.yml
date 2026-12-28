@@ -1,0 +1,51 @@
+# 의견 접수함 보유 기간 관리 (매일 새벽 4시 KST)
+#  - 검토가 끝나 닫힌 이슈를 닫힌 날부터 90일 뒤 영구 삭제한다 (개인정보처리방침 2항·8항과 같은 기간)
+#  - 이슈 삭제는 저장소 관리자 권한이 필요해 기본 토큰으로는 되지 않는다.
+#    비밀 변수 INBOX_DELETE_TOKEN 이 없거나 삭제에 실패하면 실행을 실패로 끝내고 지울 이슈를 알려 준다 → 직접 삭제
+name: 보유 기간 지난 의견 삭제
+
+on:
+  schedule:
+    - cron: '0 19 * * *'  # 19:00 UTC = 04:00 KST
+  workflow_dispatch: {}
+
+permissions:
+  issues: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          DELETE_TOKEN: ${{ secrets.INBOX_DELETE_TOKEN }}
+        with:
+          script: |
+            const KEEP_DAYS = 90;
+            const limit = Date.now() - KEEP_DAYS * 86400000;
+            const closed = await github.paginate(github.rest.issues.listForRepo,
+              { ...context.repo, state: 'closed', per_page: 100 });
+            const due = closed.filter(i => !i.pull_request && i.closed_at
+              && new Date(i.closed_at).getTime() < limit
+              && !(i.labels || []).some(l => l.name === '요약'));
+            if (due.length === 0) { core.notice('삭제할 의견 없음'); return; }
+
+            const left = [];
+            for (const i of due) {
+              let ok = false;
+              if (process.env.DELETE_TOKEN) {
+                const r = await fetch('https://api.github.com/graphql', {
+                  method: 'POST',
+                  headers: { Authorization: `Bearer ${process.env.DELETE_TOKEN}`, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    query: 'mutation($id: ID!) { deleteIssue(input: { issueId: $id }) { clientMutationId } }',
+                    variables: { id: i.node_id },
+                  }),
+                });
+                const res = await r.json().catch(() => ({}));
+                ok = r.ok && !res.errors && !!res.data;
+              }
+              if (!ok) left.push(`#${i.number}`);
+            }
+            core.notice(`삭제 ${due.length - left.length}건`);
+            if (left.length) core.setFailed(`보유 기간 ${KEEP_DAYS}일이 지난 의견을 직접 삭제해 주세요: ${left.join(', ')}`);

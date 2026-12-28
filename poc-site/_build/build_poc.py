@@ -279,6 +279,7 @@ def site_footer(ctx):
     <a href="#" data-modal="disc">면책조항</a> ·
     <a href="{pre}privacy.html">개인정보처리방침</a> ·
     <a href="{pre}contact.html">문의</a>
+    <div class="sf-copy">{site_pages.NOT_BROKER[0]}</div>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>'''
@@ -635,14 +636,14 @@ def build_hub():
 <div class="page-wrap">
   <header class="hub-head">
     <h1>물류·관세 실무 해설 가이드 18편</h1>
-    <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식·표·사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 고시환율 2026-12-20~26 · 2026.11 안전운임 고시 · HS 프리셋 1,000품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
+    <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식·표·사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 주간 고시환율 · 2026.11 안전운임 고시 · HS 프리셋 1,000품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
     <div class="hub-tools">
       {chips}
       <span class="hub-search"><input type="search" id="hub_q" placeholder="키워드 검색 (예: 리퍼, 인코텀즈, 부가세)" aria-label="가이드 검색"></span>
     </div>
   </header>
   <div class="hub-grid" id="hub_grid">{cards}</div>
-  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(USD 1,337.88 · EUR 1,436.60 · JPY 827.09/100엔 · CNY 199.60), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 1,000품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 24개 협정(2026-12-28 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시·세율을 확인해 주세요.</div>
+  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(예시 금액은 2026-12-20~26 USD 1,337.88, 10번 글은 2026-12-27~2027-01-02 USD 1,338.48), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 1,000품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 24개 협정(2026-12-28 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시·세율을 확인해 주세요.</div>
 </div>
 {site_footer('guides')}
 <script>
@@ -719,10 +720,10 @@ def build_about():
       <thead><tr><th>항목</th><th>기준</th></tr></thead>
       <tbody>
         <tr><td>관세청 고시환율</td><td>2026-12-27~2027-01-02 주간 고시 (USD 1,338.48 · EUR 1,430.50 · JPY 827.57/100엔 · CNY 199.46) — 계산기 내 잠금값, 운임 USD는 +2원</td></tr>
-        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장</td></tr>
-        <tr><td>HS 프리셋 · FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리, 기본관세율·부가세 포함) · FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회) · 필리핀·UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
+        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장 · 직전 고시 비교: 제2026-402호 (2026.08.01)</td></tr>
+        <tr><td>HS 프리셋 · FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리) · 품명 HSK 고시 제2026-34호, 기본세율 관세법 별표 관세율표, 부가세 부가가치세법 시행규칙 별표 1 (2026-12-27 대조) · FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회) · 필리핀·UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
         <tr><td>FTA 협정세율 · 보완적 규정</td><td>2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 944개 HSK × 24개 협정 (2026-12-28 조회) · 직접운송·누적·미소기준: 관세청 FTA 포털 «FTA 한눈에 보기» 24개 협정 (2026-12-20 조회, 필리핀·UAE·에콰도르는 2026-12-28)</td></tr>
-        <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본 · 2026-12-22 공포 개정법), UCP 600, 인코텀즈 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바·몬트리올 협약, 상법 해상·항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
+        <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본 · 2026-12-22 공포 개정법), UCP 600, 인코텀즈® 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바·몬트리올 협약, 상법 해상·항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
         <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 18편에 정리</td></tr>
       </tbody>
     </table></div>
@@ -794,6 +795,7 @@ def build_calc_index():
     padding:13px 16px; margin-top:12px; font-size:13px; color:var(--ink-2); text-align:center; }
   .site-footer a { color:var(--ink-2); text-decoration:none; }
   .site-footer a:hover { color:var(--brand-2); text-decoration:underline; }
+  .site-footer .sf-copy { margin-bottom:7px; font-size:12px; color:var(--ink-2); }
   .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:200; display:flex;
     align-items:center; justify-content:center; padding:18px; }
   .modal-bg[hidden] { display:none; }
@@ -831,7 +833,8 @@ def build_calc_index():
   <div class="rg-grid" id="rg_grid"></div>
 </section>'''
 
-    footer_html = '''<footer class="site-footer">
+    footer_html = f'''<footer class="site-footer">
+  <div class="sf-copy"><span class="k">{site_pages.NOT_BROKER[0]}</span><span class="e">{site_pages.NOT_BROKER[1]}</span></div>
   <a href="./about.html"><span class="k">소개·이용안내</span><span class="e">About</span></a> ·
   <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> ·
   <a href="./privacy.html"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> ·
@@ -858,7 +861,7 @@ def build_calc_index():
     export: ['04', '06', '10', '15', '16', '17']
   }};
   var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}', '14': '{GUIDE_FILES[13]}', '15': '{GUIDE_FILES[14]}', '16': '{GUIDE_FILES[15]}', '17': '{GUIDE_FILES[16]}', '18': '{GUIDE_FILES[17]}' }};
-  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. 항공/LCL', 'Air/LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', '7. Origin'], customs: ['8. 세관장확인', '8. Korea Check'], truck: ['3. 화물차', '3. Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
+  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. 항공/LCL', 'Air/LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
 
   function updateRelatedGuides() {{
     var grid = document.getElementById('rg_grid');

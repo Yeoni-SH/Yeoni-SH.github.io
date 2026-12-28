@@ -47,7 +47,9 @@ jobs:
             const typeLabels = ['기능제안', '버그', '데이터요청', '기타'];
             const labels = (src.labels || []).map(l => l.name).filter(n => typeLabels.includes(n));
             const title = src.title.replace(/^\[필터\]\s*/, '');
+            // 접속 정보(User-Agent·언어·화면 크기)는 공개하지 않는다. 의견 본문보다 앞에 있는 첫 줄 하나만 지운다.
             const body = (src.body || '')
+              .replace(/^\*\*브라우저\*\*:.*\r?\n/m, '')
               .replace(/\n---\n_계산기 의견개진 코너[^\n]*_\s*$/, '')
               + '\n\n---\n_계산기 의견개진 코너로 접수되어 운영자 검토 후 게시된 의견입니다._';
             const { data } = await github.rest.issues.create({ owner, repo, title, body, labels });
@@ -83,7 +85,7 @@ jobs:
             const n = context.payload.issue.number;
             await github.rest.issues.createComment({
               ...context.repo, issue_number: n,
-              body: '비채택 처리했습니다. 이 의견은 공개 저장소에 게시하지 않고 접수함(비공개)에만 보관합니다.',
+              body: '비채택 처리했습니다. 이 의견은 공개 저장소에 게시하지 않고 접수함(비공개)에만 두었다가 90일 뒤 삭제합니다.',
             });
             for (const name of ['검토전', '검토대기']) {
               try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name }); } catch (e) {}

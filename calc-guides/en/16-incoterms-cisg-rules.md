@@ -1,16 +1,16 @@
 ---
-title: "Incoterms 2020 Chart: 11 Rules, Risk Transfer and CISG"
+title: "Incoterms® 2020 Chart: 11 Rules, Risk Transfer and CISG"
 short: "Incoterms 2020 rules and CISG"
 description: "All 11 Incoterms 2020 rules in one chart: risk transfer, freight, insurance and customs duties, plus the CISG rules that fill the gaps in a sales contract."
 keywords: ["Incoterms 2020 chart", "Incoterms risk transfer", "CIF vs CIP insurance", "Incoterms 2020 vs 2010", "FCA on board bill of lading", "DAT vs DPU", "CISG summary"]
 calc_tabs: ["export", "cost"]
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
-# Incoterms 2020 rules and CISG
+# Incoterms® 2020 rules and CISG
 
-> Incoterms rules **divide cost, risk and tasks**. The CISG is an **international treaty on the sales contract itself**. It covers what Incoterms leaves open: contract formation, notice of defects and damages.
+> The Incoterms® 2020 rules **divide cost, risk and tasks**. The CISG is an **international treaty on the sales contract itself**. It covers what Incoterms leaves open: contract formation, notice of defects and damages.
 
 ## All 11 rules in one chart
 
@@ -79,6 +79,10 @@ The CISG does not cover ownership, the validity of the contract or liability for
 
 - **Export Price tab**: switch between EXW and DDP to see which costs are added. CPT, CIP and FAS are not included. CPT is close to CFR, and CIP to CIF, but CIP needs wider insurance.
 - **Import Cost tab**: see how freight and insurance are added for EXW, FOB, CFR and CIF.
+
+## Trademark notice
+
+Incoterms® and the Incoterms® 2020 logo are trademarks of ICC. Use of these trademarks does not imply association with, approval of or sponsorship by ICC. The Incoterms® Rules are protected by copyright owned by ICC. This guide is a summary, so check the official ICC rules before you sign a contract ([ICC trademark and copyright policy](https://iccwbo.org/business-solutions/incoterms-rules/incoterms-rules-trademark-and-copyright-policy/)).
 
 ## FAQ
 

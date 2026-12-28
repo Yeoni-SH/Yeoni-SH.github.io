@@ -1,16 +1,16 @@
 ---
-title: "Incoterms 2020 Cost Comparison: EXW to DDP Price Example"
+title: "Incoterms® 2020 Cost Comparison: EXW to DDP Price Example"
 short: "Incoterms 2020 cost comparison"
 description: "Which costs the seller pays under each Incoterms 2020 rule, a USD price example from EXW to DDP, and how to compare freight quotes fairly."
 keywords: ["Incoterms 2020 cost", "FOB vs CIF price", "EXW vs FOB", "DDP price calculation", "DAP vs DDP", "FCA vs FOB", "freight quote comparison", "export price calculator"]
 calc_tabs: ["export", "cost"]
 base_date: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
-# Incoterms 2020 cost comparison
+# Incoterms® 2020 cost comparison
 
-> Incoterms 2020 decides **where cost and risk pass from seller to buyer**. It does not decide ownership, payment terms or remedies. The same goods with the same margin can be quoted at very different prices.
+> The Incoterms® 2020 rules decide **where cost and risk pass from seller to buyer**. They do not decide ownership, payment terms or remedies. The same goods with the same margin can be quoted at very different prices.
 
 ## Who pays up to where
 
@@ -61,6 +61,10 @@ The DDP price is **43% higher** than EXW for the same product. Always write the 
 
 - **Export Price tab**: choose a rule and only the costs for that rule appear. Unit prices from EXW to CIF are listed side by side. Product cost and local charges are entered in KRW.
 - **Import Cost tab**: shows how freight and insurance are added to reach the CIF value. Built-in tax settings follow Korean import rules, so change the rates for other countries.
+
+## Trademark notice
+
+Incoterms® and the Incoterms® 2020 logo are trademarks of ICC. Use of these trademarks does not imply association with, approval of or sponsorship by ICC. The Incoterms® Rules are protected by copyright owned by ICC. This guide is a summary, so check the official ICC rules before you sign a contract ([ICC trademark and copyright policy](https://iccwbo.org/business-solutions/incoterms-rules/incoterms-rules-trademark-and-copyright-policy/)).
 
 ## FAQ
 

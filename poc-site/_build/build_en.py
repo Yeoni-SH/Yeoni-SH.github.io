@@ -457,6 +457,7 @@ def shell(rel, title, desc, css, inner, tail='', og_type='website'):
     <a href="{pre}about.html#disclaimer">Disclaimer</a> ·
     <a href="{pre}privacy.html">Privacy</a> ·
     <a href="{pre}contact.html">Contact</a>
+    <div class="sf-copy">{site_pages.NOT_BROKER[1]}</div>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -584,11 +585,37 @@ def build_hub(css):
     </div>
   </header>
   <main class="hub-grid" id="hub_grid">{''.join(cards)}</main>
-  <div class="hub-note"><b>Data as of</b> 2026-12-20, updated 2026-12-27. Prices in the examples are for illustration only. Confirm current rates, rules and carrier specifications before you ship.</div>'''
+  <div class="hub-note"><b>Data as of</b> 2026-12-20, updated 2026-12-28. Prices in the examples are for illustration only. Confirm current rates, rules and carrier specifications before you ship.</div>'''
     return shell('en/guides/index.html', f'{HUB_TITLE} (Free)', HUB_DESC, css, inner, tail=HUB_SCRIPT)
 
 
-def build_about(css):
+def data_basis(calc):
+    """소개 페이지의 데이터 기준표. 환율은 계산기에서 읽어 주간 갱신을 그대로 따라간다."""
+    period = re.search(r"const CUSTOMS_FX_PERIOD = '([^']+)'", calc).group(1).replace(' ~ ', ' to ')
+    fx = {k: float(v) for k, v in re.findall(r'(\w{3}): ([\d.]+)', re.search(r'const CUSTOMS_FX = \{(.*?)\}', calc).group(1))}
+    fta = max(re.findall(r'"retrieved": "([\d-]+)"', re.search(r'const FTA_RATE_META = .*', calc).group(0)))
+    rows = [
+        ('Customs exchange rates', f'Korea Customs Service weekly rates, {period}: USD {fx["USD"]:,.2f} · EUR {fx["EUR"]:,.2f} · JPY {fx["JPY"]:,.2f} per 100 · CNY {fx["CNY"]:,.2f} (KRW)'),
+        ('HS presets, duty and VAT', '1,000 products by 10-digit Korean HS code: Korean HSK notice No. 2026-34, Customs Act tariff schedule and VAT Act Enforcement Rule Annex 1 (checked 2026-12-27)'),
+        ('FTA duty rates', f'Annexes to the Enforcement Decree of the FTA Special Customs Act, 2026 and 2027 rates (retrieved {fta})'),
+        ('FTA rules of origin', 'Korea Customs Service FTA-PASS and FTA Portal (retrieved 2026-12-20). Philippines and UAE: Annexes 15-9 and 15-10 to the Enforcement Rule of the FTA Special Customs Act (retrieved 2026-12-28)'),
+        ('Korea import requirements', 'Korea Customs Service notice No. 2026-46'),
+        ('Trade rules', 'Incoterms® 2020, CISG, UCP 600, ISPM 15, Institute Cargo Clauses 2009, York-Antwerp Rules 2016, Montreal Convention and Hague-Visby Rules (checked 2026-12-26)'),
+    ]
+    body = '\n'.join(f'        <tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows)
+    return f'''  <section class="about-card">
+    <h2>Data basis</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Item</th><th>Source and date</th></tr></thead>
+      <tbody>
+{body}
+      </tbody>
+    </table></div>
+    <p>Rates and rules change. Check the official source before you use a result.</p>
+  </section>'''
+
+
+def build_about(css, calc):
     inner = f'''  <header class="about-card about-hero">
     <h1>{ABOUT_TITLE}</h1>
     <p>A free web calculator for people who plan shipments and quote prices. It puts pallet loading, container CBM, air and sea freight, landed cost and export pricing on one screen. Results can be saved as a PDF report or an Excel (.xls) file.</p>
@@ -620,6 +647,8 @@ def build_about(css):
       <li>Your entries are saved in your browser and stay there for your next visit.</li>
     </ul>
   </section>
+
+{data_basis(calc)}
 
   <section class="about-card" id="disclaimer">
     <h2>Disclaimer</h2>
@@ -715,7 +744,7 @@ def build(site):
     load_guides()
     update_korean(site, ko_guides)
     write(os.path.join(site, 'en', 'index.html'), build_calc(read(os.path.join(site, 'index.html'))))
-    write(os.path.join(site, 'en', 'about.html'), build_about(style_of(read(os.path.join(site, 'about.html')))))
+    write(os.path.join(site, 'en', 'about.html'), build_about(style_of(read(os.path.join(site, 'about.html'))), read(os.path.join(site, 'index.html'))))
     write(os.path.join(site, 'en', 'guides', 'index.html'), build_hub(style_of(read(os.path.join(site, 'guides', 'index.html')))))
     build_info_pages(site)
     build_404(site)
