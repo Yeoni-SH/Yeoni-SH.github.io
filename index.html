@@ -4368,6 +4368,9 @@ const I18N = {
     "fta.dutyHintWto": "HS '{name}' 기본세율 {base}%에 우선해 WTO 협정세율 {duty}% 자동 반영 (WTO 회원국산 기준) · 협정세율은 관세율표 확인 후 입력 (기본 0%)",
     "report.wtoFirst": "기본세율에 우선해 WTO 협정세율 적용",
     "fta.dutyDecidedPass": "{agr} 적격 → 협정세율 {rate}% 적용",
+    "fta.dutyDecidedNone": "{agr} 적격이나 협정세율 미양허 → 기본·WTO 세율 {rate}% 적용",
+    "fta.dutyDecidedComplex": "{agr} 적격이나 쿼터·복합세율 품목 → 기본·WTO 세율 {rate}% 우선 적용 (별표 확인 후 협정세율 직접 입력)",
+    "fta.dutySrcNoPref": "기본·WTO 세율 (협정세율 없음·별표 확인)",
     "fta.dutyDecidedFail": "{agr} 미충족 → MFN {rate}% 적용",
     "fta.dutyVal": "{rate}% · {src}",
     "fta.dutySrcPref": "협정세율 (원산지 충족)",
@@ -4847,7 +4850,7 @@ const I18N = {
     "fta.rateUsmcaNa": "USMCA: 한국 FTA 시행령 별표 대상 외 → 2026·2027 협정세율 미제공 · USMCA 양허표 확인",
     "fta.rateNone": "미양허",
     "fta.rateNoneNote": "이 협정 해당 품목 협정세율 미양허 — 기본세율(MFN) 적용",
-    "fta.rateComplexNote": "별표에 복합세율·종량세·쿼터 조건 → 자동 반영 제외 · 별표 원문 확인 후 직접 입력",
+    "fta.rateComplexNote": "별표에 복합세율·종량세·쿼터 조건 → 입력칸에는 기본세율(MFN) 반영 · 별표 원문 확인 후 직접 입력",
     "fta.rateRangeNote": "10단위 HSK 세부 품목별 세율 상이 → 범위 표시 · 입력칸에는 상한(대표값) 반영",
     "fta.rateMixedNote": "세부 품목 일부 미양허 — 상한(대표값) 반영 · 세부 품목 확인",
     "fta.rateFixedNote": "별표에 연도 구분 없이 고정된 세율",
@@ -6222,6 +6225,9 @@ const I18N = {
     "fta.dutyHintWto": "HS '{name}' WTO rate {duty}% linked ahead of the {base}% base rate (WTO member origin) · enter the preferential rate from the tariff schedule (default 0%)",
     "report.wtoFirst": "WTO rate applied ahead of the base rate",
     "fta.dutyDecidedPass": "{agr} qualified → {rate}% preferential duty applied",
+    "fta.dutyDecidedNone": "{agr} qualified, but no preferential rate is conceded → MFN {rate}% applied",
+    "fta.dutyDecidedComplex": "{agr} qualified, but the item has a quota or compound rate → MFN {rate}% applied for now (check the annex and enter the preferential rate)",
+    "fta.dutySrcNoPref": "MFN (no preferential rate · check the annex)",
     "fta.dutyDecidedFail": "{agr} not qualified → MFN {rate}% duty applied",
     "fta.dutyVal": "{rate}% · {src}",
     "fta.dutySrcPref": "Preferential (origin met)",
@@ -6701,7 +6707,7 @@ const I18N = {
     "fta.rateUsmcaNa": "USMCA: not covered by the Korean FTA decree annexes → no 2026·2027 rates · check the USMCA schedule",
     "fta.rateNone": "Not conceded",
     "fta.rateNoneNote": "No preferential rate conceded for this item — MFN rate applies",
-    "fta.rateComplexNote": "Annex has a compound / specific / quota rate → not auto-filled · check the annex and enter manually",
+    "fta.rateComplexNote": "Annex has a compound / specific / quota rate → MFN rate filled in · check the annex and enter manually",
     "fta.rateRangeNote": "Rates differ by HSK sub-item → shown as a range · ceiling (representative) filled in",
     "fta.rateMixedNote": "Some sub-items not conceded — ceiling filled · check the sub-item",
     "fta.rateFixedNote": "Annex sets a fixed rate with no yearly step",
@@ -16323,16 +16329,18 @@ function calcFtaDuty(ag, pass) {
   var mfnRate = Math.max(0, nval('fta_mfn_rate') || 0);
   // 협정세율이 기본·WTO 세율보다 높으면 낮은 쪽을 쓴다 (FTA관세특례법 제5조)
   var mfnLower = pass && mfnRate < prefRate;
+  // 미양허·쿼터·복합세율이라 협정세율 칸을 기본·WTO 세율로 채운 경우. 협정세율로 표시하지 않는다
+  var noPref = pass && !mfnLower && !ftaRateState.manual ? ftaRateState.noPref : '';
   var rate = pass && !mfnLower ? prefRate : mfnRate;
   var info = { pass: !!pass, prefRate: prefRate, mfnRate: mfnRate, rate: rate, agrName: t(ag.nameKey), agrKey: ag.v };
   window._ftaDutyInfo = info;
   var decidedEl = $('fta_duty_decided');
   if (decidedEl) {
-    decidedEl.textContent = t(mfnLower ? 'fta.dutyDecidedMfn' : pass ? 'fta.dutyDecidedPass' : 'fta.dutyDecidedFail', { agr: info.agrName, rate: fmtNum(rate), pref: fmtNum(prefRate), mfn: fmtNum(mfnRate) });
+    decidedEl.textContent = t(mfnLower ? 'fta.dutyDecidedMfn' : noPref === 'none' ? 'fta.dutyDecidedNone' : noPref === 'complex' ? 'fta.dutyDecidedComplex' : pass ? 'fta.dutyDecidedPass' : 'fta.dutyDecidedFail', { agr: info.agrName, rate: fmtNum(rate), pref: fmtNum(prefRate), mfn: fmtNum(mfnRate) });
     decidedEl.style.color = pass ? 'var(--good)' : 'var(--warn)';
   }
   if ($('fta_r_duty')) {
-    $('fta_r_duty').textContent = t('fta.dutyVal', { rate: fmtNum(rate), src: t(mfnLower ? 'fta.dutySrcMfnLow' : pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') });
+    $('fta_r_duty').textContent = t('fta.dutyVal', { rate: fmtNum(rate), src: t(mfnLower ? 'fta.dutySrcMfnLow' : noPref ? 'fta.dutySrcNoPref' : pass ? 'fta.dutySrcPref' : 'fta.dutySrcMfn') });
   }
   var ex = ftaExportRates(info.pass);
   if ($('fta_r_ex_duty')) {
@@ -17107,7 +17115,7 @@ function renderFtaPsr() {
    협정별 보완적 규정(직접운송·누적·미소기준), 2026 vs 2027 세율
    ============================================================ */
 var ftaNomRows = [];
-var ftaRateState = { manual: false, lastAuto: null };
+var ftaRateState = { manual: false, lastAuto: null, noPref: '' };
 
 function ftaNumStr(n) { var v = Math.round(Number(n) * 1000) / 1000; return String(v); }
 function ftaHs6Digits(v) { return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 6); }
@@ -17364,10 +17372,16 @@ function applyFtaRateAuto(force) {
   var rec = null;
   try { rec = ftaRateRecord(); } catch (e) { return; }
   var cur = rec ? (ftaUseNextRate(getFtaAgr()) ? rec.r27 : rec.r26) : null;
+  ftaRateState.noPref = '';
   if (cur == null) { if (force) { ftaRateState.manual = false; try { calcFta(); } catch (e) {} } return; }
   var fill = null;
   var pp = ftaRatePart(cur);
   if (pp) fill = pp[1];
+  else if (cur === 'x' || String(cur).indexOf('c:') === 0) {
+    // 협정세율을 숫자로 정할 수 없으면 기본·WTO 세율을 넣는다. 비워 두면 0%나 이전 품목 세율이 수입원가로 넘어간다
+    fill = Math.max(0, nval('fta_mfn_rate') || 0);
+    ftaRateState.noPref = cur === 'x' ? 'none' : 'complex';
+  }
   if (fill === null || !isFinite(fill)) { if (force) { ftaRateState.manual = false; try { calcFta(); } catch (e) {} } return; }
   setNumInput('fta_pref_rate', fill);
   ftaRateState.lastAuto = fill;
