@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>문의 | 물류·관세 실무 계산기</title>
-<meta name="description" content="물류·관세 실무 계산기 문의 안내. 오류 제보, 기능 제안, HS·운임·FTA 데이터 요청, 개인정보 관련 요청을 메일로 받습니다.">
+<meta name="description" content="물류·관세 실무 계산기 문의 안내. 오류 제보, 기능 제안, HS·운임·FTA 데이터 요청을 의견개진 코너로 받습니다.">
 <style>
 
   :root {
@@ -56,6 +56,7 @@
     max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
   .modal-card h3 { margin:0 0 10px; font-size:16px; }
   .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
   .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
     width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
   @media (max-width:560px) {
@@ -67,7 +68,9 @@
   .about-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; }
   .about-card h2 { font-size:16px; margin:0 0 10px; padding-left:10px; border-left:4px solid var(--brand); }
   .about-card p, .about-card li { font-size:13px; color:var(--ink); }
-  .about-card ul, .about-card ol { padding-left:20px; }
+  .about-card ul { list-style:none; padding-left:0; }
+  .about-card ol { padding-left:20px; }
+  .about-card li + li { margin-top:6px; }
   .about-card code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
   .about-hero h1 { font-size:18px; margin:0 0 8px; letter-spacing:-.02em; }
   .about-hero p { margin:0; color:var(--ink-2); font-size:13px; }
@@ -102,21 +105,14 @@
 <div class="page-wrap">
   <header class="about-card about-hero">
     <h1>문의</h1>
-    <p>오류 제보, 기능 제안, 데이터 요청을 받습니다. 편한 방법으로 보내 주세요.</p>
+    <p>오류 제보, 기능 제안, 데이터 요청을 의견개진 코너로 받습니다.</p>
   </header>
 
   <section class="about-card">
-    <h2>메일</h2>
-    <p><a href="mailto:seserea2@naver.com">seserea2@naver.com</a></p>
-    <p>운영자 Yeoni가 직접 확인합니다. 개인정보 열람·삭제 요청도 이 메일로 보내 주세요.</p>
-  </section>
-
-  <section class="about-card">
-    <h2>다른 방법</h2>
-    <ul>
-      <li><b>의견개진 코너</b>: <a href="./index.html#fb_card">계산기 화면 아래</a>에서 의견 유형과 관련 탭을 고르면 메일 내용이 자동으로 정리됩니다.</li>
-      <li><b>GitHub 이슈</b>: <a href="https://github.com/Yeoni-SH/Yeoni-SH.github.io/issues/new" target="_blank" rel="noopener noreferrer">이슈 남기기</a> (GitHub 로그인 필요, 내용은 공개됩니다)</li>
-    </ul>
+    <h2>의견개진 코너</h2>
+    <p>계산기 화면 아래에서 의견 유형과 관련 탭을 고르고 내용을 적어 보내 주세요. 메일 주소나 GitHub 계정은 필요 없습니다.</p>
+    <p>운영자 Yeoni가 직접 검토합니다. 승인된 의견은 GitHub 공개 이슈로 게시되며, 개별 회신은 드리지 않습니다.</p>
+    <p><a href="./index.html#fb_card" style="display:inline-block;margin:12px 8px 0 0;background:var(--brand);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px">의견 보내기</a></p>
   </section>
 
   <section class="about-card">
@@ -131,6 +127,7 @@
   <section class="about-card">
     <h2>안내</h2>
     <p>개별 거래의 품목분류·세액 확정이나 통관 대행은 하지 않습니다. 확정이 필요한 내용은 관세청이나 관세사에게 확인해 주세요.</p>
+    <p>개인정보 열람·삭제 요청은 <a href="./privacy.html">개인정보처리방침</a> 7항의 연락처로 보내 주세요.</p>
   </section>
 </div>
 <footer class="site-footer">
@@ -168,7 +165,9 @@
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
-    <p><span class="k">본 계산기와 실무 가이드는 참고용이며, 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따릅니다. 실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율로 반드시 재확인하시기 바랍니다. 계산 결과의 사용에 따른 손실·분쟁에 대해 제작자는 책임을 지지 않습니다.</span><span class="e">The calculator and guides are provided for reference only. Verify final rates and notices with official sources before any transaction. The author accepts no liability for decisions made from these results.</span></p>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률·세무·통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성·완전성·최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액·가산세·운임 차액 등)와 거래 상대방 등 제3자와의 분쟁·소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
   </div></div>
 </body>
 </html>
