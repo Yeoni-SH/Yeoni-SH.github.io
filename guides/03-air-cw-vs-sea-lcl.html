@@ -157,11 +157,11 @@
 <body>
 <nav class="site-nav">
   <div class="site-nav-in">
-    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
-      <a href="../about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
       <a class="sn-lang" href="../en/guides/03-air-cw-vs-sea-lcl.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
@@ -170,9 +170,9 @@
   <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</span></nav>
   <header class="art-head">
     <div class="art-meta-row">
-      <span class="chip chip-freight">운임/항공·LCL</span>
+      <span class="chip chip-freight">운임/항공/LCL</span>
       <span class="art-no">가이드 03</span>
-      <span class="art-date">기준일 2026-12-20 · 갱신일 2026-12-27</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2026-12-27</span>
     </div>
     <h1>항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점</h1>
     <p class="art-desc">항공 C/W(max 실중량, CBM×166.67)와 해상 LCL R/T(max CBM, 톤)의 과금 차이를 공식과 실무 숫자로 비교한 가이드.</p>
@@ -182,39 +182,39 @@
   <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-항공-청구중량-c-w-chargeable-weight">1) 항공 — 청구중량 C/W (Chargeable Weight)</a></li><li><a href="#sec-2-해상-lcl-w-m과-r-t">2) 해상 LCL — W/M과 R/T</a></li><li><a href="#sec-3-숫자로-보는-비교-예시-단가-기준">3) 숫자로 보는 비교 (예시 단가 기준)</a></li><li><a href="#sec-4-손익분기점은-어디인가">4) 손익분기점은 어디인가</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
   <section class="art-sec" id="sec-1-항공-청구중량-c-w-chargeable-weight"><h2>1) 항공 — 청구중량 C/W (Chargeable Weight)</h2><pre><code>부피중량(kg) = CBM × 166.67   (IATA 1:6,000, 1,000,000 cm³ ÷ 6,000)
 청구중량 C/W = ceil( max(실중량 kg, 부피중량 kg) )   ← 1 kg 올림
-항공 총액 = C/W × (항공운임 $/kg + 유류·보안할증 $/kg) × 환율
-          + 고정 부대비(AWB·핸들링) + C/W × kg당 부대비</code></pre>
-<ul><li>계산기 9번 탭의 기본 예시 단가는 항공운임 $4.8/kg, 유류·보안할증 $1.2/kg, 고정 부대비 120,000원, kg당 부대비 350원이다. <strong>모두 실제 견적에 맞게 수정해야 하는 예시값</strong>이다.</li><li>항공사·익스프레스가 1:5,000(200 kg/CBM)을 적용하면 계산기 기본(1:6,000)보다 부피중량이 커지므로 별도 확인이 필요하다.</li></ul></section>
+항공 총액 = C/W × (항공운임 $/kg + 유류/보안할증 $/kg) × 환율
+          + 고정 부대비(AWB/핸들링) + C/W × kg당 부대비</code></pre>
+<ul><li>계산기 9번 탭의 기본 예시 단가는 항공운임 $4.8/kg, 유류/보안할증 $1.2/kg, 고정 부대비 120,000원, kg당 부대비 350원이다. <strong>모두 실제 견적에 맞게 수정해야 하는 예시값</strong>이다.</li><li>항공사/익스프레스가 1:5,000(200 kg/CBM)을 적용하면 계산기 기본(1:6,000)보다 부피중량이 커지므로 별도 확인이 필요하다.</li></ul></section>
 <section class="art-sec" id="sec-2-해상-lcl-w-m과-r-t"><h2>2) 해상 LCL — W/M과 R/T</h2><pre><code>청구 R/T = max(CBM, 실중량 t)   ← 1 CBM 또는 1,000 kg 중 큰 값
 최소 과금 = 1.0 R/T (체크 시)
 LCL 총액 = R/T × LCL 운임 $/CBM × 환율
-         + 고정 부대비(DOC·B/L) + R/T × CBM당 부대비(CFS·THC)</code></pre>
+         + 고정 부대비(DOC, B/L) + R/T × CBM당 부대비(CFS/THC)</code></pre>
 <p>기본 예시는 LCL 해상운임 $45/CBM, 고정 부대비 180,000원, CBM당 부대비 45,000원, 환율 1,337.88원/USD다.</p></section>
 <section class="art-sec" id="sec-3-숫자로-보는-비교-예시-단가-기준"><h2>3) 숫자로 보는 비교 (예시 단가 기준)</h2><div class="tbl-wrap"><table><thead><tr><th>실중량</th><th>부피</th><th>항공 청구중량</th><th>항공 총액</th><th>LCL 청구</th><th>LCL 총액</th><th>저렴한 쪽</th></tr></thead><tbody><tr><td>1,200 kg</td><td>12 CBM</td><td>2,000 kg</td><td>16,874,560원</td><td>12.00 R/T</td><td>1,442,455원</td><td>LCL (−91.5%)</td></tr><tr><td>400 kg</td><td>5 CBM</td><td>834 kg</td><td>7,106,652원</td><td>5.00 R/T</td><td>706,023원</td><td>LCL (−90.1%)</td></tr><tr><td>100 kg</td><td>0.5 CBM</td><td>100 kg</td><td>957,728원</td><td>1.00 R/T</td><td>285,205원</td><td>LCL (−70.2%)</td></tr><tr><td>25 kg</td><td>0.1 CBM</td><td>25 kg</td><td>329,432원</td><td>1.00 R/T</td><td>285,205원</td><td>LCL (−13.4%)</td></tr><tr><td>19 kg</td><td>0.1 CBM</td><td>19 kg</td><td>279,168원</td><td>1.00 R/T</td><td>285,205원</td><td>항공 (−2.1%)</td></tr><tr><td>10 kg</td><td>0.05 CBM</td><td>10 kg</td><td>203,773원</td><td>1.00 R/T</td><td>285,205원</td><td>항공 (−28.6%)</td></tr></tbody></table></div></section>
 <section class="art-sec" id="sec-4-손익분기점은-어디인가"><h2>4) 손익분기점은 어디인가</h2><p>예시 단가 기준으로 항공 1 kg당 원가는 <code>(4.8+1.2)×1,337.88 + 350 = 8,377.28원</code>, LCL 1 R/T당 원가는 <code>45×1,337.88 + 45,000 = 105,205원</code>이다.</p>
-<ul><li><strong>LCL 최소 1.0 R/T 구간(1 CBM 미만)</strong>: LCL은 고정비까지 285,205원이다. 항공 총액 <code>C/W×8,377.28 + 120,000</code>과 같아지는 청구중량은 <strong>약 19.7 kg</strong>이다. 즉 19 kg까지는 항공이 싸고, 20 kg부터는 LCL이 싸진다.</li><li><strong>1 CBM 이상</strong>: 부피중량만으로 항공은 <code>166.67 kg × 8,377.28원 = 약 1,396,213원/CBM</code>, LCL은 105,205원/CBM으로 <strong>약 13.3배</strong> 차이다. 예시 단가에서는 1 CBM을 넘으면 사실상 LCL이 유리하다.</li><li>항공이 유리해지는 건 <strong>① 아주 소량(수 kg~10여 kg) ② 고가·긴급 화물(재고 유지비·납기 지연 손실이 운임 차보다 큰 경우)</strong>이다. 운임만 비교하면 LCL이 이기지만, 항공 1~3일 vs LCL 2~5주의 리드타임 차이를 원가로 환산해 함께 판단한다.</li></ul></section>
-<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>실중량만 넣고 부피를 빼먹는다</strong> — 부피중량이 실중량보다 크면 C/W는 부피중량 기준이다. 12 CBM·1,200 kg은 2,000 kg으로 청구된다.</li><li><strong>kg 단가와 CBM 단가를 그대로 비교한다</strong> — 항공 총액 ÷ CBM과 LCL 총액 ÷ CBM으로 환산해 같은 단위에서 비교해야 한다(계산기 결과 하단에 '항공 단가(kg·CBM 환산)', 'LCL 단가(R/T·kg 환산)'가 표시된다).</li><li><strong>LCL 최소 과금을 빼먹는다</strong> — 0.3 CBM이라도 1.0 R/T로 청구된다.</li><li><strong>관세·부가세·보험료는 비교에서 제외된다</strong> — 계산기 9번 탭은 운임·부대비만 비교하므로, 통관 비용까지 포함한 총원가는 수입원가·수출원가 탭에서 따로 계산한다.</li></ul></section>
-<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>9. 항공/LCL 탭</strong>: 총 실중량·총 부피를 넣고(1번 탭 화물 불러오기 버튼으로 연동 가능) 항공·LCL 운임과 부대비를 입력하면 총액·차액·청구 기준이 자동 계산된다. 결과 맨 위에는 어느 쪽이 몇 % 저렴한지와 상대 비용의 몇 분의 몇 수준인지가 표시된다(예: 항공 비용의 약 1/12). 원가 탭에는 국제운임(USD)과 국내 부대비용(원)이 따로 넘어가므로 부대비용이 과세가격에 섞이지 않는다.</li><li>환율은 관세청 고시(1,337.88) / 사업계획(1,400) / 직접입력 중 선택한다.</li></ul>
+<ul><li><strong>LCL 최소 1.0 R/T 구간(1 CBM 미만)</strong>: LCL은 고정비까지 285,205원이다. 항공 총액 <code>C/W×8,377.28 + 120,000</code>과 같아지는 청구중량은 <strong>약 19.7 kg</strong>이다. 즉 19 kg까지는 항공이 싸고, 20 kg부터는 LCL이 싸진다.</li><li><strong>1 CBM 이상</strong>: 부피중량만으로 항공은 <code>166.67 kg × 8,377.28원 = 약 1,396,213원/CBM</code>, LCL은 105,205원/CBM으로 <strong>약 13.3배</strong> 차이다. 예시 단가에서는 1 CBM을 넘으면 사실상 LCL이 유리하다.</li><li>항공이 유리해지는 건 <strong>① 아주 소량(수 kg~10여 kg) ② 고가/긴급 화물(재고 유지비/납기 지연 손실이 운임 차보다 큰 경우)</strong>이다. 운임만 비교하면 LCL이 이기지만, 항공 1~3일 vs LCL 2~5주의 리드타임 차이를 원가로 환산해 함께 판단한다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>실중량만 넣고 부피를 빼먹는다</strong> — 부피중량이 실중량보다 크면 C/W는 부피중량 기준이다. 12 CBM, 1,200 kg은 2,000 kg으로 청구된다.</li><li><strong>kg 단가와 CBM 단가를 그대로 비교한다</strong> — 항공 총액 ÷ CBM과 LCL 총액 ÷ CBM으로 환산해 같은 단위에서 비교해야 한다(계산기 결과 하단에 '항공 단가(kg, CBM 환산)', 'LCL 단가(R/T, kg 환산)'가 표시된다).</li><li><strong>LCL 최소 과금을 빼먹는다</strong> — 0.3 CBM이라도 1.0 R/T로 청구된다.</li><li><strong>관세, 부가세, 보험료는 비교에서 제외된다</strong> — 계산기 9번 탭은 운임/부대비만 비교하므로, 통관 비용까지 포함한 총원가는 수입원가/수출원가 탭에서 따로 계산한다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>9. 항공/LCL 탭</strong>: 총 실중량/총 부피를 넣고(1번 탭 화물 불러오기 버튼으로 연동 가능) 항공/LCL 운임과 부대비를 입력하면 총액, 차액, 청구 기준이 자동 계산된다. 결과 맨 위에는 어느 쪽이 몇 % 저렴한지와 상대 비용의 몇 분의 몇 수준인지가 표시된다(예: 항공 비용의 약 1/12). 원가 탭에는 국제운임(USD)과 국내 부대비용(원)이 따로 넘어가므로 부대비용이 과세가격에 섞이지 않는다.</li><li>환율은 관세청 고시(1,337.88) / 사업계획(1,400) / 직접입력 중 선택한다.</li></ul>
 <div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=lcl">▶ 9. 항공/LCL 탭에서 바로 해보기</a></div></section>
 <section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 1 CBM은 항공으로 몇 kg인가요?</summary><div class="faq-a">표준(1:6,000) 기준 166.67 kg이다. 계산기는 CBM × 166.67로 부피중량을 계산하고 1 kg 단위로 올림한다.</div></details>
-<details class="faq"><summary>Q. LCL에서 실중량이 1톤을 넘으면요?</summary><div class="faq-a">max(CBM, 톤) 기준이므로 1.2 t·8 CBM이면 8 R/T(부피 기준), 1.2 t·0.9 CBM이면 1.2 R/T(중량 기준)이 된다. 계산기는 <code>max(CBM, 실중량 t)</code>를 그대로 보여준다.</div></details>
-<details class="faq"><summary>Q. 예시 단가가 실제와 다르면요?</summary><div class="faq-a">9번 탭의 항공운임·할증·고정/변동 부대비, LCL 운임·부대비 칸을 실제 견적으로 바꾸면 손익분기점도 함께 움직인다. 같은 공식으로 다시 계산된다.</div></details></section>
+<details class="faq"><summary>Q. LCL에서 실중량이 1톤을 넘으면요?</summary><div class="faq-a">max(CBM, 톤) 기준이므로 1.2 t, 8 CBM이면 8 R/T(부피 기준), 1.2 t, 0.9 CBM이면 1.2 R/T(중량 기준)이 된다. 계산기는 <code>max(CBM, 실중량 t)</code>를 그대로 보여준다.</div></details>
+<details class="faq"><summary>Q. 예시 단가가 실제와 다르면요?</summary><div class="faq-a">9번 탭의 항공운임, 할증, 고정/변동 부대비, LCL 운임/부대비 칸을 실제 견적으로 바꾸면 손익분기점도 함께 움직인다. 같은 공식으로 다시 계산된다.</div></details></section>
   </main>
   <section class="rel-sec">
     <h2>같이 보면 좋은 글</h2>
-    <div class="rel-grid"><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량<b>Container CBM & reefer</b></span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">11</span><span class="rel-tit">LCL에서 FCL(20ft·40ft)로 전환해야 하는 물량·비용 손익분기점<b>LCL to FCL switch</b></span></a><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">인코텀즈® 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법<b>Incoterms 2020 cost</b></span></a></div>
+    <div class="rel-grid"><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">20ft, 40ft, HQ, 리퍼 컨테이너 내경과 실무 적재량<b>Container CBM & reefer</b></span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">11</span><span class="rel-tit">LCL에서 FCL(20ft, 40ft)로 전환해야 하는 물량/비용 손익분기점<b>LCL to FCL switch</b></span></a><a class="rel-card" href="./04-incoterms-2020-cost.html"><span class="rel-no">04</span><span class="rel-tit">인코텀즈® 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법<b>Incoterms 2020 cost</b></span></a></div>
   </section>
-  <nav class="pn-nav"><a class="pn prev" href="./02-container-cbm-reefer.html"><span>← 이전 글</span><b>20ft·40ft·HQ·리퍼 컨테이너 내경과 실무 적재량</b></a><a class="pn next" href="./04-incoterms-2020-cost.html"><span>다음 글 →</span><b>인코텀즈® 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법</b></a></nav>
+  <nav class="pn-nav"><a class="pn prev" href="./02-container-cbm-reefer.html"><span>← 이전 글</span><b>20ft, 40ft, HQ, 리퍼 컨테이너 내경과 실무 적재량</b></a><a class="pn next" href="./04-incoterms-2020-cost.html"><span>다음 글 →</span><b>인코텀즈® 2020(EXW~DDP) 수출입 원가 분기점과 포워더 견적 비교법</b></a></nav>
 </div>
 <footer class="site-footer">
   <div class="sf-in">
-    <a href="../index.html">계산기</a> ·
-    <a href="../guides/index.html">실무 가이드</a> ·
-    <a href="../about.html">소개·이용안내</a> ·
-    <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="../privacy.html">개인정보처리방침</a> ·
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
     <a href="../contact.html">문의</a>
-    <div class="sf-copy">본 사이트는 관세사·관세법인이 아니며 통관 대행·개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
     <div class="sf-copy">© Made by Yeoni</div>
   </div>
 </footer>
@@ -242,9 +242,9 @@ LCL 총액 = R/T × LCL 운임 $/CBM × 환율
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
-    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률·세무·통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성·완전성·최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
-    <p><span class="k">실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
-    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액·가산세·운임 차액 등)와 거래 상대방 등 제3자와의 분쟁·소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
   </div></div>
 </body>
 </html>

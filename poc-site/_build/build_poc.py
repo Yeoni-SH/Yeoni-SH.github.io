@@ -56,7 +56,7 @@ GUIDE_EN = {
 CATS = [
     ('all', '전체', 'All'),
     ('loading', '적재/컨테이너', 'Loading/Container'),
-    ('freight', '운임/항공·LCL', 'Freight/Air·LCL'),
+    ('freight', '운임/항공/LCL', 'Freight/Air/LCL'),
     ('cost', '원가/환율/HS', 'Cost/FX/HS'),
     ('law', '법령/무역규범', 'Law/Trade rules'),
 ]
@@ -227,11 +227,11 @@ def site_nav(ctx):
     pre = '../' if ctx == 'guides' else './'
     return f'''<nav class="site-nav">
   <div class="site-nav-in">
-    <a class="sn-brand" href="{pre}index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <a class="sn-brand" href="{pre}index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="{pre}index.html" class="sn-calc{cls('calc')}"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="{pre}guides/index.html" class="sn-guides{cls('guides')}"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
-      <a href="{pre}about.html" class="sn-about{cls('about')}"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a href="{pre}about.html" class="sn-about{cls('about')}"><span class="k">소개/이용안내</span><span class="e">About</span></a>
     </div>
   </div>
 </nav>'''
@@ -273,11 +273,11 @@ def site_footer(ctx):
     pre = '../' if ctx == 'guides' else './'
     footer = f'''<footer class="site-footer">
   <div class="sf-in">
-    <a href="{pre}index.html">계산기</a> ·
-    <a href="{pre}guides/index.html">실무 가이드</a> ·
-    <a href="{pre}about.html">소개·이용안내</a> ·
-    <a href="#" data-modal="disc">면책조항</a> ·
-    <a href="{pre}privacy.html">개인정보처리방침</a> ·
+    <a href="{pre}index.html">계산기</a> /
+    <a href="{pre}guides/index.html">실무 가이드</a> /
+    <a href="{pre}about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="{pre}privacy.html">개인정보처리방침</a> /
     <a href="{pre}contact.html">문의</a>
     <div class="sf-copy">{site_pages.NOT_BROKER[0]}</div>
     <div class="sf-copy">© Made by Yeoni</div>
@@ -497,7 +497,7 @@ def build_article(num):
     base_date = meta.get('base_date', '') or updated
     date_html = f'기준일 {base_date}'
     if updated and updated > base_date:
-        date_html += f' · 갱신일 {updated}'
+        date_html += f', 갱신일 {updated}'
 
     lines = g['body'].split('\n')
     if lines and lines[0].startswith('# '):
@@ -614,7 +614,7 @@ def build_hub():
   <div class="g-tit">{inline(gtitle(num))}</div>
   <div class="g-desc">{inline(meta.get('description', ''))}</div>
   <div class="g-kws">{kw_tags}</div>
-  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">연동 탭 · {inline(tabs)}</div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">연동 탭: {inline(tabs)}</div>
 </a>'''
 
     chips = ''.join(f'<button type="button" class="chip-btn{" active" if k == "all" else ""}" data-cat="{k}">{v}</button>'
@@ -624,8 +624,8 @@ def build_hub():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>물류·관세 실무 해설 가이드 18편 | 물류·관세 실무 계산기</title>
-<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입·수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정, 관세법·UCP 600·해상보험 등 무역 규범까지 실무자를 위한 해설 가이드 18편.">
+<title>물류/관세 실무 해설 가이드 18편 | 물류/관세 실무 계산기</title>
+<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입/수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정, 관세법, UCP 600, 해상보험 등 무역 규범까지 실무자를 위한 해설 가이드 18편.">
 <style>
 {SITE_CSS}
 {HUB_CSS}
@@ -635,15 +635,15 @@ def build_hub():
 {site_nav('guides')}
 <div class="page-wrap">
   <header class="hub-head">
-    <h1>물류·관세 실무 해설 가이드 18편</h1>
-    <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식·표·사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 주간 고시환율 · 2026.11 안전운임 고시 · HS 프리셋 1,000품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
+    <h1>물류/관세 실무 해설 가이드 18편</h1>
+    <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식, 표, 사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 주간 고시환율, 2026.11 안전운임 고시, HS 프리셋 1,000품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
     <div class="hub-tools">
       {chips}
       <span class="hub-search"><input type="search" id="hub_q" placeholder="키워드 검색 (예: 리퍼, 인코텀즈, 부가세)" aria-label="가이드 검색"></span>
     </div>
   </header>
   <div class="hub-grid" id="hub_grid">{cards}</div>
-  <div class="hub-note"><b>기준 시점</b> 2026-12-20 · <b>근거 데이터</b> 관세청 고시환율(예시 금액은 2026-12-20~26 USD 1,337.88, 10번 글은 2026-12-27~2027-01-02 USD 1,338.48), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 1,000품목 · FTAPASS PSR 251개 HS6 · 협정세율 2026/2027(시행령 별표) · 보완적 규정 24개 협정(2026-12-28 조회) · 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙·협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시·세율을 확인해 주세요.</div>
+  <div class="hub-note"><b>기준 시점</b> 2026-12-20, <b>근거 데이터</b> 관세청 고시환율(예시 금액은 2026-12-20~26 USD 1,337.88, 10번 글은 2026-12-27~2027-01-02 USD 1,338.48), 국토교통부고시 제2026-595호(2026.11.01 시행) 안전운임, HS 프리셋 1,000품목, FTAPASS PSR 251개 HS6, 협정세율 2026/2027(시행령 별표), 보완적 규정 24개 협정(2026-12-28 조회), 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙/협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시/세율을 확인해 주세요.</div>
 </div>
 {site_footer('guides')}
 <script>
@@ -682,8 +682,8 @@ def build_about():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>소개·이용안내 | 물류·관세 실무 계산기</title>
-<meta name="description" content="물류·관세 실무 계산기의 소개, 데이터 기준(관세청 고시환율·2026.11 안전운임 고시), 이용안내, 면책조항, 개인정보처리방침.">
+<title>소개/이용안내 | 물류/관세 실무 계산기</title>
+<meta name="description" content="물류/관세 실무 계산기의 소개, 데이터 기준(관세청 고시환율, 2026.11 안전운임 고시), 이용안내, 면책조항, 개인정보처리방침.">
 <style>
 {SITE_CSS}
 {ABOUT_CSS}
@@ -693,24 +693,24 @@ def build_about():
 {site_nav('about')}
 <div class="page-wrap">
   <header class="about-card about-hero">
-    <h1>물류·관세 실무 계산기 <span style="font-size:12px;color:var(--ink-3)">v7.3</span></h1>
-    <p>물류·SCM·무역·관세 실무에서 매번 손으로 계산하던 숫자 — 팔렛트 적재 수량, 컨테이너 CBM, 항공 부피중량, 수입·수출원가, 화물 안전운임, 컨테이너 D&amp;D, 수출 반입규칙(선반입권 vs ODCY) — 를 한 화면에서 계산하고 2D·3D로 적재를 미리 보는 실무용 웹 계산기입니다. 계산 결과는 PDF 산출서와 엑셀(.xls)로 저장할 수 있고, 필요정보 요청서(IMP-REQ·EXP-REQ) 양식도 함께 제공합니다.</p>
+    <h1>물류/관세 실무 계산기 <span style="font-size:12px;color:var(--ink-3)">v7.3</span></h1>
+    <p>물류, SCM, 무역, 관세 실무에서 매번 손으로 계산하던 숫자 — 팔렛트 적재 수량, 컨테이너 CBM, 항공 부피중량, 수입/수출원가, 화물 안전운임, 컨테이너 D&amp;D, 수출 반입규칙(선반입권 vs ODCY) — 를 한 화면에서 계산하고 2D/3D로 적재를 미리 보는 실무용 웹 계산기입니다. 계산 결과는 PDF 산출서와 엑셀(.xls)로 저장할 수 있고, 필요정보 요청서(IMP-REQ/EXP-REQ) 양식도 함께 제공합니다.</p>
   </header>
 
   <section class="about-card">
     <h2>무엇을 할 수 있나요</h2>
     <ul>
-      <li><b>1. 팔렛트</b> — 박스 외경·수량·팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열·단수·필요 PLT·총고 계산, 최대 3종 층별 혼적 지원</li>
-      <li><b>2. 컨테이너</b> — 6종 컨테이너 내경·용적 기준 팔렛트/까대기 적재 계산(까대기 최대 적재 · 규격별 필요 대수 비교 포함), 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입·수출원가 연동</li>
-      <li><b>3. 화물차</b> — 국내 카고·탑차·윙바디·냉장냉동탑 1톤~25톤(5톤 축 포함)의 팔렛트 적재·박스 상차(까대기) 수량, 2단 적재 가능 여부, 적재중량 한도, 필요 대수 비교, 운임의 원가 반영 선택</li>
-      <li><b>4. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드·편도·의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입·수출원가 연동</li>
-      <li><b>5. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율·Free Time·보세창고 보관료·터미널 경과보관료) · 수출 터미널 반입규칙(터미널별 반입 허용일수 · 선반입권 vs 외부 ODCY/OFCY 비용·수출 DET 연계 비교)</li>
-      <li><b>6. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross·Max Payload·도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
-      <li><b>7. 원산지결정</b> — 세번변경(CTC)·가공공정(SP)·부가가치(RVC) 중 품목별 기준에 맞춰 판정, PSR(251개 HS6 × 23개 협정), 협정별 보완적 규정(직접운송·누적·미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입원가 연동</li>
-      <li><b>8. 세관장확인</b> — 한국 수입 시 HS 10단위로 세관장확인 대상 여부·확인기관·필요 서류·절차 조회(관세청고시 제2026-46호), 통합공고에만 있는 수입요건 안내</li>
-      <li><b>9. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤)·최소 1 R/T) 비교</li>
-      <li><b>수입원가</b> — CIF 과세가격 → 관세·부가세·통관수수료·내륙비까지 도착원가 산출</li>
-      <li><b>수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산, 관세환급 예상치(간이정액·개별 자동 선택) 차감</li>
+      <li><b>1. 팔렛트</b> — 박스 외경, 수량, 팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열, 단수, 필요 PLT, 총고 계산, 최대 3종 층별 혼적 지원</li>
+      <li><b>2. 컨테이너</b> — 6종 컨테이너 내경/용적 기준 팔렛트/까대기 적재 계산(까대기 최대 적재, 규격별 필요 대수 비교 포함), 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입/수출원가 연동</li>
+      <li><b>3. 화물차</b> — 국내 카고, 탑차, 윙바디, 냉장냉동탑 1톤~25톤(5톤 축 포함)의 팔렛트 적재/박스 상차(까대기) 수량, 2단 적재 가능 여부, 적재중량 한도, 필요 대수 비교, 운임의 원가 반영 선택</li>
+      <li><b>4. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드, 편도, 의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입/수출원가 연동</li>
+      <li><b>5. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율, Free Time, 보세창고 보관료, 터미널 경과보관료), 수출 터미널 반입규칙(터미널별 반입 허용일수, 선반입권 vs 외부 ODCY/OFCY 비용, 수출 DET 연계 비교)</li>
+      <li><b>6. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross, Max Payload, 도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
+      <li><b>7. 원산지결정</b> — 세번변경(CTC), 가공공정(SP), 부가가치(RVC) 중 품목별 기준에 맞춰 판정, PSR(251개 HS6 × 23개 협정), 협정별 보완적 규정(직접운송, 누적, 미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입원가 연동</li>
+      <li><b>8. 세관장확인</b> — 한국 수입 시 HS 10단위로 세관장확인 대상 여부, 확인기관, 필요 서류, 절차 조회(관세청고시 제2026-46호), 통합공고에만 있는 수입요건 안내</li>
+      <li><b>9. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤), 최소 1 R/T) 비교</li>
+      <li><b>수입원가</b> — CIF 과세가격 → 관세, 부가세, 통관수수료, 내륙비까지 도착원가 산출</li>
+      <li><b>수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산, 관세환급 예상치(간이정액/개별 자동 선택) 차감</li>
     </ul>
   </section>
 
@@ -719,11 +719,11 @@ def build_about():
     <div class="tbl-wrap"><table>
       <thead><tr><th>항목</th><th>기준</th></tr></thead>
       <tbody>
-        <tr><td>관세청 고시환율</td><td>2026-12-27~2027-01-02 주간 고시 (USD 1,338.48 · EUR 1,430.50 · JPY 827.57/100엔 · CNY 199.46) — 계산기 내 잠금값, 운임 USD는 +2원</td></tr>
-        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장 · 직전 고시 비교: 제2026-402호 (2026.08.01)</td></tr>
-        <tr><td>HS 프리셋 · FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리) · 품명 HSK 고시 제2026-34호, 기본세율 관세법 별표 관세율표, 부가세 부가가치세법 시행규칙 별표 1 (2026-12-27 대조) · FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회) · 필리핀·UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
-        <tr><td>FTA 협정세율 · 보완적 규정</td><td>2026 실행세율·2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 944개 HSK × 24개 협정 (2026-12-28 조회) · 직접운송·누적·미소기준: 관세청 FTA 포털 «FTA 한눈에 보기» 24개 협정 (2026-12-20 조회, 필리핀·UAE·에콰도르는 2026-12-28)</td></tr>
-        <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본 · 2026-12-22 공포 개정법), UCP 600, 인코텀즈® 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바·몬트리올 협약, 상법 해상·항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
+        <tr><td>관세청 고시환율</td><td>2026-12-27~2027-01-02 주간 고시 (USD 1,338.48, EUR 1,430.50, JPY 827.57/100엔, CNY 199.46) — 계산기 내 잠금값, 운임 USD는 +2원</td></tr>
+        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장, 직전 고시 비교: 제2026-402호 (2026.08.01)</td></tr>
+        <tr><td>HS 프리셋, FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리), 품명 HSK 고시 제2026-34호, 기본세율 관세법 별표 관세율표, 부가세 부가가치세법 시행규칙 별표 1 (2026-12-27 대조), FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회), 필리핀/UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
+        <tr><td>FTA 협정세율, 보완적 규정</td><td>2026 실행세율, 2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 944개 HSK × 24개 협정 (2026-12-28 조회), 보완적 규정(직접운송, 누적, 미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 24개 협정 (2026-12-20 조회, 필리핀/UAE/에콰도르는 2026-12-28)</td></tr>
+        <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본, 2026-12-22 공포 개정법), UCP 600, 인코텀즈® 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바/몬트리올 협약, 상법 해상/항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
         <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 18편에 정리</td></tr>
       </tbody>
     </table></div>
@@ -732,9 +732,9 @@ def build_about():
   <section class="about-card">
     <h2>이용안내</h2>
     <ul>
-      <li>입력값은 브라우저에 자동 저장되어 다음 방문에도 유지됩니다(기기·브라우저별로 별도 저장).</li>
-      <li>계산 결과는 <code>PDF 산출서</code>·<code>엑셀(.xls)</code>로 저장하거나, 수입원가·수출원가 탭의 <code>필요정보 요청서</code>로 공급사·포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
-      <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 4. 안전운임 탭이 숨겨지고, <b>in·lb / cm·kg</b> 단위 전환 버튼이 표시됩니다).</li>
+      <li>입력값은 브라우저에 자동 저장되어 다음 방문에도 유지됩니다(기기/브라우저별로 별도 저장).</li>
+      <li>계산 결과는 <code>PDF 산출서</code>나 <code>엑셀(.xls)</code>로 저장하거나, 수입원가/수출원가 탭의 <code>필요정보 요청서</code>로 공급사/포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
+      <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 4. 안전운임 탭이 숨겨지고, <b>in/lb</b>, <b>cm/kg</b> 단위 전환 버튼이 표시됩니다).</li>
       <li>실무 해설은 <a href="./guides/index.html">가이드 18편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
     </ul>
   </section>
@@ -746,7 +746,7 @@ def build_about():
 
   <section class="about-card">
     <h2>개인정보처리방침</h2>
-    <p>계산기에 입력한 치수·단가·회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage·sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형·관련 탭·버전·브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 광고 쿠키, 의견 처리 방식, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
+    <p>계산기에 입력한 치수, 단가, 회사명 등의 값은 사용 중인 브라우저의 로컬 저장소(localStorage/sessionStorage)에만 저장되며, 운영자에게 전송되지 않습니다. 단, 의견개진 코너에서 직접 보낸 의견(유형, 관련 탭, 버전, 브라우저 정보 포함)은 검토를 위해 GitHub 비공개 저장소에 보관되며, 운영자 승인 시 GitHub 공개 이슈로 게시됩니다. 광고 쿠키, 의견 처리 방식, 이용자의 선택권은 <a href="./privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 문의는 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
   </section>
 </div>
 {site_footer('about')}
@@ -818,11 +818,11 @@ def build_calc_index():
 
     nav_html = f'''<nav class="site-nav">
   <div class="site-nav-in">
-    <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류·관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="./index.html" class="sn-calc active"><span class="k">계산기</span><span class="e">Calculator</span></a>
       <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
-      <a href="./about.html" class="sn-about"><span class="k">소개·이용안내</span><span class="e">About</span></a>
+      <a href="./about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
     </div>
   </div>
 </nav>'''
@@ -835,9 +835,9 @@ def build_calc_index():
 
     footer_html = f'''<footer class="site-footer">
   <div class="sf-copy"><span class="k">{site_pages.NOT_BROKER[0]}</span><span class="e">{site_pages.NOT_BROKER[1]}</span></div>
-  <a href="./about.html"><span class="k">소개·이용안내</span><span class="e">About</span></a> ·
-  <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> ·
-  <a href="./privacy.html"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> ·
+  <a href="./about.html"><span class="k">소개/이용안내</span><span class="e">About</span></a> /
+  <a href="#" data-modal="disc"><span class="k">면책조항</span><span class="e">Disclaimer</span></a> /
+  <a href="./privacy.html"><span class="k">개인정보처리방침</span><span class="e">Privacy</span></a> /
   <a href="./contact.html"><span class="k">문의</span><span class="e">Contact</span></a>
 </footer>''' + MODALS
 
@@ -970,10 +970,10 @@ def write_seo_assets():
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="64" y="64" width="1072" height="502" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
-  <text x="110" y="190" fill="#5EEAD4" font-family="Pretendard, -apple-system, sans-serif" font-size="28" font-weight="700">LOGISTICS &amp; CUSTOMS TOOLKIT · v7.3</text>
-  <text x="110" y="295" fill="#FFFFFF" font-family="Pretendard, -apple-system, sans-serif" font-size="64" font-weight="800">물류·관세 실무 계산기</text>
-  <text x="110" y="375" fill="#CBD5E1" font-family="Pretendard, -apple-system, sans-serif" font-size="30" font-weight="500">팔렛트 · 컨테이너 · 항공/LCL · VGM · 안전운임 · D&amp;D · 원산지결정 · 수출입원가</text>
-  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 1,000품목 · 관세청 FTAPASS PSR · 고시환율 · 실무 가이드 18편</text>
+  <text x="110" y="190" fill="#5EEAD4" font-family="Pretendard, -apple-system, sans-serif" font-size="28" font-weight="700">LOGISTICS &amp; CUSTOMS TOOLKIT v7.3</text>
+  <text x="110" y="295" fill="#FFFFFF" font-family="Pretendard, -apple-system, sans-serif" font-size="64" font-weight="800">물류/관세 실무 계산기</text>
+  <text x="110" y="375" fill="#CBD5E1" font-family="Pretendard, -apple-system, sans-serif" font-size="30" font-weight="500">팔렛트, 컨테이너, 항공/LCL, VGM, 안전운임, D&amp;D, 원산지결정, 수출입원가</text>
+  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 1,000품목, 관세청 FTAPASS PSR, 고시환율, 실무 가이드 18편</text>
 </svg>'''
     with open(os.path.join(OUT, 'og-cover.svg'), 'w', encoding='utf-8') as f:
         f.write(svg)

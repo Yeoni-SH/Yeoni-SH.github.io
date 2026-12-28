@@ -80,17 +80,17 @@ def stats_switch(label, on, off, turn_off, turn_on, note, blocked):
 
 
 # 관세사가 아니라는 고지. 소개 페이지 면책조항과 모든 페이지 푸터가 같은 문구를 쓴다.
-NOT_BROKER = ('본 사이트는 관세사·관세법인이 아니며 통관 대행·개별 자문을 제공하지 않습니다.',
+NOT_BROKER = ('본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.',
               'This site is not a customs broker or customs brokerage firm and does not provide customs clearance services or individual advice.')
 
 # 면책조항. 소개 페이지와 모든 페이지의 면책조항 창이 같은 문구를 쓴다(마지막 문단은 굵게).
 # '고의 또는 중대한 과실' 단서와 '법령이 허용하는 범위'는 약관규제법 제7조 때문에 필요하므로 지우지 않는다.
 DISCLAIMER = [
-    ('본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률·세무·통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성·완전성·최신성을 보증하지 않습니다.',
+    ('본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.',
      'The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.'),
-    ('실제 거래·통관·계약 전에는 관세청·국토교통부·선사·포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.',
+    ('실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.',
      'Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.'),
-    ('본 계산기와 가이드의 이용으로 생긴 손해(추징 세액·가산세·운임 차액 등)와 거래 상대방 등 제3자와의 분쟁·소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.',
+    ('본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.',
      'To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator\'s intentional misconduct or gross negligence.'),
 ]
 
@@ -111,33 +111,33 @@ def disclaimer_modal():
 
 PRIVACY = {
     'ko': {
-        'title': '개인정보처리방침 | 물류·관세 실무 계산기',
-        'desc': '물류·관세 실무 계산기의 개인정보처리방침. 입력값 저장 방식, 의견 처리, Google 광고 쿠키와 맞춤 광고 해제 방법을 안내합니다.',
+        'title': '개인정보처리방침 | 물류/관세 실무 계산기',
+        'desc': '물류/관세 실무 계산기의 개인정보처리방침. 입력값 저장 방식, 의견 처리, Google 광고 쿠키와 맞춤 광고 해제 방법을 안내합니다.',
         'inner': lambda: '\n\n'.join([
             hero('개인정보처리방침',
-                 f'물류·관세 실무 계산기(이하 사이트)가 어떤 정보를 다루는지 안내합니다. 시행일 {PRIVACY_DATE}'),
+                 f'물류/관세 실무 계산기(이하 사이트)가 어떤 정보를 다루는지 안내합니다. 시행일 {PRIVACY_DATE}'),
             card('1. 계산기 입력값', items(
-                '치수·단가·회사명 등 입력값은 사용 중인 브라우저(localStorage·sessionStorage)에만 저장됩니다. 운영자에게 전송되지 않습니다.',
+                '치수, 단가, 회사명 등 입력값은 사용 중인 브라우저(localStorage/sessionStorage)에만 저장됩니다. 운영자에게 전송되지 않습니다.',
                 '브라우저의 사이트 데이터 삭제 기능으로 언제든지 지울 수 있습니다.')),
-            card('2. 문의·의견을 보낼 때', items(
-                '<b>항목</b>: 보내신 내용, 의견 유형·관련 탭·버전, 브라우저 정보(User-Agent), 언어, 화면 크기. 7항의 메일로 개인정보 관련 요청을 보내면 메일 주소도 포함됩니다.',
+            card('2. 문의/의견을 보낼 때', items(
+                '<b>항목</b>: 보내신 내용, 의견 유형, 관련 탭, 버전, 브라우저 정보(User-Agent), 언어, 화면 크기. 7항의 메일로 개인정보 관련 요청을 보내면 메일 주소도 포함됩니다.',
                 '<b>의견개진 코너(웹)</b>: 메일이나 계정 없이 보낸 의견은 Cloudflare 중계 서버를 거쳐 운영자의 GitHub 비공개 저장소에 보관됩니다. 운영자가 승인한 의견만 GitHub 공개 이슈로 게시되고, 승인하지 않거나 자동 필터에 걸린 의견은 공개하지 않습니다.',
-                '<b>공개할 때</b>: 제목과 본문을 일부 고칠 수 있고, 브라우저 정보·언어·화면 크기는 빼고 게시합니다. 게시된 글의 삭제는 의견개진 코너나 7항의 연락처로 이슈 번호나 주소를 알려 주시면 처리합니다.',
+                '<b>공개할 때</b>: 제목과 본문을 일부 고칠 수 있고, 브라우저 정보, 언어, 화면 크기는 빼고 게시합니다. 게시된 글의 삭제는 의견개진 코너나 7항의 연락처로 이슈 번호나 주소를 알려 주시면 처리합니다.',
                 '<b>자동 등록 방지</b>: 의견개진 코너를 열면 Cloudflare Turnstile이 봇 여부를 확인하면서 브라우저 정보와 IP 주소를 처리합니다. 중계 서버는 IP 주소를 봇 확인과 전송 횟수 제한에만 쓰고, 운영자는 IP 주소를 저장하지 않습니다.',
                 '<b>목적</b>: 오류 수정, 기능 개선, 개인정보 관련 요청 처리',
-                '<b>보유 기간</b>: 비공개 저장소의 의견은 승인·비채택·자동 필터 처리로 검토가 끝난 날부터 90일이 지나면 삭제합니다. 공개된 글은 삭제 요청이 있을 때까지 게시합니다. 메일로 받은 개인정보 관련 요청은 처리가 끝나면 지체 없이 삭제합니다. 관계 법령에 따라 보관해야 하는 경우는 그 기간을 따릅니다.',
-                'GitHub 이슈로 남기거나 승인되어 게시된 내용은 누구나 볼 수 있습니다. 이름·연락처, 운송장·B/L 번호, 거래 정보는 적지 마세요.')),
+                '<b>보유 기간</b>: 비공개 저장소의 의견은 승인, 비채택, 자동 필터 처리로 검토가 끝난 날부터 90일이 지나면 삭제합니다. 공개된 글은 삭제 요청이 있을 때까지 게시합니다. 메일로 받은 개인정보 관련 요청은 처리가 끝나면 지체 없이 삭제합니다. 관계 법령에 따라 보관해야 하는 경우는 그 기간을 따릅니다.',
+                'GitHub 이슈로 남기거나 승인되어 게시된 내용은 누구나 볼 수 있습니다. 이름, 연락처, 운송장 번호, B/L 번호, 거래 정보는 적지 마세요.')),
             card('3. 광고와 쿠키', items(
                 '사이트는 Google 애드센스를 사용합니다. Google을 포함한 제3자 광고 사업자가 쿠키를 사용해, 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줍니다.',
                 'Google은 광고 쿠키를 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 Google과 파트너의 광고를 게재합니다. 이 과정에서 쿠키, 기기 식별자, IP 주소가 처리될 수 있습니다.',
                 f'<b>맞춤 광고 해제</b>: {ext(ADS_SETTINGS, "Google 광고 설정")}에서 끌 수 있습니다. 다른 광고 사업자의 맞춤 광고는 {ext(ABOUT_ADS, "aboutads.info")}에서 끌 수 있습니다.',
                 f'<b>쿠키 거부</b>: 브라우저 설정에서 쿠키를 차단하거나 지울 수 있습니다. 차단해도 계산기는 쓸 수 있습니다.',
-                '<b>유럽경제지역(EEA)·영국·스위스 방문자</b>: 맞춤 광고에는 방문자의 동의가 필요합니다. Google 동의 관리 도구(CMP)의 동의 창이 표시되면 동의·거부·세부 설정을 고를 수 있고, 거부해도 계산기는 그대로 쓸 수 있습니다. 동의를 철회하려면 같은 도구의 개인정보 설정 링크를 다시 열거나, 브라우저에서 이 사이트의 쿠키와 사이트 데이터를 지우세요.',
-                f'자세한 내용: {ext(GOOGLE_ADS, "Google 광고와 쿠키")} · {ext(GOOGLE_PARTNER, "파트너 사이트의 정보를 Google이 사용하는 방법")}')),
+                '<b>유럽경제지역(EEA), 영국, 스위스 방문자</b>: 맞춤 광고에는 방문자의 동의가 필요합니다. Google 동의 관리 도구(CMP)의 동의 창이 표시되면 동의, 거부, 세부 설정을 고를 수 있고, 거부해도 계산기는 그대로 쓸 수 있습니다. 동의를 철회하려면 같은 도구의 개인정보 설정 링크를 다시 열거나, 브라우저에서 이 사이트의 쿠키와 사이트 데이터를 지우세요.',
+                f'자세한 내용: {ext(GOOGLE_ADS, "Google 광고와 쿠키")}, {ext(GOOGLE_PARTNER, "파트너 사이트의 정보를 Google이 사용하는 방법")}')),
             card('4. 접속 기록',
                  f'    <p>사이트는 GitHub Pages에서 제공됩니다. GitHub는 보안을 위해 방문자의 IP 주소를 기록하고 보관합니다({ext(GITHUB_PRIVACY, "GitHub 개인정보 보호정책")}). 운영자는 이 기록을 받지 않습니다.</p>\n' + items(
-                     '<b>방문 통계</b>: 사이트 개선을 위해 방문 분석 도구 GoatCounter를 사용합니다. 방문한 페이지와 시각, 유입 경로, 브라우저·운영체제, 화면 크기, 언어, 국가(일부 국가는 지역), 계산기에서 누른 탭 이름을 집계합니다. 계산기 입력값은 보내지 않습니다.',
-                     f'<b>쿠키·IP 주소</b>: GoatCounter는 방문 통계에 쿠키를 쓰지 않습니다. IP 주소와 브라우저 정보는 중복 방문을 가려내기 위해 최대 8시간 메모리에서만 처리하고 저장하지 않습니다({ext(STATS_PRIVACY, "GoatCounter 개인정보 보호정책")}).') + stats_switch(
+                     '<b>방문 통계</b>: 사이트 개선을 위해 방문 분석 도구 GoatCounter를 사용합니다. 방문한 페이지와 시각, 유입 경로, 브라우저/운영체제, 화면 크기, 언어, 국가(일부 국가는 지역), 계산기에서 누른 탭 이름을 집계합니다. 계산기 입력값은 보내지 않습니다.',
+                     f'<b>쿠키와 IP 주소</b>: GoatCounter는 방문 통계에 쿠키를 쓰지 않습니다. IP 주소와 브라우저 정보는 중복 방문을 가려내기 위해 최대 8시간 메모리에서만 처리하고 저장하지 않습니다({ext(STATS_PRIVACY, "GoatCounter 개인정보 보호정책")}).') + stats_switch(
                          '이 브라우저의 방문 통계', '켜짐', '꺼짐', '방문 통계 끄기', '방문 통계 켜기',
                          '끄면 이 브라우저의 페이지 방문과 탭 기록을 보내지 않습니다. 설정은 이 브라우저에만 저장되며, 사이트 데이터를 지우면 다시 켜집니다.',
                          '이 브라우저가 저장을 막아 두어 설정을 바꿀 수 없습니다.')),
@@ -148,27 +148,27 @@ PRIVACY = {
                        f'Cloudflare, Inc. ({ext(CLOUDFLARE_PRIVACY, "개인정보처리방침")})',
                        f'GitHub, Inc. ({ext(GITHUB_PRIVACY, "개인정보 보호정책")})',
                        f'Martin Tournoij, 아일랜드 ({ext(STATS_PRIVACY, "개인정보 보호정책")})'],
-                      ['국가', '미국 등 Google 서버가 있는 국가', '미국·유럽경제지역 등', '미국 등', '독일·핀란드(서버), 아일랜드(운영자)'],
+                      ['국가', '미국 등 Google 서버가 있는 국가', '미국, 유럽경제지역 등', '미국 등', '독일/핀란드(서버), 아일랜드(운영자)'],
                       ['항목', '쿠키, 기기 식별자, IP 주소, 방문 기록',
-                       '의견 내용, 유형·탭·버전, 브라우저 정보, 언어, 화면 크기, IP 주소',
+                       '의견 내용, 유형, 탭, 버전, 브라우저 정보, 언어, 화면 크기, IP 주소',
                        '접속 기록(IP 주소), 의견 내용과 함께 보낸 정보(IP 주소 제외)',
-                       '방문 페이지·시각, 유입 경로, 브라우저·운영체제, 화면 크기, 언어, 국가·지역, 누른 탭 이름. IP 주소는 메모리에서만 처리'],
-                      ['목적', '광고 게재와 성과 측정', '자동 등록 방지, 의견 중계', '사이트 제공과 보안, 의견 보관·게시', '방문 통계'],
+                       '방문 페이지, 시각, 유입 경로, 브라우저/운영체제, 화면 크기, 언어, 국가/지역, 누른 탭 이름. IP 주소는 메모리에서만 처리'],
+                      ['목적', '광고 게재와 성과 측정', '자동 등록 방지, 의견 중계', '사이트 제공과 보안, 의견 보관/게시', '방문 통계'],
                       ['보유 기간', '광고 기록의 IP 주소 일부는 9개월, 쿠키 정보는 18개월 뒤 익명 처리(Google 정책)',
                        '중계 서버는 저장하지 않음. 봇 확인 기록은 Cloudflare 정책에 따름',
                        '의견은 2항의 기간, 접속 기록은 GitHub 정책에 따름',
-                       'IP 주소·브라우저 정보는 최대 8시간. 집계 통계는 운영자가 지울 때까지'],
-                      ['시기·방법', '페이지를 열 때 브라우저에서 직접 전송(HTTPS)', '의견개진 코너를 열거나 의견을 보낼 때 전송(HTTPS)',
+                       'IP 주소와 브라우저 정보는 최대 8시간. 집계 통계는 운영자가 지울 때까지'],
+                      ['시기/방법', '페이지를 열 때 브라우저에서 직접 전송(HTTPS)', '의견개진 코너를 열거나 의견을 보낼 때 전송(HTTPS)',
                        '페이지를 열 때, 의견을 접수할 때 전송(HTTPS)', '페이지를 열거나 탭을 누를 때 전송(HTTPS)'],
-                      ['거부 방법과 효과', '3항의 쿠키 차단·맞춤 광고 해제. 계산기는 그대로 쓸 수 있음',
+                      ['거부 방법과 효과', '3항의 쿠키 차단, 맞춤 광고 해제. 계산기는 그대로 쓸 수 있음',
                        '의견개진 코너를 열지 않으면 됨. 의견 전송만 할 수 없음',
                        '의견은 보내지 않으면 됨. 접속 기록은 사이트를 이용하지 않아야 거부할 수 있음',
                        '<a href="#stats_opt">4항의 버튼</a>으로 끄거나 켤 수 있음. 계산기는 그대로 쓸 수 있음'],
-                      ['이전 근거', 'Google이 이용자 브라우저에서 직접 수집. EEA·영국·스위스는 동의', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁·보관, 이 방침에 공개)', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁·보관, 이 방침에 공개)', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁·보관, 이 방침에 공개)']])),
+                      ['이전 근거', 'Google이 이용자 브라우저에서 직접 수집. EEA, 영국, 스위스는 동의', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁, 보관, 이 방침에 공개)', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁, 보관, 이 방침에 공개)', '개인정보 보호법 제28조의8 제1항 제3호(처리위탁, 보관, 이 방침에 공개)']])),
             card('6. 이용자의 권리',
-                 '    <p>보내신 문의에 담긴 개인정보의 열람·정정·삭제·처리정지를 요청할 수 있습니다. 아래 7항의 연락처로 요청하시면 처리합니다.</p>'),
+                 '    <p>보내신 문의에 담긴 개인정보의 열람, 정정, 삭제, 처리정지를 요청할 수 있습니다. 아래 7항의 연락처로 요청하시면 처리합니다.</p>'),
             card('7. 개인정보 보호 담당',
-                 f'    <p>개인정보 보호책임자: {PRIVACY_OFFICER_KO} · {{email}}</p>\n    <p>개인정보 침해 상담은 개인정보침해신고센터(국번 없이 118)에서도 받을 수 있습니다.</p>'),
+                 f'    <p>개인정보 보호책임자: {PRIVACY_OFFICER_KO}, {{email}}</p>\n    <p>개인정보 침해 상담은 개인정보침해신고센터(국번 없이 118)에서도 받을 수 있습니다.</p>'),
             card('8. 파기 절차와 방법', items(
                 '<b>절차</b>: 비공개 저장소에서 보유 기간이 지난 의견을 매일 확인해 삭제합니다. 삭제 요청을 받으면 기간과 관계없이 확인 후 삭제합니다.',
                 '<b>방법</b>: 전자 파일은 저장소와 메일함에서 영구 삭제합니다. 종이 문서로는 보관하지 않습니다.')),
@@ -178,7 +178,7 @@ PRIVACY = {
                 '봇 확인과 내용 필터로 자동 등록과 악용을 막습니다.',
                 '수집 항목을 줄이기 위해 계산기 입력값은 받지 않습니다.')),
             card('10. 변경 안내',
-                 '    <p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 표시합니다.</p>\n    <p>2026-12-28: 일반 문의 창구를 의견개진 코너로 통일하고, 메일은 개인정보 관련 요청에만 쓰도록 바꿨습니다. 쿠키를 쓰지 않는 방문 통계 도구(GoatCounter)를 추가했습니다. 국외 이전 표, 의견 보유 기간(검토 종료 후 90일), 파기 절차, 안전성 확보 조치, EEA·영국·스위스 동의 안내를 넣었습니다.</p>'),
+                 '    <p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 표시합니다.</p>\n    <p>2026-12-28: 일반 문의 창구를 의견개진 코너로 통일하고, 메일은 개인정보 관련 요청에만 쓰도록 바꿨습니다. 쿠키를 쓰지 않는 방문 통계 도구(GoatCounter)를 추가했습니다. 국외 이전 표, 의견 보유 기간(검토 종료 후 90일), 파기 절차, 안전성 확보 조치, EEA, 영국, 스위스 동의 안내를 넣었습니다.</p>'),
         ]),
     },
     'en': {
@@ -204,7 +204,7 @@ PRIVACY = {
                 f'<b>Opt out of personalized ads</b>: use {ext(ADS_SETTINGS, "Google Ads Settings")}. For other vendors, use {ext(ABOUT_ADS, "aboutads.info")}.',
                 '<b>Refuse cookies</b>: you can block or delete cookies in your browser settings. The calculator still works.',
                 '<b>Visitors in the EEA, the UK and Switzerland</b>: personalized ads need your consent. When the consent window of Google\'s consent management platform (CMP) appears, you can consent, refuse or manage options. The calculator works the same if you refuse. To withdraw consent, reopen the privacy settings link of the same tool, or clear this site\'s cookies and site data in your browser.',
-                f'More information: {ext(GOOGLE_ADS, "Google advertising and cookies")} · {ext(GOOGLE_PARTNER, "How Google uses information from partner sites")}')),
+                f'More information: {ext(GOOGLE_ADS, "Google advertising and cookies")}, {ext(GOOGLE_PARTNER, "How Google uses information from partner sites")}')),
             card('4. Access logs',
                  f'    <p>The site is hosted on GitHub Pages. GitHub logs and stores visitor IP addresses for security purposes ({ext(GITHUB_PRIVACY, "GitHub Privacy Statement")}). The operator does not receive these logs.</p>\n' + items(
                      '<b>Visitor statistics</b>: the site uses GoatCounter to see how it is used and improve it. It counts pages visited and when, referring sites, browser and operating system, screen size, language, country (region for some countries) and the names of calculator tabs clicked. Calculator entries are not sent.',
@@ -243,7 +243,7 @@ PRIVACY = {
             card('6. Your rights',
                  '    <p>You can ask to access, correct, delete or stop the use of personal information in messages you sent us. Send your request to the contact in section 7.</p>'),
             card('7. Privacy contact',
-                 f'    <p>Privacy officer: {PRIVACY_OFFICER_EN} · {{email}}</p>'),
+                 f'    <p>Privacy officer: {PRIVACY_OFFICER_EN}, {{email}}</p>'),
             card('8. Deletion', items(
                 '<b>Process</b>: the private repository is checked daily for messages past their retention period, and they are deleted. If you ask for deletion, we delete the information once we have confirmed the request, whatever the period.',
                 '<b>Method</b>: electronic records are permanently deleted from the repository and mailbox. No paper records are kept.')),
@@ -260,8 +260,8 @@ PRIVACY = {
 
 CONTACT = {
     'ko': {
-        'title': '문의 | 물류·관세 실무 계산기',
-        'desc': '물류·관세 실무 계산기 문의 안내. 오류 제보, 기능 제안, HS·운임·FTA 데이터 요청을 의견개진 코너로 받습니다.',
+        'title': '문의 | 물류/관세 실무 계산기',
+        'desc': '물류/관세 실무 계산기 문의 안내. 오류 제보, 기능 제안, HS/운임/FTA 데이터 요청을 의견개진 코너로 받습니다.',
         'inner': lambda: '\n\n'.join([
             hero('문의', '오류 제보, 기능 제안, 데이터 요청을 의견개진 코너로 받습니다.'),
             card('의견개진 코너',
@@ -271,11 +271,11 @@ CONTACT = {
                  f'    <p><a href="./index.html#fb_card" style="{BTN}">의견 보내기</a></p>'),
             card('이렇게 보내 주시면 빨라요', items(
                 '<b>오류 제보</b>: 탭 이름, 입력한 값, 나온 결과, 예상한 결과',
-                '<b>데이터 요청</b>: HS 번호나 품목명, 협정·터미널·구간 이름, 근거 고시나 공지 주소',
-                '거래처 이름, 실제 단가, 운송장·B/L 번호처럼 민감한 정보는 빼고 보내 주세요.')),
+                '<b>데이터 요청</b>: HS 번호나 품목명, 협정/터미널/구간 이름, 근거 고시나 공지 주소',
+                '거래처 이름, 실제 단가, 운송장 번호, B/L 번호처럼 민감한 정보는 빼고 보내 주세요.')),
             card('안내',
-                 '    <p>개별 거래의 품목분류·세액 확정이나 통관 대행은 하지 않습니다. 확정이 필요한 내용은 관세청이나 관세사에게 확인해 주세요.</p>\n'
-                 '    <p>개인정보 열람·삭제 요청은 <a href="./privacy.html">개인정보처리방침</a> 7항의 연락처로 보내 주세요.</p>'),
+                 '    <p>개별 거래의 품목분류, 세액 확정이나 통관 대행은 하지 않습니다. 확정이 필요한 내용은 관세청이나 관세사에게 확인해 주세요.</p>\n'
+                 '    <p>개인정보 열람, 삭제 요청은 <a href="./privacy.html">개인정보처리방침</a> 7항의 연락처로 보내 주세요.</p>'),
         ]),
     },
     'en': {
@@ -304,7 +304,7 @@ CONTACT = {
 BTN = ('display:inline-block;margin:12px 8px 0 0;background:var(--brand);color:#fff;text-decoration:none;'
        'font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px')
 NOT_FOUND = {
-    'title': '페이지를 찾을 수 없습니다 | 물류·관세 실무 계산기',
+    'title': '페이지를 찾을 수 없습니다 | 물류/관세 실무 계산기',
     'inner': lambda: '\n\n'.join([
         hero('페이지를 찾을 수 없습니다', '주소가 잘못 입력되었거나 옮겨진 페이지입니다. 아래 버튼으로 계산기로 돌아갈 수 있습니다.</p>\n'
              f'    <p><a href="./index.html" style="{BTN}">계산기로 돌아가기</a><a href="./guides/index.html" style="{BTN}">실무 가이드 보기</a>'),

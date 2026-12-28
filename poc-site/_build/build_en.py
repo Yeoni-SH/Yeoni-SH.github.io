@@ -64,8 +64,8 @@ HUB_TITLE = 'Freight, Incoterms and Container Loading Guides'
 HUB_DESC = ('Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, '
             'ISPM 15, UCP 600, cargo insurance and carrier liability.')
 ABOUT_TITLE = f'About the {SITE_NAME}'
-KO_CALC_DESC = ('팔렛트·컨테이너 적재(CBM), 항공·LCL 운임, VGM, 안전운임, D&D, FTA 원산지, 수입원가·수출원가를 한 화면에서 '
-                '계산하는 무료 물류·관세 실무 계산기.')
+KO_CALC_DESC = ('팔렛트/컨테이너 적재(CBM), 항공/LCL 운임, VGM, 안전운임, D&D, FTA 원산지, 수입원가/수출원가를 한 화면에서 '
+                '계산하는 무료 물류/관세 실무 계산기.')
 # 본문 없이 안내만 있는 페이지에는 광고 스크립트를 넣지 않는다.
 NO_AD_PAGES = ('privacy.html', 'contact.html')
 ABOUT_DESC = 'What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.'
@@ -297,7 +297,7 @@ def drop_korean_spans(page):
 
 CALC_INTRO = '''<section class="related-guides" id="calc_intro">
   <h2 class="rg-tit" style="margin-top:0">What this calculator does</h2>
-  <p class="rg-sub" style="font-size:13px;color:var(--ink-2)">Plan pallet and container loading (CBM, weight, 3D view), compare air freight with sea LCL, check VGM and demurrage, and build an import landed cost or an export price from EXW to DDP. Switch between in·lb and cm·kg at the top.</p>
+  <p class="rg-sub" style="font-size:13px;color:var(--ink-2)">Plan pallet and container loading (CBM, weight, 3D view), compare air freight with sea LCL, check VGM and demurrage, and build an import landed cost or an export price from EXW to DDP. Switch between in/lb and cm/kg at the top.</p>
   <p class="rg-sub" style="font-size:13px;color:var(--ink-2);margin-bottom:0">Loading, freight and Incoterms tools work for any route. Exchange rates, duty presets and VAT follow Korea customs data, and local charges are in KRW. For other countries, enter your own rates.</p>
 </section>
 
@@ -339,9 +339,9 @@ def build_calc(ko_page):
 
 
 def add_footer_link(page, href, lang):
-    page = re.sub(r' ·\n  <a class="lang-link"[^\n]*</a>\n</footer>', '\n</footer>', page)
+    page = re.sub(r' /\n  <a class="lang-link"[^\n]*</a>\n</footer>', '\n</footer>', page)
     label = {'ko': '한국어', 'en': 'English'}[lang]
-    return sub_once(page, '\n</footer>', f' ·\n  <a class="lang-link" href="{href}" hreflang="{lang}" lang="{lang}">{label}</a>\n</footer>')
+    return sub_once(page, '\n</footer>', f' /\n  <a class="lang-link" href="{href}" hreflang="{lang}" lang="{lang}">{label}</a>\n</footer>')
 
 
 # ---------------------------------------------------------------- 마크다운 (build_poc.py와 같은 출력)
@@ -451,11 +451,11 @@ def shell(rel, title, desc, css, inner, tail='', og_type='website'):
 </div>
 <footer class="site-footer">
   <div class="sf-in">
-    <a href="{pre}index.html">Calculator</a> ·
-    <a href="{pre}guides/index.html">Guides</a> ·
-    <a href="{pre}about.html">About</a> ·
-    <a href="{pre}about.html#disclaimer">Disclaimer</a> ·
-    <a href="{pre}privacy.html">Privacy</a> ·
+    <a href="{pre}index.html">Calculator</a> /
+    <a href="{pre}guides/index.html">Guides</a> /
+    <a href="{pre}about.html">About</a> /
+    <a href="{pre}about.html#disclaimer">Disclaimer</a> /
+    <a href="{pre}privacy.html">Privacy</a> /
     <a href="{pre}contact.html">Contact</a>
     <div class="sf-copy">{site_pages.NOT_BROKER[1]}</div>
     <div class="sf-copy">© Made by Yeoni</div>
@@ -473,7 +473,7 @@ def style_of(page):
 
 def date_line(meta):
     s = f'Data as of {meta["base_date"]}'
-    return s + (f' · Updated {meta["updated"]}' if meta['updated'] > meta['base_date'] else '')
+    return s + (f', Updated {meta["updated"]}' if meta['updated'] > meta['base_date'] else '')
 
 
 def anchor(h2):
@@ -572,7 +572,7 @@ def build_hub(css):
   <div class="g-tit">{inline(meta['short'])}</div>
   <div class="g-desc">{inline(meta['description'])}</div>
   <div class="g-kws">{kws}</div>
-  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab · {inline(tabs)}</div>
+  <div class="g-tab" style="font-size:11px;color:var(--ink-3)">Calculator tab: {inline(tabs)}</div>
 </a>''')
     chips = ''.join(f'<button type="button" class="chip-btn{" active" if k == "all" else ""}" data-cat="{k}">{v}</button>'
                     for k, v in CAT_LABEL.items())
@@ -595,7 +595,7 @@ def data_basis(calc):
     fx = {k: float(v) for k, v in re.findall(r'(\w{3}): ([\d.]+)', re.search(r'const CUSTOMS_FX = \{(.*?)\}', calc).group(1))}
     fta = max(re.findall(r'"retrieved": "([\d-]+)"', re.search(r'const FTA_RATE_META = .*', calc).group(0)))
     rows = [
-        ('Customs exchange rates', f'Korea Customs Service weekly rates, {period}: USD {fx["USD"]:,.2f} · EUR {fx["EUR"]:,.2f} · JPY {fx["JPY"]:,.2f} per 100 · CNY {fx["CNY"]:,.2f} (KRW)'),
+        ('Customs exchange rates', f'Korea Customs Service weekly rates, {period}: USD {fx["USD"]:,.2f}, EUR {fx["EUR"]:,.2f}, JPY {fx["JPY"]:,.2f} per 100, CNY {fx["CNY"]:,.2f} (KRW)'),
         ('HS presets, duty and VAT', '1,000 products by 10-digit Korean HS code: Korean HSK notice No. 2026-34, Customs Act tariff schedule and VAT Act Enforcement Rule Annex 1 (checked 2026-12-27)'),
         ('FTA duty rates', f'Annexes to the Enforcement Decree of the FTA Special Customs Act, 2026 and 2027 rates (retrieved {fta})'),
         ('FTA rules of origin', 'Korea Customs Service FTA-PASS and FTA Portal (retrieved 2026-12-20). Philippines and UAE: Annexes 15-9 and 15-10 to the Enforcement Rule of the FTA Special Customs Act (retrieved 2026-12-28)'),
