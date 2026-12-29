@@ -51,6 +51,7 @@
     --ch-2: #1B6EC2;
     --ch-3: #7FB2E5;
     --ch-4: #A9BACB;
+    --ch-5: #7C5CBF;
     --radius: 14px;
     --mono: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
@@ -102,6 +103,7 @@
       --ch-2: #60A5FA;
       --ch-3: #2563EB;
       --ch-4: #64748B;
+      --ch-5: #A78BFA;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1578,6 +1580,9 @@
         </div>
       </div>
 
+      <div id="f_chart" class="ch-box" style="display:none"></div>
+      <details class="res-more">
+      <summary data-i18n="ch.more">상세 내역</summary>
       <div class="rows">
         <div class="row"><span>선택 구간</span><span id="f_route_txt">-</span></div>
         <div class="row"><span>고시 안전운송운임 (화주→운수사)</span><span id="f_base_s">-</span></div>
@@ -1597,6 +1602,7 @@
         <div class="row"><span>직전 고시(제2026-402호, 2026.08) 대비</span><span id="f_prev_diff">-</span></div>
         <div class="row"><span>20FT vs 40FT (동일 조건)</span><span id="f_cmp_size">-</span></div>
       </div>
+      </details>
 
       <div class="warn" id="f_warn_box" style="display:none;margin-top:8px"></div>
       <p class="ref-note" data-i18n="freight.riskNote">안전운임은 법정 최저운임입니다. 실제 지급 운임은 고시 금액 이상이어야 합니다.</p>
@@ -2439,14 +2445,9 @@
           <div class="k-sub" id="l_lcl_sub">-</div>
         </div>
       </div>
-      <div class="bar-row">
-        <div class="bar-head"><span><span>✈️ 항공</span><span class="best-tag" id="a_best" data-i18n="lcl.bestTag" style="display:none">최저가</span></span><span id="a_bar_lbl">-</span></div>
-        <div class="bar-track"><div class="bar-fill" id="a_bar"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-head"><span><span>🚢 해상 LCL</span><span class="best-tag" id="l_best" data-i18n="lcl.bestTag" style="display:none">최저가</span></span><span id="l_bar_lbl">-</span></div>
-        <div class="bar-track"><div class="bar-fill" id="l_bar"></div></div>
-      </div>
+      <div id="l_chart" class="ch-box" style="display:none"></div>
+      <details class="res-more">
+      <summary data-i18n="ch.more">상세 내역</summary>
       <div class="rows" style="margin-top:12px">
         <div class="row total"><span>차액</span><span id="l_diff">-</span></div>
         <div class="row"><span>항공 청구중량 (C/W)</span><span id="a_cw">-</span></div>
@@ -2456,6 +2457,7 @@
         <div class="row"><span>항공 총액 구성</span><span id="a_comp">-</span></div>
         <div class="row"><span>LCL 총액 구성</span><span id="l_comp">-</span></div>
       </div>
+      </details>
       <div class="mat-notice" style="border-left-color:var(--brand-2);margin-top:12px" data-i18n-html="lcl.chargeNote"><strong>청구 기준</strong> 항공: <b>max(실중량, CBM × 166.67kg)</b>, 1kg 올림(C/W). LCL: <b>max(CBM, 실중량 t)</b>, W/M(R/T).<br><br>운임/부대비만 비교. 관세, 부가세, 보험료 제외</div>
     </div>
   </div>
@@ -3439,7 +3441,6 @@ const I18N = {
     "lcl.heroSub": "{lose} 비용의 {frac} 수준, {saving}원 절감",
     "lcl.frac": "약 {n}/{d}",
     "lcl.fracNear": "약 {p}%",
-    "lcl.barBase": "기준 100%",
     "lcl.bestTag": "최저가",
     "lcl.levelRow": "비용 수준",
     "cost.frtCif": "추가 가산액 (USD, CIF는 보통 0)",
@@ -4043,6 +4044,31 @@ const I18N = {
     "ch.cargo": "화물",
     "ch.pack": "팔렛트/고박재",
     "ch.truck": "트랙터+샤시",
+    "ch.fPart": "청구액 구성 (VAT 포함)",
+    "ch.fBase": "기본 운임",
+    "ch.fSur": "할증 {p}%",
+    "ch.f2d": "투도어",
+    "ch.fEtc": "대기료/기타",
+    "ch.vat": "부가세 10%",
+    "ch.fTot": "최종 청구",
+    "ch.fFlow": "단계별 고시 운임 (VAT 별도)",
+    "ch.n1": "화주",
+    "ch.n2": "운수사",
+    "ch.n3": "차주",
+    "ch.e1": "안전운송",
+    "ch.e2": "사업자 간",
+    "ch.e3": "안전위탁",
+    "ch.lTot": "총액 구성",
+    "ch.frt": "국제운임",
+    "ch.fee": "국내 부대비",
+    "ch.lLine": "중량별 총액 (같은 밀도 가정)",
+    "ch.air": "항공",
+    "ch.sea": "해상 LCL",
+    "ch.to_air": "{v}까지 항공 유리",
+    "ch.to_sea": "{v}까지 해상 유리",
+    "ch.all_air": "이 범위는 모두 항공 유리",
+    "ch.all_sea": "이 범위는 모두 해상 유리",
+    "ch.now": "현재 {v}",
     "pdf.secChart": "그래프",
     "dem.lfdLbl": "추가 과금 0원 마감일 (Last Free Day)",
     "dem.lfdSubVal": "DEM 기준, Free Time {free}일 ({cal})",
@@ -5343,7 +5369,6 @@ const I18N = {
     "lcl.heroSub": "{frac} of the {lose} cost, saves ₩{saving}",
     "lcl.frac": "About {n}/{d}",
     "lcl.fracNear": "About {p}%",
-    "lcl.barBase": "Base 100%",
     "lcl.bestTag": "Cheapest",
     "lcl.levelRow": "Cost level",
     "cost.frtCif": "Additional amount (USD, usually 0 for CIF)",
@@ -5947,6 +5972,31 @@ const I18N = {
     "ch.cargo": "Cargo",
     "ch.pack": "Pallet/dunnage",
     "ch.truck": "Tractor + chassis",
+    "ch.fPart": "Invoice breakdown (incl. VAT)",
+    "ch.fBase": "Base fare",
+    "ch.fSur": "Surcharge {p}%",
+    "ch.f2d": "Two-door",
+    "ch.fEtc": "Waiting/other",
+    "ch.vat": "VAT 10%",
+    "ch.fTot": "Invoice total",
+    "ch.fFlow": "Tariff by step (excl. VAT)",
+    "ch.n1": "Shipper",
+    "ch.n2": "Carrier",
+    "ch.n3": "Driver",
+    "ch.e1": "Transport",
+    "ch.e2": "Sub-haul",
+    "ch.e3": "Consignment",
+    "ch.lTot": "Cost breakdown",
+    "ch.frt": "Int'l freight",
+    "ch.fee": "Local charges",
+    "ch.lLine": "Total by weight (same density)",
+    "ch.air": "Air",
+    "ch.sea": "Sea LCL",
+    "ch.to_air": "Air cheaper up to {v}",
+    "ch.to_sea": "Sea cheaper up to {v}",
+    "ch.all_air": "Air is cheaper throughout",
+    "ch.all_sea": "Sea is cheaper throughout",
+    "ch.now": "Now {v}",
     "pdf.secChart": "Charts",
     "dem.lfdLbl": "Last Free Day (LFD) — zero-charge deadline",
     "dem.lfdSubVal": "DEM basis, free time {free} days ({cal})",
@@ -9682,12 +9732,25 @@ function costFraction(r) {
   }
   return t('lcl.frac', { n, d });
 }
-function lclBarText(own, other) {
-  if (!(own > 0)) return '-';
-  if (!(other > 0) || own >= other) return t('lcl.barBase');
-  return `${costFraction(own / other)} (${(own / other * 100).toFixed(1)}%)`;
+/* 1kg씩 늘려 가며 싼 쪽이 바뀌는 중량을 찾고, 그 지점이 잘 보이는 범위를 정한다 */
+function lclCross(air, sea, kg, kinks) {
+  const top = Math.min(50000, Math.max(3000, Math.ceil(kg * 2))), cross = [];
+  let prev = 0;
+  for (let k = 1; k <= top; k++) {
+    const d = air(k) - sea(k), s = Math.abs(d) < 1 ? 0 : Math.sign(d);
+    if (s && prev && s !== prev) cross.push({ kg: k - 1, win: s > 0 ? 'air' : 'sea' });
+    if (s) prev = s;
+  }
+  let max = Math.max(kg * 1.5, 10), show = [];
+  if (cross.length) {
+    const c0 = cross[0].kg;
+    max = Math.max(c0 * 2.5, 5);
+    if (kg <= c0 * 8) max = Math.max(max, kg * 1.2);
+    if (cross[1] && cross[1].kg <= c0 * 8) max = Math.max(max, cross[1].kg * 1.3);
+    show = cross.filter(q => q.kg <= max).slice(0, 2);
+  }
+  return { min: Math.min(1, max / 60), max, unit: isImp() ? LB_KG : 1, air, sea, kinks, cross: show, now: kg, all: prev < 0 ? 'air' : 'sea' };
 }
-
 function calcLcl() {
   const kg = Math.max(0, nval('l_kg'));
   const cbm = Math.max(0, nval('l_cbm'));
@@ -9743,20 +9806,7 @@ function calcLcl() {
   $('a_comp').textContent = airTot > 0 ? t('lcl.airCompVal', { frt: fmt(airFrt), fee: fmt(airFee) }) : '-';
   $('l_comp').textContent = lclTot > 0 ? t('lcl.lclCompVal', { frt: fmt(lclFrt), fee: fmt(lclFee) }) : '-';
 
-  // 상대 비교 바
   const maxTot = Math.max(airTot, lclTot);
-  const aPct = maxTot > 0 ? (airTot / maxTot) * 100 : 0;
-  const lPct = maxTot > 0 ? (lclTot / maxTot) * 100 : 0;
-  if ($('a_bar')) {
-    $('a_bar').style.width = aPct.toFixed(1) + '%';
-    $('a_bar').className = 'bar-fill' + (lclTot > 0 && airTot > lclTot ? ' warn' : '');
-    $('a_bar_lbl').textContent = lclBarText(airTot, lclTot);
-  }
-  if ($('l_bar')) {
-    $('l_bar').style.width = lPct.toFixed(1) + '%';
-    $('l_bar').className = 'bar-fill' + (airTot > 0 && lclTot > airTot ? ' warn' : '');
-    $('l_bar_lbl').textContent = lclBarText(lclTot, airTot);
-  }
 
   // 판정
   const v = $('l_verdict');
@@ -9782,8 +9832,6 @@ function calcLcl() {
   const airWins = comparable && diff < 0, seaWins = comparable && diff > 0;
   [['a', airWins], ['l', seaWins]].forEach(([p, win]) => {
     $(p + '_kpi').classList.toggle('best', win);
-    $(p + '_best').style.display = win ? '' : 'none';
-    if (win) $(p + '_bar').className = 'bar-fill best';
   });
   $('l_hero').style.display = comparable ? '' : 'none';
   v.style.display = comparable ? 'none' : '';
@@ -9793,6 +9841,20 @@ function calcLcl() {
     $('l_hero_main').innerHTML = t('lcl.heroMain', { icon: airWins ? '✈️' : '🚢', win, lose, pct: ((1 - lo / maxTot) * 100).toFixed(1) });
     $('l_hero_sub').textContent = t('lcl.heroSub', { lose, frac: costFraction(lo / maxTot), saving: fmt(maxTot - lo) });
   }
+  // 차트: 총액 구성과 같은 밀도(CBM/kg)로 중량만 바꿨을 때의 총액
+  const blocks = [];
+  if (maxTot > 0) blocks.push({ title: t('ch.lTot'), draw: W => chStack(W, [
+    { name: t('ch.air'), parts: [[airFrt, '--ch-2'], [airFee, '--ch-4']], win: airWins },
+    { name: t('ch.sea'), parts: [[lclFrt, '--ch-2'], [lclFee, '--ch-4']], win: seaWins }
+  ], [['--ch-2', t('ch.frt')], ['--ch-4', t('ch.fee')]]) });
+  if (kg > 0 && maxTot > 0) {
+    const den = cbm / kg;
+    const airAt = k => { const cw = Math.ceil(Math.max(k, k * den * AIR_KG_PER_CBM) - 1e-9); return cw * (aRate + aSurch) * fx + aFixed + cw * aVar; };
+    const seaAt = k => { const q = Math.max(k * den, k / 1000), rt = min1 ? Math.max(1, q) : q; return rt * lclRate * fx + lclFixed + rt * lclVar; };
+    const kink = 1 / Math.max(den, 0.001); // 1 R/T가 되는 중량
+    blocks.push({ title: t('ch.lLine'), draw: W => chLines(W, lclCross(airAt, seaAt, kg, min1 ? [kink] : [])) });
+  }
+  chSet('l_chart', blocks);
   const bestMode = (airTot > 0 && (lclTot <= 0 || airTot <= lclTot)) ? 'air' : 'lcl';
   // 원가 탭에는 국제운임(USD)과 국내 부대비용(원)을 따로 넘긴다. 부대비용은 과세가격에 들어가지 않는다
   const bestFrt = bestMode === 'air' ? airFrt : lclFrt;
@@ -10498,6 +10560,7 @@ function calcFreight() {
         ? (isEn() ? 'No Uiwang ICD one-way tariff for this route. Switch to Round-trip or pick another route.' : '이 구간은 의왕ICD 편도 고시운임 없음. 라운드(왕복)로 조회하거나 다른 구간 선택')
         : (isEn() ? 'No safe trucking tariff data for this origin/region.' : '이 구간은 고시 운임 데이터 없음');
     }
+    chSet('f_chart', []);
     window._lastFreightEx = 0;
     window._lastFreightSummary = '';
     ['m_freight_sync_txt', 'e_freight_sync_txt'].forEach(id => { if ($(id)) $(id).textContent = t('cost.inlandKeepRoute'); });
@@ -10667,6 +10730,13 @@ function calcFreight() {
   } else {
     $('f_warn_box').style.display = 'none';
   }
+
+  const fParts = [[t('ch.fBase'), baseVal, '--ch-1'], [t('ch.fSur', { p: totalPct }), surAmtEx, '--ch-2'], [t('ch.f2d'), twoDoorEx, '--ch-3'],
+    [t('ch.fEtc'), etcTotEx, '--ch-5'], [t('ch.vat'), vat, '--ch-4']].filter(p => p[1] > 0);
+  chSet('f_chart', finalIn > 0 ? [
+    { title: t('ch.fPart'), draw: W => chDonut(W, fParts, finalIn, t('ch.fTot')) },
+    { title: t('ch.fFlow'), draw: W => chFlow(W, [t('ch.n1'), t('ch.n2'), t('ch.n2'), t('ch.n3')], [[t('ch.e1'), selMap.s, tier === 's'], [t('ch.e2'), selMap.b, tier === 'b'], [t('ch.e3'), selMap.w, tier === 'w']]) }
+  ] : []);
 
   window._lastFreightEx = finalEx;
   const tripShort = freightTrip === 'round' ? '라운드' : freightTrip === 'half' ? '편도50%' : '의왕편도';
@@ -13616,7 +13686,7 @@ function dmAddDays(ms, n) { return ms + n * DM_DAY_MS; }
 function dmAddBizDays(ms, n) { let cur = ms; let k = 0; while (k < n) { cur = dmAddDays(cur, 1); if (dmIsBiz(cur)) k++; } return cur; }
 function dmBizBetween(fromMs, toMs) { let n = 0; let cur = dmAddDays(fromMs, 1); while (cur <= toMs) { if (dmIsBiz(cur)) n++; cur = dmAddDays(cur, 1); } return n; }
 
-/* ---------- 결과 차트 (5번 D&D, 6번 VGM) ----------
+/* ---------- 결과 차트 (4번 안전운임, 5번 D&D, 6번 VGM, 9번 항공/LCL) ----------
    화면과 PDF가 같은 그리기 함수를 쓴다. 도형은 SVG, 글자는 따로 모아 PDF에서는 캔버스에 쓴다(본문과 같은 Pretendard 유지).
    화면에서는 칸 너비 그대로 1:1로 그려 글자 크기 12px를 지킨다. 계산은 하지 않고 계산 함수가 낸 값만 받는다 */
 var CH_STORE = {};
@@ -13631,6 +13701,7 @@ function chNew(W) {
   const n = v => (Math.round(v * 10) / 10).toString();
   c.rect = (x, y, w, h, fill) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(w, 1.5))}" height="${n(h)}" rx="2" fill="var(${fill})"/>`; };
   c.line = (x, y1, y2, col, w, dash) => { c.s += `<line x1="${n(x)}" y1="${n(y1)}" x2="${n(x)}" y2="${n(y2)}" stroke="var(${col})" stroke-width="${w}"${dash ? ' stroke-dasharray="3 3"' : ''}/>`; };
+  c.path = (d, fill, stroke, w) => { c.s += `<path d="${d}" fill="${fill ? 'var(' + fill + ')' : 'none'}"${stroke ? ` stroke="var(${stroke})" stroke-width="${w}" stroke-linejoin="round"` : ''}/>`; };
   c.text = (x, y, s, col, a, bold) => { c.t.push({ x: x, y: y, s: String(s), c: col || '--ink', a: a || 'start', b: !!bold }); };
   // 후보 문구 중 칸에 들어가는 첫 번째를 가운데에 쓴다
   c.fit = (xa, xb, y, list, col, bold) => {
@@ -13696,6 +13767,106 @@ function chBars(W, rows) {
     c.text(W, y + 12, won(v), '--ink', 'end', true);
   });
   c.h = rows.length * 26;
+  return c;
+}
+/* 도넛: 전체에서 차지하는 비중. parts = [[이름, 금액, 색]], 가운데에 합계. 금액은 오른쪽 표로 함께 적는다 */
+function chDonut(W, parts, total, label) {
+  const c = chNew(W), R = 72, r = 42, H = Math.max(148, parts.length * 24 + 20), cy = H / 2;
+  const nameW = Math.max(...parts.map(p => chTextW(p[0]))), valW = Math.max(...parts.map(p => chTextW(won(p[1]), true)));
+  const cx = R + 2, tx = Math.min(cx + R + 20, W - 16 - nameW - valW - 10), xr = Math.min(W, tx + 16 + nameW + valW + 60);
+  const below = tx < cx + R + 6; // 좁으면 표를 도넛 아래에 둔다
+  const ox = below ? W / 2 : cx, oy = below ? 74 : cy;
+  const pt = (q, a) => (ox + q * Math.sin(a)).toFixed(2) + ' ' + (oy - q * Math.cos(a)).toFixed(2);
+  let a0 = 0;
+  parts.forEach(([, v, col]) => {
+    const a1 = a0 + 2 * Math.PI * v / total, big = a1 - a0 > Math.PI ? 1 : 0, am = (a0 + a1) / 2;
+    c.path(`M${pt(R, a0)}A${R} ${R} 0 ${big} 1 ${pt(R, a1)}L${pt(r, a1)}A${r} ${r} 0 ${big} 0 ${pt(r, a0)}Z`, col, '--surface', 1.5);
+    if (v / total >= 0.09) c.text(ox + (R + r) / 2 * Math.sin(am), oy - (R + r) / 2 * Math.cos(am) + 4, Math.round(v / total * 100) + '%', col === '--ch-4' || col === '--ch-3' ? '--ink' : '--surface', 'middle', true);
+    a0 = a1;
+  });
+  c.text(ox, oy - 4, label, '--ink-2', 'middle');
+  c.text(ox, oy + 13, won(total), '--ink', 'middle', true);
+  const y0 = below ? 158 : cy - parts.length * 12, xl = below ? 0 : tx;
+  parts.forEach(([name, v, col], i) => {
+    const y = y0 + i * 24;
+    c.rect(xl, y + 6, 10, 10, col);
+    c.text(xl + 16, y + 15, name);
+    c.text(below ? W : xr, y + 15, won(v), '--ink', 'end', true);
+  });
+  c.h = below ? y0 + parts.length * 24 : H;
+  return c;
+}
+/* 흐름도: 운임이 화주에서 차주까지 넘어가는 순서. steps = [[단계 이름, 금액, 선택 여부]] */
+function chFlow(W, names, steps) {
+  const c = chNew(W), nw = Math.max(...names.map(s => chTextW(s, true))) + 14, gap = (W - nw) / (names.length - 1);
+  const wide = steps.every(s => chTextW(won(s[1]), true) <= gap - 6);
+  steps.forEach(([name, v, on], i) => {
+    const x0 = i * gap + nw + 3, x1 = (i + 1) * gap - 3, m = (x0 + x1) / 2, col = on ? '--ch-2' : '--ink-2';
+    c.text(m, 12, name, on ? '--brand-2' : '--ink-2', 'middle', on);
+    c.path(`M${x0.toFixed(1)} 36H${(x1 - 6).toFixed(1)}`, '', col, on ? 3 : 1.5);
+    c.path(`M${(x1 - 8).toFixed(1)} 30L${x1.toFixed(1)} 36L${(x1 - 8).toFixed(1)} 42Z`, col);
+    c.text(m, 68, wide ? won(v) : fmt(v), on ? '--brand-2' : '--ink', 'middle', true);
+  });
+  names.forEach((s, i) => {
+    c.rect(i * gap, 22, nw, 28, '--ch-free');
+    c.text(i * gap + nw / 2, 40, s, '--ink', 'middle', true);
+  });
+  c.h = 74;
+  return c;
+}
+/* 누적 막대: rows = [{name, parts: [[값, 색]], win}] */
+function chStack(W, rows, legend) {
+  const c = chNew(W), sum = r => r.parts.reduce((q, p) => q + p[0], 0), max = Math.max(...rows.map(sum));
+  rows.forEach((r, i) => {
+    const y = i * 48;
+    let x = 0;
+    c.text(0, y + 12, r.name, '--ink', 'start', true);
+    c.text(W, y + 12, (r.win ? t('lcl.bestTag') + ' ' : '') + won(sum(r)), r.win ? '--good' : '--ink', 'end', true);
+    r.parts.forEach(([v, col]) => { const w = W * v / max; if (v > 0) c.rect(x, y + 19, Math.max(w - 1, 1.5), 20, col); x += Math.max(w, v > 0 ? 2.5 : 0); });
+  });
+  c.h = c.legend(rows.length * 48 + 2, legend);
+  return c;
+}
+function chNice(max, n) {
+  const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 2.5, 5, 10].find(m => m * p >= raw - 1e-9) * p;
+}
+function chWonTick(v) {
+  if (v === 0) return '0';
+  if (isEn()) return '₩' + (v >= 1e6 ? +(v / 1e6).toFixed(2) + 'M' : +(v / 1e3).toFixed(1) + 'K');
+  if (v >= 1e8) return +(v / 1e8).toFixed(2) + '억';
+  return v >= 1e4 ? fmt2(v / 1e4).replace(/\.?0+$/, '') + '만' : fmt(v);
+}
+/* 중량별 총액 선 그래프. o = {max, unit, air: kg→원, sea: kg→원, cross: [{kg, win}], now, all} */
+function chLines(W, o) {
+  const c = chNew(W), H = 150, top = 26, n = 60;
+  const step = i => { const k = o.min + (o.max - o.min) * i / n; return o.max > 40 ? Math.round(k) : k; }; // 항공은 1kg 올림이라 정수 kg에서만 읽는다
+  const xs = Array.from({ length: n + 1 }, (_, i) => step(i)).concat(o.kinks.filter(k => k > o.min && k < o.max)).sort((a, b) => a - b);
+  const hi = Math.max(...xs.map(k => Math.max(o.air(k), o.sea(k))));
+  const st = chNice(hi, 3), ym = Math.ceil(hi / st - 1e-9) * st, ys = [];
+  for (let v = 0; v <= ym + 1; v += st) ys.push(v);
+  const x0 = Math.max(...ys.map(v => chTextW(chWonTick(v)))) + 8;
+  const X = k => x0 + (W - x0 - 4) * k / o.max, Y = v => top + H - H * v / ym;
+  ys.forEach(v => {
+    c.path(`M${x0} ${Y(v).toFixed(1)}H${W}`, '', '--line', 1);
+    c.text(x0 - 6, Y(v) + 4, chWonTick(v), '--ink-2', 'end');
+  });
+  const disp = o.max / o.unit, sx = chNice(disp, 4);
+  for (let v = 0; v <= disp + 1e-9; v += sx) {
+    const s = fmt2(v).replace(/\.?0+$/, m => m.includes('.') ? '' : m) + (v + sx > disp + 1e-9 ? ' ' + wtU() : ''), x = X(v * o.unit), w = chTextW(s);
+    if (x + w / 2 > W) c.text(W, top + H + 18, s, '--ink-2', 'end'); else c.text(x, top + H + 18, s, '--ink-2', 'middle');
+  }
+  [['air', '--ch-2'], ['sea', '--ch-1']].forEach(([k, col]) => c.path('M' + xs.map(x => X(x).toFixed(1) + ' ' + Y(o[k](x)).toFixed(1)).join('L'), '', col, 2.5));
+  if (o.now && o.now <= o.max) {
+    c.line(X(o.now), top, top + H, '--ink-2', 1, true);
+    [o.air(o.now), o.sea(o.now)].forEach(v => c.path(`M${(X(o.now) - 4).toFixed(1)} ${Y(v).toFixed(1)}a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z`, '--ink'));
+    const s = t('ch.now', { v: uKg(o.now) }), w = chTextW(s);
+    c.text(Math.min(Math.max(X(o.now) - w / 2, x0), W - w), 16, s, '--ink-2');
+  }
+  o.cross.forEach(q => c.path(`M${(X(q.kg) - 5).toFixed(1)} ${Y(o.air(q.kg)).toFixed(1)}a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z`, '--good', '--surface', 2));
+  let y = c.legend(top + H + 28, [['--ch-2', t('ch.air')], ['--ch-1', t('ch.sea')]]);
+  (o.cross.length ? o.cross.map(q => t('ch.to_' + q.win, { v: uKg(q.kg) })) : [t('ch.all_' + o.all)]).forEach(s => { c.text(0, y + 14, s, '--good', 'start', true); y += 18; });
+  c.h = y + 2;
   return c;
 }
 /* 수입 D&D 일정. 하루를 한 칸으로 두고 무료 기간은 마감일 칸까지, 과금은 다음 날부터 그린다.
@@ -19529,6 +19700,7 @@ function getTabReportData(tab, opts) {
       title: t('report.lclTitle'),
       sheetName: t('report.lclSheet'),
       docCode: 'FRT-CMP',
+      charts: chBlocks('l_chart'),
       kpis: [
         [t('report.verdict'), lclKpiValue],
         [t('report.airTotal'), txt('a_tot')],
@@ -20064,6 +20236,7 @@ function getTabReportData(tab, opts) {
     title: '컨테이너 안전운임, 운송 부대비용 산출서 (2026.11 고시)',
     sheetName: '4_안전운임',
     docCode: 'SF-2026',
+    charts: chBlocks('f_chart'),
     kpis: [
       [txt('f_kpi_lbl'), txt('f_kpi_ex')],
       ['① 기본 내륙 운임 (안전운임)', txt('f_base_sel')],
@@ -20337,7 +20510,7 @@ function svgToImage(svgEl) {
         const cleaned = String(attrs).replace(/\s(?:width|height)="[^"]*"/g, '');
         return `<svg${cleaned} width="${vbW}" height="${vbH}">`;
       });
-      const vars = ['--ch-free','--ch-1','--ch-2','--ch-3','--ch-4','--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--plt-oneway','--plt-oneway-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-b','--plt-oneway-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
+      const vars = ['--ch-free','--ch-1','--ch-2','--ch-3','--ch-4','--ch-5','--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--plt-oneway','--plt-oneway-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-b','--plt-oneway-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
       vars.forEach(v => {
         const val = cs.getPropertyValue(v).trim() || '#3B82F6';
         s = s.split(`var(${v})`).join(val);
