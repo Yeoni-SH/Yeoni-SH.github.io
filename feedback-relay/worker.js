@@ -28,7 +28,7 @@ const TYPES = { feature: '기능제안', bug: '버그', data: '데이터요청',
 const TYPE_KO = { feature: '기능 제안', bug: '오류·버그 제보', data: 'HS·운임·FTA 데이터 요청', other: '기타' };
 const TABS = {
   common: '공통', pallet: '1. 팔렛트', container: '2. 컨테이너', truck: '3. 화물차', freight: '4. 안전운임',
-  surcharge: '5. D&D', vgm: '6. VGM', fta: '7. 원산지결정', customs: '8. 세관장확인', lcl: '9. 항공/LCL', cost: '수입원가', export: '수출원가',
+  surcharge: '5. D&D', vgm: '6. VGM', fta: '7. 원산지결정', customs: '8. 세관장확인', lcl: '9. AIR vs LCL', cost: '수입원가', export: '수출원가',
 };
 
 // 기본 차단어: 오탐을 줄이려고 업무 문맥에 나오지 않는 전형적 스팸 표현만 둔다.

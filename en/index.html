@@ -118,6 +118,7 @@
     margin: 0 auto;
     line-height: 1.5;
     overflow-x: hidden;
+    word-break: keep-all; overflow-wrap: break-word; /* 낱말 가운데에서 줄이 끊기지 않게 한다 */
   }
 
   header {
@@ -171,6 +172,7 @@
     .tabs:not(.lang-en) .tab-btn { padding-left: 1px; padding-right: 1px; letter-spacing: -0.04em; }
   }
   @media (max-width: 379px) { .tabs:not(.lang-en) .tab-btn { font-size: 12px; } }
+  @media (max-width: 339px) { .tabs .tab-btn:not(.tab-final)::after { content: none; } }
   @media (min-width: 1024px) {
     .tabs { grid-template-columns: repeat(18, 1fr); }
     .tabs.lang-en { grid-template-columns: repeat(16, 1fr); }
@@ -183,11 +185,13 @@
   .tab-btn {
     border: 1px solid var(--result-border); background: var(--result-bg); color: var(--result-ink); font-family: var(--sans);
     font-size: 13px; font-weight: 600; letter-spacing: -0.015em;
+    position: relative; line-height: 1.25; text-align: center;
     padding: 8px 4px; border-radius: 10px; cursor: pointer; box-shadow: 0 1px 2px rgba(14, 74, 130, 0.14);
     transition: background .15s, color .15s, border-color .15s, box-shadow .15s, transform .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  /* 화살표는 글자 자리를 차지하지 않게 오른쪽 끝에 띄운다. 글자는 항상 버튼 정중앙에 온다 */
   .tab-btn::after {
-    content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 6px; vertical-align: 2px;
+    content: ''; position: absolute; right: 5px; top: 50%; width: 5px; height: 5px; margin-top: -3px;
     border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .55;
     transition: transform .15s, opacity .15s;
   }
@@ -201,6 +205,8 @@
     .tab-btn:not(.active):hover::after { transform: translateX(2px) rotate(45deg); opacity: 1; }
   }
   .tab-btn:not(.active):active { background: var(--result-border); box-shadow: none; transform: none; }
+  /* 줄 높이를 정해 두면 한글/영문 글꼴이 섞여도 글자가 위아래로 밀리지 않는다 */
+  .lang-btn, .mini-btn, .reset-btn, .exp-btn, .fx-pill { line-height: 1.25; }
   .tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 1px; }
 
   /* 수출원가는 수입원가(파랑)와 구분되도록 녹색 계열로 둔다 */
@@ -240,6 +246,10 @@
     flex-wrap: wrap;
   }
   .card-title > span { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+  /* 제목이 길어도 초기화 버튼은 오른쪽 위에 둔다 */
+  .card-title:has(> .reset-btn) { flex-wrap: nowrap; align-items: flex-start; }
+  .card-title:has(> .reset-btn) > span { min-width: 0; padding-top: 3px; }
+  .card-title > .reset-btn { flex-shrink: 0; white-space: nowrap; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .grid-2 > *, .grid-3 > * { min-width: 0; }
@@ -275,6 +285,7 @@
   .field-label-row {
     display: flex; justify-content: space-between; align-items: center; gap: 4px; min-width: 0; flex-wrap: wrap;
   }
+  .tier-grid .field-label-row { min-height: 24px; }
   .chk-row.chk-compact {
     margin-top: 2px; padding: 6px 8px; gap: 6px;
     font-size: 12px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3;
@@ -285,10 +296,10 @@
     margin-top: 1px; word-break: keep-all;
   }
   .cmp-diff-badge {
-    display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 6px;
+    display: block; width: fit-content; margin: 4px 0 0 auto; padding: 2px 7px; border-radius: 6px;
     background: rgba(217, 119, 6, 0.14); color: var(--warn);
     font-weight: 700; font-size: 12px; letter-spacing: -0.01em;
-    border: 1px solid rgba(217, 119, 6, 0.28); vertical-align: baseline;
+    border: 1px solid rgba(217, 119, 6, 0.28); vertical-align: baseline; text-align: right;
   }
   .field input:not([type="checkbox"]):not([type="radio"]), .field select {
     width: 100%; min-height: 39px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
@@ -305,8 +316,6 @@
     text-overflow: ellipsis; outline: none; transition: border-color .15s;
   }
   .hs-drill select:focus { border-color: var(--brand-2); }
-  @media (max-width: 380px) { .hs-drill { grid-template-columns: 1fr; } }
-  @media (max-width: 460px) { body.lang-en .hs-drill { grid-template-columns: 1fr; } }
   .field input:not([type="checkbox"]):not([type="radio"]):focus, .field select:focus { border-color: var(--brand-2); }
 
   .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 2px; }
@@ -325,6 +334,8 @@
     flex-shrink: 0; cursor: pointer;
   }
   .chk-row span { min-width: 0; }
+  /* 입력칸 옆 체크칸은 글이 두 줄이어도 입력칸(39px)과 같은 높이로 맞춘다 */
+  .grid-2 > .chk-row { min-height: 39px !important; padding-top: 2px; padding-bottom: 2px; font-size: 12px; align-self: end; }
 
   .notice {
     margin-top: 10px; padding: 10px 12px; border-radius: 10px;
@@ -406,7 +417,8 @@
     background: var(--surface-2); color: var(--ink);
   }
   .tag.accent { color: var(--accent); }
-  .tag.warn { color: var(--warn); }
+  /* .warn(경고 상자)의 왼쪽 띠·안쪽 여백이 이름표에 겹쳐 걸리지 않게 한다 */
+  .tag.warn { color: var(--warn); border-left: 0; padding: 3.5px 8px; border-radius: 8px; font-size: 12px; line-height: inherit; background: var(--surface-2); }
 
   .sim-box {
     background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
@@ -416,6 +428,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; flex-wrap: wrap;
   }
+  .sim-head > div:not(.seg-group) { flex: 1 1 auto; }
   .sim-svg { width: 100%; height: auto; display: block; }
   .sim-3d-wrap {
     position: relative; border-radius: 10px; overflow: hidden;
@@ -493,8 +506,9 @@
   .sync-banner {
     background: var(--surface-2); border-left: 4px solid var(--brand-2);
     border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 10px;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
   }
+  .sync-banner:not([style*="column"]) > div:first-child { flex: 1 1 200px; min-width: 0; }
   .sync-banner strong { color: var(--ink); }
   .mini-btn {
     border: 1px solid var(--line); background: var(--surface); color: var(--brand-2);
@@ -635,18 +649,26 @@
     .brand-wrap { flex: 1 1 100%; }
     header .badge { align-self: flex-start; margin-left: 0; }
     .header-side { flex: 1 1 100%; justify-content: space-between; }
-    body.lang-en .field select, body.lang-en .hs-drill select { font-size: 12px; padding-left: 8px; padding-right: 2px; }
+    body.lang-en .field select, body.lang-en .hs-drill select { font-size: 12px; padding-left: 6px; padding-right: 2px; }
+    .sync-banner:not([style*="column"]) > div:first-child { flex: 1 1 100%; }
+    body.lang-en .site-nav .sn-brand .e { display: none; }
+  }
+  /* 휴대폰, 그리고 카드 두 장이 나란히 놓여 칸이 휴대폰만큼 좁아지는 태블릿 폭(780~1023px) */
+  @media (max-width: 520px), (min-width: 780px) and (max-width: 1023px) {
     .grid-3.inc-grid { grid-template-columns: 1fr 1fr; }
     .grid-3.inc-grid > :last-child { grid-column: 1 / -1; }
     .tier-grid, .twodoor-grid { grid-template-columns: 1fr; }
-    .sync-banner { flex-wrap: wrap; }
-    .sync-banner > div:first-child { flex: 1 1 100%; min-width: 0; }
+    .field select { padding-left: 6px; padding-right: 2px; }
+    .hs-drill { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
     .sim-svg text[font-size^="1"] { font-size: 14px; }
     .sim-svg text[font-size^="9"] { font-size: 12px; }
     #p_svg_2d text[font-size^="1"] { font-size: 12px; }
     #p_svg_2d text[font-size^="9"] { font-size: 10px; }
-    body.lang-en .site-nav .sn-brand .e { display: none; }
   }
+  @media (min-width: 780px) and (max-width: 1023px) { body.lang-en .hs-drill { grid-template-columns: 1fr; } }
+  @media (max-width: 379px) { .field select { font-size: 12px; letter-spacing: -0.02em; } }
+  @media (max-width: 380px) { .hs-drill { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { body.lang-en .hs-drill { grid-template-columns: 1fr; } }
   @media (max-width: 430px) {
     .field > label { white-space: normal; line-height: 1.3; }
     .export-btns .exp-btn:nth-child(3) { grid-column: 1 / -1; }
@@ -662,10 +684,10 @@
   .subbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; box-shadow: 0 1px 3px rgba(15, 34, 54, 0.04); }
   .subbar .seg-group { flex: 1 1 250px; margin: 0; min-width: 0; }
   .subbar-scope { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
-  .subbar-scope select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; font-family: var(--sans); font-size: 12px; padding: 6px 6px; max-width: 175px; }
-  .dm-date-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .subbar-scope select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; font-family: var(--sans); font-size: 12px; padding: 6px 6px; max-width: 205px; }
+  .dm-date-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
   .dm-date-grid > .field { min-width: 0; }
-  @media (max-width: 560px) { .dm-date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dm-date-grid > .field:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 560px), (min-width: 780px) and (max-width: 1023px) { .dm-date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dm-date-grid > .field:last-child { grid-column: 1 / -1; } }
   .field input[type="date"] { font-size: 13px; padding: 8px 6px; }
   .sub-panel { display: none; }
   .sub-panel.active { display: block; }
@@ -996,7 +1018,7 @@
   <button class="tab-btn" data-tab="vgm" role="tab">VGM</button>
   <button class="tab-btn" data-tab="fta" role="tab">Origin</button>
   <button class="tab-btn" data-tab="customs" role="tab">Korea Check</button>
-  <button class="tab-btn" data-tab="lcl" role="tab">Air / LCL</button>
+  <button class="tab-btn" data-tab="lcl" role="tab">AIR vs LCL</button>
   <button class="tab-btn tab-final" data-tab="cost" role="tab">Import Cost</button>
   <button class="tab-btn tab-final" data-tab="export" role="tab">Export Price</button>
 </div>
@@ -1212,7 +1234,7 @@
           <label>Stacking in container</label>
           <select id="c_stack">
             <option value="1">1 tier (default)</option>
-            <option value="2">2 tiers (height allows)</option>
+            <option value="2">2 tiers (if height fits)</option>
           </select>
         </div>
         <div class="field">
@@ -1251,7 +1273,7 @@
           <div class="field" id="c_loose_stack_f">
             <label for="c_loose_stack">Loose stacking method</label>
             <select id="c_loose_stack">
-              <option value="flat" selected>Flat floor (spread low)</option>
+              <option value="flat" selected>Flat (spread low)</option>
               <option value="wall">Max height from inside</option>
             </select>
           </div>
@@ -1552,7 +1574,7 @@
 
         <div class="grid-2 tier-grid" style="margin-bottom:9px">
           <div class="field">
-            <div class="field-label-row" style="min-height:23px"><label>적용 운임 주체</label></div>
+            <div class="field-label-row"><label>적용 운임 주체</label></div>
             <select id="f_tier">
               <option value="s">안전운송운임 (화주 → 운수사)</option>
               <option value="b">운수사업자 간 운임</option>
@@ -1823,7 +1845,7 @@
                   <label>Storage cargo class</label>
                   <select id="dm_ts_cargo">
                     <option value="gp" selected>General / Reefer</option>
-                    <option value="dg">Dangerous goods (DG)</option>
+                    <option value="dg">DG (hazardous)</option>
                     <option value="oog">OOG (special)</option>
                   </select>
                 </div>
@@ -2011,11 +2033,8 @@
                 <input id="eg_det_rate" type="text" data-num="1" inputmode="decimal" value="45" min="0" step="1">
               </div>
               <div class="field">
-                <label for="eg_det_fx" data-i18n="eg.detFx">FX rate (KRW/USD)</label>
-                <div style="display:flex;flex-wrap:wrap;gap:6px">
-                  <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500" style="flex:1 1 84px;width:auto;min-width:84px">
-                  <button type="button" class="mini-btn" onclick="egApplyCustomsFx()" data-i18n="eg.fxBtn">Customs FX</button>
-                </div>
+                <div class="field-label-row"><label for="eg_det_fx" data-i18n="eg.detFx">FX rate (KRW/USD)</label><button type="button" class="mini-btn" style="padding:2px 7px" onclick="egApplyCustomsFx()" data-i18n="eg.fxBtn">Customs</button></div>
+                <input id="eg_det_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500">
               </div>
             </div>
           </div>
@@ -2161,8 +2180,8 @@
       <div class="field" style="margin-bottom:9px">
         <label>HS 6-digit code, item (linked from cost tabs → FTAPASS PSR)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-          <input id="fta_hs6" type="text" inputmode="numeric" placeholder="HS 6-digit (e.g. 2008.99)" data-i18n-placeholder="ph.ftaHs6" aria-label="HS 6-digit code" data-i18n-aria="aria.ftaHs6" style="flex:1 1 110px;min-width:0" oninput="onFtaHsTyping()" onchange="onFtaHsCommit()">
-          <input id="fta_hs_search" type="text" list="hs_preset_list" placeholder="Search 1,000 items (e.g. kimchi)" data-i18n-placeholder="ph.ftaHsSearch" aria-label="Search item" data-i18n-aria="aria.ftaHsSearch" style="flex:1 1 130px;min-width:0" onchange="applyFtaHsPreset(true)">
+          <input id="fta_hs6" type="text" inputmode="numeric" placeholder="e.g. 2008.99" data-i18n-placeholder="ph.ftaHs6" aria-label="HS 6-digit code" data-i18n-aria="aria.ftaHs6" style="flex:1 1 110px;min-width:0" oninput="onFtaHsTyping()" onchange="onFtaHsCommit()">
+          <input id="fta_hs_search" type="text" list="hs_preset_list" placeholder="Item (e.g. kimchi)" data-i18n-placeholder="ph.ftaHsSearch" aria-label="Search item" data-i18n-aria="aria.ftaHsSearch" style="flex:1 1 130px;min-width:0" onchange="applyFtaHsPreset(true)">
           <button type="button" class="mini-btn" onclick="applyFtaHsPreset(false)">Apply</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -2396,7 +2415,7 @@
       <div class="field" style="margin-bottom:9px">
         <label for="cc_item" data-i18n="cc.itemLabel">Find by item name (1,000 common items)</label>
         <div style="display:flex;gap:6px">
-          <input id="cc_item" type="text" list="hs_preset_list" placeholder="Search item or HS code (e.g. kimchi, dumpling)" data-i18n-placeholder="ph.costHs" style="flex:1;min-width:0" onchange="applyCcPreset()">
+          <input id="cc_item" type="text" list="hs_preset_list" placeholder="Item or HS code (e.g. kimchi)" data-i18n-placeholder="ph.costHs" style="flex:1;min-width:0" onchange="applyCcPreset()">
           <button type="button" class="mini-btn" onclick="applyCcPreset()">Apply</button>
         </div>
         <div style="margin-top:6px"><button type="button" class="mini-btn" onclick="ccLoadFromCost(true)">Load Import Cost HS</button></div>
@@ -2553,10 +2572,10 @@
         </div>
       </div>
       <div class="sync-banner" id="m_lcl_banner" style="margin-bottom:9px">
-        <div id="m_lcl_sync_txt" style="font-size:12px;line-height:1.45">Air / LCL: -</div>
+        <div id="m_lcl_sync_txt" style="font-size:12px;line-height:1.45">AIR vs LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="m_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
-          <button type="button" class="mini-btn" onclick="adoptLclToCost()" data-i18n="cont.lclAdopt">Use Air / LCL freight</button>
+          <button type="button" class="mini-btn" onclick="adoptLclToCost()" data-i18n="cont.lclAdopt">Use Air/LCL freight</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:9px">
@@ -2566,7 +2585,7 @@
           <select id="m_hs_item" onchange="onHsItemChange('cost')" aria-label="HS item" data-i18n-aria="aria.hsItem"></select>
         </div>
         <div style="display:flex;gap:6px">
-          <input id="m_hs_search" type="text" placeholder="Search item or HS code (e.g. kimchi, dumpling)" data-i18n-placeholder="ph.costHs" list="hs_preset_list" style="flex:1" onchange="applyHsPreset('cost', true)">
+          <input id="m_hs_search" type="text" placeholder="Item or HS code (e.g. kimchi)" data-i18n-placeholder="ph.costHs" list="hs_preset_list" style="flex:1" onchange="applyHsPreset('cost', true)">
           <button type="button" class="mini-btn" onclick="applyHsPreset('cost')" style="flex-shrink:0">Apply</button>
         </div>
         <div id="m_hs_info" style="font-size:12px;color:var(--ink-2);margin-top:3px"></div>
@@ -2576,9 +2595,9 @@
           <label>Incoterms</label>
           <select id="m_inc">
             <option value="FOB">FOB (+freight &amp; ins.)</option>
-            <option value="CFR">CFR/CNF (+insurance)</option>
+            <option value="CFR">CFR/CNF (+ins.)</option>
             <option value="CIF">CIF (all included)</option>
-            <option value="EXW">EXW (+pickup &amp; freight)</option>
+            <option value="EXW">EXW (+pickup, frt.)</option>
           </select>
         </div>
         <div class="field"><label>Customs FX rate (KRW/USD)</label><input id="m_fx" type="text" data-num="1" inputmode="decimal" value="1,338.48" min="500"></div>
@@ -2681,10 +2700,10 @@
         </div>
       </div>
       <div class="sync-banner" id="e_lcl_banner" style="margin-bottom:9px">
-        <div id="e_lcl_sync_txt" style="font-size:12px;line-height:1.45">Air / LCL: -</div>
+        <div id="e_lcl_sync_txt" style="font-size:12px;line-height:1.45">AIR vs LCL: -</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;"><input type="checkbox" id="e_auto_lcl" style="width:14px;height:14px;accent-color:var(--brand)"><span>Auto</span></label>
-          <button type="button" class="mini-btn" onclick="adoptLclToExport()" data-i18n="cont.lclAdopt">Use Air / LCL freight</button>
+          <button type="button" class="mini-btn" onclick="adoptLclToExport()" data-i18n="cont.lclAdopt">Use Air/LCL freight</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:9px">
@@ -2694,7 +2713,7 @@
           <select id="e_hs_item" onchange="onHsItemChange('export')" aria-label="HS item" data-i18n-aria="aria.hsItem"></select>
         </div>
         <div style="display:flex;gap:6px">
-          <input id="e_hs_search" type="text" placeholder="Search item or HS code (e.g. kimchi, battery)" data-i18n-placeholder="ph.exportHs" list="hs_preset_list" style="flex:1" onchange="applyHsPreset('export', true)">
+          <input id="e_hs_search" type="text" placeholder="Item or HS code (e.g. battery)" data-i18n-placeholder="ph.exportHs" list="hs_preset_list" style="flex:1" onchange="applyHsPreset('export', true)">
           <button type="button" class="mini-btn" onclick="applyHsPreset('export')" style="flex-shrink:0">Apply</button>
         </div>
         <div id="e_hs_info" style="font-size:12px;color:var(--ink-2);margin-top:3px"></div>
@@ -2979,7 +2998,7 @@
             <option value="vgm" data-i18n="tab.vgm">VGM</option>
             <option value="fta" data-i18n="tab.fta">Origin</option>
             <option value="customs" data-i18n="tab.customs">Korea Check</option>
-            <option value="lcl" data-i18n="tab.lcl">Air / LCL</option>
+            <option value="lcl" data-i18n="tab.lcl">AIR vs LCL</option>
             <option value="cost" data-i18n="tab.cost">Import Cost</option>
             <option value="export" data-i18n="tab.export">Export Price</option>
           </select>
@@ -2990,7 +3009,7 @@
           <label for="fb_msg" data-i18n="fb.msgLabel">Your message</label>
           <span class="fb-count" id="fb_count">0 / 2,000</span>
         </div>
-        <textarea id="fb_msg" rows="5" maxlength="2000" placeholder="e.g. On the Air / LCL tab, no total appears when CBM is 0.5. / Please add HS 0306.17 (shrimp)." data-i18n-placeholder="fb.msgPh" oninput="onFeedbackInput()"></textarea>
+        <textarea id="fb_msg" rows="5" maxlength="2000" placeholder="e.g. On the AIR vs LCL tab, no total appears when CBM is 0.5. / Please add HS 0306.17 (shrimp)." data-i18n-placeholder="fb.msgPh" oninput="onFeedbackInput()"></textarea>
       </div>
       <div class="fb-hp" aria-hidden="true"><label for="fb_website">Website</label><input id="fb_website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="fb-turnstile" id="fb_turnstile"></div>
@@ -3054,7 +3073,7 @@ const I18N = {
     'app.badge': 'v7.3',
     'tab.pallet': '1. 팔렛트',
     'tab.container': '2. 컨테이너',
-    'tab.lcl': '9. 항공/LCL',
+    'tab.lcl': '9. AIR vs LCL',
     'tab.cost': '수입원가',
     'tab.export': '수출원가',
     'tab.freight': '4. 안전운임',
@@ -3259,9 +3278,9 @@ const I18N = {
     'cost.hsLabel': '품목/HS 프리셋 (관세율/부가세 자동)',
     'cost.inc': '인코텀즈 조건',
     'cost.incFOB': 'FOB (운임/보험 가산)',
-    'cost.incCFR': 'CFR/CNF (보험료 가산)',
-    'cost.incCIF': 'CIF (운임/보험 포함가)',
-    'cost.incEXW': 'EXW (픽업/운임/보험 가산)',
+    'cost.incCFR': 'CFR/CNF (보험 가산)',
+    'cost.incCIF': 'CIF (운임/보험 포함)',
+    'cost.incEXW': 'EXW (픽업/운임/보험)',
     'cost.fxRate': '과세환율 (원/USD)',
     'cost.fxSelect': '과세환율 선택',
     'cost.price': 'EA당 단가 (USD)',
@@ -3296,7 +3315,7 @@ const I18N = {
     'export.incFOB': 'FOB (본선인도)',
     'export.incCFR': 'CFR (운임포함)',
     'export.incCIF': 'CIF (운임/보험)',
-    'export.incDAT': 'DAT (터미널인도, 현 DPU)',
+    'export.incDAT': 'DAT (현 DPU)',
     'export.incDAP': 'DAP (도착장소)',
     'export.incDDP': 'DDP (관세지급)',
     'export.cur': '결제 통화',
@@ -3358,7 +3377,7 @@ const I18N = {
     'fb.tabLabel': '관련 탭',
     'fb.tabCommon': '공통 (전체)',
     'fb.msgLabel': '의견 내용',
-    'fb.msgPh': '예: 9번 항공/LCL 탭에서 CBM을 0.5로 넣으면 총액이 표시되지 않습니다. / HS 0306.17(새우) 품목 추가 요청',
+    'fb.msgPh': '예: 9번 AIR vs LCL 탭에서 CBM을 0.5로 넣으면 총액이 표시되지 않습니다. / HS 0306.17(새우) 품목 추가 요청',
     'fb.btnGithub': 'GitHub 이슈로 남기기',
     'fb.btnSend': '검토 후 등록하기',
     'fb.btnCopy': '내용 복사',
@@ -3443,7 +3462,7 @@ const I18N = {
     "pallet.svgFront": "정면도 ({tiers}층, {h}cm)",
     "pallet.svgFrontMark": "▲ 정면",
     "pallet.svg3dFront": "정면",
-    "pallet.svgTotalH": "총고 {h}cm ({tiers}단)",
+    "pallet.svgTotalH": "총고 {h}cm ({tiers}층)",
     "pallet.svgOverH": "높이 초과",
     "cont.psInfo": "{L}×{W}mm, 높이 {h}cm, {dbl}, 총 {plts} PLT ({qty} CTN)",
     "cont.psDouble": "이단적재 가능",
@@ -3584,7 +3603,7 @@ const I18N = {
     "hs.noMatch": "일치하는 품목 없음. 카테고리에서 고르거나 세율 직접 입력",
     "hs.all": "전체 (1,000품목)",
     "hs.moreMatch": "'{q}' 검색 결과 {n}개 중 첫 품목 적용. 다르면 세부 품목에서 선택",
-    "hs.catCount": "{cat}, 품목 {n}개",
+    "hs.catCount": "{cat}, {n}개",
     "hs.allCount": "전체 품목 {n}개",
     "hs.optLabel": "HS {hs} (기본관세 {duty}%)",
     "hs.cat.김/해조류": "김/해조류",
@@ -3706,7 +3725,7 @@ const I18N = {
     "report.volWtUsage": "용적 / 중량 점유율",
     "report.noteReefer": "냉동(Reefer) 컨테이너는 상단 냉기유로(Red Line) 높이를 확보해야 합니다.",
     "report.lclTitle": "항공 vs 해상 LCL 운임 비교서",
-    "report.lclSheet": "9_항공_LCL비교",
+    "report.lclSheet": "9_AIR vs LCL",
     "report.manualRate": "직접입력",
     "report.same": "동일",
     "report.pctSaved": "{p}% 절감",
@@ -3879,9 +3898,9 @@ const I18N = {
     "tk.bCapSubWt": "공간 {s} CTN, 중량 한도로 {c} CTN",
     "tk.bCapSubMix": "{k}종을 비율대로 나눈 1대분",
     "tk.kTiers": "적재 층수",
-    "tk.nTier": "{n}단",
-    "tk.bTierSub": "최대 {t}단, 1단 {f} CTN",
-    "tk.bTierSubMix": "박스별 최대 {t}단",
+    "tk.nTier": "{n}층",
+    "tk.bTierSub": "최대 {t}층, 1단 {f} CTN",
+    "tk.bTierSubMix": "박스별 최대 {t}층",
     "tk.vsPlt": "같은 화물을 팔렛트로 실으면 {n}대 ({p} PLT)",
     "tk.vsPltNo": "같은 화물을 팔렛트로는 이 차량에 실을 수 없습니다.",
     "tk.vsBox": "같은 화물을 박스 상차(까대기)하면 {n}대",
@@ -3890,7 +3909,7 @@ const I18N = {
     "tk.bHeavy": "박스 1개 중량이 최대 적재중량 {m} 초과. 더 큰 톤급 선택",
     "tk.bWt": "중량 한도 우선: 공간상 {s} CTN, 적재 가능 {c} CTN",
     "tk.bWtMix": "공간보다 중량이 먼저 차서 대수가 늘었습니다.",
-    "tk.bCrush": "맨 아래 박스가 위 {n}단, {k} 지지. 약한 박스는 최대 층수 축소",
+    "tk.bCrush": "맨 아래 박스가 위 {n}층, {k} 지지. 약한 박스는 최대 층수 축소",
     "tk.fareInfoBox": "{n}대 합계 {tot}, 박스당 {per}",
     "tk.repTitleBox": "화물차 박스 상차(까대기) 산출서",
     "tk.repBoxes": "박스 (1번 탭)",
@@ -3978,6 +3997,7 @@ const I18N = {
     "tk.colNeed": "필요 대수",
     "tk.colBy": "제한 요인",
     "tk.colCapSub": "바닥 {f}, {t}단",
+    "tk.colCapSubBox": "바닥 {f}, {t}층",
     "tk.best": "추천",
     "tk.bySpace": "공간",
     "tk.byWeight": "중량",
@@ -4314,7 +4334,7 @@ const I18N = {
     "eg.needZero": "0일 (정상 반입)",
     "eg.notNeeded": "불필요",
     "eg.optAVal": "{d}일권, {rate}원 × {qty}대 = {tot}원",
-    "eg.optBDetailVal": "보관 {d}일 {st}원 + 상하차 {hd}원 + 셔틀 {sh}원 + DET {det}원",
+    "eg.optBDetailVal": "보관\u00a0{d}일\u00a0{st}원 + 상하차\u00a0{hd}원 + 셔틀\u00a0{sh}원 + DET\u00a0{det}원",
     "eg.vatIncluded": "부가세 10% 포함",
     "eg.detVal": "{d}일 초과 × USD {rate} × {qty}대 = USD {usd} ({krw}원)",
     "eg.detNone": "Free Time {free}일 이내 — DET 없음",
@@ -4370,8 +4390,8 @@ const I18N = {
     "cont.packLbl": "박스당 입수 (EA/CTN)",
     "cont.packQtyLbl": "연동 수량 (EA)",
     "cont.packInfo": "{ctn} CTN × {n} = {ea} EA",
-    "cont.lclLinkNone": "9번 항공/LCL: -",
-    "cont.lclLinkInfo": "9번 항공/LCL 최적: {mode}, 운임 ${usd} + 국내 부대비용 {fee}원",
+    "cont.lclLinkNone": "9번 AIR vs LCL: -",
+    "cont.lclLinkInfo": "9번 AIR vs LCL 최적: {mode}, 운임 ${usd} + 국내 부대비용 {fee}원",
     "cost.lclFee": "항공/LCL 국내 부대비용 (원, 과세가격 제외)",
     "cost.lclFeeRow": "항공/LCL 국내 부대비용",
     "fta.badgeExpPass": "7. 원산지결정: {agr} {verdict} → 상대국 협정세율을 확인해 직접 입력",
@@ -4548,8 +4568,8 @@ const I18N = {
     "fta.autoLink": "연동 유지 (원가 탭/협정 변경 시 자동 갱신)",
     "fta.linkInfoVal": "수입원가 품목대금 {imp}, 수출원가 {exp}",
     "fta.hsLbl": "HS 6단위 코드/품목 (수입/수출원가 연동)",
-    "ph.ftaHs6": "HS 6단위 (예: 2008.99)",
-    "ph.ftaHsSearch": "1,000품목 검색 (예: 김스낵)",
+    "ph.ftaHs6": "예: 2008.99",
+    "ph.ftaHsSearch": "품목 (예: 김스낵)",
     "fta.btnImpHs": "수입원가 HS 불러오기",
     "fta.btnExpHs": "수출원가 HS 불러오기",
     "fta.hsLinkNone": "HS 6단위 입력 또는 원가 탭 품목 불러오기",
@@ -4929,7 +4949,7 @@ const I18N = {
     'app.badge': 'v7.3',
     'tab.pallet': 'Pallet',
     'tab.container': 'Container',
-    'tab.lcl': 'Air / LCL',
+    'tab.lcl': 'AIR vs LCL',
     'tab.cost': 'Import Cost',
     'tab.export': 'Export Price',
     'tab.freight': 'Trucking',
@@ -4948,8 +4968,8 @@ const I18N = {
     'aria.ftaHsSearch': 'Search item',
     'aria.ftaOpt': 'Select origin rule',
     'ph.kg': 'kg',
-    'ph.costHs': 'Search item or HS code (e.g. kimchi, dumpling)',
-    'ph.exportHs': 'Search item or HS code (e.g. kimchi, battery)',
+    'ph.costHs': 'Item or HS code (e.g. kimchi)',
+    'ph.exportHs': 'Item or HS code (e.g. battery)',
     'ph.issuer': 'Company / contact (optional)',
     'ph.auto': 'Auto',
 
@@ -5060,7 +5080,7 @@ const I18N = {
     "report.redRow": "Reefer red line clearance",
     'cont.stack': 'Stacking in container',
     'cont.stack1': '1 tier (default)',
-    'cont.stack2': '2 tiers (height allows)',
+    'cont.stack2': '2 tiers (if height fits)',
     'cont.gap': 'Pallet gap allowance (mm)',
     'cont.eff': 'Load efficiency (%)',
     'cont.boxGap': 'Box gap (0–2 cm)',
@@ -5068,7 +5088,7 @@ const I18N = {
     'cont.rotMixed': 'Mixed',
     'cont.rotSingle': 'Single',
     'cont.looseStack': 'Loose stacking method',
-    'cont.stackFlat': 'Flat floor (spread low)',
+    'cont.stackFlat': 'Flat (spread low)',
     'cont.stackWall': 'Max height from inside',
     'cont.maxTiers': 'Max tiers (blank = auto)',
     'cont.mixBoxSizes': 'Mixed box sizes (up to 3)',
@@ -5130,9 +5150,9 @@ const I18N = {
     'cost.hsLabel': 'HS preset (6-digit, enter duty/VAT manually)',
     'cost.inc': 'Incoterms',
     'cost.incFOB': 'FOB (+freight & ins.)',
-    'cost.incCFR': 'CFR/CNF (+insurance)',
+    'cost.incCFR': 'CFR/CNF (+ins.)',
     'cost.incCIF': 'CIF (all included)',
-    'cost.incEXW': 'EXW (+pickup & freight)',
+    'cost.incEXW': 'EXW (+pickup, frt.)',
     'cost.fxRate': 'Customs FX rate (KRW/USD)',
     'cost.fxSelect': 'Customs FX rate',
     'cost.price': 'Unit price (USD)',
@@ -5227,7 +5247,7 @@ const I18N = {
     'fb.tabLabel': 'Related tab',
     'fb.tabCommon': 'General (all)',
     'fb.msgLabel': 'Your message',
-    'fb.msgPh': 'e.g. On the Air / LCL tab, no total appears when CBM is 0.5. / Please add HS 0306.17 (shrimp).',
+    'fb.msgPh': 'e.g. On the AIR vs LCL tab, no total appears when CBM is 0.5. / Please add HS 0306.17 (shrimp).',
     'fb.btnGithub': 'Open a GitHub issue',
     'fb.btnSend': 'Submit for review',
     'fb.btnCopy': 'Copy message',
@@ -5575,7 +5595,7 @@ const I18N = {
     "report.volWtUsage": "Volume / weight usage",
     "report.noteReefer": "Reefer containers need clearance for the top air-cooling duct (red line).",
     "report.lclTitle": "Air vs Sea LCL Freight Comparison",
-    "report.lclSheet": "Air_LCL",
+    "report.lclSheet": "AIR vs LCL",
     "report.manualRate": "Manual",
     "report.same": "Equal",
     "report.pctSaved": "{p}% saved",
@@ -5847,6 +5867,7 @@ const I18N = {
     "tk.colNeed": "Needed",
     "tk.colBy": "Limit",
     "tk.colCapSub": "floor {f}, {t} tier(s)",
+    "tk.colCapSubBox": "floor {f}, {t} tier(s)",
     "tk.best": "Best",
     "tk.bySpace": "Space",
     "tk.byWeight": "Weight",
@@ -5984,7 +6005,7 @@ const I18N = {
     "dem.tsFree": "Terminal free time (days)",
     "dem.tsCargo": "Storage cargo class",
     "dem.tsCargoGp": "General / Reefer",
-    "dem.tsCargoDg": "Dangerous goods (DG)",
+    "dem.tsCargoDg": "DG (hazardous)",
     "dem.tsCargoOog": "OOG (special)",
     "dem.tsDays": "Dwell days (incl. first counted day)",
     "dem.tsDis": "Discharge time (vs 08:00)",
@@ -6099,7 +6120,7 @@ const I18N = {
     "eg.detFree": "DET free time (days)",
     "eg.detRate": "DET rate (USD/unit/day)",
     "eg.detFx": "FX rate (KRW/USD)",
-    "eg.fxBtn": "Customs FX",
+    "eg.fxBtn": "Customs",
     "eg.vat10": "Compare with 10% VAT on ODCY storage/handling/shuttle",
     "eg.resTitle": "Export gate-in comparison (Early Gate-In vs ODCY)",
     "eg.kpiOpenLbl": "Free gate-in open, early days needed",
@@ -6235,12 +6256,12 @@ const I18N = {
     "sur.chassis": "Chassis Fee",
     "sur.gri": "GRI (General Rate Increase)",
     "cont.linkAdopt": "Load Container tab quantity",
-    "cont.lclAdopt": "Use Air / LCL freight",
+    "cont.lclAdopt": "Use Air/LCL freight",
     "cont.packLbl": "Units per carton (EA/CTN)",
     "cont.packQtyLbl": "Linked quantity (EA)",
     "cont.packInfo": "{ctn} CTN × {n} = {ea} EA",
-    "cont.lclLinkNone": "Air / LCL: -",
-    "cont.lclLinkInfo": "Air / LCL best: {mode}, freight ${usd} + local charges ₩{fee}",
+    "cont.lclLinkNone": "AIR vs LCL: -",
+    "cont.lclLinkInfo": "AIR vs LCL best: {mode}, freight ${usd} + local charges ₩{fee}",
     "cost.lclFee": "Air/LCL local charges (KRW, not in customs value)",
     "cost.lclFeeRow": "Air/LCL local charges",
     "fta.badgeExpPass": "Origin: {agr} {verdict} → enter the buyer country's FTA rate",
@@ -6417,8 +6438,8 @@ const I18N = {
     "fta.autoLink": "Keep linked (auto-update on cost tab or agreement change)",
     "fta.linkInfoVal": "Import Cost goods {imp}, Export Price {exp}",
     "fta.hsLbl": "HS 6-digit code, item (linked from cost tabs → FTAPASS PSR)",
-    "ph.ftaHs6": "HS 6-digit (e.g. 2008.99)",
-    "ph.ftaHsSearch": "Search 1,000 items (e.g. kimchi)",
+    "ph.ftaHs6": "e.g. 2008.99",
+    "ph.ftaHsSearch": "Item (e.g. kimchi)",
     "fta.btnImpHs": "Load Import Cost HS",
     "fta.btnExpHs": "Load Export Price HS",
     "fta.hsLinkNone": "Enter an HS 6-digit code or load an item from a cost tab",
@@ -10670,7 +10691,7 @@ function calcFreight() {
   const sizeDiff = final40Ex - final20Ex;
   const ratio20 = final40Ex > 0 ? (final20Ex / final40Ex * 100).toFixed(1) : '0.0';
   const sizeDiffTxt = isEn() ? (sizeDiff >= 0 ? `Diff +${fmtWon(sizeDiff)}` : `Diff -${fmtWon(-sizeDiff)}`) : (sizeDiff >= 0 ? `차액 +${fmtWon(sizeDiff)}` : `차액 -${fmtWon(-sizeDiff)}`);
-  $('f_cmp_size').innerHTML = `20FT ${fmtWon(final20Ex)} / 40FT ${fmtWon(final40Ex)} <span class="cmp-diff-badge">${sizeDiffTxt}, ${isEn() ? `20FT is ${ratio20}% of 40FT` : `20FT는 40FT의 ${ratio20}%`}</span>`;
+  $('f_cmp_size').innerHTML = `<bdi style="white-space:nowrap">20FT ${fmtWon(final20Ex)}</bdi> / <bdi style="white-space:nowrap">40FT ${fmtWon(final40Ex)}</bdi> <bdi class="cmp-diff-badge">${sizeDiffTxt}, <bdi style="white-space:nowrap">${isEn() ? `20FT is ${ratio20}% of 40FT` : `20FT는 40FT의 ${ratio20}%`}</bdi></bdi>`;
 
   const warns = [];
   if (freightTrip === 'half') {
@@ -13399,7 +13420,7 @@ function syncHsItems(scope, keep) {
   const list = hsPresetsOf(cat);
   const catTxt = isEn() ? hsCatLabel(cat) : cat;
   let html = `<option value="">${cat
-    ? (isEn() ? t('hs.catCount', { cat: catTxt, n: list.length }) : `${cat}, 품목 ${list.length}개`)
+    ? (isEn() ? t('hs.catCount', { cat: catTxt, n: list.length }) : `${cat}, ${list.length}개`)
     : (isEn() ? t('hs.allCount', { n: fmt(list.length) }) : `전체 품목 ${fmt(list.length)}개`)}</option>`;
   const optLabel = p => isEn() ? `${p.enName}, ${hs6Of(p.hs)}` : p.name;
   if (cat) {
@@ -17984,7 +18005,7 @@ function over2Row(id, on) {
 function calcVgm() {
   if (!$('vg_tare')) return;
   const imp = isImp();
-  const w1 = function (kg) { return imp ? (fmt(kg / LB_KG) + ' lb') : (fmt(kg) + ' kg'); };
+  const w1 = function (kg) { return imp ? (fmt(kg / LB_KG) + '\u00a0lb') : (fmt(kg) + '\u00a0kg'); }; // 숫자와 단위가 줄바꿈으로 갈라지지 않게 붙인다
   const w1o = function (kg) { return imp ? (fmt(kg) + ' kg') : (fmt(kg / LB_KG) + ' lb'); };
   const wPair = function (kg) { return imp ? (fmt(kg / LB_KG) + ' lb (' + fmt(kg) + ' kg)') : (fmt(kg) + ' kg (' + fmt(kg / LB_KG) + ' lb)'); };
   const tare = Math.max(0, nval('vg_tare') || 0);
@@ -18241,7 +18262,7 @@ function calcTruck() {
   const by = x => t(box
     ? (x.p.fail === 'floor' ? 'tk.byFloor' : x.p.fail === 'height' ? 'tk.byHeight' : x.p.fail || x.p.byWeight ? 'tk.byWeight' : 'tk.bySpace')
     : (!x.p.pack.count ? 'tk.byFloor' : x.p.hTiers < 1 ? 'tk.byHeight' : x.p.byWeight ? 'tk.byWeight' : 'tk.bySpace'));
-  const sub = x => x.p.mix ? uKg(x.p.kg) : t('tk.colCapSub', { f: fmt(box ? x.p.floor : x.p.pack.count), t: x.p.tiers });
+  const sub = x => x.p.mix ? uKg(x.p.kg) : t(box ? 'tk.colCapSubBox' : 'tk.colCapSub', { f: fmt(box ? x.p.floor : x.p.pack.count), t: x.p.tiers });
   $('tk_cmp').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('tk.colCls')}</th><th>${t(p.mix ? 'cont.planColPer' : 'tk.colCap')}</th><th>${t('tk.colNeed')}</th><th>${t('tk.colBy')}</th></tr></thead><tbody>`
     + all.map(x => `<tr class="${x.key === key ? 'cur' : ''}"><td>${truckClsName(x.key)}${x === best ? ` <span class="plan-best">${t('tk.best')}</span>` : ''}</td><td>${fmt(x.p.cap)} ${unit}<br><span style="font-size:12px;font-weight:500;color:var(--ink-2)">${sub(x)}</span></td><td>${x.p.need > 0 ? t('tk.nTruck', { n: fmt(x.p.need) }) : '-'}</td><td class="${x.p.need > 0 && !x.p.byWeight ? '' : 'by-wt'}">${by(x)}</td></tr>`).join('')
     + '</tbody></table>';
@@ -18403,7 +18424,7 @@ function drawTruckSvg(p, ps, rig) {
   const cw = spec.L * sc, ch = spec.W * sc, sh = spec.H * sc, ox = (520 - cw + (rig.zone + 100) * sc) / 2, oy = 26, sy = oy + ch + 32;
   const R = (x, y, w, h, fill, stroke, sw, extra) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, w).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra || ''}/>`;
   const TX = (x, y, s, a, c, z) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${z || 11}" font-weight="700" fill="${c}">${s}</text>`;
-  const lx = Math.min(ox, ox + cw - 210);   // 짧은 적재함은 제목이 뒷문 글자와 겹치지 않게 왼쪽으로 당긴다
+  const lx = Math.max(4, Math.min(ox, ox + cw - 270));   // 짧은 적재함은 제목이 뒷문 글자와 겹치지 않게 왼쪽으로 당긴다
   let h = TX(lx, oy - 9, t('tk.svgTop', { l: uMm(spec.L), w: uMm(spec.W) }), 'start', 'var(--ink-2)');
   h += truckTopSvg(rig, spec.W, ox, oy, sc) + R(ox, oy, cw, ch, 'var(--cont-bg)', 'var(--cont-stroke)', 1.8);
   h += TX(ox + cw, oy - 9, t(rig.open ? 'tk.svgTail' : 'tk.svgDoor'), 'end', 'var(--warn)');
@@ -19212,7 +19233,13 @@ function getCustomsReport() {
   };
 }
 
+/* 산출서(PDF·엑셀) 구역 제목은 조건에 따라 구역이 늘거나 빠져도 항상 1번부터 차례로 번호를 매긴다 */
 function getTabReportData(tab, opts) {
+  const rep = buildTabReportData(tab, opts);
+  if (rep && rep.sections) rep.sections = rep.sections.map((sec, i) => Object.assign({}, sec, { heading: (i + 1) + '. ' + String(sec.heading).replace(/^\d+\.\s+/, '') }));
+  return rep;
+}
+function buildTabReportData(tab, opts) {
   const forPdf = !!(opts && opts.pdf);
   if (tab === 'pallet') {
     if (typeof palletMixActive === 'function' && palletMixActive()) return getMixedPalletReport();
@@ -20599,7 +20626,7 @@ async function downloadCurrentPDF() {
   // 하단 우측: 회사명·담당자명 (테두리·음영 없이 검정 글자만) + 서명란
   const sigW = 540, sigH = 116;
   const sigX = W - 60 - sigW;
-  const sigY = H - 190;
+  const sigY = H - 200;
   const sigSplit = sigX + 360;
 
   ctx.fillStyle = '#000000';
@@ -22102,7 +22129,7 @@ document.addEventListener('DOMContentLoaded', function () { if (getActiveTabName
   };
   var LC_NO = {'01': '01', '02': '02', '03': '03', '04': '04', '09': '05', '11': '06', '15': '07', '16': '08', '17': '09', '18': '10'};
   var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta', '14': '14-customs-act-summary', '15': '15-ucp600-letter-of-credit', '16': '16-incoterms-cisg-rules', '17': '17-marine-insurance-general-average', '18': '18-carriage-conventions-liability' };
-  var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. 항공/LCL', 'Air/LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };
+  var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. AIR vs LCL', 'AIR vs LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };
 
   function updateRelatedGuides() {
     var grid = document.getElementById('rg_grid');
