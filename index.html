@@ -13730,9 +13730,10 @@ function dmBizBetween(fromMs, toMs) { let n = 0; let cur = dmAddDays(fromMs, 1);
    화면에서는 칸 너비 그대로 1:1로 그려 글자 크기 12px를 지킨다. 계산은 하지 않고 계산 함수가 낸 값만 받는다 */
 var CH_STORE = {};
 var chCtx = null;
+var chFont = ''; // PDF를 그리는 동안만 PDF 글꼴로 잰다
 function chTextW(s, bold) {
   if (!chCtx) chCtx = document.createElement('canvas').getContext('2d');
-  chCtx.font = (bold ? '700' : '500') + ' 12px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  chCtx.font = (bold ? '700' : '500') + ' 12px ' + (chFont || getComputedStyle(document.body).fontFamily); // 실제로 그리는 글꼴과 같아야 대체 글꼴에서도 넘치지 않는다
   return chCtx.measureText(String(s).replace(/\d/g, '0')).width; // 화면 숫자는 폭이 모두 같다(tabular-nums)
 }
 function chNew(W) {
@@ -20858,7 +20859,9 @@ async function downloadCurrentPDF() {
   // 결과 차트: 화면과 같은 함수로 다시 그려 나란히 넣는다. 표를 촘촘하게 해도 자리가 모자라면 뺀다
   if (rep.charts && rep.charts.length) {
     const k = 1.35, pad = 18, colW = (W - 120 - pad * (rep.charts.length + 1)) / rep.charts.length;
-    const drawn = rep.charts.map(b => ({ title: b.title, c: b.draw(Math.floor(colW / k)) }));
+    chFont = PDF_FONT;
+    let drawn;
+    try { drawn = rep.charts.map(b => ({ title: b.title, c: b.draw(Math.floor(colW / k)) })); } finally { chFont = ''; }
     const bandH = Math.ceil(Math.max(...drawn.map(d => d.c.h)) * k) + 58;
     const need = () => (compact ? 28 : 40) + bandH;
     if (!compact && viewRoom() < need()) {
