@@ -31,7 +31,7 @@ CALC_TAB_NAMES = {
     'vgm': ['6. VGM', 'VGM'],
     'fta': ['7. 원산지결정', 'Origin'],
     'customs': ['8. 세관장확인', 'Korea Check'],
-    'lcl': ['9. 항공/LCL', 'Air/LCL'],
+    'lcl': ['9. AIR vs LCL', 'AIR vs LCL'],
     'cost': ['수입원가', 'Import Cost'],
     'export': ['수출원가', 'Export Price'],
 }
@@ -708,7 +708,7 @@ def build_about():
       <li><b>6. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross, Max Payload, 도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
       <li><b>7. 원산지결정</b> — 세번변경(CTC), 가공공정(SP), 부가가치(RVC) 중 품목별 기준에 맞춰 판정, PSR(251개 HS6 × 23개 협정), 협정별 보완적 규정(직접운송, 누적, 미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입원가 연동</li>
       <li><b>8. 세관장확인</b> — 한국 수입 시 HS 10단위로 세관장확인 대상 여부, 확인기관, 필요 서류, 절차 조회(관세청고시 제2026-46호), 통합공고에만 있는 수입요건 안내</li>
-      <li><b>9. 항공/LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤), 최소 1 R/T) 비교</li>
+      <li><b>9. AIR vs LCL</b> — 항공 청구중량(C/W, CBM×166.67)과 해상 LCL W/M(max(CBM, 톤), 최소 1 R/T) 비교</li>
       <li><b>수입원가</b> — CIF 과세가격 → 관세, 부가세, 통관수수료, 내륙비까지 도착원가 산출</li>
       <li><b>수출원가</b> — EXW~DDP 인코텀즈별 원가 쌓기, Markup/Margin/목표단가 역산, 관세환급 예상치(간이정액/개별 자동 선택) 차감</li>
     </ul>
@@ -861,7 +861,7 @@ def build_calc_index():
     export: ['04', '06', '10', '15', '16', '17']
   }};
   var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}', '14': '{GUIDE_FILES[13]}', '15': '{GUIDE_FILES[14]}', '16': '{GUIDE_FILES[15]}', '17': '{GUIDE_FILES[16]}', '18': '{GUIDE_FILES[17]}' }};
-  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. 항공/LCL', 'Air/LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
+  var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. AIR vs LCL', 'AIR vs LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
 
   function updateRelatedGuides() {{
     var grid = document.getElementById('rg_grid');

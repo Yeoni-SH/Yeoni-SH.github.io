@@ -52,7 +52,7 @@ EN_TAB_GUIDES = {
 }
 # 영문판은 안전운임 탭이 없어 번호가 건너뛰므로 탭 이름만 쓴다
 TAB_LABEL = {
-    'pallet': 'Pallet', 'container': 'Container', 'lcl': 'Air / LCL', 'vgm': 'VGM',
+    'pallet': 'Pallet', 'container': 'Container', 'lcl': 'AIR vs LCL', 'vgm': 'VGM',
     'surcharge': 'D&D', 'fta': 'Origin', 'customs': 'Korea Check', 'truck': 'Truck', 'cost': 'Import Cost', 'export': 'Export Price',
 }
 
@@ -631,7 +631,7 @@ def build_about(css, calc):
       <li><b>VGM</b>: verified gross mass (SOLAS Method 2), payload and road weight checks</li>
       <li><b>Origin</b>: origin rules and duty rates under Korea's free trade agreements</li>
       <li><b>Korea Check</b>: import requirements, agencies and documents by 10-digit HS code, for imports into Korea only</li>
-      <li><b>Air / LCL</b>: air chargeable weight against sea LCL revenue tons</li>
+      <li><b>AIR vs LCL</b>: air chargeable weight against sea LCL revenue tons</li>
       <li><b>Import Cost</b>: landed cost for imports into Korea, including duty and VAT</li>
       <li><b>Export Price</b>: unit price from EXW to DDP by markup, margin or target price</li>
     </ul>
