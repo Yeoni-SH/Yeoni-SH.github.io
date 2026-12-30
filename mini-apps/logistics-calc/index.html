@@ -1319,7 +1319,7 @@
             <div class="seg-group three" id="c_view_grp" style="width:216px">
               <button type="button" class="seg-btn active" data-val="both">3D+평면</button>
               <button type="button" class="seg-btn" data-val="3d">3D만</button>
-              <button type="button" class="seg-btn" data-val="2d">평면만</button>
+              <button type="button" class="seg-btn" data-val="2d">2D만</button>
             </div>
           </div>
         </div>
@@ -1332,7 +1332,7 @@
           <svg id="c_svg_3d" class="sim-svg" viewBox="0 0 520 225" role="img" aria-label="컨테이너 3D 입체 적재 시뮬레이션" data-i18n-aria="aria.cont3d"></svg>
           <div class="sim-3d-hint">드래그로 회전, 두 손가락/휠로 확대</div>
         </div>
-        <svg id="c_svg" class="sim-svg" viewBox="0 0 520 185" role="img" aria-label="컨테이너 평면 적재 시뮬레이션" data-i18n-aria="aria.cont2d" style="margin-top:8px; border-top:1px dashed var(--line); padding-top:8px"></svg>
+        <svg id="c_svg" class="sim-svg" viewBox="0 0 520 185" role="img" aria-label="컨테이너 트레일러 평면도, 측면도 적재 시뮬레이션" data-i18n-aria="aria.cont2d" style="margin-top:8px; border-top:1px dashed var(--line); padding-top:8px"></svg>
       </div>
       <div id="c_plan_box" style="display:none">
         <div class="sec-lbl">규격별 필요 대수 비교</div>
@@ -3006,7 +3006,7 @@ const I18N = {
     'aria.pallet3d': '팔렛트 3D 적재 시뮬레이션',
     'aria.pallet2d': '팔렛트 평면/정면 적재 시뮬레이션',
     'aria.cont3d': '컨테이너 3D 입체 적재 시뮬레이션',
-    'aria.cont2d': '컨테이너 평면 적재 시뮬레이션',
+    'aria.cont2d': '컨테이너 트레일러 평면도, 측면도 적재 시뮬레이션',
     'aria.hsCat': 'HS 1차 카테고리',
     'aria.hsItem': 'HS 2차 품목',
     'aria.ftaHs6': 'HS 6단위 코드',
@@ -3156,7 +3156,7 @@ const I18N = {
     'cont.wtPctSuffix': '한도)',
     'cont.viewBoth': '3D+평면',
     'cont.view3d': '3D만',
-    'cont.view2d': '평면만',
+    'cont.view2d': '2D만',
     'cont.dragHint': '드래그로 회전, 두 손가락/휠로 확대',
 
     /* ---------- Air / LCL tab ---------- */
@@ -4104,6 +4104,9 @@ const I18N = {
     "ch.all_air": "이 범위는 모두 항공 유리",
     "ch.all_sea": "이 범위는 모두 해상 유리",
     "ch.now": "현재 {v}",
+    "ch.z_air": "항공 유리",
+    "ch.z_sea": "해상 유리",
+    "ch.at": "{k}, 약 {v}원",
     "ch.tkFill": "1대 적재율",
     "ch.tkSpace": "공간",
     "ch.tkWt": "중량",
@@ -4988,7 +4991,7 @@ const I18N = {
     'aria.pallet3d': 'Pallet 3D load simulation',
     'aria.pallet2d': 'Pallet plan and front load simulation',
     'aria.cont3d': 'Container 3D load simulation',
-    'aria.cont2d': 'Container plan load simulation',
+    'aria.cont2d': 'Container trailer load simulation, plan and side view',
     'aria.hsCat': 'HS category',
     'aria.hsItem': 'HS item',
     'aria.ftaHs6': 'HS 6-digit code',
@@ -5136,7 +5139,7 @@ const I18N = {
     'cont.wtPctSuffix': ' limit)',
     'cont.viewBoth': '3D + Plan',
     'cont.view3d': '3D only',
-    'cont.view2d': 'Plan only',
+    'cont.view2d': '2D only',
     'cont.dragHint': 'Drag to rotate, pinch/wheel to zoom',
 
     'lcl.condTitle': 'Cargo & shipping conditions',
@@ -6080,6 +6083,9 @@ const I18N = {
     "ch.all_air": "Air is cheaper throughout",
     "ch.all_sea": "Sea is cheaper throughout",
     "ch.now": "Now {v}",
+    "ch.z_air": "Air cheaper",
+    "ch.z_sea": "Sea cheaper",
+    "ch.at": "{k}, about {v}",
     "ch.tkFill": "Load per truck",
     "ch.tkSpace": "Space",
     "ch.tkWt": "Weight",
@@ -9680,19 +9686,32 @@ function setBar(prefix, pct) {
   bar.className = 'bar-fill' + (safe > 100 ? ' bad' : safe > 85 ? ' warn' : '');
 }
 
+/* 컨테이너를 실은 트랙터 + 샤시 겉모습. 대표 모습이며 계산에는 쓰지 않는다. 위치는 컨테이너 앞면 기준 mm */
+function trailerRig(spec) {
+  const long = spec.L > 9000, L = spec.L;
+  return { ground: 1400, zone: 3700, cabL: 2300, r: 500, open: false, top: Math.min(2250, spec.H), gate: 0, x0: -3700, x1: -1400, bot: -1000,
+    front: [-2450], axles: [-2450, 850, 2150].concat(long ? [L - 4000, L - 2690, L - 1380] : [L - 2200, L - 1000]), trailer: { tail: 2850, leg: long ? 3700 : 0 } };
+}
 function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOpt) {
   const svg = $('c_svg');
   looseOpt = looseOpt || {};
-  const padX = 16, padY = 24;
-  const maxW = 520 - padX * 2;
-  const maxH = 122;
-  const scale = Math.min(maxW / spec.L, maxH / spec.W);
+  const rig = trailerRig(spec);
+  const scale = Math.min(500 / (spec.L + rig.zone + 150), 0.042);
   const cw = spec.L * scale;
   const ch = spec.W * scale;
-  const ox = (520 - cw) / 2;
-  const oy = padY + (maxH - ch) / 2;
+  const ox = (520 - cw + (rig.zone - 50) * scale) / 2;
+  const oy = 24, sy = oy + ch + 46, sh = spec.H * scale;
 
-  let html = '';
+  let html = truckTopSvg(rig, spec.W, ox, oy, scale);
+  // 아래쪽 측면도: 3D와 같은 상자를 옆(운전석 왼편)에서 본 모습
+  const d3 = cam3D.cont.data, usable = d3 && d3.spec === spec ? d3.usableH : spec.H;
+  let side = `<text x="${Math.min(ox, 300).toFixed(1)}" y="${(sy - 7).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--ink-2)">${t('tk.svgSide', { u: uCm(usable / 10) })}</text>`
+    + truckSideSvg(rig, spec.L, ox, sy + sh, scale)
+    + `<rect x="${ox}" y="${sy}" width="${cw}" height="${sh}" rx="2" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="2"/>`;
+  if (d3 && d3.spec === spec && !d3.note) side += pdfOrtho({ W: spec.W, H: spec.H }, contScene3D(d3, 400), 'front', ox, sy, scale);
+  if (usable < spec.H - 1) side += `<path d="M${ox} ${(sy + sh - usable * scale).toFixed(1)}h${cw}" stroke="var(--bad)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  side += `<line x1="${ox + cw}" y1="${sy + 3}" x2="${ox + cw}" y2="${sy + sh - 3}" stroke="var(--warn)" stroke-width="3"/>`;
+  svg.setAttribute('viewBox', `0 0 520 ${Math.ceil(sy + sh + rig.ground * scale + 8)}`);
   html += `<rect x="${ox}" y="${oy}" width="${cw}" height="${ch}" rx="4" fill="var(--cont-bg)" stroke="var(--cont-stroke)" stroke-width="2"/>`;
   html += `<line x1="${ox + cw}" y1="${oy + 4}" x2="${ox + cw}" y2="${oy + ch - 4}" stroke="var(--warn)" stroke-width="3"/>`;
   html += `<text x="${ox + cw - 4}" y="${oy - 6}" text-anchor="end" font-size="10" fill="var(--warn)" font-weight="700">DOOR</text>`;
@@ -9711,11 +9730,11 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
         html += `<text x="${zx + zw/2}" y="${oy + ch/2 + 11}" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="#fff">${z.loaded}CTN</text>`;
       }
     });
-    html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgMixCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), k: zones.length })}</text>`;
+    html += `<text x="${(ox + cw / 2).toFixed(1)}" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgMixCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), k: zones.length })}</text>`;
     if (looseOpt.note) {
-      html += `<text x="260" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
+      html += `<text x="${(ox + cw / 2).toFixed(1)}" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
     }
-    svg.innerHTML = html;
+    svg.innerHTML = html + side;
     return;
   }
 
@@ -9784,11 +9803,11 @@ function drawContainerSvg(spec, floorPack, neededCount, isPallet, zones, looseOp
       : (topLayerCount > 0
         ? t('cont.svgCapLooseUp', { floor: fmt(perFloor), tiers: (looseOpt.usedTiers || 0) })
         : t('cont.svgCapLoose', { active: fmt(floorActiveCount), floor: fmt(perFloor) })));
-  html += `<text x="260" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), cap: capLabel })}</text>`;
+  html += `<text x="${(ox + cw / 2).toFixed(1)}" y="${oy + ch + 18}" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink-2)">${t('cont.svgCaption', { L: isImp() ? (spec.L / IN_MM).toFixed(1) : fmt(spec.L), W: isImp() ? (spec.W / IN_MM).toFixed(1) : fmt(spec.W), cap: capLabel })}</text>`;
   if (looseOpt.note) {
-    html += `<text x="260" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
+    html += `<text x="${(ox + cw / 2).toFixed(1)}" y="${oy + ch/2 + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">${looseOpt.note}</text>`;
   }
-  svg.innerHTML = html;
+  svg.innerHTML = html + side;
 }
 
 function resetPallet() {
@@ -13832,6 +13851,7 @@ function chNew(W) {
   const c = { W: W, h: 0, s: '', t: [] };
   const n = v => (Math.round(v * 10) / 10).toString();
   c.rect = (x, y, w, h, fill) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(w, 1.5))}" height="${n(h)}" rx="2" fill="var(${fill})"/>`; };
+  c.shade = (x, y, w, h, fill, op) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="var(${fill})" fill-opacity="${op}"/>`; };
   c.line = (x, y1, y2, col, w, dash) => { c.s += `<line x1="${n(x)}" y1="${n(y1)}" x2="${n(x)}" y2="${n(y2)}" stroke="var(${col})" stroke-width="${w}"${dash ? ' stroke-dasharray="3 3"' : ''}/>`; };
   c.path = (d, fill, stroke, w) => { c.s += `<path d="${d}" fill="${fill ? 'var(' + fill + ')' : 'none'}"${stroke ? ` stroke="var(${stroke})" stroke-width="${w}" stroke-linejoin="round"` : ''}/>`; };
   c.text = (x, y, s, col, a, bold) => { c.t.push({ x: x, y: y, s: String(s), c: col || '--ink', a: a || 'start', b: !!bold }); };
@@ -14074,7 +14094,7 @@ function chWonTick(v) {
 }
 /* 중량별 총액 선 그래프. o = {max, unit, air: kg→원, sea: kg→원, cross: [{kg, win}], now, all} */
 function chLines(W, o) {
-  const c = chNew(W), H = 150, top = 26, n = 60;
+  const c = chNew(W), H = 150, band = 24, top = 22 + band, n = 60;
   const step = i => { const k = o.min + (o.max - o.min) * i / n; return o.max > 40 ? Math.round(k) : k; }; // 항공은 1kg 올림이라 정수 kg에서만 읽는다
   const xs = Array.from({ length: n + 1 }, (_, i) => step(i)).concat(o.kinks.filter(k => k > o.min && k < o.max)).sort((a, b) => a - b);
   const hi = Math.max(...xs.map(k => Math.max(o.air(k), o.sea(k))));
@@ -14082,6 +14102,20 @@ function chLines(W, o) {
   for (let v = 0; v <= ym + 1; v += st) ys.push(v);
   const x0 = Math.max(...ys.map(v => chTextW(chWonTick(v)))) + 8;
   const X = k => x0 + (W - x0 - 4) * k / o.max, Y = v => top + H - H * v / ym;
+  // 유리한 쪽 구간을 음영으로 나누고 맨 위 띠에 이름을 쓴다. 띠는 선보다 위에 있어 글자가 선과 겹치지 않는다
+  const zones = [], other = { air: 'sea', sea: 'air' };
+  let za = 0;
+  o.cross.forEach(q => { zones.push([za, q.kg, q.win]); za = q.kg; });
+  zones.push([za, o.max, o.cross.length ? other[o.cross[o.cross.length - 1].win] : o.all]);
+  let named = true;
+  const zt = [];
+  zones.forEach(([a, b, win]) => {
+    const xa = X(a), xb = X(b), s = t('ch.z_' + win), w = chTextW(s, true);
+    c.shade(xa, top - band, xb - xa, H + band, win === 'air' ? '--ch-2' : '--ch-1', win === 'air' ? 0.2 : 0.09);
+    if (w + 8 > xb - xa) { named = false; return; }
+    c.text((xa + xb) / 2, top - band + 16, s, '--ink', 'middle', true);
+    zt.push([(xa + xb - w) / 2 - 4, (xa + xb + w) / 2 + 4]);
+  });
   ys.forEach(v => {
     c.path(`M${x0} ${Y(v).toFixed(1)}H${W}`, '', '--line', 1);
     c.text(x0 - 6, Y(v) + 4, chWonTick(v), '--ink-2', 'end');
@@ -14093,14 +14127,28 @@ function chLines(W, o) {
   }
   [['air', '--ch-2'], ['sea', '--ch-1']].forEach(([k, col]) => c.path('M' + xs.map(x => X(x).toFixed(1) + ' ' + Y(o[k](x)).toFixed(1)).join('L'), '', col, 2.5));
   if (o.now && o.now <= o.max) {
-    c.line(X(o.now), top, top + H, '--ink-2', 1, true);
+    c.line(X(o.now), zt.some(z => X(o.now) > z[0] && X(o.now) < z[1]) ? top : top - band, top + H, '--ink-2', 1, true);
     [o.air(o.now), o.sea(o.now)].forEach(v => c.path(`M${(X(o.now) - 4).toFixed(1)} ${Y(v).toFixed(1)}a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z`, '--ink'));
     const s = t('ch.now', { v: uKg(o.now) }), w = chTextW(s);
-    c.text(Math.min(Math.max(X(o.now) - w / 2, x0), W - w), 16, s, '--ink-2');
+    c.text(Math.min(Math.max(X(o.now) - w / 2, x0), W - w), 14, s, '--ink-2');
   }
   o.cross.forEach(q => c.path(`M${(X(q.kg) - 5).toFixed(1)} ${Y(o.air(q.kg)).toFixed(1)}a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z`, '--good', '--surface', 2));
+  // 교차 지점 이름표. 총액은 중량이 늘수록 커지므로 왼쪽 위와 오른쪽 아래는 늘 비어 있다
+  let prev = null;
+  o.cross.forEach((q, i) => {
+    const v = (o.air(q.kg) + o.sea(q.kg)) / 2, unit = isEn() ? 1000 : 10000, s = t('ch.at', { k: uKg(q.kg), v: chWonTick(v >= unit ? Math.round(v / unit) * unit : Math.round(v)) });
+    const w = chTextW(s, true) + 10, px = X(q.kg), py = Y(o.air(q.kg)), left = !i && px - 8 - w >= x0;
+    const bx = left ? px - 8 - w : Math.min(px + 8, W - w);
+    let by = left ? py - 27 : Math.min(py + 9 + (i && px + 8 + w > W ? 20 : 0), top + H - 20);
+    // 두 교차 지점이 가까우면 두 번째 이름표를 한 줄 아래(자리가 없으면 위)로 옮긴다
+    if (prev && bx < prev[0] + prev[2] && prev[0] < bx + w && Math.abs(by - prev[1]) < 21) by = prev[1] + 41 <= top + H ? prev[1] + 21 : prev[1] - 21;
+    prev = [bx, by, w];
+    c.rect(bx, by, w, 18, '--surface');
+    c.text(bx + 5, by + 13, s, '--ink', 'start', true);
+  });
   let y = c.legend(top + H + 28, [['--ch-2', t('ch.air')], ['--ch-1', t('ch.sea')]]);
-  (o.cross.length ? o.cross.map(q => t('ch.to_' + q.win, { v: uKg(q.kg) })) : [t('ch.all_' + o.all)]).forEach(s => { c.text(0, y + 14, s, '--good', 'start', true); y += 18; });
+  // 구간이 좁아 이름을 못 쓴 때만 글로 적는다
+  if (!named) (o.cross.length ? o.cross.map(q => t('ch.to_' + q.win, { v: uKg(q.kg) })) : [t('ch.all_' + o.all)]).forEach(s => { c.text(0, y + 14, s, '--good', 'start', true); y += 18; });
   c.h = y + 2;
   return c;
 }
@@ -18944,7 +18992,13 @@ function truckSideSvg(rig, L, ox, fy, k) {
   const g = rig.ground, r = rig.r;
   let h = `<path d="M${X(rig.x0 - 150)} ${Y(-g)}H${X(L + 150)}" stroke="var(--cont-stroke)" stroke-width="1" opacity="0.6"/>`;
   // 차대, 연료통, 뒤 범퍼와 후미등
-  h += box(rig.x0 + 400, -g * 0.27, L - rig.x0 - 500, g * 0.22, C.dark);
+  const tr = rig.trailer;
+  if (tr) {
+    // 트레일러: 트랙터 차대는 컨테이너 앞쪽 밑에서 끝나고, 그 위에 샤시가 얹힌다
+    h += box(rig.x0 + 400, -g * 0.52, tr.tail - rig.x0 - 400, g * 0.16, C.dark) + box(1000, -g * 0.36, 1000, g * 0.16, C.line);
+    h += box(0, -g * 0.22, L, g * 0.2, '#64748B', 0, C.line);
+    if (tr.leg) h += box(tr.leg, -g * 0.82, 130, g * 0.62, C.line) + box(tr.leg - 130, -g * 0.86, 390, g * 0.06, C.line);
+  } else h += box(rig.x0 + 400, -g * 0.27, L - rig.x0 - 500, g * 0.22, C.dark);
   const f = Math.max(rig.front[rig.front.length - 1] + r * 1.4, 100), b = rig.axles[rig.front.length] - r * 1.4;
   const tank = Math.max(0, Math.min(1500, (b - f) * 0.55));
   if (tank > 300) h += box(f + 80, -g * 0.27 - r * 0.95, tank, r * 0.95, '#94A3B8', 2, C.line);
@@ -20876,7 +20930,7 @@ function pdfContScene() {
   const n = zones ? zones.reduce((a, z) => a + z.loaded, 0)
     : mode === 'loose_max' ? ((lastContMax.all.find(x => x.spec === spec) || { r: { max: 0 } }).r.max) : d.loadedCount;
   return {
-    kind: 'cont', L: spec.L, W: spec.W, H: spec.H, limitH: d.usableH, cuboids, isPlt, note: d.note, door: 'DOOR',
+    kind: 'cont', L: spec.L, W: spec.W, H: spec.H, limitH: d.usableH, cuboids, isPlt, rig: trailerRig(spec), note: d.note, door: 'DOOR',
     legend: pdfLoadLegend(cuboids, zones, isPlt),
     sub: spec.name + ', ' + t('pdf.vPerCont', { n: fmt(n) + (isPlt ? ' PLT' : ' CTN') })
   };
