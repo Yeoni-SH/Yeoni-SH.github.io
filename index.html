@@ -1848,9 +1848,10 @@
             <div id="dm_wh_body">
               <div class="field" style="margin-bottom:7px">
                 <label>보관료 산정 방식</label>
-                <div class="seg-group" id="dm_wh_mode_grp">
+                <div class="seg-group three" id="dm_wh_mode_grp">
                   <button type="button" class="seg-btn active" data-val="adval">종가율 (물품가액 × 일율)</button>
                   <button type="button" class="seg-btn" data-val="perkg">종량율 (중량 × 일단가)</button>
+                  <button type="button" class="seg-btn" data-val="flat" data-i18n="dem.whFlat">리퍼 (기본료 + 일단가)</button>
                 </div>
               </div>
               <div id="dm_wh_adval_wrap" class="grid-2" style="margin-bottom:7px">
@@ -1860,6 +1861,10 @@
               <div id="dm_wh_perkg_wrap" class="grid-2" style="margin-bottom:7px;display:none">
                 <div class="field"><label>총중량 (kg)</label><input id="dm_wh_kg" type="text" data-num="1" inputmode="numeric" value="18,000" min="0" step="10"></div>
                 <div class="field"><label>종량 단가 (원/kg/일)</label><input id="dm_wh_unit" type="text" data-num="1" inputmode="numeric" value="12" min="0" step="1"></div>
+              </div>
+              <div id="dm_wh_flat_wrap" class="grid-2" style="margin-bottom:7px;display:none">
+                <div class="field"><label for="dm_wh_base" data-i18n="dem.whBase">기본료 (원/대, 1회)</label><input id="dm_wh_base" type="text" data-num="1" inputmode="numeric" value="100,000" min="0" step="1000"></div>
+                <div class="field"><label for="dm_wh_day" data-i18n="dem.whDay">일 보관료 (원/대/일)</label><input id="dm_wh_day" type="text" data-num="1" inputmode="numeric" value="50,000" min="0" step="1000"></div>
               </div>
               <div class="grid-2" id="dm_wh_date_wrap" style="margin-bottom:7px">
                 <div class="field"><label for="dm_wh_in" data-i18n="dem.whIn">보세창고 반입일 (비우면 터미널 반출일)</label><input id="dm_wh_in" type="date" value=""></div>
@@ -1948,7 +1953,7 @@
           </div>
           </details>
           <div class="warn" id="dm_warn" style="display:none;margin-top:8px"></div>
-          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 터미널 반출일까지, 보세창고는 반입일부터 반출일까지(반입일 포함)<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정</div>
+          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 터미널 반출일까지, 보세창고는 반입일부터 반출일까지(반입일 포함)<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력. 리퍼는 기본료 + 일단가 × 일수로 자동 전환<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정</div>
         </div>
       </div>
   </div>
@@ -4161,6 +4166,9 @@ const I18N = {
     "dem.whMode": "보관료 산정 방식",
     "dem.whAdval": "종가율 (물품가액 × 일율)",
     "dem.whPerKg": "종량율 (중량 × 일단가)",
+    "dem.whFlat": "리퍼 (기본료 + 일단가)",
+    "dem.whBase": "기본료 (원/대, 1회)",
+    "dem.whDay": "일 보관료 (원/대/일)",
     "dem.whValue": "물품가액 (원, 과세가격 + 관세)",
     "dem.whRate": "종가율 (%/일)",
     "dem.whKg": "총중량 (kg)",
@@ -4347,7 +4355,7 @@ const I18N = {
     "dem.warnNoRet": "빈컨 반납 예정일 입력 시 DET 초과일수 자동 계산",
     "dem.warnWhMin": "최저보관료 {v}원 적용 (산출 {c}원)",
     "dem.warnQty": "컨테이너 대수 1대 이상 입력",
-    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 터미널 반출일까지, 보세창고는 반입일부터 반출일까지(반입일 포함)<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정",
+    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 터미널 반출일까지, 보세창고는 반입일부터 반출일까지(반입일 포함)<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력. 리퍼는 기본료 + 일단가 × 일수로 자동 전환<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정",
     "sur.freightType": "기본 운임 구분",
     "sur.typeOf": "O/F (해상운임)",
     "sur.typeAf": "A/F (항공운임)",
@@ -6146,6 +6154,9 @@ const I18N = {
     "dem.whMode": "Storage charge basis",
     "dem.whAdval": "Ad valorem (% of cargo value / day)",
     "dem.whPerKg": "Per weight (weight × rate / day)",
+    "dem.whFlat": "Reefer (base fee + rate / day)",
+    "dem.whBase": "Base fee (KRW/unit, once)",
+    "dem.whDay": "Daily storage (KRW/unit/day)",
     "dem.whValue": "Cargo value (KRW, customs value + duty)",
     "dem.whRate": "Ad valorem rate (%/day)",
     "dem.whKg": "Total weight (kg)",
@@ -6332,7 +6343,7 @@ const I18N = {
     "dem.warnNoRet": "Enter empty return date → DET over-days auto-calculated",
     "dem.warnWhMin": "Minimum storage charge ₩{v} applied (calculated ₩{c})",
     "dem.warnQty": "Enter at least 1 container",
-    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from entry to release (entry day included)<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff",
+    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from entry to release (entry day included)<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum). Reefers switch to base fee + daily rate × days<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff",
     "sur.freightType": "Base freight type",
     "sur.typeOf": "O/F (Ocean Freight)",
     "sur.typeAf": "A/F (Air Freight)",
@@ -14410,6 +14421,13 @@ function dmTierText(T, days, qty, r1, r2, r3) {
 
 function syncDemUI() {
   if (!$('dm_type')) return;
+  // 리퍼로 바꾸면 보세창고 산정 방식을 `기본료 + 일단가`로, 드라이로 바꾸면 종가율로 돌린다. 바뀌는 순간에만 적용해 직접 고른 방식은 지킨다
+  const isRf = /rf|hr/.test($('dm_type').value);
+  if (window._dmWasRf !== undefined && window._dmWasRf !== isRf) {
+    if (isRf) setSegActive('dm_wh_mode_grp', 'flat');
+    else if (segVal('dm_wh_mode_grp', 'adval') === 'flat') setSegActive('dm_wh_mode_grp', 'adval');
+  }
+  window._dmWasRf = isRf;
   const mode = segVal('dm_mode_grp', 'date');
   if ($('dm_date_wrap')) $('dm_date_wrap').style.display = mode === 'date' ? '' : 'none';
   if ($('dm_days_wrap')) $('dm_days_wrap').style.display = mode === 'direct' ? '' : 'none';
@@ -14423,6 +14441,7 @@ function syncDemUI() {
   if ($('dm_wh_body')) $('dm_wh_body').style.display = whOn ? '' : 'none';
   const wmode = segVal('dm_wh_mode_grp', 'adval');
   if ($('dm_wh_adval_wrap')) $('dm_wh_adval_wrap').style.display = wmode === 'adval' ? '' : 'none';
+  if ($('dm_wh_flat_wrap')) $('dm_wh_flat_wrap').style.display = wmode === 'flat' ? '' : 'none';
   if ($('dm_wh_perkg_wrap')) $('dm_wh_perkg_wrap').style.display = wmode === 'perkg' ? '' : 'none';
   if ($('dm_fx_note')) $('dm_fx_note').textContent = t('dem.fxNoteVal', { v: fmtInputVal(CUSTOMS_FX.USD), period: CUSTOMS_FX_PERIOD });
 }
@@ -14482,6 +14501,7 @@ function calcDemurrage() {
   const whMin = Math.max(0, nval('dm_wh_min') || 0);
   if (whOn) {
     if (wmode === 'adval') whCalcKrw = Math.max(0, nval('dm_wh_value') || 0) * (Math.max(0, nval('dm_wh_rate') || 0) / 100) * whDays;
+    else if (wmode === 'flat') whCalcKrw = whDays > 0 ? (Math.max(0, nval('dm_wh_base') || 0) + Math.max(0, nval('dm_wh_day') || 0) * whDays) * qty : 0;
     else whCalcKrw = Math.max(0, nval('dm_wh_kg') || 0) * Math.max(0, nval('dm_wh_unit') || 0) * whDays;
     if (whDays > 0) whKrw = Math.max(whCalcKrw, whMin);
   }
@@ -14645,6 +14665,7 @@ function resetDemurrage() {
   $('dm_dem_r1').value = '60'; $('dm_dem_r2').value = '90'; $('dm_dem_r3').value = '120';
   $('dm_det_r1').value = '45'; $('dm_det_r2').value = '70'; $('dm_det_r3').value = '100';
   $('dm_wh_on').checked = true; $('dm_wh_value').value = '50,000,000'; $('dm_wh_rate').value = '0.05';
+  window._dmWasRf = false; setNumInput('dm_wh_base', 100000); setNumInput('dm_wh_day', 50000);
   setNumInput('dm_wh_kg', 18000); setNumInput('dm_wh_unit', 12); $('dm_wh_days').value = '6'; $('dm_wh_in').value = ''; $('dm_wh_out').value = '2026-12-28'; $('dm_wh_min').value = '30,000';
   if ($('dm_ts_on')) { $('dm_ts_on').checked = true; $('dm_ts_auto').checked = true; $('dm_ts_cargo').value = 'gp'; $('dm_ts_dis').value = 'early'; $('dm_ts_dep').value = ''; setNumInput('dm_ts_free', 4); setNumInput('dm_ts_days', 10); setNumInput('dm_ts_rate', 0); }
   setNumInput('dm_fx', CUSTOMS_FX.USD);
