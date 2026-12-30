@@ -1861,7 +1861,7 @@
                 <div class="field"><label for="dm_wh_out" data-i18n="dem.whOut">Planned bonded warehouse release date</label><input id="dm_wh_out" type="date" value="2026-12-28"></div>
               </div>
               <div class="grid-2">
-                <div class="field"><label>Storage days</label><input id="dm_wh_days" type="text" data-num="1" inputmode="numeric" value="5" min="0" step="1"></div>
+                <div class="field"><label>Storage days (entry day included)</label><input id="dm_wh_days" type="text" data-num="1" inputmode="numeric" value="6" min="0" step="1"></div>
                 <div class="field"><label>Minimum storage charge (KRW)</label><input id="dm_wh_min" type="text" data-num="1" inputmode="numeric" value="30,000" min="0" step="1000"></div>
               </div>
             </div>
@@ -1943,7 +1943,7 @@
           </div>
           </details>
           <div class="warn" id="dm_warn" style="display:none;margin-top:8px"></div>
-          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from the day after entry. No day is counted twice<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff</div>
+          <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from entry to release (entry day included)<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff</div>
         </div>
       </div>
   </div>
@@ -4165,7 +4165,7 @@ const I18N = {
     "dem.whRate": "종가율 (%/일)",
     "dem.whKg": "총중량 (kg)",
     "dem.whUnit": "종량 단가 (원/kg/일)",
-    "dem.whDays": "보관일수 (일)",
+    "dem.whDays": "보관일수 (일, 반입일 포함)",
     "dem.whIn": "보세창고 반입일 (비우면 터미널 반출일)",
     "dem.whOut": "보세창고 반출 예정일",
     "dem.whPeriodVal": "{d}일 보관, {a} 반입 {b} 반출",
@@ -4347,7 +4347,7 @@ const I18N = {
     "dem.warnNoRet": "빈컨 반납 예정일 입력 시 DET 초과일수 자동 계산",
     "dem.warnWhMin": "최저보관료 {v}원 적용 (산출 {c}원)",
     "dem.warnQty": "컨테이너 대수 1대 이상 입력",
-    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 반출일까지, 보세창고는 반입일 다음 날부터. 같은 날을 두 번 계산하지 않음<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정",
+    "dem.noticeHtml": "<b>컨테이너 D&amp;D 실무 체크 (선박 체선료 제외)</b><br>• DEM: 체화료(반출 지연). DET: 지체료(빈컨 반납 지연)<br><br>• LFD = 입항(양하)일 + Free Time. 다음 날부터 DEM 과금<br><br>• 보관료 구간: 터미널은 터미널 반출일까지, 보세창고는 반입일부터 반출일까지(반입일 포함)<br><br>• 보세창고 보관료: 창고별 자율 요율(종가율, 종량율, 최저보관료) 입력<br><br>• 터미널 경과보관료: 선사 DEM과 별도, 터미널이 수입자에게 직접 청구(VAT 별도)<br><br>• 부산/인천 13개 터미널: 기산일, 계산 방식, 요율 자동 적용(2027년 요율은 반출일 기준 자동 전환). 그 외는 요율표 보고 직접 입력<br><br>• 요율 기본값은 예시. 선사/창고 공지 요율로 수정",
     "sur.freightType": "기본 운임 구분",
     "sur.typeOf": "O/F (해상운임)",
     "sur.typeAf": "A/F (항공운임)",
@@ -6150,7 +6150,7 @@ const I18N = {
     "dem.whRate": "Ad valorem rate (%/day)",
     "dem.whKg": "Total weight (kg)",
     "dem.whUnit": "Per-weight rate (KRW/kg/day)",
-    "dem.whDays": "Storage days",
+    "dem.whDays": "Storage days (entry day included)",
     "dem.whIn": "Bonded warehouse entry date (blank = terminal gate-out)",
     "dem.whOut": "Planned bonded warehouse release date",
     "dem.whPeriodVal": "{d} days stored, in {a}, out {b}",
@@ -6332,7 +6332,7 @@ const I18N = {
     "dem.warnNoRet": "Enter empty return date → DET over-days auto-calculated",
     "dem.warnWhMin": "Minimum storage charge ₩{v} applied (calculated ₩{c})",
     "dem.warnQty": "Enter at least 1 container",
-    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from the day after entry. No day is counted twice<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff",
+    "dem.noticeHtml": "<b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Storage periods: terminal up to gate-out, bonded warehouse from entry to release (entry day included)<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff",
     "sur.freightType": "Base freight type",
     "sur.typeOf": "O/F (Ocean Freight)",
     "sur.typeAf": "A/F (Air Freight)",
@@ -14325,7 +14325,8 @@ function chDemTimeline(W, o) {
     if (l.over > 0 && l.end) {
       const xe = X(l.end + day), s = t('ch.days', { n: l.over });
       c.rect(xf, y, xe - xf - 1, 20, '--ch-2');
-      if (!c.fit(xf, xe, y + 14, l.to ? [t('ch.daysTo', { n: l.over, d: chMd(l.end) }), s] : [s], '--surface', true) && xe + 6 + chTextW(s, true) <= W) c.text(xe + 5, y + 14, s, '--brand-2', 'start', true);
+      const q = l.to ? wide(xf, xe) : [xf, xe];
+      if (!c.fit(q[0], q[1], y + 14, l.to ? [t('ch.daysTo', { n: l.over, d: chMd(l.end) }), s] : [s], '--surface', true) && xe + 6 + chTextW(s, true) <= W) c.text(xe + 5, y + 14, s, '--brand-2', 'start', true);
     }
   });
   const bot = top + 6 + o.lanes.length * gap;
@@ -14463,7 +14464,7 @@ function calcDemurrage() {
   const whOn = $('dm_wh_on') && $('dm_wh_on').checked;
   const wmode = segVal('dm_wh_mode_grp', 'adval');
   let whDays = 0;
-  // 터미널 보관은 터미널 반출일까지, 보세창고 보관은 보세창고 반입일 다음 날부터 센다(같은 날을 두 번 계산하지 않게)
+  // 터미널 보관은 터미널 반출일까지, 보세창고 보관은 보세창고 반입일을 1일차로 센다
   // 날짜가 비었거나 순서가 바뀌면 0일로 둔다 (직전에 자동으로 채운 일수로 보관료가 계산되지 않게)
   const whInRaw = dmParseDate($('dm_wh_in') ? $('dm_wh_in').value : '');
   const whIn = whInRaw !== null ? whInRaw : gate;
@@ -14471,7 +14472,7 @@ function calcDemurrage() {
   const whBad = (gate !== null && whIn !== null && whIn < gate) || (whIn !== null && whOut !== null && whOut < whIn);
   const autoWhDays = mode === 'date';
   if ($('dm_wh_date_wrap')) $('dm_wh_date_wrap').style.display = autoWhDays ? '' : 'none';
-  if (autoWhDays) whDays = !whBad && whIn !== null && whOut !== null ? Math.round((whOut - whIn) / DM_DAY_MS) : 0;
+  if (autoWhDays) whDays = !whBad && whIn !== null && whOut !== null ? Math.round((whOut - whIn) / DM_DAY_MS) + 1 : 0;
   else whDays = Math.max(0, Math.floor(nval('dm_wh_days') || 0));
   if ($('dm_wh_days')) {
     if (autoWhDays) { $('dm_wh_days').value = fmtInputVal(whDays); $('dm_wh_days').readOnly = true; $('dm_wh_days').style.opacity = '0.7'; }
@@ -14597,7 +14598,7 @@ function calcDemurrage() {
   if (mode === 'date' && arr !== null && gate !== null && gate >= arr && (ret === null || ret >= gate)) {
     const lanes = [];
     if (tsOn) lanes.push({ name: t('ch.lTs'), from: tsStartMs, freeEnd: dmAddDays(tsStartMs, tsFree - 1), end: gate, over: tsOver });
-    if (whOn && whDays > 0) lanes.push({ name: t('ch.lWh'), from: dmAddDays(whIn, 1), freeEnd: whIn, end: whOut, over: whDays, to: true });
+    if (whOn && whDays > 0) lanes.push({ name: t('ch.lWh'), from: whIn, freeEnd: dmAddDays(whIn, -1), end: whOut, over: whDays, to: true });
     lanes.push({ name: 'DEM', from: arr, freeEnd: lfd, end: gate, over: demDays });
     lanes.push({ name: 'DET', from: dmAddDays(gate, 1), freeEnd: lfdDet, end: ret, over: detDays });
     charts.push({ title: t('ch.dmTime'), draw: W => chDemTimeline(W, { arr: arr, gate: gate, ret: ret, lanes: lanes }) });
@@ -14644,7 +14645,7 @@ function resetDemurrage() {
   $('dm_dem_r1').value = '60'; $('dm_dem_r2').value = '90'; $('dm_dem_r3').value = '120';
   $('dm_det_r1').value = '45'; $('dm_det_r2').value = '70'; $('dm_det_r3').value = '100';
   $('dm_wh_on').checked = true; $('dm_wh_value').value = '50,000,000'; $('dm_wh_rate').value = '0.05';
-  setNumInput('dm_wh_kg', 18000); setNumInput('dm_wh_unit', 12); $('dm_wh_days').value = '5'; $('dm_wh_in').value = ''; $('dm_wh_out').value = '2026-12-28'; $('dm_wh_min').value = '30,000';
+  setNumInput('dm_wh_kg', 18000); setNumInput('dm_wh_unit', 12); $('dm_wh_days').value = '6'; $('dm_wh_in').value = ''; $('dm_wh_out').value = '2026-12-28'; $('dm_wh_min').value = '30,000';
   if ($('dm_ts_on')) { $('dm_ts_on').checked = true; $('dm_ts_auto').checked = true; $('dm_ts_cargo').value = 'gp'; $('dm_ts_dis').value = 'early'; $('dm_ts_dep').value = ''; setNumInput('dm_ts_free', 4); setNumInput('dm_ts_days', 10); setNumInput('dm_ts_rate', 0); }
   setNumInput('dm_fx', CUSTOMS_FX.USD);
   saveInputs(); calcDemurrage();
