@@ -58,6 +58,11 @@
     --plt-oneway-3d-b: #33373D;
     --plt-wood-3d-a: #BC8A5F;
     --plt-wood-3d-b: #8C6239;
+    --ch-free: #D3DEEA;
+    --ch-1: #0E4A82;
+    --ch-2: #1B6EC2;
+    --ch-3: #7FB2E5;
+    --ch-4: #A9BACB;
     --radius: 14px;
     --mono: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
@@ -104,6 +109,11 @@
       --plt-oneway-3d-b: #3F444C;
       --plt-wood-3d-a: #8C6239;
       --plt-wood-3d-b: #6F4E37;
+      --ch-free: #2D4666;
+      --ch-1: #BFDBFE;
+      --ch-2: #60A5FA;
+      --ch-3: #2563EB;
+      --ch-4: #64748B;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -551,6 +561,13 @@
   }
   .row.total span { color: var(--ink); font-weight: 700; font-size: 13px; }
   .row.total span:last-child { color: var(--result-ink); }
+
+  .ch-box { margin: 2px 0 12px; }
+  .ch-tit { font-size: 13px; font-weight: 700; color: var(--ink); margin: 12px 0 8px; letter-spacing: -0.01em; }
+  .ch-svg { display: block; width: 100%; height: auto; font-family: var(--sans); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .res-more { border-top: 1px solid var(--line); }
+  .res-more > summary { padding: 10px 0; font-size: 13px; font-weight: 700; color: var(--brand-2); cursor: pointer; }
+  .res-more > summary:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; border-radius: 6px; }
 
   .faq { margin-top: 12px; }
   .faq details {
@@ -1871,6 +1888,9 @@
               <div class="k-sub" id="dm_tot_krw">-</div>
             </div>
           </div>
+          <div id="dm_chart" class="ch-box" style="display:none"></div>
+          <details class="res-more">
+          <summary data-i18n="ch.more">Details</summary>
           <div class="rows">
             <div class="row"><span data-i18n="dem.rowTerminal">Gate-in terminal</span><span id="dm_res_terminal">-</span></div>
             <div class="row"><span data-i18n="dem.rowDem">Container demurrage (DEM)</span><span id="dm_dem">-</span></div>
@@ -1884,6 +1904,7 @@
             <div class="row"><span>DET last free day (gate-out + free time)</span><span id="dm_lfd_det">-</span></div>
             <div class="row total"><span>Total estimated charges (USD, KRW)</span><span id="dm_tot_row">-</span></div>
           </div>
+          </details>
           <div class="warn" id="dm_warn" style="display:none;margin-top:8px"></div>
           <div class="notice" id="dm_notice" data-i18n-html="dem.noticeHtml" style="margin-top:10px"><b>Container D&amp;D checks (excl. vessel demurrage)</b><br>• DEM: demurrage (late pickup). DET: detention (late empty return)<br><br>• LFD = discharge date + free time. DEM from the next day<br><br>• Bonded storage: enter the warehouse rates (ad valorem, per weight, minimum)<br><br>• Terminal storage: billed by the terminal to the importer, separate from carrier DEM (excl. VAT)<br><br>• 13 Busan/Incheon terminals: start day, method and rates auto-applied (2027 rates switch by gate-out date). Others: enter from the tariff<br><br>• Default rates are examples. Replace with the carrier/warehouse tariff</div>
         </div>
@@ -2039,6 +2060,9 @@
             <div class="k-sub" id="eg_kpi_save">-</div>
           </div>
         </div>
+        <div id="eg_chart" class="ch-box" style="display:none"></div>
+        <details class="res-more">
+        <summary data-i18n="ch.more">Details</summary>
         <div class="rows">
           <div class="row"><span data-i18n="eg.rowTerminal">Terminal, gate-in rule</span><span id="eg_row_terminal">-</span></div>
           <div class="row"><span data-i18n="eg.rowGate">Free gate-in open date</span><span id="eg_row_gate">-</span></div>
@@ -2052,6 +2076,7 @@
           <div class="row total"><span data-i18n="eg.rowVerdict">Verdict, estimated saving</span><span id="eg_row_verdict">-</span></div>
           <div class="row"><span data-i18n="eg.rowSource">Rate source, basis</span><span id="eg_row_source">-</span></div>
         </div>
+        </details>
         <div class="warn" id="eg_warn" style="display:none;margin-top:8px"></div>
         <div class="notice" id="eg_notice" data-i18n-html="eg.noticeHtml" style="margin-top:10px"><b>Export gate-in checks</b><br>• Gate-in opens by each terminal's ETB-based window. Early Gate-In moves it earlier by the ticket length<br><br>• Tickets: may sell out the same day and reset at midnight (PNC FAQ). Check buying hours and same-day refund rules<br><br>• ETB delay: adds ODCY storage and export DET<br><br>• Rates: marked official/example, VAT excl. Terminal notice, e-Service and customs screen are final</div>
       </div>
@@ -2128,6 +2153,9 @@
           <div class="k-sub" id="vg_payload_sub">-</div>
         </div>
       </div>
+      <div id="vg_chart" class="ch-box" style="display:none"></div>
+      <details class="res-more">
+      <summary data-i18n="ch.more">Details</summary>
       <div class="rows">
         <div class="row"><span>Container tare / max payload / max gross</span><span id="vg_row_spec">-</span></div>
         <div class="row"><span>Net cargo + pallet/packaging + dunnage</span><span id="vg_row_parts">-</span></div>
@@ -2138,6 +2166,7 @@
         <div class="row"><span id="vg_row_limit_lbl">허용 총중량</span><span id="vg_row_limit">-</span></div>
         <div class="row total"><span>Road overload verdict</span><span id="vg_row_road">-</span></div>
       </div>
+      </details>
       <div class="warn" id="vg_warn" style="display:none;margin-top:8px"></div>
       <p class="ref-note" data-i18n="vg.riskNote">Default tare and max payload are examples. Replace them with the values on the container CSC plate.</p>
       <div class="notice" id="vg_notice" data-i18n-html="vg.noticeHtml" style="margin-top:10px"><b>VGM and overload formulas</b><br>• VGM (SOLAS Method 2) = net cargo + pallet/packaging + dunnage + container tare<br><br>• Max gross = tare + max payload. No loading if VGM exceeds max gross, or cargo + packing + dunnage exceeds max payload</div>
@@ -4103,6 +4132,41 @@ const I18N = {
     "dem.btnCustomsFx": "고시환율 적용",
     "dem.fxNoteVal": "관세청 고시환율 기간: {period}, {v} 원/USD",
     "dem.resTitle": "컨테이너 D&D 산출 결과 (수입 DEM/DET, 보관료)",
+    "ch.more": "상세 내역",
+    "ch.dmTime": "날짜별 무료/과금 기간",
+    "ch.dmCost": "항목별 과금",
+    "ch.lTs": "터미널",
+    "ch.lWh": "보세창고",
+    "ch.free": "무료",
+    "ch.over": "과금",
+    "ch.freeTo": "무료 ~{d}",
+    "ch.days": "{n}일",
+    "ch.arr": "{d} 입항",
+    "ch.gate": "{d} 반출",
+    "ch.ret": "{d} 반납",
+    "ch.egTime": "반입 일정",
+    "ch.early": "{n}일 앞당김",
+    "ch.open": "{d} 무료 개시",
+    "ch.want": "{d} 희망",
+    "ch.etb": "{d} 접안",
+    "ch.egCost": "총액 비교",
+    "ch.optA": "A 선반입 {d}일권",
+    "ch.optB": "B 외부 ODCY",
+    "ch.na": "이용 불가",
+    "ch.short": "권종 일수 부족",
+    "ch.inq": "별도 문의",
+    "ch.sto": "보관",
+    "ch.hnd": "상하차",
+    "ch.sht": "셔틀",
+    "ch.pay": "컨테이너 적재 한도",
+    "ch.road": "도로 총중량 한도",
+    "ch.left": "여유 {v}",
+    "ch.ovr": "초과 {v}",
+    "ch.lim": "한도 {v}",
+    "ch.cargo": "화물",
+    "ch.pack": "팔렛트/고박재",
+    "ch.truck": "트랙터+샤시",
+    "pdf.secChart": "그래프",
     "dem.lfdLbl": "추가 과금 0원 마감일 (Last Free Day)",
     "dem.lfdSubVal": "DEM 기준, Free Time {free}일 ({cal})",
     "dem.lfdNoDate": "입항일 입력 시 LFD 자동 계산",
@@ -5972,6 +6036,41 @@ const I18N = {
     "dem.btnCustomsFx": "Apply customs FX",
     "dem.fxNoteVal": "Official customs FX period: {period}, official rate ₩{v}/USD",
     "dem.resTitle": "Container D&D result (import DEM/DET, storage)",
+    "ch.more": "Details",
+    "ch.dmTime": "Free and charged days",
+    "ch.dmCost": "Charges by item",
+    "ch.lTs": "Terminal",
+    "ch.lWh": "Warehouse",
+    "ch.free": "Free",
+    "ch.over": "Charged",
+    "ch.freeTo": "Free to {d}",
+    "ch.days": "{n}d",
+    "ch.arr": "{d} Arrival",
+    "ch.gate": "{d} Gate-out",
+    "ch.ret": "{d} Return",
+    "ch.egTime": "Gate-in schedule",
+    "ch.early": "{n}d early",
+    "ch.open": "{d} Free gate-in",
+    "ch.want": "{d} Planned",
+    "ch.etb": "{d} Berthing",
+    "ch.egCost": "Total cost",
+    "ch.optA": "A Early gate-in, {d}-day",
+    "ch.optB": "B Off-dock (ODCY)",
+    "ch.na": "Not available",
+    "ch.short": "Pass too short",
+    "ch.inq": "Ask terminal",
+    "ch.sto": "Storage",
+    "ch.hnd": "Handling",
+    "ch.sht": "Shuttle",
+    "ch.pay": "Container payload limit",
+    "ch.road": "Road gross weight limit",
+    "ch.left": "{v} left",
+    "ch.ovr": "{v} over",
+    "ch.lim": "Limit {v}",
+    "ch.cargo": "Cargo",
+    "ch.pack": "Pallet/dunnage",
+    "ch.truck": "Tractor + chassis",
+    "pdf.secChart": "Charts",
     "dem.lfdLbl": "Last Free Day (LFD) — zero-charge deadline",
     "dem.lfdSubVal": "DEM basis, free time {free} days ({cal})",
     "dem.lfdNoDate": "Enter discharge date → LFD auto-calculated",
@@ -13640,6 +13739,185 @@ function dmAddDays(ms, n) { return ms + n * DM_DAY_MS; }
 function dmAddBizDays(ms, n) { let cur = ms; let k = 0; while (k < n) { cur = dmAddDays(cur, 1); if (dmIsBiz(cur)) k++; } return cur; }
 function dmBizBetween(fromMs, toMs) { let n = 0; let cur = dmAddDays(fromMs, 1); while (cur <= toMs) { if (dmIsBiz(cur)) n++; cur = dmAddDays(cur, 1); } return n; }
 
+/* ---------- 결과 차트 (5번 D&D, 6번 VGM) ----------
+   화면과 PDF가 같은 그리기 함수를 쓴다. 도형은 SVG, 글자는 따로 모아 PDF에서는 캔버스에 쓴다(본문과 같은 Pretendard 유지).
+   화면에서는 칸 너비 그대로 1:1로 그려 글자 크기 12px를 지킨다. 계산은 하지 않고 계산 함수가 낸 값만 받는다 */
+var CH_STORE = {};
+var chCtx = null;
+var chFont = ''; // PDF를 그리는 동안만 PDF 글꼴로 잰다
+function chTextW(s, bold) {
+  if (!chCtx) chCtx = document.createElement('canvas').getContext('2d');
+  chCtx.font = (bold ? '700' : '500') + ' 12px ' + (chFont || getComputedStyle(document.body).fontFamily); // 실제로 그리는 글꼴과 같아야 대체 글꼴에서도 넘치지 않는다
+  return chCtx.measureText(String(s).replace(/\d/g, '0')).width; // 화면 숫자는 폭이 모두 같다(tabular-nums)
+}
+function chNew(W) {
+  const c = { W: W, h: 0, s: '', t: [] };
+  const n = v => (Math.round(v * 10) / 10).toString();
+  c.rect = (x, y, w, h, fill) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(w, 1.5))}" height="${n(h)}" rx="2" fill="var(${fill})"/>`; };
+  c.line = (x, y1, y2, col, w, dash) => { c.s += `<line x1="${n(x)}" y1="${n(y1)}" x2="${n(x)}" y2="${n(y2)}" stroke="var(${col})" stroke-width="${w}"${dash ? ' stroke-dasharray="3 3"' : ''}/>`; };
+  c.text = (x, y, s, col, a, bold) => { c.t.push({ x: x, y: y, s: String(s), c: col || '--ink', a: a || 'start', b: !!bold }); };
+  // 후보 문구 중 칸에 들어가는 첫 번째를 가운데에 쓴다
+  c.fit = (xa, xb, y, list, col, bold) => {
+    const s = list.find(v => chTextW(v, bold) <= xb - xa - 6);
+    if (s) c.text((xa + xb) / 2, y, s, col, 'middle', bold);
+    return !!s;
+  };
+  c.legend = (y, items) => {
+    let x = 0;
+    items.forEach(([col, s]) => {
+      const w = 15 + chTextW(s) + 12;
+      if (x > 0 && x + w - 12 > W) { x = 0; y += 18; }
+      c.rect(x, y + 1, 10, 10, col);
+      c.text(x + 15, y + 10, s, '--ink-2');
+      x += w;
+    });
+    return y + 16;
+  };
+  return c;
+}
+function chSvg(c, title) {
+  const texts = c.t.map(o => `<text x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" fill="var(${o.c})" text-anchor="${o.a}" font-weight="${o.b ? 700 : 500}">${escHtmlTxt(o.s)}</text>`).join('');
+  const label = escHtmlTxt(title + ': ' + c.t.map(o => o.s).join(', ')).replace(/"/g, '&quot;');
+  return `<svg class="ch-svg" viewBox="0 0 ${c.W} ${c.h}" role="img" aria-label="${label}">${c.s}${texts}</svg>`;
+}
+function chPaint(id) {
+  const el = $(id), st = CH_STORE[id];
+  if (!el || !st) return;
+  el.style.display = st.blocks.length ? '' : 'none';
+  const W = Math.floor(el.clientWidth);
+  if (!st.blocks.length || W < 60) return;
+  st.w = W;
+  el.innerHTML = st.blocks.map(b => `<div class="ch-tit">${escHtmlTxt(b.title)}</div>` + chSvg(b.draw(W), b.title)).join('');
+}
+function chSet(id, blocks) {
+  const el = $(id);
+  if (!el) return;
+  const first = !CH_STORE[id];
+  CH_STORE[id] = { blocks: blocks, w: 0 };
+  chPaint(id);
+  // 숨은 탭에서는 너비가 0이므로 보이거나 화면 폭이 바뀔 때 다시 그린다
+  if (first && window.ResizeObserver) new ResizeObserver(() => {
+    const st = CH_STORE[id];
+    if (st && st.blocks.length && Math.floor(el.clientWidth) !== st.w) chPaint(id);
+  }).observe(el);
+}
+function chBlocks(id) { return CH_STORE[id] ? CH_STORE[id].blocks : []; }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Object.keys(CH_STORE).forEach(chPaint));
+// 인쇄할 때는 접어 둔 상세 내역도 함께 나오게 잠시 펼친다
+window.addEventListener('beforeprint', () => document.querySelectorAll('.res-more:not([open])').forEach(d => { d.open = true; d.dataset.print = '1'; }));
+window.addEventListener('afterprint', () => document.querySelectorAll('.res-more[data-print]').forEach(d => { d.open = false; delete d.dataset.print; }));
+
+function chMd(ms) { const d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); }
+/* 가로 막대 비교: rows = [[이름, 값]] */
+function chBars(W, rows) {
+  const c = chNew(W), max = Math.max(...rows.map(r => r[1]));
+  const x0 = Math.max(...rows.map(r => chTextW(r[0]))) + 10;
+  const x1 = W - Math.max(...rows.map(r => chTextW(won(r[1]), true))) - 10;
+  rows.forEach(([name, v], i) => {
+    const y = 2 + i * 26;
+    c.text(0, y + 12, name);
+    c.rect(x0, y, (x1 - x0) * v / max, 16, '--ch-2');
+    c.text(W, y + 12, won(v), '--ink', 'end', true);
+  });
+  c.h = rows.length * 26;
+  return c;
+}
+/* 수입 D&D 일정. 하루를 한 칸으로 두고 무료 기간은 마감일 칸까지, 과금은 다음 날부터 그린다.
+   lanes = [{name, from, freeEnd, end, over}] */
+function chDemTimeline(W, o) {
+  const c = chNew(W), day = DM_DAY_MS;
+  const last = Math.max(o.gate, o.ret || 0, ...o.lanes.map(l => Math.max(l.freeEnd, l.end || 0)));
+  const x0 = Math.max(...o.lanes.map(l => chTextW(l.name, true))) + 10;
+  const X = ms => x0 + (W - x0) * (ms - o.arr) / (last + day - o.arr);
+  const rows = [], put = (x, s) => {
+    const w = chTextW(s), xs = Math.min(Math.max(x - w / 2, x0), W - w);
+    let k = 0;
+    while (rows[k] && rows[k].some(q => xs < q[1] + 8 && xs + w > q[0] - 8)) k++;
+    (rows[k] = rows[k] || []).push([xs, xs + w]);
+    // 오른쪽 끝에 붙는 글자는 끝을 기준으로 맞춰 넘치지 않게 한다
+    if (xs >= W - w - 0.5) c.text(W, 12 + k * 16, s, '--ink-2', 'end'); else c.text(xs, 12 + k * 16, s, '--ink-2');
+  };
+  const marks = [X(o.gate + day)];
+  put(X(o.arr), t('ch.arr', { d: chMd(o.arr) }));
+  if (o.ret) { marks.push(X(o.ret + day)); put(X(o.ret + day), t('ch.ret', { d: chMd(o.ret) })); }
+  put(marks[0], t('ch.gate', { d: chMd(o.gate) }));
+  const top = 4 + rows.length * 16;
+  // 점선이 지나는 칸은 더 넓은 쪽에 글자를 쓴다
+  const wide = (a, b) => marks.reduce((q, m) => m > q[0] + 1 && m < q[1] - 1 ? (m - q[0] > q[1] - m ? [q[0], m] : [m, q[1]]) : q, [a, b]);
+  o.lanes.forEach((l, i) => {
+    const y = top + 6 + i * 30, from = Math.max(l.from, o.arr), xf = X(Math.max(l.freeEnd + day, from));
+    c.text(0, y + 14, l.name, '--ink', 'start', true);
+    if (xf > X(from)) {
+      c.rect(X(from), y, xf - X(from) - 1, 20, '--ch-free');
+      const q = wide(X(from), xf);
+      c.fit(q[0], q[1], y + 14, [t('ch.freeTo', { d: chMd(l.freeEnd) }), '~' + chMd(l.freeEnd)], '--ink-2');
+    }
+    if (l.over > 0 && l.end) {
+      const xe = X(l.end + day), s = t('ch.days', { n: l.over });
+      c.rect(xf, y, xe - xf - 1, 20, '--ch-2');
+      if (!c.fit(xf, xe, y + 14, [s], '--surface', true) && xe + 6 + chTextW(s, true) <= W) c.text(xe + 5, y + 14, s, '--brand-2', 'start', true);
+    }
+  });
+  const bot = top + 6 + o.lanes.length * 30;
+  marks.forEach(m => c.line(Math.min(m, W - 0.5), top, bot - 4, '--ink-2', 1, true));
+  c.h = c.legend(bot + 2, [['--ch-free', t('ch.free')], ['--ch-2', t('ch.over')]]);
+  return c;
+}
+/* 수출 반입 일정: 반입 희망일 → 무료 반입 개시일 → 접안일 */
+function chEgTimeline(W, o) {
+  const c = chNew(W), a = Math.min(o.want, o.open), b = Math.max(o.etb, o.want, a + DM_DAY_MS);
+  const X = ms => 6 + (W - 12) * (ms - a) / (b - a);
+  const put = (ms, y, s, col) => { const w = chTextW(s, true); c.text(Math.min(Math.max(X(ms) - w / 2, 0), W - w), y, s, col, 'start', true); return w; };
+  put(o.open, 12, t('ch.open', { d: chMd(o.open) }), '--brand-2');
+  c.rect(X(o.open), 24, X(o.etb) - X(o.open), 20, '--ch-free');
+  c.fit(X(o.open), X(o.etb), 38, [t('ch.free')], '--ink-2');
+  if (o.need > 0) {
+    c.rect(X(o.want), 24, X(o.open) - X(o.want) - 1, 20, '--ch-2');
+    c.fit(X(o.want), X(o.open), 38, [t('ch.early', { n: o.need }), t('ch.days', { n: o.need })], '--surface', true);
+  }
+  [o.open, o.want, o.etb].forEach(m => c.line(X(m), 18, 50, '--ink-2', 1.2, m === o.want));
+  const sw = t('ch.want', { d: chMd(o.want) }), se = t('ch.etb', { d: chMd(o.etb) });
+  const near = Math.abs(X(o.etb) - X(o.want)) < chTextW(sw, true) + chTextW(se, true);
+  put(o.want, 64, sw);
+  put(o.etb, near ? 80 : 64, se);
+  c.h = near ? 86 : 70;
+  return c;
+}
+function chEgCost(W, o) {
+  const c = chNew(W), max = Math.max(o.a || 0, o.b, 1);
+  const aWin = o.a !== null && o.a < o.b, bWin = o.a === null || o.b < o.a;
+  c.text(0, 12, o.aName, '--ink', 'start', true);
+  c.text(W, 12, o.a === null ? t(o.why) : won(o.a), aWin ? '--good' : '--ink', 'end', true);
+  if (o.a !== null) c.rect(0, 19, W * o.a / max, 20, aWin ? '--good' : '--ch-2');
+  c.text(0, 62, t('ch.optB'), '--ink', 'start', true);
+  c.text(W, 62, won(o.b), bWin ? '--good' : '--ink', 'end', true);
+  let x = 0;
+  const parts = o.parts.filter(p => p[1] > 0);
+  parts.forEach(([, v, col]) => { const w = W * v / max; c.rect(x, 69, w - 1, 20, col); x += w; });
+  c.h = c.legend(98, parts.map(([name, v, col]) => [col, name + ' ' + won(v)]));
+  return c;
+}
+/* 중량 한도 막대. 한도를 넘은 부분만 빨강으로 칠한다. parts = [[이름, kg, 색]] */
+function chLimit(W, parts, limit, legend) {
+  const c = chNew(W), tot = parts.reduce((q, p) => q + p[1], 0), max = Math.max(limit, tot), over = tot - limit;
+  const bad = over > 0.0001, xl = W * limit / max;
+  c.text(0, 12, uKg(tot), '--ink', 'start', true);
+  c.text(W, 12, t(bad ? 'ch.ovr' : 'ch.left', { v: uKg(Math.abs(over)) }), bad ? '--bad' : '--good', 'end', true);
+  c.rect(0, 20, W, 22, '--ch-free');
+  let v = 0;
+  parts.forEach(([, kg, col]) => {
+    const a = W * Math.min(v, limit) / max, b = W * Math.min(v + kg, limit) / max;
+    if (kg > 0 && b > a) c.rect(a, 20, b - a - 1, 22, col);
+    v += kg;
+  });
+  if (bad) c.rect(xl, 20, W - xl, 22, '--bad');
+  c.line(Math.min(xl, W - 1), 16, 47, '--bad', 2);
+  const s = t('ch.lim', { v: uKg(limit) }), w = chTextW(s, true);
+  c.text(Math.min(Math.max(xl - w / 2, 0), W - w), 60, s, '--bad', 'start', true);
+  c.h = legend ? c.legend(70, parts.filter(p => p[1] > 0).map(p => [p[2], p[0]])) : 66;
+  return c;
+}
+
 function dmTier(days, r1, r2, r3) {
   const d = Math.max(0, Math.floor(days || 0));
   const d1 = Math.min(d, 5);
@@ -13835,6 +14113,19 @@ function calcDemurrage() {
   $('dm_days_info').textContent = t('dem.daysVal', { a: demDays, b: detDays });
   $('dm_lfd_det').textContent = lfdDet !== null ? dmFmt(lfdDet) : '-';
   $('dm_tot_row').textContent = fmtUsd(totUsd) + ', ' + won(totKrw);
+
+  const charts = [];
+  if (mode === 'date' && arr !== null && gate !== null && gate >= arr && (ret === null || ret >= gate)) {
+    const lanes = [];
+    if (tsOn) lanes.push({ name: t('ch.lTs'), from: tsStartMs, freeEnd: dmAddDays(tsStartMs, tsFree - 1), end: gate, over: tsOver });
+    lanes.push({ name: 'DEM', from: arr, freeEnd: lfd, end: gate, over: demDays });
+    lanes.push({ name: 'DET', from: dmAddDays(gate, 1), freeEnd: lfdDet, end: ret, over: detDays });
+    charts.push({ title: t('ch.dmTime'), draw: W => chDemTimeline(W, { arr: arr, gate: gate, ret: ret, lanes: lanes }) });
+  }
+  const costRows = [['DEM', Math.round(demUsd * fx)], ['DET', Math.round(detUsd * fx)], [t('ch.lWh'), Math.round(whKrw)], [t('ch.lTs'), Math.round(tsKrw)]]
+    .filter(q => q[1] > 0).sort((p, q) => q[1] - p[1]);
+  if (costRows.length) charts.push({ title: t('ch.dmCost'), draw: W => chBars(W, costRows) });
+  chSet('dm_chart', charts);
 
   const warns = [];
   if (calBiz) warns.push(t('dem.warnBiz'));
@@ -14549,6 +14840,13 @@ function calcEarlygate() {
     $('eg_row_verdict').textContent = (vSav > 0) ? t('eg.rowVerdictSav', { v: vTxt, d: fmt(vSav), p: vPct })
       : (vKey === 'eg.vMustOdcy' ? t('eg.rowVerdictOdcy', { v: vTxt, d: fmt(bTotal) }) : vTxt);
   }
+  const charts = [];
+  if (!noLimit && gateOpen !== null && want !== null && want <= etb) charts.push({ title: t('ch.egTime'), draw: W => chEgTimeline(W, { want: want, open: gateOpen, etb: etb, need: earlyNeed }) });
+  if (earlyNeed > 0) charts.push({ title: t('ch.egCost'), draw: W => chEgCost(W, {
+    aName: aOk ? t('ch.optA', { d: selDays }) : 'A ' + t('eg.optATitle'), a: aOk ? aTotal : null, b: bTotal,
+    why: aReason === 'inquiry' ? 'ch.inq' : aReason === 'low' || aReason === 'short' ? 'ch.short' : 'ch.na',
+    parts: [[t('ch.sto'), storageK, '--ch-1'], [t('ch.hnd'), handlingK, '--ch-2'], [t('ch.sht'), shuttleK, '--ch-3'], ['DET', detKrw, '--ch-4']] }) });
+  chSet('eg_chart', charts);
   if ($('eg_row_source')) $('eg_row_source').textContent = t(rule.sourceKey) + (rule.official ? '' : ', ' + t('eg.srcEditable'));
 
   const warns = [];
@@ -18034,6 +18332,10 @@ function calcVgm() {
   $('vg_row_limit').textContent = isEn() ? wPair(VGM_US_LIMIT_LB * LB_KG) : wPair(VGM_KR_LIMIT_KG);
   $('vg_row_road').textContent = roadOk ? t('vg.roadOk', { m: wPair(-roadOver) }) : t('vg.roadOver', { o: wPair(roadOver) });
   $('vg_row_road').style.color = roadOk ? 'var(--good)' : 'var(--bad)';
+  const vgParts = [[t('ch.cargo'), cargo, '--ch-2'], [t('ch.pack'), pack + dunnage, '--warn']];
+  const vgRoad = vgParts.concat([['Tare', tare, '--ch-1'], [t('ch.truck'), truck, '--ch-4']]);
+  chSet('vg_chart', (payload > 0 ? [{ title: t('ch.pay'), draw: W => chLimit(W, vgParts, payload, false) }] : [])
+    .concat([{ title: t('ch.road'), draw: W => chLimit(W, vgRoad, limitKg, true) }]));
   $('vg_limit_info').textContent = isEn() ? t('vg.limitNoteUs') : t('vg.limitNoteKr');
   const src = window._vgSyncSrc || '';
   $('vg_sync_info').textContent = src === 'pal' ? t('vg.syncInfoPal', { v: w1(cargo), p: w1(pack) })
@@ -19548,6 +19850,7 @@ function getTabReportData(tab, opts) {
           ]
         }
       ],
+      charts: chBlocks('dm_chart'),
       notes: [t('dem.noteRep1'), t('dem.noteRep2'), t('dem.noteRep3'), t('eg.noteRep1')]
     };
   };
@@ -19592,6 +19895,7 @@ function getTabReportData(tab, opts) {
           ]
         }
       ],
+      charts: chBlocks('eg_chart'),
       notes: [t('eg.noteRep1'), t('eg.noteRep2')]
     };
   };
@@ -19685,6 +19989,7 @@ function getTabReportData(tab, opts) {
           ]
         }
       ],
+      charts: chBlocks('vg_chart'),
       notes: [t('vg.noteRep1'), t('vg.noteRep2'), t('vg.noteRep3')]
     };
   }
@@ -20134,14 +20439,17 @@ function downloadAllExcel() {
   triggerDownload(new Blob(['\uFEFF' + xml], { type: 'application/vnd.ms-excel;charset=utf-8' }), fname);
 }
 
+// 종이는 항상 흰색이므로 어두운 화면에서도 밝은 화면용 색(첫 :root)을 쓴다
+function lightRootStyle() {
+  const rootRule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
+    .find(r => r.selectorText === ':root' && r.style.getPropertyValue('--box-fill'));
+  return rootRule ? rootRule.style : getComputedStyle(document.documentElement);
+}
 function svgToImage(svgEl) {
   return new Promise(resolve => {
     if (!svgEl) return resolve(null);
     try {
-      // 종이는 항상 흰색이므로 어두운 화면에서도 밝은 화면용 색(첫 :root)을 쓴다
-      const rootRule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
-        .find(r => r.selectorText === ':root' && r.style.getPropertyValue('--box-fill'));
-      const cs = rootRule ? rootRule.style : getComputedStyle(document.documentElement);
+      const cs = lightRootStyle();
       let s = new XMLSerializer().serializeToString(svgEl);
       // viewBox만 있으면 <img>가 300×150 기본 크기로 잡혀 비율이 찌그러지므로,
       // viewBox 크기를 width/height로 명시해 원래 비율대로 래스터화한다.
@@ -20153,7 +20461,7 @@ function svgToImage(svgEl) {
         const cleaned = String(attrs).replace(/\s(?:width|height)="[^"]*"/g, '');
         return `<svg${cleaned} width="${vbW}" height="${vbH}">`;
       });
-      const vars = ['--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--plt-oneway','--plt-oneway-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-b','--plt-oneway-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
+      const vars = ['--ch-free','--ch-1','--ch-2','--ch-3','--ch-4','--bg','--surface','--surface-2','--ink','--ink-2','--line','--brand','--brand-2','--accent','--warn','--good','--bad','--box-fill','--box-fill-rot','--box-stroke','--plt-wood','--plt-wood-stroke','--plt-plastic','--plt-plastic-stroke','--plt-oneway','--plt-oneway-stroke','--cont-bg','--cont-stroke','--box-3d-top','--box-3d-b','--box-3d-stroke','--boxr-3d-top','--boxr-3d-b','--boxr-3d-stroke','--plt-3d-b','--plt-oneway-3d-b','--plt-wood-3d-a','--plt-wood-3d-b'];
       vars.forEach(v => {
         const val = cs.getPropertyValue(v).trim() || '#3B82F6';
         s = s.split(`var(${v})`).join(val);
@@ -20560,6 +20868,52 @@ async function downloadCurrentPDF() {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(60, y, W - 120, bandH);
     y += bandH + 16;
+  }
+
+  // 결과 차트: 화면과 같은 함수로 다시 그려 나란히 넣는다. 표를 촘촘하게 해도 자리가 모자라면 뺀다
+  if (rep.charts && rep.charts.length) {
+    const k = 1.35, pad = 18, colW = (W - 120 - pad * (rep.charts.length + 1)) / rep.charts.length;
+    chFont = PDF_FONT;
+    let drawn;
+    try { drawn = rep.charts.map(b => ({ title: b.title, c: b.draw(Math.floor(colW / k)) })); } finally { chFont = ''; }
+    const bandH = Math.ceil(Math.max(...drawn.map(d => d.c.h)) * k) + 58;
+    const need = () => (compact ? 28 : 40) + bandH;
+    if (!compact && viewRoom() < need()) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, yTable, W, H - yTable);
+      y = yTable;
+      compact = true;
+      drawSections(compact);
+    }
+    if (viewRoom() >= need()) {
+      const headH = compact ? 28 : 40, css = lightRootStyle();
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(60, y, W - 120, headH);
+      ctx.fillStyle = '#0F2236';
+      ctx.fillText(fitText(t('pdf.secChart'), W - 152, compact ? 18 : 21, true), 76, y + (compact ? 20 : 27));
+      y += headH;
+      for (let i = 0; i < drawn.length; i++) {
+        const c = drawn[i].c, x = 60 + pad + i * (colW + pad), top = y + 46;
+        ctx.fillStyle = '#0F2236';
+        ctx.fillText(fitText(drawn[i].title, colW, 17, true), x, y + 28);
+        const holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        holder.setAttribute('viewBox', `0 0 ${Math.ceil(c.W * k)} ${Math.ceil(c.h * k)}`);
+        holder.innerHTML = `<g transform="scale(${k})">${c.s}</g>`;
+        const img = await svgToImage(holder);
+        if (img) ctx.drawImage(img, x, top, Math.ceil(c.W * k), Math.ceil(c.h * k));
+        c.t.forEach(o => {
+          ctx.font = (o.b ? 'bold ' : '') + (12 * k) + 'px ' + PDF_FONT;
+          ctx.fillStyle = css.getPropertyValue(o.c).trim() || '#0F2236';
+          ctx.textAlign = o.a === 'middle' ? 'center' : o.a;
+          ctx.fillText(o.s, x + o.x * k, top + o.y * k);
+        });
+        ctx.textAlign = 'left';
+      }
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(60, y, W - 120, bandH);
+      y += bandH + 16;
+    }
   }
 
   if (!rep.scene && rep.svgEl && y < 1340) {
