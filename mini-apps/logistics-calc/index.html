@@ -1433,13 +1433,17 @@
         <div class="kpi"><div class="k-label" data-i18n="tk.kWt">1대 적재중량</div><div class="k-val" id="tk_wt">-</div><div class="k-sub" id="tk_wt_sub">-</div></div>
       </div>
       <div class="warn" id="tk_warn" style="display:none;margin-bottom:10px"></div>
+      <div id="tk_chart" class="ch-box" style="display:none"></div>
       <div class="field-hint" id="tk_vs" style="margin:0 2px 10px"></div>
       <div class="sim-box">
         <div class="sim-head"><span data-i18n="tk.simTitle">적재 배치</span></div>
         <svg id="tk_svg" class="sim-svg" viewBox="0 0 520 270" role="img" aria-label="적재 배치" data-i18n-aria="tk.simTitle"></svg>
       </div>
+      <details class="res-more" style="margin-top:12px">
+      <summary data-i18n="ch.more">상세 내역</summary>
       <div class="sec-lbl" id="tk_cmp_title">-</div>
       <div id="tk_cmp"></div>
+      </details>
     </div>
   </div>
 
@@ -2311,6 +2315,9 @@
           <div class="k-sub" id="fta_kpi_sub">-</div>
         </div>
       </div>
+      <div id="fta_chart" class="ch-box" style="display:none"></div>
+      <details class="res-more">
+      <summary data-i18n="ch.more">상세 내역</summary>
       <div class="rows">
         <div class="row"><span>기준가격 유형, RVC 기준</span><span id="fta_r_basis">-</span></div>
         <div class="row"><span>기준가격 (원)</span><span id="fta_r_base">-</span></div>
@@ -2331,6 +2338,7 @@
         <div class="row"><span data-i18n="fta.rowVat">수입 부가세율 (수입원가 반영)</span><span id="fta_r_vat">-</span></div>
         <div class="row"><span data-i18n="fta.rowExDuty">상대국 관세율 (수출원가 반영)</span><span id="fta_r_ex_duty">-</span></div>
       </div>
+      </details>
       <div class="warn" id="fta_warn" style="display:none;margin-top:8px"></div>
       <div class="notice" id="fta_notice" data-i18n-html="fta.noticeHtml" style="margin-top:10px"><b>원산지결정 체크</b><br>• PSR 「또는(or)」: 선택한 기준(또는 결합기준)만 판정 반영. 비원산지 원재료 HS 6단위 입력 시 CC/CTH/CTSH 자동 판정<br><br>• 보완적 규정(직접운송/누적/미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 기준. 직접운송 확인, 미소기준 특례 체크는 최종 판정에 반영<br><br>• 2026 실행세율, 2027 예정세율: FTA관세특례법 시행령 별표 원본(2026-12-28 조회). 10단위 HSK, 쿼터, 복합세율은 범위 또는 「별표 참조」<br><br>• 기준가격 EXW(공장도가격): 한-EU, 영국, EFTA, 튀르키예, 캐나다, 이스라엘. FOB(조정가치): 한-미, 중국, 아세안, 필리핀, UAE, 에콰도르, RCEP 등. 한-UAE는 EXW로 계산하면 기준치 5%p 낮게 적용(40% → 35%)</div>
     </div>
@@ -2384,7 +2392,12 @@
           <div class="k-sub" id="cc_name">-</div>
         </div>
       </div>
+      <div id="cc_chart" class="ch-box" style="display:none"></div>
       <div id="cc_body" aria-live="polite"></div>
+      <details id="cc_more" style="display:none" class="res-more">
+      <summary data-i18n="ch.more">상세 내역</summary>
+      <div id="cc_laws"></div>
+      </details>
       <div class="fta-psr-src">
         <span data-i18n="cc.src">출처: 관세청고시 제2026-46호, 산업통상부고시 제2026-126호</span>
         <a href="https://www.law.go.kr/행정규칙/관세법제226조에따른세관장확인물품및확인방법지정고시" target="_blank" rel="noopener noreferrer"><span data-i18n="cc.srcLink">고시 원문 보기 ↗</span></a>
@@ -4091,6 +4104,51 @@ const I18N = {
     "ch.all_air": "이 범위는 모두 항공 유리",
     "ch.all_sea": "이 범위는 모두 해상 유리",
     "ch.now": "현재 {v}",
+    "ch.tkFill": "1대 적재율",
+    "ch.tkSpace": "공간",
+    "ch.tkWt": "중량",
+    "ch.tkNeed": "톤급별 필요 대수",
+    "ch.tkN": "{n}대",
+    "ch.tkSel": "선택",
+    "ch.tkNo": "적재 불가",
+    "ch.ftFlow": "판정 흐름",
+    "ch.ftCtc": "세번변경 ({x})",
+    "ch.ftRvc": "부가가치 ({x})",
+    "ch.ftSp": "가공공정 (SP)",
+    "ch.ftWo": "완전생산 (WO)",
+    "ch.ftOther": "그 밖의 기준",
+    "ch.ftDt": "직접운송",
+    "ch.ftDuty": "적용 관세율",
+    "ch.ok": "충족",
+    "ch.bad": "불충족",
+    "ch.wait": "확인 필요",
+    "ch.ftRatio": "부가가치 비율과 기준",
+    "ch.bd": "공제법 (BD)",
+    "ch.bu": "집적법 (BU)",
+    "ch.nc": "순원가법 (NC)",
+    "ch.tv": "거래가격법 (TV)",
+    "ch.mc": "비원산지 비율 (MC)",
+    "ch.min": "기준 {v}% 이상",
+    "ch.max": "기준 {v}% 이하",
+    "ch.ftRate": "세율 비교",
+    "ch.mfn": "기본/WTO",
+    "ch.pref": "협정",
+    "ch.used": "적용",
+    "ch.ccFlow": "통관까지 순서",
+    "ch.ccHs": "번호 확인",
+    "ch.ccReq": "법령별 요건 신청",
+    "ch.ccReqN": "법령 {n}개, 선적 전 준비",
+    "ch.ccMultiA": "물품 종류별 확인기관 {n}곳",
+    "ch.ccMultiD": "물품 종류별 서류 {n}종",
+    "ch.ccNo": "세관장확인",
+    "ch.ccNoV": "대상 아님",
+    "ch.ccPub": "수입자가 따로 확인",
+    "ch.ccPubV": "통합공고 요건 {n}개",
+    "ch.ccFood": "식품으로 수입할 때",
+    "ch.ccFoodV": "식약처 수입신고",
+    "ch.ccDecl": "수입신고",
+    "ch.ccDeclV": "확인 내역과 함께 세관에 신고",
+    "ch.ccDeclN": "세관에 신고",
     "pdf.secChart": "그래프",
     "dem.lfdLbl": "추가 과금 0원 마감일 (Last Free Day)",
     "dem.lfdSubVal": "DEM 기준, Free Time {free}일 ({cal})",
@@ -6022,6 +6080,51 @@ const I18N = {
     "ch.all_air": "Air is cheaper throughout",
     "ch.all_sea": "Sea is cheaper throughout",
     "ch.now": "Now {v}",
+    "ch.tkFill": "Load per truck",
+    "ch.tkSpace": "Space",
+    "ch.tkWt": "Weight",
+    "ch.tkNeed": "Trucks needed by class",
+    "ch.tkN": "{n}",
+    "ch.tkSel": "Selected",
+    "ch.tkNo": "Cannot load",
+    "ch.ftFlow": "Decision flow",
+    "ch.ftCtc": "Tariff shift ({x})",
+    "ch.ftRvc": "Value added ({x})",
+    "ch.ftSp": "Specific process (SP)",
+    "ch.ftWo": "Wholly obtained (WO)",
+    "ch.ftOther": "Other rule",
+    "ch.ftDt": "Direct transport",
+    "ch.ftDuty": "Duty rate applied",
+    "ch.ok": "Met",
+    "ch.bad": "Not met",
+    "ch.wait": "Needs check",
+    "ch.ftRatio": "Value content vs threshold",
+    "ch.bd": "Build-down (BD)",
+    "ch.bu": "Build-up (BU)",
+    "ch.nc": "Net cost (NC)",
+    "ch.tv": "Transaction value (TV)",
+    "ch.mc": "Non-originating (MC)",
+    "ch.min": "Min {v}%",
+    "ch.max": "Max {v}%",
+    "ch.ftRate": "Rate comparison",
+    "ch.mfn": "MFN",
+    "ch.pref": "Preferential",
+    "ch.used": "Applied",
+    "ch.ccFlow": "Steps to clearance",
+    "ch.ccHs": "HS code",
+    "ch.ccReq": "Apply under each law",
+    "ch.ccReqN": "{n} law(s), before shipment",
+    "ch.ccMultiA": "{n} agencies, by goods type",
+    "ch.ccMultiD": "{n} documents, by goods type",
+    "ch.ccNo": "Customs confirmation",
+    "ch.ccNoV": "Not required",
+    "ch.ccPub": "Importer checks separately",
+    "ch.ccPubV": "{n} requirement(s) in the Public Notice",
+    "ch.ccFood": "If imported as food",
+    "ch.ccFoodV": "Declaration to MFDS",
+    "ch.ccDecl": "Import declaration",
+    "ch.ccDeclV": "File with customs, with the confirmations",
+    "ch.ccDeclN": "File with customs",
     "pdf.secChart": "Charts",
     "dem.lfdLbl": "Last Free Day (LFD) — zero-charge deadline",
     "dem.lfdSubVal": "DEM basis, free time {free} days ({cal})",
@@ -13714,7 +13817,7 @@ function dmAddDays(ms, n) { return ms + n * DM_DAY_MS; }
 function dmAddBizDays(ms, n) { let cur = ms; let k = 0; while (k < n) { cur = dmAddDays(cur, 1); if (dmIsBiz(cur)) k++; } return cur; }
 function dmBizBetween(fromMs, toMs) { let n = 0; let cur = dmAddDays(fromMs, 1); while (cur <= toMs) { if (dmIsBiz(cur)) n++; cur = dmAddDays(cur, 1); } return n; }
 
-/* ---------- 결과 차트 (4번 안전운임, 5번 D&D, 6번 VGM, 9번 항공/LCL) ----------
+/* ---------- 결과 차트 (3~9번 탭) ----------
    화면과 PDF가 같은 그리기 함수를 쓴다. 도형은 SVG, 글자는 따로 모아 PDF에서는 캔버스에 쓴다(본문과 같은 Pretendard 유지).
    화면에서는 칸 너비 그대로 1:1로 그려 글자 크기 12px를 지킨다. 계산은 하지 않고 계산 함수가 낸 값만 받는다 */
 var CH_STORE = {};
@@ -13823,6 +13926,108 @@ function chDonut(W, parts, total, label) {
     c.text(below ? W : xr, y + 15, won(v), '--ink', 'end', true);
   });
   c.h = below ? y0 + parts.length * 24 : H;
+  return c;
+}
+/* 게이지: 반원에 채운 비율. items = [{name, sub, v(%), txt, lim(%), ok}]. lim이 있으면 기준 눈금을 긋고 충족은 녹색, 불충족은 빨강 */
+function chGauge(W, items) {
+  const c = chNew(W), n = items.length, cw = W / n, R = Math.min(60, (cw - 14) / 2), r = R - 17, cy = R + 14;
+  items.forEach((g, i) => {
+    const cx = cw * i + cw / 2, at = q => Math.PI * (1 - Math.min(100, Math.max(0, q)) / 100);
+    const pt = (q, a) => (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy - q * Math.sin(a)).toFixed(2);
+    const arc = (a, b, col) => c.path(`M${pt(R, a)}A${R} ${R} 0 0 1 ${pt(R, b)}L${pt(r, b)}A${r} ${r} 0 0 0 ${pt(r, a)}Z`, col);
+    const col = g.lim === undefined ? '--ch-2' : g.ok ? '--good' : '--bad';
+    arc(Math.PI, 0, '--ch-free');
+    if (g.v > 0) arc(Math.PI, at(g.v), col);
+    if (g.lim !== undefined) c.path(`M${pt(r - 4, at(g.lim))}L${pt(R + 4, at(g.lim))}`, '', '--ink', 2);
+    c.text(cx, cy - 4, g.txt, g.lim === undefined ? '--ink' : col, 'middle', true);
+    c.text(cx, cy + 16, g.name, '--ink', 'middle', true);
+    g.sub.forEach((s, k) => c.text(cx, cy + 33 + k * 16, s, '--ink-2', 'middle'));
+  });
+  c.h = cy + 24 + Math.max(...items.map(g => g.sub.length)) * 16;
+  return c;
+}
+/* 화물차 그림 개수로 필요 대수 비교. rows = [{name, need, tag, col, txt}] */
+function chTrucks(W, rows) {
+  const c = chNew(W), h = 24, iw = 25;
+  const x0 = Math.max(...rows.map(r => chTextW(r.name, true))) + 14;
+  const x1 = W - Math.max(...rows.map(r => chTextW(r.txt, true))) - 14;
+  const fit = Math.max(1, Math.floor((x1 - x0) / iw));
+  rows.forEach((r, i) => {
+    const y = i * h;
+    if (r.cur) c.rect(0, y, W, h - 2, '--ch-free');
+    c.text(6, y + 15, r.name, '--ink', 'start', r.cur || r.best);
+    c.text(W - 6, y + 15, r.txt, r.best ? '--good' : r.need ? '--ink' : '--ink-2', 'end', true);
+    // 자리가 모자라면 그림을 줄이고 나머지 대수를 +n으로 적는다
+    const cut = r.need > fit, more = cut ? Math.max(1, Math.floor((x1 - x0 - 34) / iw)) : r.need;
+    const col = r.best ? '--good' : r.cur ? '--ch-2' : '--ch-4';
+    for (let k = 0; k < more; k++) {
+      const x = x0 + k * iw, q = y + 4;
+      c.path(`M${x} ${q}h13v10h-13ZM${x + 14} ${q + 3}h4l3 4v3h-7Z`, col);
+      [x + 4, x + 17].forEach(m => c.path(`M${m - 2.5} ${q + 11}a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z`, '--ink-2'));
+    }
+    if (cut) c.text(x0 + more * iw + 2, y + 15, '+' + fmt(r.need - more), '--ink-2');
+  });
+  c.h = rows.length * h;
+  return c;
+}
+/* 글을 폭에 맞춰 줄로 나눈다 */
+function chWrap(s, w, bold) {
+  const out = [];
+  let cur = '';
+  String(s).split(' ').forEach(word => {
+    const next = cur ? cur + ' ' + word : word;
+    if (chTextW(next, bold) <= w) { cur = next; return; }
+    if (cur) out.push(cur);
+    cur = '';
+    for (const ch of word) { if (chTextW(cur + ch, bold) > w && cur) { out.push(cur); cur = ''; } cur += ch; }
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+/* 세로 순서도. steps = [{k: 작은 이름, v: 내용, st: 'num' | 'warn'(번호) | 'ok' | 'bad' | 'wait'(!), boxes: [[제목, 설명...]]}] */
+function chSteps(W, steps) {
+  const c = chNew(W), x = 34, COL = { num: '--ch-2', ok: '--good', bad: '--bad', wait: '--warn', warn: '--warn' };
+  let y = 0;
+  const marks = [];
+  steps.forEach((o, i) => {
+    marks.push([y + 14, o.st, i + 1]);
+    c.text(x, y + 11, o.k, '--ink-2');
+    let ty = y + 27;
+    chWrap(o.v, W - x, true).forEach(l => { c.text(x, ty, l, o.st === 'ok' || o.st === 'bad' ? COL[o.st] : '--ink', 'start', true); ty += 16; });
+    ty -= 8;
+    (o.boxes || []).forEach(b => {
+      const lines = b.flatMap((s, k) => chWrap(s, W - x - 20, k === 0).map(l => [l, k === 0]));
+      const bh = lines.length * 16 + 10;
+      c.rect(x, ty, W - x, bh, '--ch-free');
+      lines.forEach(([l, bold], k) => c.text(x + 10, ty + 17 + k * 16, l, bold ? '--ink' : '--ink-2', 'start', bold));
+      ty += bh + 6;
+    });
+    y = Math.max(ty + 8, y + 42);
+  });
+  const rail = c.s;
+  c.s = '';
+  c.line(12, marks[0][0], marks[marks.length - 1][0], '--ch-4', 2);
+  c.s += rail;
+  marks.forEach(([m, st, n]) => {
+    c.path(`M1 ${m}a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z`, COL[st], '--surface', 2);
+    if (st === 'ok') c.path(`M7 ${m}l4 4l7 -8`, '', '--surface', 2.2);
+    else if (st === 'bad') c.path(`M8 ${m - 4}l8 8M16 ${m - 4}l-8 8`, '', '--surface', 2.2);
+    else c.text(12, m + 4, st === 'wait' ? '!' : n, '--surface', 'middle', true);
+  });
+  c.h = y - 6;
+  return c;
+}
+/* 세율 두 개 비교. rows = [[이름, %, 적용 여부, 협정세율인지]] */
+function chRates(W, rows) {
+  const c = chNew(W), max = Math.max(...rows.map(r => r[1]), 0.0001), txt = r => (r[2] ? t('ch.used') + ' ' : '') + fmtNum(r[1]) + '%';
+  const x0 = Math.max(...rows.map(r => chTextW(r[0], true))) + 10, x1 = W - Math.max(...rows.map(r => chTextW(txt(r), true))) - 10;
+  rows.forEach((r, i) => {
+    const y = 2 + i * 26;
+    c.text(0, y + 12, r[0], '--ink', 'start', r[2]);
+    c.rect(x0, y, Math.max(2, (x1 - x0) * r[1] / max), 16, r[2] ? (r[3] ? '--good' : '--ch-2') : '--ch-4');
+    c.text(W, y + 12, txt(r), r[2] && r[3] ? '--good' : '--ink', 'end', true);
+  });
+  c.h = rows.length * 26;
   return c;
 }
 /* 흐름도: 운임이 화주에서 차주까지 넘어가는 순서. steps = [[단계 이름, 금액, 선택 여부]], note = 아래에 적는 한 줄 */
@@ -16774,7 +16979,7 @@ function calcFtaDuty(ag, pass) {
   var rate = pass && !mfnLower ? prefRate : mfnRate;
   // 필요한 세율 칸이 비어 있으면 0%로 보지 않고, 입력할 때까지 수입원가에 넘기지 않는다
   if (pass ? prefBlank : mfnBlank) rate = null;
-  var info = { pass: !!pass, prefRate: prefRate, mfnRate: mfnRate, rate: rate, agrName: t(ag.nameKey), agrKey: ag.v };
+  var info = { pass: !!pass, prefRate: prefRate, mfnRate: mfnRate, rate: rate, usePref: pass && !mfnLower, both: !prefBlank && !mfnBlank && !noPref, agrName: t(ag.nameKey), agrKey: ag.v };
   window._ftaDutyInfo = info;
   var decidedEl = $('fta_duty_decided');
   if (decidedEl) {
@@ -17089,6 +17294,8 @@ function calcFta() {
   // 7번 결정 관세율 → 수입원가 반영
   try { calcFtaDuty(ag, finalPass); } catch (e) {}
 
+  try { chSet('fta_chart', ftaChartBlocks(ag, ev, { base, vnm, vom, oh, nc: ncVal, thr, thrBu, isNc, showBu })); } catch (e) { chSet('fta_chart', []); }
+
   const warns = [];
   if (ag.basis === 'exw') warns.push(t('fta.warnExw'));
   if (ag.basis === 'fob' && !showBu) warns.push(t('fta.warnBdOnly'));
@@ -17102,6 +17309,43 @@ function calcFta() {
     wEl.innerHTML = warns.map(function (w) { return '• ' + w; }).join('<br>');
   }
   try { renderFtaPsr(); } catch (e) {}
+}
+
+/* 7번 차트. 판정에 실제로 쓰인 기준만 순서대로 보여 준다(품목별 기준이 없으면 부가가치 비율과 직접운송만) */
+function ftaChartBlocks(ag, ev, o) {
+  if (!ev) return [];
+  const st = v => v === true ? 'ok' : v === false ? 'bad' : 'wait', opt = ev.psrFound ? ev.selOpt : null;
+  const steps = [], ratio = [];
+  const add = (k, s) => steps.push({ k, v: t('ch.' + s), st: s });
+  const pct = v => (Number.isFinite(v) ? v : 0);
+  const gauge = (key, v, thr, ceil, ok) => ratio.push({ name: t('ch.' + key), v: pct(v), txt: ftaPf(v), lim: thr, ok, sub: [t(ceil ? 'ch.max' : 'ch.min', { v: fmtNum(thr) }), t(ok ? 'ch.ok' : 'ch.bad')] });
+  if (opt) {
+    opt.toks.forEach(tk => {
+      const u = String(tk).trim(), v = ftaEvalTok(tk, ev.ctx), m = ftaRvcMetric(tk, ev.ctx);
+      if (m) {
+        add(t('ch.ftRvc', { x: u }), st(v));
+        const kind = u.slice(0, 2).toUpperCase();
+        if (v !== null) gauge({ BU: 'bu', NC: 'nc', MC: 'mc' }[kind] || 'bd', m.v, Number(/[\d.]+/.exec(u)[0]), kind === 'MC', v);
+      } else if (/^(CC|CTH|CTSH)$/i.test(u)) add(t('ch.ftCtc', { x: u }), st(v));
+      else add(t(/^SP$/i.test(u) ? 'ch.ftSp' : /^WO$/i.test(u) ? 'ch.ftWo' : 'ch.ftOther'), st(v));
+    });
+  } else {
+    const c = ev.ctx, e = 1e-9;
+    add(t('ch.ftRvc', { x: ag.basis === 'exw' ? 'MC' : o.isNc ? 'NC' : ag.basis === 'fob' ? (o.showBu ? 'BD/BU' : 'BD') : 'TV' }), st((o.isNc ? o.nc : o.base) > 0 ? !!ev.rvcPass : null));
+    if (o.isNc) { if (o.nc > 0) gauge('nc', c.nc, o.thr, false, c.nc >= o.thr - e); }
+    else if (o.base > 0) {
+      if (ag.basis === 'exw') gauge('mc', c.mc, o.thr, true, c.mc <= o.thr + e);
+      else gauge(ag.basis === 'fob' ? 'bd' : 'tv', c.bd, o.thr, false, c.bd >= o.thr - e);
+      if (o.showBu) gauge('bu', c.bu, o.thrBu, false, c.bu >= o.thrBu - e);
+    }
+  }
+  add(t('ch.ftDt'), ev.dtOk ? 'ok' : 'bad');
+  const d = window._ftaDutyInfo;
+  steps.push({ k: t('ch.ftDuty'), v: $('fta_r_duty').textContent, st: !d || d.rate === null || ev.finalStatus === 'check' ? 'wait' : ev.finalPass ? 'ok' : 'num' });
+  const blocks = [{ title: t('ch.ftFlow'), draw: W => chSteps(W, steps) }];
+  if (ratio.length) blocks.push({ title: t('ch.ftRatio'), draw: W => chGauge(W, ratio) });
+  if (d && d.both) blocks.push({ title: t('ch.ftRate'), draw: W => chRates(W, [[t('ch.mfn'), d.mfnRate, !d.usePref], [t('ch.pref'), d.prefRate, d.usePref, true]]) });
+  return blocks;
 }
 
 function resetFta() {
@@ -18560,6 +18804,7 @@ function calcTruck() {
     ['tk_need', 'tk_need_sub', 'tk_cap', 'tk_cap_sub', 'tk_stack', 'tk_stack_sub', 'tk_wt', 'tk_wt_sub'].forEach(id => set(id, '-'));
     $('tk_warn').style.display = 'none'; $('tk_need_kpi').classList.remove('over');
     $('tk_svg').innerHTML = ''; $('tk_cmp').innerHTML = '';
+    chSet('tk_chart', []);
     set('tk_vs', ''); set('tk_fare_info', t('tk.fareNone'));
     updateTruckLink();
     return;
@@ -18624,6 +18869,17 @@ function calcTruck() {
   $('tk_cmp').innerHTML = `<table class="max-tbl plan-tbl"><thead><tr><th>${t('tk.colCls')}</th><th>${t(p.mix ? 'cont.planColPer' : 'tk.colCap')}</th><th>${t('tk.colNeed')}</th><th>${t('tk.colBy')}</th></tr></thead><tbody>`
     + all.map(x => `<tr class="${x.key === key ? 'cur' : ''}"><td>${truckClsName(x.key)}${x === best ? ` <span class="plan-best">${t('tk.best')}</span>` : ''}</td><td>${fmt(x.p.cap)} ${unit}<br><span style="font-size:12px;font-weight:500;color:var(--ink-2)">${sub(x)}</span></td><td>${x.p.need > 0 ? t('tk.nTruck', { n: fmt(x.p.need) }) : '-'}</td><td class="${x.p.need > 0 && !x.p.byWeight ? '' : 'by-wt'}">${by(x)}</td></tr>`).join('')
     + '</tbody></table>';
+  const gauges = [];
+  if (p.need > 0) {
+    const g = (name, v, max, sub) => gauges.push({ name, v: v / max * 100, txt: (v / max * 100).toFixed(0) + '%', sub: [sub] });
+    if (!p.mix && p.space > 0) g(t('ch.tkSpace'), p.per, p.space, fmt(p.per) + ' / ' + fmt(p.space) + ' ' + unit);
+    if (p.kg > 0 && spec.maxKg > 0) g(t('ch.tkWt'), p.kg, spec.maxKg, uKg(p.kg).replace(/ \D+$/, '') + ' / ' + uKg(spec.maxKg));
+  }
+  chSet('tk_chart', [
+    ...(gauges.length ? [{ title: t('ch.tkFill') + ' (' + truckClsName(key) + ')', draw: W => chGauge(W, gauges) }] : []),
+    { title: t('ch.tkNeed') + ' (' + t(TRUCK_BODY_KEY[body]) + ')', draw: W => chTrucks(W, all.map(x => ({ name: truckClsName(x.key), need: x.p.need, cur: x.key === key, best: x === best,
+      txt: [x.p.need > 0 ? t('ch.tkN', { n: fmt(x.p.need) }) : by(x), x === best ? t('tk.best') : '', x.key === key ? t('ch.tkSel') : ''].filter(Boolean).join(' ') }))) }
+  ]);
   lastTruck = { p, key, open: body === 'cargo', all, best, by, unit, skus };
   drawTruckSvg(p, ps, truckRig(key, spec, body === 'cargo'));
   updateTruckLink();
@@ -19484,6 +19740,19 @@ function ccRenderList(d) {
   }).join('');
   return list.length;
 }
+/* 8번 순서도: 번호 확인 → 법령별 요건 신청(확인기관, 서류) → 수입신고. 물품 종류에 따라 기관이나 서류가 갈리면 개수만 적고 상세 내역에서 고르게 한다 */
+function ccSteps(r) {
+  const steps = [{ k: t('ch.ccHs'), v: ccFmt(r.hs), st: 'num' }];
+  if (r.laws.length) steps.push({ k: t('ch.ccReq'), v: t('ch.ccReqN', { n: r.laws.length }), st: 'num', boxes: r.laws.map(function (l) {
+    const docs = ccDocs(l.law), uniq = function (k) { return [...new Set(docs.map(function (d) { return d[k]; }))]; }, a = uniq('agency'), b = uniq('doc');
+    return [ccLawName(l.law)].concat(!docs.length ? [] : [a.length > 1 ? t('ch.ccMultiA', { n: a.length }) : a[0], b.length > 1 ? t('ch.ccMultiD', { n: b.length }) : b[0]]);
+  }) });
+  else steps.push({ k: t('ch.ccNo'), v: t('ch.ccNoV'), st: 'ok' });
+  if (ccFoodGap(r)) steps.push({ k: t('ch.ccFood'), v: t('ch.ccFoodV'), st: 'warn' });
+  if (r.pub.length) steps.push({ k: t('ch.ccPub'), v: t('ch.ccPubV', { n: r.pub.length }), st: 'warn' });
+  steps.push({ k: t('ch.ccDecl'), v: t(r.laws.length ? 'ch.ccDeclV' : 'ch.ccDeclN'), st: 'num' });
+  return steps;
+}
 function calcCustoms() {
   if (!$('cc_hs')) return;
   if (!ccDigits($('cc_hs').value) && !ccState.manual) ccFillFromCost();
@@ -19499,6 +19768,9 @@ function calcCustoms() {
     $('cc_count').textContent = '-';
     $('cc_name').textContent = '-';
     $('cc_body').innerHTML = '<div class="verdict">' + t('cc.bodyWait') + '</div>';
+    $('cc_laws').innerHTML = '';
+    $('cc_more').style.display = 'none';
+    chSet('cc_chart', []);
     return;
   }
   const r = ccLookup(d);
@@ -19517,7 +19789,10 @@ function calcCustoms() {
   } else if (r.status === 'invalid') {
     html = '<div class="verdict bad">' + t('cc.bodyInvalid') + '</div>';
   }
-  $('cc_body').innerHTML = html + r.laws.map(ccLawHtml).join('') + ccFoodHtml(r) + ccPubHtml(r.pub);
+  $('cc_body').innerHTML = html + ccFoodHtml(r) + ccPubHtml(r.pub);
+  $('cc_laws').innerHTML = r.laws.map(ccLawHtml).join('');
+  $('cc_more').style.display = r.laws.length ? '' : 'none';
+  chSet('cc_chart', r.status === 'invalid' ? [] : [{ title: t('ch.ccFlow'), draw: W => chSteps(W, ccSteps(r)) }]);
 }
 function onCcHsTyping() {
   ccState.manual = true;
