@@ -15,6 +15,7 @@
 """
 import argparse
 import html
+import json
 import os
 import re
 import shutil
@@ -64,8 +65,11 @@ HUB_TITLE = 'Freight, Incoterms and Container Loading Guides'
 HUB_DESC = ('Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, '
             'ISPM 15, UCP 600, cargo insurance and carrier liability.')
 ABOUT_TITLE = f'About the {SITE_NAME}'
-KO_CALC_DESC = ('팔렛트/컨테이너 적재(CBM), 항공/LCL 운임, VGM, 안전운임, D&D, FTA 원산지, 수입원가/수출원가를 한 화면에서 '
-                '계산하는 무료 물류/관세 실무 계산기.')
+# 구글 검색에 보이는 한국어 첫 화면의 제목·설명·사이트 이름(상광 요청 2026-12-30). 화면 제목(app.title)과 따로 관리한다
+KO_SITE_NAME = 'yeonilogi'
+KO_CALC_TITLE = '물류, 관세 실무 계산기'
+KO_CALC_DESC = ('팔렛트(파렛트), 컨테이너, 화물차량 적재, 안전운임, D&D, VGM, 원산지결정, 세관장확인, 항공/LCL, 수입원가, 수출원가를 '
+                '한 화면에서 계산하는 무료 물류, 관세 실무 계산기입니다.')
 # 본문 없이 안내만 있는 페이지에는 광고 스크립트를 넣지 않는다.
 NO_AD_PAGES = ('privacy.html', 'contact.html')
 ABOUT_DESC = 'What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.'
@@ -127,12 +131,25 @@ def head_block(rel, title=None, desc=None, og_type='website'):
                 '<meta name="twitter:card" content="summary_large_image">']
     else:
         if rel == 'index.html':
-            out.append(f'<meta name="description" content="{html.escape(KO_CALC_DESC, quote=True)}">')
+            t, d = html.escape(KO_CALC_TITLE, quote=True), html.escape(KO_CALC_DESC, quote=True)
+            out += [f'<meta name="description" content="{d}">',
+                    f'<meta property="og:site_name" content="{KO_SITE_NAME}">',
+                    f'<meta property="og:title" content="{t}">',
+                    f'<meta property="og:description" content="{d}">',
+                    website_jsonld()]
         out.append(f'<meta property="og:image" content="{SITE_BASE}/og-cover.svg">')
     return '<!-- seo:start -->\n' + '\n'.join(out) + '\n<!-- seo:end -->\n'
 
 
-FAVICON_FILES = ('favicon.svg', 'favicon.ico')
+def website_jsonld():
+    """구글 검색의 사이트 이름. 구글은 도메인 첫 화면(/)의 WebSite 데이터만 읽으므로 한국어 첫 화면에만 넣는다."""
+    data = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': KO_SITE_NAME,
+            'alternateName': KO_CALC_TITLE, 'url': f'{SITE_BASE}/'}
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n</script>'
+
+
+FAVICON_PNG_SIZES = (48, 96)
+FAVICON_FILES = ('favicon.svg', 'favicon.ico') + tuple(f'favicon-{n}x{n}.png' for n in FAVICON_PNG_SIZES)
 
 
 def favicon_links(prefix):
@@ -156,6 +173,8 @@ def set_head(page, rel, **kw):
     head = STATS_RE.sub('', ADSENSE_RE.sub('', head))
     head = re.sub(r'<link rel="icon"[^>]*>\n', '', head)
     icon = favicon_links('../' * rel.count('/'))
+    if rel == 'index.html':  # 구글은 첫 화면의 파비콘을 쓴다(SVG는 지원 형식이 아니어서 PNG를 함께 둔다)
+        icon += ''.join(f'<link rel="icon" type="image/png" sizes="{n}x{n}" href="/favicon-{n}x{n}.png">\n' for n in FAVICON_PNG_SIZES)
     ads = '' if os.path.basename(rel) in NO_AD_PAGES else ADSENSE_SCRIPT + '\n'
     return head + icon + head_block(rel, **kw) + ads + STATS_SCRIPT + '\n</head>' + rest
 
@@ -178,10 +197,9 @@ def lang_scripts(page_lang):
 }})();
 </script>
 '''
-    title_js = ''
-    if page_lang == 'en':
-        title_js = f'''
-  var pageTitle = {html_js(CALC_TITLE)};
+    # 계산기가 실행되면서 화면 제목(app.title)으로 덮어쓰지 않게 검색용 제목을 지킨다
+    title_js = f'''
+  var pageTitle = {html_js(CALC_TITLE if page_lang == 'en' else KO_CALC_TITLE)};
   var applyLang = applyLanguage;
   applyLanguage = function (recalc) {{ applyLang(recalc); document.title = pageTitle; }};
   document.title = pageTitle;'''
@@ -705,6 +723,7 @@ def update_korean(site, ko_guides):
     path = os.path.join(site, 'index.html')
     page = add_lang_scripts(read(path), 'ko')
     page = add_footer_link(page, './en/index.html', 'en')
+    page = re.sub(r'<title>.*?</title>', f'<title>{html.escape(KO_CALC_TITLE)}</title>', page, count=1)
     write(path, set_head(page, 'index.html'))
     for rel in ['about.html', 'guides/index.html'] + [f'guides/{g}.html' for g in ko_guides]:
         page = re.sub(r'      <a class="sn-lang"[^\n]*</a>\n', '', read(os.path.join(site, rel)))

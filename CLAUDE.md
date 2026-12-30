@@ -28,13 +28,14 @@
 - `calc-guides/en/*.md` · `poc-site/_build/build_en.py`
   - 영문판(`/en/`) 원본과 빌드. `/en/` 계산기는 한국어 배포본에서, 영문 가이드 10편은 `calc-guides/en/`에서 만든다. canonical·hreflang·`sitemap.xml`·`robots.txt`와 한·영 `privacy.html`·`contact.html`도 여기서 쓴다
   - 실행: `python3 poc-site/_build/build_en.py`(`poc-site/`에 반영, `build_poc.py`가 끝에서 자동 호출) 또는 `--site .`(저장소 루트 배포본에 바로 반영)
+  - **구글 검색 노출 문구** (상광 요청 2026-12-30): 한국어 첫 화면의 검색용 제목(`물류, 관세 실무 계산기`)·설명·사이트 이름(`yeonilogi`)은 `KO_CALC_TITLE`·`KO_CALC_DESC`·`KO_SITE_NAME`에서만 고친다. `<title>`, `og:*`, `WebSite` 구조화 데이터가 모두 이 값을 쓴다. 화면 제목(`app.title`, `물류/관세 실무 계산기`)과 다른 것은 의도한 것이므로 맞추지 않는다
 - `poc-site/_build/site_config.py`
   - 사이트 주소 `SITE_BASE`. **도메인이 바뀌면 이 한 줄만 고치고 다시 빌드**한다
   - 애드센스 게시자 ID `ADSENSE_PUBLISHER_ID`. 광고 스크립트(`ADSENSE_SCRIPT`)와 `ads.txt`(`ADS_TXT`)가 모두 이 값을 쓴다
 - `poc-site/_build/site_pages.py`
   - 개인정보처리방침·문의 페이지의 한·영 본문, 없는 주소 안내(`404.html`) 본문
-- `poc-site/_build/favicon.svg` · `favicon.ico`
-  - 파비콘 원본. `build_en.py`가 사이트 루트로 복사하고 모든 페이지 `<head>`에 `<link rel="icon">`을 넣는다. `404.html`은 어느 깊이의 주소에서도 열리므로 링크를 모두 `/`로 시작한다
+- `poc-site/_build/favicon.svg` · `favicon.ico` · `favicon-48x48.png` · `favicon-96x96.png`
+  - 파비콘 원본. `build_en.py`가 사이트 루트로 복사하고 모든 페이지 `<head>`에 `<link rel="icon">`을 넣는다. `404.html`은 어느 깊이의 주소에서도 열리므로 링크를 모두 `/`로 시작한다. PNG 두 개는 `favicon.svg`를 그대로 옮긴 구글 검색용이며 링크는 한국어 첫 화면에만 넣는다
 
 ---
 
