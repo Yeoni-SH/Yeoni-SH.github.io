@@ -1764,6 +1764,7 @@
               <div id="dm_wh_flat_wrap" class="grid-2" style="margin-bottom:7px;display:none">
                 <div class="field"><label for="dm_wh_base" data-i18n="dem.whBase">기본료 (원/대, 1회)</label><input id="dm_wh_base" type="text" data-num="1" inputmode="numeric" value="100,000" min="0" step="1000"></div>
                 <div class="field"><label for="dm_wh_day" data-i18n="dem.whDay">일 보관료 (원/대/일)</label><input id="dm_wh_day" type="text" data-num="1" inputmode="numeric" value="50,000" min="0" step="1000"></div>
+                <div class="field-hint" style="grid-column:1/-1;margin:0" data-i18n="dem.whFlatHint">기본료: 일수와 별개로 1회(전기료 성격). 20/40FT 같은 금액으로 계산, 규격별 요율은 창고에 확인 필요</div>
               </div>
               <div class="grid-2" id="dm_wh_date_wrap" style="margin-bottom:7px">
                 <div class="field"><label for="dm_wh_in" data-i18n="dem.whIn">보세창고 반입일 (비우면 터미널 반출일)</label><input id="dm_wh_in" type="date" value=""></div>
@@ -4046,6 +4047,7 @@ const I18N = {
     "dem.whFlat": "리퍼 (기본료 + 일단가)",
     "dem.whBase": "기본료 (원/대, 1회)",
     "dem.whDay": "일 보관료 (원/대/일)",
+    "dem.whFlatHint": "기본료: 일수와 별개로 1회(전기료 성격). 20/40FT 같은 금액으로 계산, 규격별 요율은 창고에 확인 필요",
     "dem.whValue": "물품가액 (원, 과세가격 + 관세)",
     "dem.whRate": "종가율 (%/일)",
     "dem.whKg": "총중량 (kg)",
@@ -6034,6 +6036,7 @@ const I18N = {
     "dem.whFlat": "Reefer (base fee + rate / day)",
     "dem.whBase": "Base fee (KRW/unit, once)",
     "dem.whDay": "Daily storage (KRW/unit/day)",
+    "dem.whFlatHint": "Base fee: charged once regardless of days (power supply). Same amount for 20/40FT; check size-specific rates with the warehouse",
     "dem.whValue": "Cargo value (KRW, customs value + duty)",
     "dem.whRate": "Ad valorem rate (%/day)",
     "dem.whKg": "Total weight (kg)",
