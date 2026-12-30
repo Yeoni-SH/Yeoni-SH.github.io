@@ -4072,6 +4072,8 @@ const I18N = {
     "ch.vat": "부가세 10%",
     "ch.fTot": "최종 청구",
     "ch.fFlow": "단계별 고시 운임 (VAT 별도)",
+    "ch.fFlowSur": "단계별 운임 (할증 {p}% 포함, VAT 별도)",
+    "ch.fExtra": "투도어, 대기료/기타 {v} 별도",
     "ch.n1": "화주",
     "ch.n2": "운수사",
     "ch.n3": "차주",
@@ -6001,6 +6003,8 @@ const I18N = {
     "ch.vat": "VAT 10%",
     "ch.fTot": "Invoice total",
     "ch.fFlow": "Tariff by step (excl. VAT)",
+    "ch.fFlowSur": "Fare by step (incl. {p}% surcharge, excl. VAT)",
+    "ch.fExtra": "Two-door, waiting/other {v} not included",
     "ch.n1": "Shipper",
     "ch.n2": "Carrier",
     "ch.n3": "Driver",
@@ -10754,9 +10758,12 @@ function calcFreight() {
 
   const fParts = [[t('ch.fBase'), baseVal, '--ch-1'], [t('ch.fSur', { p: totalPct }), surAmtEx, '--ch-2'], [t('ch.f2d'), twoDoorEx, '--ch-3'],
     [t('ch.fEtc'), etcTotEx, '--ch-5'], [t('ch.vat'), vat, '--ch-4']].filter(p => p[1] > 0);
+  // 할증은 세 단계 운임에 같은 비율로 붙는다. 선택한 단계의 값은 본 계산(mainEx)과 같다
+  const surFare = v => Math.round(v * (1 + totalPct / 100) / 100) * 100;
   chSet('f_chart', finalIn > 0 ? [
     { title: t('ch.fPart'), draw: W => chDonut(W, fParts, finalIn, t('ch.fTot')) },
-    { title: t('ch.fFlow'), draw: W => chFlow(W, [t('ch.n1'), t('ch.n2'), t('ch.n2'), t('ch.n3')], [[t('ch.e1'), selMap.s, tier === 's'], [t('ch.e2'), selMap.b, tier === 'b'], [t('ch.e3'), selMap.w, tier === 'w']]) }
+    { title: totalPct > 0 ? t('ch.fFlowSur', { p: totalPct }) : t('ch.fFlow'), draw: W => chFlow(W, [t('ch.n1'), t('ch.n2'), t('ch.n2'), t('ch.n3')], [[t('ch.e1'), surFare(selMap.s), tier === 's'], [t('ch.e2'), surFare(selMap.b), tier === 'b'], [t('ch.e3'), surFare(selMap.w), tier === 'w']],
+      twoDoorEx + etcTotEx > 0 ? t('ch.fExtra', { v: won(twoDoorEx + etcTotEx) }) : '') }
   ] : []);
 
   window._lastFreightEx = finalEx;
@@ -13818,8 +13825,8 @@ function chDonut(W, parts, total, label) {
   c.h = below ? y0 + parts.length * 24 : H;
   return c;
 }
-/* 흐름도: 운임이 화주에서 차주까지 넘어가는 순서. steps = [[단계 이름, 금액, 선택 여부]] */
-function chFlow(W, names, steps) {
+/* 흐름도: 운임이 화주에서 차주까지 넘어가는 순서. steps = [[단계 이름, 금액, 선택 여부]], note = 아래에 적는 한 줄 */
+function chFlow(W, names, steps, note) {
   const c = chNew(W), nw = Math.max(...names.map(s => chTextW(s, true))) + 14, gap = (W - nw) / (names.length - 1);
   const wide = steps.every(s => chTextW(won(s[1]), true) <= gap - 6);
   steps.forEach(([name, v, on], i) => {
@@ -13833,7 +13840,8 @@ function chFlow(W, names, steps) {
     c.rect(i * gap, 22, nw, 28, '--ch-free');
     c.text(i * gap + nw / 2, 40, s, '--ink', 'middle', true);
   });
-  c.h = 74;
+  if (note) c.text(0, 90, note, '--ink-2');
+  c.h = note ? 96 : 74;
   return c;
 }
 /* 누적 막대: rows = [{name, parts: [[값, 색]], win}] */
