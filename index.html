@@ -15,7 +15,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>물류/관세 실무 계산기</title>
+<title>물류, 관세 실무 계산기</title>
 <style>
   :root {
     --bg: #F3F6FA;
@@ -926,12 +926,26 @@
 </style>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <!-- seo:start -->
 <link rel="canonical" href="https://yeonilogi.com/">
 <link rel="alternate" hreflang="ko" href="https://yeonilogi.com/">
 <link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/">
-<meta name="description" content="팔렛트/컨테이너 적재(CBM), 항공/LCL 운임, VGM, 안전운임, D&amp;D, FTA 원산지, 수입원가/수출원가를 한 화면에서 계산하는 무료 물류/관세 실무 계산기.">
+<meta name="description" content="팔렛트(파렛트), 컨테이너, 화물차량 적재, 안전운임, D&amp;D, VGM, 원산지결정, 세관장확인, 항공/LCL, 수입원가, 수출원가를 한 화면에서 계산하는 무료 물류, 관세 실무 계산기입니다.">
+<meta property="og:site_name" content="yeonilogi">
+<meta property="og:title" content="물류, 관세 실무 계산기">
+<meta property="og:description" content="팔렛트(파렛트), 컨테이너, 화물차량 적재, 안전운임, D&amp;D, VGM, 원산지결정, 세관장확인, 항공/LCL, 수입원가, 수출원가를 한 화면에서 계산하는 무료 물류, 관세 실무 계산기입니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "yeonilogi",
+  "alternateName": "물류, 관세 실무 계산기",
+  "url": "https://yeonilogi.com/"
+}
+</script>
 <meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
 <!-- seo:end -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
@@ -22165,6 +22179,10 @@ document.addEventListener('DOMContentLoaded', function () { if (getActiveTabName
 <script id="lang_switch">
 /* 언어 버튼: 입력값을 저장하고 보던 탭 그대로 짝 페이지로 이동한다 */
 (function () {
+  var pageTitle = "물류, 관세 실무 계산기";
+  var applyLang = applyLanguage;
+  applyLanguage = function (recalc) { applyLang(recalc); document.title = pageTitle; };
+  document.title = pageTitle;
   if (currentLang !== 'ko') {
     currentLang = 'ko';
     syncUnitInputs(isImp());
