@@ -65,11 +65,12 @@ HUB_TITLE = 'Freight, Incoterms and Container Loading Guides'
 HUB_DESC = ('Short practical guides on container CBM, pallet loading, chargeable weight, LCL vs FCL, Incoterms 2020, '
             'ISPM 15, UCP 600, cargo insurance and carrier liability.')
 ABOUT_TITLE = f'About the {SITE_NAME}'
-# 구글 검색에 보이는 한국어 첫 화면의 제목·설명·사이트 이름(상광 요청 2026-12-30). 화면 제목(app.title)과 따로 관리한다
-KO_SITE_NAME = 'yeonilogi'
+# 구글 검색에 보이는 한국어 첫 화면의 제목·설명·사이트 이름(상광 요청 2026-12-30, 2027-01-02). 화면 제목(app.title)과 따로 관리한다
+KO_SITE_NAME = 'YEONILOGI'
 KO_CALC_TITLE = '물류, 관세 실무 계산기'
-KO_CALC_DESC = ('팔렛트(파렛트), 컨테이너, 화물차량 적재, 안전운임, D&D, VGM, 원산지결정, 세관장확인, 항공/LCL, 수입원가, 수출원가를 '
-                '한 화면에서 계산하는 무료 물류, 관세 실무 계산기입니다.')
+KO_CALC_DESC = ('팔렛트(파렛트)와 컨테이너 CBM 계산, 수입원가(관세/부가세), 수출원가, 안전운임을 회원가입 없이 무료로 계산하는 '
+                '물류, 관세 실무 계산기입니다. HS코드 FTA 세율, 세관장확인, 화물차 적재, VGM, D&D, 항공/LCL 운임 비교와 '
+                'PDF/엑셀 저장까지 한 화면에서 가능합니다.')
 # 본문 없이 안내만 있는 페이지에는 광고 스크립트를 넣지 않는다.
 NO_AD_PAGES = ('privacy.html', 'contact.html')
 ABOUT_DESC = 'What the free logistics and customs calculator does, which data it uses, and its disclaimer and privacy policy.'
