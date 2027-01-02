@@ -135,7 +135,7 @@
 
   header {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 13px 16px; background: var(--surface); border: 1px solid var(--line);
+    padding: 22px 16px; background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--radius); margin-bottom: 12px;
     box-shadow: 0 1px 3px rgba(15, 34, 54, 0.04);
   }
@@ -146,11 +146,11 @@
     display: grid; place-items: center; flex-shrink: 0;
   }
   h1 {
-    font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -0.025em;
+    font-size: 18px; margin: 0; font-weight: 700; letter-spacing: -0.025em;
     line-height: 1.25; word-break: keep-all;
   }
   .sub {
-    font-size: 12px; color: var(--ink-2); margin-top: 3px; letter-spacing: -0.01em;
+    font-size: 12px; color: var(--ink-2); margin-top: 5px; letter-spacing: -0.01em;
     line-height: 1.35; word-break: keep-all;
   }
   .badge {
@@ -358,12 +358,18 @@
   .card .kpi.over .k-val { color: var(--bad); }
   .row.over span { color: var(--bad); font-weight: 700; }
   .warn.bad { background: rgba(220, 38, 38, 0.10); border-left-color: var(--bad); }
-  .max-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .max-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
   .max-tbl th { font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .max-tbl td { text-align: right; padding: 7px 4px; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
   .max-tbl th:first-child, .max-tbl td:first-child { text-align: left; word-break: keep-all; }
   .max-tbl tr:last-child td { border-bottom: 0; }
-  .max-tbl tr.cur td { background: var(--surface-2); font-weight: 700; }
+  /* 지금 선택한 규격: 줄 전체를 테두리로 감싼다 */
+  .max-tbl th:first-child, .max-tbl td:first-child { padding-left: 8px; }
+  .max-tbl th:last-child, .max-tbl td:last-child { padding-right: 8px; }
+  .max-tbl td + td { white-space: nowrap; }
+  .max-tbl tr.cur td { background: var(--surface); font-weight: 700; border-top: 2px solid var(--brand-2); border-bottom: 2px solid var(--brand-2); }
+  .max-tbl tr.cur td:first-child { border-left: 2px solid var(--brand-2); border-radius: 8px 0 0 8px; }
+  .max-tbl tr.cur td:last-child { border-right: 2px solid var(--brand-2); border-radius: 0 8px 8px 0; }
   .plan-best { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--brand); color: #fff; white-space: nowrap; }
   .plan-tbl th, .plan-tbl td { white-space: nowrap; }
   .plan-tbl th:first-child, .plan-tbl td:first-child { white-space: normal; }
@@ -397,7 +403,7 @@
     font-family: var(--sans); transition: border-color .15s, background .15s;
   }
   .pat-btn.active {
-    border-color: var(--brand-2); background: var(--surface-2);
+    border-color: var(--brand-2); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--brand-2);
   }
   .pat-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .pat-name { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
@@ -664,7 +670,7 @@
   }
   .sec-lbl::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   @media (max-width: 520px) {
-    header { flex-wrap: wrap; row-gap: 8px; padding: 12px 14px; }
+    header { flex-wrap: wrap; row-gap: 12px; padding: 20px 14px 16px; }
     .brand-wrap { flex: 1 1 100%; }
     header .badge { align-self: flex-start; margin-left: 0; }
     .header-side { flex: 1 1 100%; justify-content: space-between; }
@@ -14011,6 +14017,7 @@ function chNew(W) {
   const n = v => (Math.round(v * 10) / 10).toString();
   c.rect = (x, y, w, h, fill) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(w, 1.5))}" height="${n(h)}" rx="2" fill="var(${fill})"/>`; };
   c.shade = (x, y, w, h, fill, op) => { if (w > 0) c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="var(${fill})" fill-opacity="${op}"/>`; };
+  c.frame = (x, y, w, h, fill, stroke) => { c.s += `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="6" fill="var(${fill})" stroke="var(${stroke})" stroke-width="2"/>`; };
   c.line = (x, y1, y2, col, w, dash) => { c.s += `<line x1="${n(x)}" y1="${n(y1)}" x2="${n(x)}" y2="${n(y2)}" stroke="var(${col})" stroke-width="${w}"${dash ? ' stroke-dasharray="3 3"' : ''}/>`; };
   c.path = (d, fill, stroke, w) => { c.s += `<path d="${d}" fill="${fill ? 'var(' + fill + ')' : 'none'}"${stroke ? ` stroke="var(${stroke})" stroke-width="${w}" stroke-linejoin="round"` : ''}/>`; };
   c.text = (x, y, s, col, a, bold) => { c.t.push({ x: x, y: y, s: String(s), c: col || '--ink', a: a || 'start', b: !!bold }); };
@@ -14133,7 +14140,7 @@ function chTrucks(W, rows) {
   const fit = Math.max(1, Math.floor((x1 - x0) / iw));
   rows.forEach((r, i) => {
     const y = i * h;
-    if (r.cur) c.rect(0, y, W, h - 2, '--ch-free');
+    if (r.cur) c.frame(1, y + 1, W - 2, h - 2, '--surface', '--brand-2');
     c.text(6, y + 15, r.name, '--ink', 'start', r.cur || r.best);
     c.text(W - 6, y + 15, r.txt, r.best ? '--good' : r.need ? '--ink' : '--ink-2', 'end', true);
     // 자리가 모자라면 그림을 줄이고 나머지 대수를 +n으로 적는다
