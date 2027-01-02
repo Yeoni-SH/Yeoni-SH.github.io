@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>관세평가 실무 — 과세가격에 넣는 비용, 빼는 비용, 특수관계와 사전심사</title>
+<meta name="description" content="생산지원비, 권리사용료, 수수료, 운임을 과세가격에 넣는 기준과 숫자 예시, 간접지급, 특수관계자 거래, 2~6방법, 잠정가격신고까지 관세평가를 정리.">
+<meta name="keywords" content="관세평가, 과세가격 가산요소, 권리사용료 과세, 생산지원비, 구매수수료, 특수관계자 거래 관세, 잠정가격신고, 과세가격 사전심사, 간접지급금액">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/23-customs-valuation.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yeonilogi.goatcounter.com/count"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>관세평가 실무</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-cost">원가/환율/HS</span>
+      <span class="art-no">가이드 23</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2027-01-02</span>
+    </div>
+    <h1>관세평가 실무 — 과세가격에 넣는 비용, 빼는 비용, 특수관계와 사전심사</h1>
+    <p class="art-desc">생산지원비, 권리사용료, 수수료, 운임을 과세가격에 넣는 기준과 숫자 예시, 간접지급, 특수관계자 거래, 2~6방법, 잠정가격신고까지 관세평가를 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#관세평가</span><span class="kw">#과세가격 가산요소</span><span class="kw">#권리사용료 과세</span><span class="kw">#생산지원비</span><span class="kw">#구매수수료</span><span class="kw">#특수관계자 거래 관세</span></div>
+  </header>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-판단-순서">1) 판단 순서</a></li><li><a href="#sec-2-넣을까-뺄까-헷갈리는-비용">2) 넣을까 뺄까 — 헷갈리는 비용</a></li><li><a href="#sec-3-권리사용료-두-가지를-모두-만족해야-더한다">3) 권리사용료 — 두 가지를 모두 만족해야 더한다</a></li><li><a href="#sec-4-숫자로-보는-차이">4) 숫자로 보는 차이</a></li><li><a href="#sec-5-특수관계자-거래-본사-자회사에서-살-때">5) 특수관계자 거래 — 본사, 자회사에서 살 때</a></li><li><a href="#sec-6-1방법을-못-쓸-때-2-6방법">6) 1방법을 못 쓸 때 — 2~6방법</a></li><li><a href="#sec-7-불확실할-때-쓰는-제도">7) 불확실할 때 쓰는 제도</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-판단-순서"><h2>1) 판단 순서</h2><ol><li><strong>판매인가</strong>: 무상 견본, 임대, 위탁판매, 본사와 지점 사이의 이동은 판매가 아니다. 거래가격을 쓸 수 없고 2~6방법으로 간다(시행령 제17조).</li><li><strong>제한이나 조건이 있나</strong>: 다른 물건을 함께 사는 조건처럼 금액으로 계산할 수 없는 조건이 있으면 거래가격을 쓸 수 없다.</li><li><strong>특수관계인가</strong>: 특수관계가 가격에 영향을 줬는지 본다.</li><li><strong>총 지급액이 얼마인가</strong>: 송장 금액에 간접지급을 더한다.</li><li><strong>더할 것과 뺄 것</strong>: 가산요소를 더하고, 구분되는 공제요소를 뺀다.</li></ol>
+<ul><li>가산/공제 항목의 전체 목록은 <a href="./14-customs-act-summary.html">14편</a> 2)에 있다. 이 글은 <strong>실제로 다투는 항목의 기준</strong>을 다룬다.</li></ul></section>
+<section class="art-sec" id="sec-2-넣을까-뺄까-헷갈리는-비용"><h2>2) 넣을까 뺄까 — 헷갈리는 비용</h2><div class="tbl-wrap"><table><thead><tr><th>비용</th><th>과세가격</th><th>판단 키워드</th></tr></thead><tbody><tr><td>구매수수료</td><td>제외</td><td><strong>구매자를 대리</strong>한 사람에게 준 돈. 금액을 따로 구분할 수 있어야 한다</td></tr><tr><td>판매수수료, 중개료</td><td>포함</td><td>구매자가 부담하면 더한다</td></tr><tr><td>무상 제공한 금형, 원재료</td><td>포함</td><td>생산지원비. 수입물품 몫으로 나눠 더한다</td></tr><tr><td>해외에서 한 디자인, 설계</td><td>포함</td><td>생산지원비</td></tr><tr><td><strong>한국에서</strong> 한 디자인, 설계</td><td>제외</td><td>국내에서 수행한 것은 뺀다(시행령 제18조)</td></tr><tr><td>상표권, 특허권 사용료</td><td>조건부 포함</td><td>물품과 <strong>관련</strong>되고 <strong>거래조건</strong>일 때</td></tr><tr><td>국내에서 복제, 재현하는 권리의 대가</td><td>제외</td><td>재현생산권</td></tr><tr><td>판매자 빚을 대신 갚거나 상계한 돈</td><td>포함</td><td>간접지급</td></tr><tr><td>판매자 요청으로 제3자에게 보낸 돈</td><td>포함</td><td>간접지급</td></tr><tr><td>구매자가 스스로 한 광고, 시장조사</td><td>제외</td><td>자기 계산으로 한 활동</td></tr><tr><td>수입 후 설치비, 기술지원비</td><td>제외</td><td>명백히 구분될 때만</td></tr><tr><td>연불이자</td><td>제외</td><td>서면 계약, 통상 이자율, 금액 구분</td></tr><tr><td>수입항까지 운임, 보험료</td><td>포함</td><td>도착 후 <strong>하역 준비가 끝날 때까지</strong> 생긴 비용</td></tr><tr><td>도착 후 하역비, 국내 운송비</td><td>제외</td><td>명백히 구분될 때</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-3-권리사용료-두-가지를-모두-만족해야-더한다"><h2>3) 권리사용료 — 두 가지를 모두 만족해야 더한다</h2><div class="tbl-wrap"><table><thead><tr><th>요건</th><th>확인할 것</th></tr></thead><tbody><tr><td><strong>관련성</strong></td><td>상표가 붙어 있나, 특허가 들어간 물건인가, 전용 설비인가</td></tr><tr><td><strong>거래조건</strong></td><td>사용료를 안 내면 그 물건을 살 수 없나</td></tr></tbody></table></div>
+<ul><li>판매자가 아닌 <strong>제3자에게</strong> 냈어도 판매자와의 약정 때문이면 거래조건으로 본다(시행령 제19조).</li><li>국내 사업 몫이 섞여 있으면 수입물품과 관련된 부분만 나눠 더한다.</li></ul></section>
+<section class="art-sec" id="sec-4-숫자로-보는-차이"><h2>4) 숫자로 보는 차이</h2><p>조건: <a href="./05-import-landed-cost-tax.html">5편</a>과 같은 물품(FOB USD 8,500, 운임/보험료 USD 850, 환율 1,337.88원, 관세율 8%). 추가로 아래 비용이 있다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>추가 비용</th><th>금액</th><th>처리</th><th>가산액</th></tr></thead><tbody><tr><td>무상 제공 금형</td><td>USD 2,000</td><td>총생산 4,000개 중 1,000개 수입 → 1/4 배분</td><td>USD 500</td></tr><tr><td>상표권 사용료</td><td>USD 425</td><td>상표 부착, 구매 조건 → 포함</td><td>USD 425</td></tr><tr><td>중개료</td><td>USD 200</td><td>구매자 부담 → 포함</td><td>USD 200</td></tr><tr><td>구매대리인 수수료</td><td>USD 170</td><td>구매수수료 → 제외</td><td>0</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>항목</th><th>송장 + 운임만 신고</th><th>바르게 신고</th></tr></thead><tbody><tr><td>과세가격</td><td>USD 9,350 = 12,509,178원</td><td>USD 10,475 = 14,014,293원</td></tr><tr><td>관세 8%</td><td>1,000,730원</td><td>1,121,140원</td></tr><tr><td>부가세 10%</td><td>1,350,990원</td><td>1,513,540원</td></tr><tr><td><strong>세액 합계</strong></td><td>2,351,720원</td><td>2,634,680원</td></tr></tbody></table></div>
+<ul><li>빠뜨리면 세액 <strong>282,960원</strong>이 부족하다. 나중에 밝혀지면 가산세가 붙는다.</li><li>금형비는 나누지 않고 <strong>첫 수입분에 전액</strong> 더하는 방법도 고를 수 있다(시행령 제18조의2).</li></ul></section>
+<section class="art-sec" id="sec-5-특수관계자-거래-본사-자회사에서-살-때"><h2>5) 특수관계자 거래 — 본사, 자회사에서 살 때</h2><div class="tbl-wrap"><table><thead><tr><th>확인 항목</th><th>기준</th></tr></thead><tbody><tr><td>특수관계 범위</td><td>임원 겸직, 동업자, 고용, 친족, 지배/피지배, 한 사람이 양쪽 주식을 <strong>5% 이상</strong> 보유 등</td></tr><tr><td>거래가격 인정</td><td>특수관계가 <strong>가격에 영향을 주지 않았다면</strong> 그대로 쓴다</td></tr><tr><td>입증 방법 1</td><td>특수관계 없는 곳과 같은 방식으로 가격을 정함</td></tr><tr><td>입증 방법 2</td><td>해당 산업의 정상적인 가격결정 관행에 맞음</td></tr><tr><td>입증 방법 3</td><td>비교가격과 차이가 <strong>10% 이하</strong></td></tr></tbody></table></div>
+<ul><li>이전가격 보고서는 참고 자료일 뿐이다. 법인세 기준에 맞아도 관세에서 다시 따질 수 있다.</li><li>연말에 본사와 가격을 정산하면 이미 신고한 과세가격도 달라질 수 있다. <strong>정산 계획이 있으면 잠정가격신고를 먼저 검토</strong>한다.</li></ul></section>
+<section class="art-sec" id="sec-6-1방법을-못-쓸-때-2-6방법"><h2>6) 1방법을 못 쓸 때 — 2~6방법</h2><div class="tbl-wrap"><table><thead><tr><th>방법</th><th>이름</th><th>핵심 키워드</th><th>조문</th></tr></thead><tbody><tr><td>2</td><td>동종/동질물품</td><td>같은 생산국, 비슷한 선적 시기. 여럿이면 가장 유사한 것, 같으면 <strong>가장 낮은</strong> 가격</td><td>제31조</td></tr><tr><td>3</td><td>유사물품</td><td>2방법과 같은 요건</td><td>제32조</td></tr><tr><td>4</td><td>국내판매가격</td><td>국내 판매가 − 이윤/경비 − 국내 운임 − 세금. 수입신고 후 90일 이내 판매분</td><td>제33조</td></tr><tr><td>5</td><td>산정가격</td><td>원가 + 이윤/경비 + 수입항까지 운임. 해외 제조자 자료가 필요</td><td>제34조</td></tr><tr><td>6</td><td>합리적 기준</td><td>앞 방법을 유연하게 적용(선적일 전후 90일, 판매 180일까지)</td><td>제35조</td></tr></tbody></table></div>
+<ul><li>6방법에서도 <strong>국산품 판매가격, 수출국 내수가격, 제3국 수출가격, 최저기준가격</strong>은 쓸 수 없다(시행령 제29조).</li></ul></section>
+<section class="art-sec" id="sec-7-불확실할-때-쓰는-제도"><h2>7) 불확실할 때 쓰는 제도</h2><div class="tbl-wrap"><table><thead><tr><th>제도</th><th>언제</th><th>기한</th></tr></thead><tbody><tr><td>잠정가격신고</td><td>원유/곡물/광석처럼 나중에 값이 정해지거나, 가산액이 뒤에 확정될 때</td><td>확정가격은 <strong>2년 안</strong>에서 세관장이 정한 기간 내 신고</td></tr><tr><td>과세가격 사전심사</td><td>가산 여부가 애매할 때. 가격신고 전 신청</td><td>결과 통보 1개월, 특수관계 건은 1년</td></tr><tr><td>신고가격 증명자료</td><td>세관이 가격을 의심해 요구할 때</td><td>요구일부터 15일(연장 요청 가능)</td></tr></tbody></table></div>
+<p>근거: 관세법 제28조, 제30조, 제37조, 시행령 제16조, 제31조, 시행규칙 제5조의2. 2027년부터는 모든 사전심사에서 결과 통보 후 2개월 안에 수정신고하면 10% 가산세가 면제된다.</p></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>따로 송금한 돈을 수입 부서가 모른다</strong> — 로열티, 금형비, 개발비는 회계와 법무 부서에 먼저 묻는다.</li><li><strong>구매수수료라고 이름만 붙인다</strong> — 이름이 아니라 실제 역할로 판단한다. 대리 계약서와 지급 내역을 남긴다.</li><li><strong>무상 견본을 0원으로 신고한다</strong> — 공짜여도 가격이 있다. 같은 물건의 유상 거래가격 등을 기초로 신고한다.</li><li><strong>공제 항목을 한 금액으로 적는다</strong> — 설치비, 이자를 빼려면 송장이나 계약서에서 금액이 나뉘어야 한다.</li><li><strong>운임 견적을 그대로 쓴다</strong> — 실제 운임명세서로 신고한다. 해상운임 지수나 예상 금액은 근거가 아니다.</li><li><strong>할인을 설명하지 못한다</strong> — 평소보다 크게 싼 가격은 세관이 증빙을 요구할 수 있다. 할인 사유와 협상 기록을 보관한다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수입원가 탭</strong>: 가산할 금액은 물품 가격에 더해 넣고 관세와 부가세를 다시 계산한다. 개당 원가에는 금형비, 로열티 지출 자체도 따로 더해야 실제 원가가 된다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. DDP로 샀는데 관세를 빼고 신고할 수 있나요?</summary><div class="faq-a">송장에서 한국 관세와 국내 운송비가 명백히 구분되면 뺄 수 있다. 구분되지 않으면 전체 금액이 과세가격이 될 수 있으니 계약할 때 나눠 적게 한다.</div></details>
+<details class="faq"><summary>Q. 로열티를 매출액의 몇 %로 나중에 냅니다. 어떻게 신고하나요?</summary><div class="faq-a">수입할 때 금액을 모르면 잠정가격으로 신고하고, 확정된 뒤 차액을 정산한다. 수입물품과 관련된 부분만 더한다.</div></details>
+<details class="faq"><summary>Q. 과세가격이 오르면 원가도 그만큼 오르나요?</summary><div class="faq-a">세금만 오른다. 위 예시에서 부가세는 과세사업자라면 공제받으므로 실제 원가 증가는 관세 차이 120,410원이다.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./05-import-landed-cost-tax.html"><span class="rel-no">05</span><span class="rel-tit">수입원가, 관세, 부가세 계산법<b>Import landed cost & tax</b></span></a><a class="rel-card" href="./14-customs-act-summary.html"><span class="rel-no">14</span><span class="rel-tit">관세법 핵심 요약<b>Customs Act summary</b></span></a><a class="rel-card" href="./22-tariff-schedule-hs.html"><span class="rel-no">22</span><span class="rel-tit">관세율표 보는 법<b>Korean tariff schedule & HS</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./22-tariff-schedule-hs.html"><span>← 이전 글</span><b>관세율표 보는 법</b></a><span></span></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
+    <a href="../contact.html">문의</a>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+  </div></div>
+</body>
+</html>

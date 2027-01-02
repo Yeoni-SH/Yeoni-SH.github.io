@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>해상운임 지수 읽는 법 — SCFI, KCCI, CCFI, WCI와 건화물 지수 BDI, KDCI</title>
+<meta name="description" content="컨테이너 운임지수(SCFI, KCCI, CCFI, WCI, FBX)와 건화물 지수(BDI, KDCI)의 차이, 견적 협상과 원가 예측에 쓰는 법, 잘못 쓰기 쉬운 점을 정리.">
+<meta name="keywords" content="SCFI, KCCI, BDI 지수, 해상운임 지수, CCFI, WCI, KDCI, 건화물 운임지수, 지수연동 운임계약">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/21-ocean-freight-indexes.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yeonilogi.goatcounter.com/count"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>해상운임 지수 읽는 법</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-freight">운임/항공/LCL</span>
+      <span class="art-no">가이드 21</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2027-01-02</span>
+    </div>
+    <h1>해상운임 지수 읽는 법 — SCFI, KCCI, CCFI, WCI와 건화물 지수 BDI, KDCI</h1>
+    <p class="art-desc">컨테이너 운임지수(SCFI, KCCI, CCFI, WCI, FBX)와 건화물 지수(BDI, KDCI)의 차이, 견적 협상과 원가 예측에 쓰는 법, 잘못 쓰기 쉬운 점을 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#SCFI</span><span class="kw">#KCCI</span><span class="kw">#BDI 지수</span><span class="kw">#해상운임 지수</span><span class="kw">#CCFI</span><span class="kw">#WCI</span></div>
+  </header>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-컨테이너-운임지수-한눈에-비교">1) 컨테이너 운임지수 한눈에 비교</a></li><li><a href="#sec-2-kcci-항로별-운임-2026-12-28-발표">2) KCCI 항로별 운임 — 2026-12-28 발표</a></li><li><a href="#sec-3-건화물-지수-bdi와-kdci">3) 건화물 지수 — BDI와 KDCI</a></li><li><a href="#sec-4-실무에서는-이렇게-쓴다">4) 실무에서는 이렇게 쓴다</a></li><li><a href="#sec-5-지수를-움직이는-요인">5) 지수를 움직이는 요인</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-컨테이너-운임지수-한눈에-비교"><h2>1) 컨테이너 운임지수 한눈에 비교</h2><div class="tbl-wrap"><table><thead><tr><th>지수</th><th>발표</th><th>출발지</th><th>단위</th><th>핵심 키워드</th></tr></thead><tbody><tr><td><strong>KCCI</strong></td><td>한국해양진흥공사, 월요일 14시</td><td>부산</td><td>달러/FEU</td><td>한국 수출 기준, 13개 항로</td></tr><tr><td><strong>SCFI</strong></td><td>상하이항운교역소, 보통 금요일</td><td>상하이</td><td>달러/TEU(미주는 FEU)</td><td>스팟 운임, 가장 많이 인용</td></tr><tr><td><strong>CCFI</strong></td><td>상하이항운교역소, 금요일</td><td>중국 주요 항구</td><td>지수</td><td>스팟 + 계약 운임, 움직임이 완만</td></tr><tr><td><strong>WCI</strong></td><td>드류리(Drewry), 목요일</td><td>동서 8개 항로</td><td>달러/FEU</td><td>상하이발 유럽/미주 비교</td></tr><tr><td><strong>FBX</strong></td><td>프레이토스/발틱거래소</td><td>12개 항로</td><td>달러/FEU</td><td>디지털 견적 자료 기반</td></tr></tbody></table></div>
+<ul><li><strong>TEU는 20피트 1개, FEU는 40피트 1개</strong>다. SCFI 유럽 운임(TEU)과 KCCI 유럽 운임(FEU)을 그대로 비교하면 안 된다.</li><li>SCFI는 2026년 10월에 유럽, 지중해, 남미 등의 <strong>40피트 지수</strong>와 인도/파키스탄, 동아프리카 등 새 항로를 추가했다. 그 전과 비교할 때는 구성이 바뀐 점을 감안한다.</li><li>SCFI 운임에는 유류, 성수기, 전쟁위험 할증료 등이 들어가고 <strong>양쪽 항구의 터미널 작업비(THC)는 빠진다.</strong></li></ul></section>
+<section class="art-sec" id="sec-2-kcci-항로별-운임-2026-12-28-발표"><h2>2) KCCI 항로별 운임 — 2026-12-28 발표</h2><p>종합지수 <strong>4,585</strong>(전주 4,508, +1.71%)</p>
+<div class="tbl-wrap"><table><thead><tr><th>항로</th><th>비중</th><th>달러/FEU</th></tr></thead><tbody><tr><td>미주 서안</td><td>15%</td><td>7,264</td></tr><tr><td>미주 동안</td><td>10%</td><td>10,069</td></tr><tr><td>유럽</td><td>10%</td><td>4,684</td></tr><tr><td>지중해</td><td>5%</td><td>6,575</td></tr><tr><td>중동</td><td>5%</td><td>9,333</td></tr><tr><td>호주</td><td>5%</td><td>3,701</td></tr><tr><td>남미 동안</td><td>5%</td><td>5,828</td></tr><tr><td>남미 서안</td><td>5%</td><td>4,947</td></tr><tr><td>남아프리카</td><td>2.5%</td><td>7,163</td></tr><tr><td>서아프리카</td><td>2.5%</td><td>5,059</td></tr><tr><td>중국</td><td>15%</td><td>52</td></tr><tr><td>일본</td><td>10%</td><td>217</td></tr><tr><td>동남아</td><td>10%</td><td>1,662</td></tr></tbody></table></div>
+<ul><li>종합지수는 올랐지만 중동, 호주, 남미 서안은 내렸다. <strong>내 항로의 숫자를 따로 봐야 하는 이유</strong>다.</li><li>KCCI는 물류 전문 패널이 낸 운임 75%와 선사 공표 운임 25%를 섞어 만든다.</li><li>같은 시기 SCFI는 4,047.99였다(2026-12-31). 기준점이 달라 KCCI와 숫자 크기를 비교하지 않는다.</li></ul></section>
+<section class="art-sec" id="sec-3-건화물-지수-bdi와-kdci"><h2>3) 건화물 지수 — BDI와 KDCI</h2><p>건화물은 포장 없이 배에 통째로 싣는 마른 화물이다. 컨테이너와 배도 시장도 다르다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>지수</th><th>선형</th><th>대표 화물</th><th>특징</th></tr></thead><tbody><tr><td><strong>BCI</strong></td><td>케이프사이즈(기준선 18만 2천 톤)</td><td>철광석, 석탄</td><td>변동이 가장 크다</td></tr><tr><td><strong>BPI</strong></td><td>파나막스(8만 2,500톤)</td><td>석탄, 곡물</td><td>곡물 수확기에 민감</td></tr><tr><td><strong>BSI</strong></td><td>수프라막스(6만 3,500톤)</td><td>곡물, 비료, 철강</td><td>배에 크레인이 있어 항구를 덜 가린다</td></tr><tr><td><strong>BHSI</strong></td><td>핸디사이즈(3만 8,200톤)</td><td>소량 벌크, 철재</td><td>BDI 계산에는 들어가지 않는다</td></tr></tbody></table></div>
+<p><strong>BDI 계산식(2018-03-01부터)</strong></p>
+<pre><code>BDI = (케이프 × 40% + 파나막스 × 30% + 수프라막스 × 30%) × 0.1
+      ※ 선형별 하루 평균 용선료(달러)
+
+2026-12-18 검산
+(45,759 × 40% + 20,597 × 30% + 24,114 × 30%) × 0.1 = 3,172  → 당일 BDI 3,172와 일치</code></pre>
+<ul><li><strong>KDCI</strong>는 한국해양진흥공사의 건화물 지수다. 핸디사이즈까지 네 선형을 담고 하루 용선료(달러) 수준으로 표시한다. 2026-12-21 값은 30,572로 BDI와 자릿수가 다르다.</li><li>BDI 최근 값은 3,248이다(2026-12-24).</li></ul></section>
+<section class="art-sec" id="sec-4-실무에서는-이렇게-쓴다"><h2>4) 실무에서는 이렇게 쓴다</h2><div class="tbl-wrap"><table><thead><tr><th>상황</th><th>보는 지수</th><th>쓰는 법</th></tr></thead><tbody><tr><td>수출 견적 유효기간 정하기</td><td>KCCI 내 항로</td><td>매주 크게 움직이면 1~2주로 짧게</td></tr><tr><td>포워더 견적 검토</td><td>KCCI, SCFI 내 항로</td><td>금액이 아니라 지난 견적 대비 <strong>변동률</strong>을 비교</td></tr><tr><td>중국산 수입 시장 파악</td><td>SCFI, CCFI</td><td>흐름만 참고. 한국행 운임은 견적으로 확인</td></tr><tr><td>연간 계약 협상</td><td>KCCI + CCFI</td><td>스팟과 계약 운임의 차이를 근거로 제시</td></tr><tr><td>곡물, 사료, 철강 원료 원가 예측</td><td>BDI, 선형별 지수</td><td>화물이 실제로 타는 선형의 지수를 확인</td></tr><tr><td>사업계획 운임 가정</td><td>내 항로 1년 추이</td><td>최고, 평균, 최저 세 가지로 계산</td></tr></tbody></table></div>
+<p><strong>지수연동 계약 계산 예시</strong> — 부산 → 미주 서안, 기준 운임 6,000달러/FEU, 지수 변동의 50%만 반영</p>
+<div class="tbl-wrap"><table><thead><tr><th>단계</th><th>계산</th><th>결과</th></tr></thead><tbody><tr><td>기준 지수</td><td>2026-12-14 발표</td><td>6,695</td></tr><tr><td>현재 지수</td><td>2026-12-28 발표</td><td>7,264</td></tr><tr><td>변동률</td><td>7,264 ÷ 6,695 − 1</td><td>+8.5%</td></tr><tr><td>반영률 적용</td><td>8.5% × 50%</td><td>+4.25%</td></tr><tr><td><strong>조정 운임</strong></td><td>6,000 × 1.0425</td><td><strong>약 6,255달러</strong></td></tr></tbody></table></div>
+<p>계약서에는 <strong>어느 지수의 어느 항로인지, 기준일, 조정 주기, 상한과 하한, 지수가 폐지되거나 개편될 때의 처리</strong>를 적는다.</p></section>
+<section class="art-sec" id="sec-5-지수를-움직이는-요인"><h2>5) 지수를 움직이는 요인</h2><ul><li><strong>수요</strong>: 중국 설 연휴 전 밀어내기, 미국 성수기, 관세 인상 전 앞당긴 선적</li><li><strong>공급</strong>: 신조선 인도, 임시 결항(블랭크 세일링), 선박 감속</li><li><strong>항로</strong>: 수에즈/홍해 우회, 파나마 운하 수위, 항만 파업과 혼잡</li><li><strong>비용</strong>: 유가, 환경규제 할증료</li><li><strong>건화물</strong>: 중국 철강 생산, 곡물 수확기, 광산 날씨, 석탄 수요</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>지수를 견적으로 쓴다</strong> — 지수는 평균값이다. 물량, 품목, 계약 여부에 따라 실제 운임은 달라진다.</li><li><strong>BDI로 컨테이너 운임을 예측한다</strong> — 배, 화물, 수급이 모두 다르다. 2026-12-21 발표도 KCCI는 5.9% 올랐고 KDCI는 1.4% 내렸다.</li><li><strong>종합지수만 본다</strong> — 미주가 올라도 동남아는 내릴 수 있다. 항로별 숫자를 본다.</li><li><strong>수출 지수를 수입에 쓴다</strong> — KCCI는 부산 출발, SCFI는 상하이 출발이다. 반대 방향 운임은 따로 움직인다.</li><li><strong>부대비용을 빠뜨린다</strong> — 지수에 없는 항구 작업비, 서류비, 내륙 운송비를 더해야 원가가 된다.</li><li><strong>과세가격에 지수를 쓴다</strong> — 수입신고에는 실제 운임명세서를 쓴다(<a href="./23-customs-valuation.html">23편</a>).</li><li><strong>시차를 잊는다</strong> — 지수가 먼저 움직이고 내 견적은 뒤따라온다. 반영까지 걸리는 시간은 항로와 계약마다 다르다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수입원가 / 수출원가 탭</strong>: 지수 변동률만큼 운임을 올리고 내려 보면서 개당 원가와 마진이 얼마나 흔들리는지 확인한다.</li><li><strong>9. AIR vs LCL 탭</strong>: 해상운임이 급등했을 때 항공으로 돌리는 편이 나은지 비교한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=lcl">▶ 9. AIR vs LCL 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 지수는 어디서 무료로 보나요?</summary><div class="faq-a">KCCI와 KDCI는 한국해양진흥공사 해양정보서비스에서 볼 수 있다. SCFI와 CCFI는 상하이항운교역소가, BDI는 발틱거래소가 발표하며 해운 전문 매체가 매번 보도한다.</div></details>
+<details class="faq"><summary>Q. SCFI가 10% 오르면 내 운임도 10% 오르나요?</summary><div class="faq-a">스팟 운임은 비슷한 방향으로 움직이지만 폭은 다르다. 장기계약 운임은 계약 조건이 바뀌기 전까지 그대로다.</div></details>
+<details class="faq"><summary>Q. SCFI와 CCFI 중 무엇이 더 정확한가요?</summary><div class="faq-a">보는 것이 다르다. SCFI는 지금 시장의 스팟 운임, CCFI는 계약 운임까지 섞인 평균이다. 단기 견적은 SCFI, 연간 흐름은 CCFI가 맞는다.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./20-carriers-and-forwarders.html"><span class="rel-no">20</span><span class="rel-tit">선사 종류와 포워더 연결 구조<b>Carriers & forwarders</b></span></a><a class="rel-card" href="./10-customs-fx-vs-spot.html"><span class="rel-no">10</span><span class="rel-tit">관세청 주간 고시환율(과세환율) vs 은행 환율/사업계획 환율 차이<b>Customs FX vs spot</b></span></a><a class="rel-card" href="./03-air-cw-vs-sea-lcl.html"><span class="rel-no">03</span><span class="rel-tit">항공 부피중량(C/W) vs 해상 LCL(W/M) 과금 구조와 손익분기점<b>Air C/W vs sea LCL</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./20-carriers-and-forwarders.html"><span>← 이전 글</span><b>선사 종류와 포워더 연결 구조</b></a><a class="pn next" href="./22-tariff-schedule-hs.html"><span>다음 글 →</span><b>관세율표 보는 법</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
+    <a href="../contact.html">문의</a>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+  </div></div>
+</body>
+</html>

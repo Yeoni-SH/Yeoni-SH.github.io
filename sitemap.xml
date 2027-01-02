@@ -30,7 +30,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/01-pallet-loading-guide.html"/>
   </url>
-  <url><loc>https://yeonilogi.com/guides/02-container-cbm-reefer.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority>
+  <url><loc>https://yeonilogi.com/guides/02-container-cbm-reefer.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/02-container-cbm-reefer.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/02-container-cbm-reefer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/02-container-cbm-reefer.html"/>
@@ -45,10 +45,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/04-incoterms-2020-cost.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/04-incoterms-2020-cost.html"/>
   </url>
-  <url><loc>https://yeonilogi.com/guides/05-import-landed-cost-tax.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/05-import-landed-cost-tax.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://yeonilogi.com/guides/06-export-quote-margin.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://yeonilogi.com/guides/07-safe-trucking-freight.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yeonilogi.com/guides/08-hsk-classification-food.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/08-hsk-classification-food.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://yeonilogi.com/guides/09-wood-pallet-ispm15.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeonilogi.com/guides/09-wood-pallet-ispm15.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/09-wood-pallet-ispm15.html"/>
@@ -83,6 +83,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/guides/18-carriage-conventions-liability.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeonilogi.com/en/guides/18-carriage-conventions-liability.html"/>
   </url>
+  <url><loc>https://yeonilogi.com/guides/19-container-types.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/20-carriers-and-forwarders.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/21-ocean-freight-indexes.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/22-tariff-schedule-hs.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yeonilogi.com/guides/23-customs-valuation.html</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://yeonilogi.com/en/</loc><lastmod>2027-01-02</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeonilogi.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeonilogi.com/en/"/>

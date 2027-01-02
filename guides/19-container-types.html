@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컨테이너 종류 총정리 — 드라이, 리퍼, 오픈탑, 플랫랙, 탱크 선택 기준과 ISO 코드</title>
+<meta name="description" content="드라이부터 리퍼, 오픈탑, 플랫랙, 탱크까지 컨테이너 종류별 용도와 ISO 타입 코드, 번호 읽는 법, 부킹할 때 유의사항을 키워드로 정리.">
+<meta name="keywords" content="컨테이너 종류, ISO 컨테이너 코드, 22G1 45G1, 오픈탑 컨테이너, 플랫랙 컨테이너, 리퍼 컨테이너, 탱크 컨테이너, SOC COC, 컨테이너 번호 조회">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/19-container-types.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yeonilogi.goatcounter.com/count"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>컨테이너 종류 총정리</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-loading">적재/컨테이너</span>
+      <span class="art-no">가이드 19</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2027-01-02</span>
+    </div>
+    <h1>컨테이너 종류 총정리 — 드라이, 리퍼, 오픈탑, 플랫랙, 탱크 선택 기준과 ISO 코드</h1>
+    <p class="art-desc">드라이부터 리퍼, 오픈탑, 플랫랙, 탱크까지 컨테이너 종류별 용도와 ISO 타입 코드, 번호 읽는 법, 부킹할 때 유의사항을 키워드로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#컨테이너 종류</span><span class="kw">#ISO 컨테이너 코드</span><span class="kw">#22G1 45G1</span><span class="kw">#오픈탑 컨테이너</span><span class="kw">#플랫랙 컨테이너</span><span class="kw">#리퍼 컨테이너</span></div>
+  </header>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-종류별-핵심-키워드">1) 종류별 핵심 키워드</a></li><li><a href="#sec-2-이렇게-고른다">2) 이렇게 고른다</a></li><li><a href="#sec-3-컨테이너-번호와-타입-코드-읽는-법">3) 컨테이너 번호와 타입 코드 읽는 법</a></li><li><a href="#sec-4-실무에서-자주-쓰는-용어">4) 실무에서 자주 쓰는 용어</a></li><li><a href="#sec-5-부킹부터-반납까지">5) 부킹부터 반납까지</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-종류별-핵심-키워드"><h2>1) 종류별 핵심 키워드</h2><div class="tbl-wrap"><table><thead><tr><th>종류</th><th>약칭</th><th>핵심 키워드</th><th>대표 화물</th></tr></thead><tbody><tr><td>드라이</td><td>DC, GP</td><td>일반 화물, 가장 흔함</td><td>박스, 팔렛트, 포대</td></tr><tr><td>하이큐브</td><td>HC, HQ</td><td>드라이보다 1피트 높음, 부피 화물</td><td>가벼운 소비재, 2단 팔렛트</td></tr><tr><td>리퍼</td><td>RF, RH</td><td>냉동/냉장, 전원 필요, 냉기 통로</td><td>냉동식품, 과일, 의약품</td></tr><tr><td>오픈탑</td><td>OT</td><td>지붕 대신 방수포, 크레인으로 위에서 적재</td><td>높은 기계, 유리, 원목</td></tr><tr><td>플랫랙</td><td>FR</td><td>옆면과 지붕 없음, 폭/높이 초과 화물</td><td>건설 장비, 대형 설비</td></tr><tr><td>탱크</td><td>TK</td><td>액체 벌크, 세척 이력, 위험물 등급</td><td>화학품, 식용유, 주류 원액</td></tr><tr><td>통풍</td><td>VH</td><td>환기구로 습기 배출</td><td>커피 생두, 코코아</td></tr></tbody></table></div>
+<ul><li>내경과 최대 적재중량은 <a href="./02-container-cbm-reefer.html">2편</a>에 숫자로 정리했다.</li></ul></section>
+<section class="art-sec" id="sec-2-이렇게-고른다"><h2>2) 이렇게 고른다</h2><div class="tbl-wrap"><table><thead><tr><th>질문</th><th>예</th><th>아니오</th></tr></thead><tbody><tr><td>온도를 지켜야 하나</td><td>리퍼</td><td>다음 질문으로</td></tr><tr><td>액체를 통째로 싣나</td><td>탱크(소량이면 드라이 + 플렉시백 검토)</td><td>다음 질문으로</td></tr><tr><td>폭이 문보다 넓나</td><td>플랫랙</td><td>다음 질문으로</td></tr><tr><td>높이가 문보다 높나</td><td>오픈탑</td><td>다음 질문으로</td></tr><tr><td>무게보다 부피가 먼저 차나</td><td>40피트 하이큐브</td><td>무거우면 20피트 드라이</td></tr></tbody></table></div>
+<ul><li>문 크기는 내경보다 작다. 큰 화물은 <strong>내부 높이가 아니라 문 높이와 문 폭</strong>으로 판단한다.</li></ul></section>
+<section class="art-sec" id="sec-3-컨테이너-번호와-타입-코드-읽는-법"><h2>3) 컨테이너 번호와 타입 코드 읽는 법</h2><p>문에 적힌 번호는 국제표준(ISO 6346)을 따른다. 예: <code>CSQU 305438 3</code>, <code>45G1</code></p>
+<div class="tbl-wrap"><table><thead><tr><th>부분</th><th>뜻</th></tr></thead><tbody><tr><td>CSQ</td><td>소유자 코드(3자리)</td></tr><tr><td>U</td><td>장비 구분. U는 화물 컨테이너</td></tr><tr><td>305438</td><td>일련번호(6자리)</td></tr><tr><td>3</td><td>검증번호. 앞 10자리로 계산하며 오타를 잡아 준다</td></tr><tr><td>45G1</td><td>크기와 종류. 첫 글자 4 = 40피트, 둘째 글자 5 = 높이 9피트 6인치, G = 일반용</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>종류</th><th>20피트</th><th>40피트</th><th>40피트 하이큐브</th></tr></thead><tbody><tr><td>드라이</td><td>22G1</td><td>42G1</td><td>45G1</td></tr><tr><td>리퍼</td><td>22R1</td><td>-</td><td>45R1</td></tr><tr><td>오픈탑</td><td>22U1</td><td>42U1</td><td>45U1</td></tr><tr><td>플랫랙(고정식)</td><td>22P1</td><td>42P1</td><td>-</td></tr><tr><td>플랫랙(접이식)</td><td>22P3</td><td>42P3</td><td>45P3</td></tr><tr><td>탱크(위험물 액체)</td><td>22T5, 22T6</td><td>-</td><td>-</td></tr><tr><td>통풍</td><td>22V0</td><td>-</td><td>-</td></tr></tbody></table></div>
+<ul><li>하파그로이드가 공개한 장비 목록 기준이다. 선사마다 보유 장비와 끝자리 숫자가 다르다.</li></ul></section>
+<section class="art-sec" id="sec-4-실무에서-자주-쓰는-용어"><h2>4) 실무에서 자주 쓰는 용어</h2><ul><li><strong>COC / SOC</strong>: 선사 소유 / 화주 소유 컨테이너. SOC는 선사 반납 부담이 없지만 장비 검사와 회수를 직접 책임진다.</li><li><strong>OOG</strong>: 규격 초과 화물. 플랫랙이나 오픈탑에서 옆, 위로 튀어나온 경우다. 일반 운임이 아니라 건별 견적을 받는다.</li><li><strong>NOR</strong>: 냉동기를 끄고 드라이 화물을 싣는 리퍼. 운임은 쌀 수 있지만 내부가 좁고 냄새/오염 확인이 필요하다.</li><li><strong>PTI</strong>: 리퍼 출고 전 작동 점검. 부킹할 때 설정 온도와 환기량을 함께 알린다.</li><li><strong>푸드 그레이드</strong>: 식품을 실을 수 있는 깨끗한 상태. 식품 화주는 부킹 요청서에 꼭 적는다.</li><li><strong>플렉시백</strong>: 20피트 드라이 안에 넣는 액체용 대형 주머니.</li></ul></section>
+<section class="art-sec" id="sec-5-부킹부터-반납까지"><h2>5) 부킹부터 반납까지</h2><ol><li>화물의 크기, 무게, 온도, 위험물 여부를 정리한다.</li><li>컨테이너 종류와 수량을 정해 선사나 포워더에 장비 재고를 먼저 묻는다.</li><li>빈 컨테이너를 받으면 <strong>구멍, 냄새, 젖음, 이전 라벨</strong>을 확인하고 사진을 남긴다.</li><li>적입 후 고박하고 봉인(실) 번호를 선적서류와 맞춘다.</li><li>총중량(VGM)을 선적 전에 제출한다.</li><li>수입은 비운 뒤 청소하고 무료 기간 안에 반납한다.</li></ol></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>특수 컨테이너는 늦게 잡으면 없다</strong> — 오픈탑, 플랫랙, 탱크는 수량이 적다. 일정이 정해지면 바로 문의한다.</li><li><strong>하이큐브는 도로 높이를 본다</strong> — 낮은 지하 하역장이나 고가 아래를 지날 수 있는지 운송사에 확인한다.</li><li><strong>40피트가 무게를 두 배로 싣지는 않는다</strong> — 최대 적재중량은 20피트와 비슷하다. 무거운 화물은 20피트가 유리하다.</li><li><strong>리퍼는 냉동 창고가 아니다</strong> — 온도를 유지하는 장비다. 화물은 미리 설정 온도까지 식혀서 싣는다.</li><li><strong>오픈탑 방수포를 믿지 않는다</strong> — 젖으면 안 되는 화물은 따로 방수 포장을 한다.</li><li><strong>플랫랙은 보험을 확인한다</strong> — 갑판에 실리는 경우가 많아 적하보험의 담보 조건이 달라질 수 있다.</li><li><strong>리퍼, 특수 장비는 체화료가 비싸다</strong> — 무료 기간이 짧은 경우가 많으니 부킹 때 확인한다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>2. 컨테이너 탭</strong>: 드라이와 리퍼 6종에 내 화물이 몇 개 들어가는지, 공간과 무게 중 무엇이 먼저 차는지 확인한다. 오픈탑, 플랫랙, 탱크는 계산 대상이 아니므로 선사 제원표로 확인한다.</li><li><strong>6. VGM 탭</strong>: 화물, 고박재, 컨테이너 자체 무게를 더한 총중량을 계산한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=container">▶ 2. 컨테이너 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=vgm">▶ 6. VGM 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 40피트와 40피트 하이큐브 중 무엇이 기본인가요?</summary><div class="faq-a">부피 화물이면 하이큐브가 기본 선택이다. 바닥 면적은 같고 높이만 약 30cm 높다. 운임 차이는 항로와 선사마다 다르니 함께 견적을 받는다.</div></details>
+<details class="faq"><summary>Q. 컨테이너 번호가 맞는지 어떻게 확인하나요?</summary><div class="faq-a">마지막 검증번호로 확인한다. 앞 10자리로 계산한 값과 다르면 번호를 잘못 적은 것이다. 선하증권과 실제 번호가 다르면 반출이 막힐 수 있다.</div></details>
+<details class="faq"><summary>Q. 기계가 컨테이너 문보다 조금 높습니다. 플랫랙을 써야 하나요?</summary><div class="faq-a">폭이 문 안에 들어가면 오픈탑을 먼저 본다. 폭까지 넘치면 플랫랙이다. 둘 다 튀어나온 치수를 알려 줘야 견적이 나온다.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./02-container-cbm-reefer.html"><span class="rel-no">02</span><span class="rel-tit">20ft, 40ft, HQ, 리퍼 컨테이너 내경과 실무 적재량<b>Container CBM & reefer</b></span></a><a class="rel-card" href="./20-carriers-and-forwarders.html"><span class="rel-no">20</span><span class="rel-tit">선사 종류와 포워더 연결 구조<b>Carriers & forwarders</b></span></a><a class="rel-card" href="./11-lcl-vs-fcl-switch.html"><span class="rel-no">11</span><span class="rel-tit">LCL에서 FCL(20ft, 40ft)로 전환해야 하는 물량/비용 손익분기점<b>LCL to FCL switch</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./18-carriage-conventions-liability.html"><span>← 이전 글</span><b>국제운송 협약 요약</b></a><a class="pn next" href="./20-carriers-and-forwarders.html"><span>다음 글 →</span><b>선사 종류와 포워더 연결 구조</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
+    <a href="../contact.html">문의</a>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+  </div></div>
+</body>
+</html>

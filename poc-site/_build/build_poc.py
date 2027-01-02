@@ -42,7 +42,8 @@ GUIDE_FILES = [
     '10-customs-fx-vs-spot', '11-lcl-vs-fcl-switch', '12-cost-request-checklist',
     '13-origin-determination-fta', '14-customs-act-summary', '15-ucp600-letter-of-credit',
     '16-incoterms-cisg-rules', '17-marine-insurance-general-average',
-    '18-carriage-conventions-liability',
+    '18-carriage-conventions-liability', '19-container-types', '20-carriers-and-forwarders',
+    '21-ocean-freight-indexes', '22-tariff-schedule-hs', '23-customs-valuation',
 ]
 GUIDE_EN = {
     '01': 'Pallet loading guide', '02': 'Container CBM & reefer', '03': 'Air C/W vs sea LCL',
@@ -51,7 +52,9 @@ GUIDE_EN = {
     '10': 'Customs FX vs spot', '11': 'LCL to FCL switch', '12': 'Cost request checklist',
     '13': 'FTA origin determination', '14': 'Customs Act summary', '15': 'UCP 600 letters of credit',
     '16': 'Incoterms 2020 & CISG rules', '17': 'Marine insurance & general average',
-    '18': 'Carriage conventions & liability',
+    '18': 'Carriage conventions & liability', '19': 'Container types',
+    '20': 'Carriers & forwarders', '21': 'Ocean freight & dry bulk indexes',
+    '22': 'Korean tariff schedule & HS', '23': 'Customs valuation',
 }
 CATS = [
     ('all', '전체', 'All'),
@@ -65,6 +68,7 @@ GUIDE_CAT = {
     '03': 'freight', '07': 'freight',
     '04': 'cost', '05': 'cost', '06': 'cost', '08': 'cost', '10': 'cost', '12': 'cost', '13': 'cost',
     '14': 'law', '15': 'law', '16': 'law', '17': 'law', '18': 'law',
+    '19': 'loading', '20': 'freight', '21': 'freight', '22': 'cost', '23': 'cost',
 }
 RELATED = {
     '01': ['02', '11', '09'], '02': ['01', '11', '03'], '03': ['02', '11', '04'],
@@ -73,19 +77,21 @@ RELATED = {
     '10': ['05', '06', '04'], '11': ['02', '03', '01'], '12': ['06', '07', '13'],
     '13': ['05', '08', '12'], '14': ['05', '10', '13'], '15': ['16', '17', '06'],
     '16': ['04', '15', '17'], '17': ['16', '18', '06'], '18': ['17', '03', '15'],
+    '19': ['02', '20', '11'], '20': ['18', '21', '12'], '21': ['20', '10', '03'],
+    '22': ['08', '13', '14'], '23': ['05', '14', '22'],
 }
 TAB_GUIDES = {
     'pallet': ['01', '02', '09'],
-    'container': ['01', '02', '11'],
-    'lcl': ['02', '03', '11', '16', '17', '18'],
-    'vgm': ['02', '07', '11'],
+    'container': ['01', '02', '11', '19'],
+    'lcl': ['02', '03', '11', '16', '17', '18', '20', '21'],
+    'vgm': ['02', '07', '11', '19'],
     'freight': ['07', '09', '12'],
-    'surcharge': ['04', '06', '12'],
-    'fta': ['05', '08', '13'],
-    'customs': ['05', '08', '14'],
+    'surcharge': ['04', '06', '12', '20'],
+    'fta': ['05', '08', '13', '22'],
+    'customs': ['05', '08', '14', '22'],
     'truck': ['01', '02', '07'],
-    'cost': ['05', '10', '13', '14', '16', '17'],
-    'export': ['04', '06', '10', '15', '16', '17'],
+    'cost': ['05', '10', '13', '14', '16', '17', '21', '22', '23'],
+    'export': ['04', '06', '10', '15', '16', '17', '20', '21'],
 }
 
 GUIDES = {}  # num -> dict(slug, meta, body)
@@ -230,7 +236,7 @@ def site_nav(ctx):
     <a class="sn-brand" href="{pre}index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="{pre}index.html" class="sn-calc{cls('calc')}"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="{pre}guides/index.html" class="sn-guides{cls('guides')}"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="{pre}guides/index.html" class="sn-guides{cls('guides')}"><span class="k">실무 가이드({len(GUIDE_FILES)})</span><span class="e">Guides ({len(GUIDE_FILES)})</span></a>
       <a href="{pre}about.html" class="sn-about{cls('about')}"><span class="k">소개/이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -624,8 +630,8 @@ def build_hub():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>물류/관세 실무 해설 가이드 18편 | 물류/관세 실무 계산기</title>
-<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입/수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정, 관세법, UCP 600, 해상보험 등 무역 규범까지 실무자를 위한 해설 가이드 18편.">
+<title>물류/관세 실무 해설 가이드 23편 | 물류/관세 실무 계산기</title>
+<meta name="description" content="팔렛트 적재, 컨테이너 CBM, 항공/LCL, 인코텀즈, 수입/수출원가, 안전운임, HS분류, ISPM-15, 고시환율, FTA 원산지결정, 관세법, UCP 600, 해상보험 등 무역 규범, 컨테이너 종류, 선사/포워더, 운임지수, 관세율표, 관세평가까지 실무자를 위한 해설 가이드 23편.">
 <style>
 {SITE_CSS}
 {HUB_CSS}
@@ -635,7 +641,7 @@ def build_hub():
 {site_nav('guides')}
 <div class="page-wrap">
   <header class="hub-head">
-    <h1>물류/관세 실무 해설 가이드 18편</h1>
+    <h1>물류/관세 실무 해설 가이드 23편</h1>
     <p>단순 용어 설명이 아니라 <b>실무자가 검색해서 바로 숫자에 대입할 수 있는 공식, 표, 사례</b> 중심으로 정리했습니다. 모든 수치는 계산기 내장 데이터(관세청 주간 고시환율, 2027.01 안전운임 고시, HS 프리셋 1,000품목)와 맞춰져 있고, 글 끝의 버튼에서 해당 계산기 탭으로 바로 이동합니다.</p>
     <div class="hub-tools">
       {chips}
@@ -643,7 +649,7 @@ def build_hub():
     </div>
   </header>
   <div class="hub-grid" id="hub_grid">{cards}</div>
-  <div class="hub-note"><b>기준 시점</b> 2026-12-20, <b>근거 데이터</b> 관세청 고시환율(예시 금액은 2026-12-20~26 USD 1,337.88, 10번 글은 2026-12-27~2027-01-02 USD 1,338.48), 국토교통부고시 제2026-903호(2027.01.01 시행) 안전운임, HS 프리셋 1,000품목, FTAPASS PSR 251개 HS6, 협정세율 2026/2027(시행령 별표), 보완적 규정 24개 협정(2026-12-28 조회), 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙/협약 원문과 공식 해설(2026-12-26 대조). 실제 업무에 적용하기 전에 최신 고시/세율을 확인해 주세요.</div>
+  <div class="hub-note"><b>기준 시점</b> 2026-12-20, <b>근거 데이터</b> 관세청 고시환율(예시 금액은 2026-12-20~26 USD 1,337.88, 10번 글은 2026-12-27~2027-01-02 USD 1,338.48), 국토교통부고시 제2026-903호(2027.01.01 시행) 안전운임, HS 프리셋 1,000품목, FTAPASS PSR 251개 HS6, 협정세율 2026/2027(시행령 별표), 보완적 규정 24개 협정(2026-12-28 조회), 무역 규범(14~18편)은 관세법 현행본과 2026-12-22 공포 개정법, 각 규칙/협약 원문과 공식 해설(2026-12-26 대조), 19~23편은 선사/운임지수 발표 자료와 관세법/시행령/시행규칙(2027-01-02 대조). 실제 업무에 적용하기 전에 최신 고시/세율을 확인해 주세요.</div>
 </div>
 {site_footer('guides')}
 <script>
@@ -724,7 +730,8 @@ def build_about():
         <tr><td>HS 프리셋, FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리), 품명 HSK 고시 제2026-34호, 기본세율 관세법 별표 관세율표, 부가세 부가가치세법 시행규칙 별표 1 (2026-12-27 대조), FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회), 필리핀/UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
         <tr><td>FTA 협정세율, 보완적 규정</td><td>2026 실행세율, 2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 944개 HSK × 24개 협정 (2026-12-28 조회), 보완적 규정(직접운송, 누적, 미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 24개 협정 (2026-12-20 조회, 필리핀/UAE/에콰도르는 2026-12-28)</td></tr>
         <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본, 2026-12-22 공포 개정법), UCP 600, 인코텀즈® 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바/몬트리올 협약, 상법 해상/항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
-        <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 18편에 정리</td></tr>
+        <tr><td>운임지수, 선사 현황</td><td>KCCI(한국해양진흥공사, 2026-12-28 발표), SCFI(2026-12-31), BDI(2026-12-24), 선복량 순위 Alphaliner(2027-01-02) — 가이드 20, 21편. 설명용 예시이며 계산에는 쓰지 않음</td></tr>
+        <tr><td>기타</td><td>ISPM-15(농림축산검역본부 고시 제2024-57호), IATA 1:6,000 규칙 등 — 각 계산 결과의 근거는 실무 가이드 23편에 정리</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -735,7 +742,7 @@ def build_about():
       <li>입력값은 브라우저에 자동 저장되어 다음 방문에도 유지됩니다(기기/브라우저별로 별도 저장).</li>
       <li>계산 결과는 <code>PDF 산출서</code>나 <code>엑셀(.xls)</code>로 저장하거나, 수입원가/수출원가 탭의 <code>필요정보 요청서</code>로 공급사/포워더에 보낼 항목을 정리해 발송할 수 있습니다.</li>
       <li>헤더의 <b>한국어 | EN</b> 버튼 또는 주소 <code>?lang=en</code>으로 영문 모드를 쓸 수 있습니다(영문 모드에서는 국내 전용인 4. 안전운임 탭이 숨겨지고, <b>in/lb</b>, <b>cm/kg</b> 단위 전환 버튼이 표시됩니다).</li>
-      <li>실무 해설은 <a href="./guides/index.html">가이드 18편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
+      <li>실무 해설은 <a href="./guides/index.html">가이드 23편</a>에서 읽을 수 있고, 각 글에서 계산기 탭으로 바로 이동합니다.</li>
     </ul>
   </section>
 
@@ -821,7 +828,7 @@ def build_calc_index():
     <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="./index.html" class="sn-calc active"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드({len(GUIDE_FILES)})</span><span class="e">Guides ({len(GUIDE_FILES)})</span></a>
       <a href="./about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -849,16 +856,16 @@ def build_calc_index():
   }};
   var LC_TAB_GUIDES = {{
     pallet: ['01', '02', '09'],
-    container: ['01', '02', '11'],
-    lcl: ['02', '03', '11', '16', '17', '18'],
-    vgm: ['02', '07', '11'],
+    container: ['01', '02', '11', '19'],
+    lcl: ['02', '03', '11', '16', '17', '18', '20', '21'],
+    vgm: ['02', '07', '11', '19'],
     freight: ['07', '09', '12'],
-    surcharge: ['04', '06', '12'],
-    fta: ['05', '08', '13'],
-    customs: ['05', '08', '14'],
+    surcharge: ['04', '06', '12', '20'],
+    fta: ['05', '08', '13', '22'],
+    customs: ['05', '08', '14', '22'],
     truck: ['01', '02', '07'],
-    cost: ['05', '10', '13', '14', '16', '17'],
-    export: ['04', '06', '10', '15', '16', '17']
+    cost: ['05', '10', '13', '14', '16', '17', '21', '22', '23'],
+    export: ['04', '06', '10', '15', '16', '17', '20', '21']
   }};
   var LC_SLUGS = {{ '01': '{GUIDE_FILES[0]}', '02': '{GUIDE_FILES[1]}', '03': '{GUIDE_FILES[2]}', '04': '{GUIDE_FILES[3]}', '05': '{GUIDE_FILES[4]}', '06': '{GUIDE_FILES[5]}', '07': '{GUIDE_FILES[6]}', '08': '{GUIDE_FILES[7]}', '09': '{GUIDE_FILES[8]}', '10': '{GUIDE_FILES[9]}', '11': '{GUIDE_FILES[10]}', '12': '{GUIDE_FILES[11]}', '13': '{GUIDE_FILES[12]}', '14': '{GUIDE_FILES[13]}', '15': '{GUIDE_FILES[14]}', '16': '{GUIDE_FILES[15]}', '17': '{GUIDE_FILES[16]}', '18': '{GUIDE_FILES[17]}' }};
   var LC_TAB_LABEL = {{ pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. AIR vs LCL', 'AIR vs LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] }};
@@ -973,7 +980,7 @@ def write_seo_assets():
   <text x="110" y="190" fill="#5EEAD4" font-family="Pretendard, -apple-system, sans-serif" font-size="28" font-weight="700">LOGISTICS &amp; CUSTOMS TOOLKIT v7.3</text>
   <text x="110" y="295" fill="#FFFFFF" font-family="Pretendard, -apple-system, sans-serif" font-size="64" font-weight="800">물류/관세 실무 계산기</text>
   <text x="110" y="375" fill="#CBD5E1" font-family="Pretendard, -apple-system, sans-serif" font-size="30" font-weight="500">팔렛트, 컨테이너, 항공/LCL, VGM, 안전운임, D&amp;D, 원산지결정, 수출입원가</text>
-  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 1,000품목, 관세청 FTAPASS PSR, 고시환율, 실무 가이드 18편</text>
+  <text x="110" y="470" fill="#94A3B8" font-family="Pretendard, -apple-system, sans-serif" font-size="24">HS 1,000품목, 관세청 FTAPASS PSR, 고시환율, 실무 가이드 23편</text>
 </svg>'''
     with open(os.path.join(OUT, 'og-cover.svg'), 'w', encoding='utf-8') as f:
         f.write(svg)

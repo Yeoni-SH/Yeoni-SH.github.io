@@ -19,8 +19,8 @@
   - 7번 탭 협정세율(`FTA_RATE_DB`·`FTA_RATE_PARTY`)을 FTA특례법 시행령 별표 엑셀로 다시 만든다. HS 품목을 추가하거나 별표가 개정되면 실행한다. 일부 협정만 바꿀 때는 협정 코드를 붙인다(예: `ph,ae,ec`)
 - `mini-apps/logistics-calc/tools/build_law_psr.py`
   - 7번 탭 필리핀·UAE 품목별 원산지기준을 FTA특례법 시행규칙 별표 15의9·15의10 PDF로 채운다. 에콰도르는 별표가 공포되면 `AGR`에 추가한다(상광 승인 2026-12-28)
-- `calc-guides/` (`01`~`18*.md` + `INDEX.md`)
-  - 실무 가이드 18편 마크다운 원본 (01~13 계산 실무 · 14~18 무역 규범 요약: 관세법/UCP 600/인코텀즈·CISG/해상보험·공동해손/운송 협약)
+- `calc-guides/` (`01`~`23*.md` + `INDEX.md`)
+  - 실무 가이드 23편 마크다운 원본 (01~13 계산 실무 · 14~18 무역 규범 요약: 관세법/UCP 600/인코텀즈·CISG/해상보험·공동해손/운송 협약 · 19 컨테이너 종류 · 20 선사/포워더 · 21 운임지수 · 22 관세율표 · 23 관세평가)
 - `poc-site/_build/build_poc.py`
   - `mini-apps/logistics-calc/index.html` + `calc-guides/*.md` → `poc-site/` 정적 웹 패키지 생성
   - 실행: `python3 poc-site/_build/build_poc.py`
