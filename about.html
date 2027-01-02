@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>소개/이용안내 | 물류/관세 실무 계산기</title>
-<meta name="description" content="물류/관세 실무 계산기의 소개, 데이터 기준(관세청 고시환율, 2026.11 안전운임 고시), 이용안내, 면책조항, 개인정보처리방침.">
+<meta name="description" content="물류/관세 실무 계산기의 소개, 데이터 기준(관세청 고시환율, 2027.01 안전운임 고시), 이용안내, 면책조항, 개인정보처리방침.">
 <style>
 
   :root {
@@ -117,7 +117,7 @@
       <li><b>1. 팔렛트</b> — 박스 외경, 수량, 팔렛트 규격(1100×1100, 1200×1000, 48"×40", EPAL)별 1단 배열, 단수, 필요 PLT, 총고 계산, 최대 3종 층별 혼적 지원</li>
       <li><b>2. 컨테이너</b> — 6종 컨테이너 내경/용적 기준 팔렛트/까대기 적재 계산(까대기 최대 적재, 규격별 필요 대수 비교 포함), 리퍼 냉기유로(Red Line) 반영, 컨테이너당 운임 → 수입/수출원가 연동</li>
       <li><b>3. 화물차</b> — 국내 카고, 탑차, 윙바디, 냉장냉동탑 1톤~25톤(5톤 축 포함)의 팔렛트 적재/박스 상차(까대기) 수량, 2단 적재 가능 여부, 적재중량 한도, 필요 대수 비교, 운임의 원가 반영 선택</li>
-      <li><b>4. 안전운임</b> — 2026.11 고시 화물자동차 안전운임(라운드, 편도, 의왕ICD), 제22조 할증, 2곳 작업(투도어) 가산 → 수입/수출원가 연동</li>
+      <li><b>4. 안전운임</b> — 2027.01 고시 화물자동차 안전운임(라운드, 편도, 의왕ICD), 할증, 2곳 작업(투도어) 가산 → 수입/수출원가 연동</li>
       <li><b>5. D&amp;D</b> — 수입 컨테이너 D&amp;D(DEM/DET 구간 요율, Free Time, 보세창고 보관료, 터미널 경과보관료), 수출 터미널 반입규칙(터미널별 반입 허용일수, 선반입권 vs 외부 ODCY/OFCY 비용, 수출 DET 연계 비교)</li>
       <li><b>6. VGM</b> — SOLAS Method 2 검증총중량(VGM)과 Max Gross, Max Payload, 도로 과적 판정 (EN 모드 US DOT 80,000 lb 기준)</li>
       <li><b>7. 원산지결정</b> — 세번변경(CTC), 가공공정(SP), 부가가치(RVC) 중 품목별 기준에 맞춰 판정, PSR(251개 HS6 × 23개 협정), 협정별 보완적 규정(직접운송, 누적, 미소기준), 2026 실행세율 vs 2027 예정 협정세율 비교, 결정 관세율 → 수입원가 연동</li>
@@ -134,7 +134,7 @@
       <thead><tr><th>항목</th><th>기준</th></tr></thead>
       <tbody>
         <tr><td>관세청 고시환율</td><td>2026-12-27~2027-01-02 주간 고시 (USD 1,338.48, EUR 1,430.50, JPY 827.57/100엔, CNY 199.46) — 계산기 내 잠금값, 운임 USD는 +2원</td></tr>
-        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-595호 (2026.11.01 시행), 전국 249개 시군구 중앙값 내장, 직전 고시 비교: 제2026-402호 (2026.08.01)</td></tr>
+        <tr><td>화물자동차 안전운임</td><td>국토교통부고시 제2026-903호 (2027.01.01 시행), 전국 249개 시군구 중앙값 내장, 직전 고시 비교: 제2026-595호 (2026.11.01)</td></tr>
         <tr><td>HS 프리셋, FTA PSR</td><td>빈출 1,000품목 (31개 분류, HSK 10자리), 품명 HSK 고시 제2026-34호, 기본세율 관세법 별표 관세율표, 부가세 부가가치세법 시행규칙 별표 1 (2026-12-27 대조), FTAPASS PSR 251개 HS6 × 한국 FTA 21개 협정 (2026-12-20 조회), 필리핀/UAE는 시행규칙 별표 (2026-12-28 조회)</td></tr>
         <tr><td>FTA 협정세율, 보완적 규정</td><td>2026 실행세율, 2027 예정 협정세율: FTA관세특례법 시행령 별표 엑셀 원본 944개 HSK × 24개 협정 (2026-12-28 조회), 보완적 규정(직접운송, 누적, 미소기준): 관세청 FTA 포털 «FTA 한눈에 보기» 24개 협정 (2026-12-20 조회, 필리핀/UAE/에콰도르는 2026-12-28)</td></tr>
         <tr><td>무역 규범</td><td>관세법(2026-10-02 시행본, 2026-12-22 공포 개정법), UCP 600, 인코텀즈® 2020, CISG, 영국 해상보험법(MIA 1906), 협회적하약관(ICC 2009), 요크-앤트워프 규칙 2016, 바르샤바/몬트리올 협약, 상법 해상/항공편 (2026-12-26 대조) — 가이드 14~18편</td></tr>
@@ -156,7 +156,7 @@
   <section class="about-card">
     <h2>면책조항</h2>
     <p>본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</p>
-    <p>본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</p>
+    <p>본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</p>
     <p>실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</p>
     <p><b>본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</b></p>
   </section>
@@ -202,7 +202,7 @@
   <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-x" data-close aria-label="닫기">✕</button>
     <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
-    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
     <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
     <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
   </div></div>
