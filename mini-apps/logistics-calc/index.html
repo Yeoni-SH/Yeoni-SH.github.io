@@ -487,7 +487,7 @@
     border-radius: 999px; cursor: pointer; white-space: nowrap;
   }
   .fx-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-  /* 주 적용 환율은 '직접입력'에서만 열리므로, 관세청 고시·사업계획 모드에서는 잠금 상태를 눈에 보이게 한다 */
+  /* 주 적용 환율은 '사업계획'과 '직접입력'에서 열리므로, 관세청 고시 모드에서는 잠금 상태를 눈에 보이게 한다 */
   .fx-locked, .fx-locked:focus {
     background: var(--surface-2) !important; color: var(--ink-2) !important;
     border-color: var(--line) !important; border-style: dashed !important;
@@ -2436,9 +2436,9 @@
       <div class="fx-bar" id="l_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
         <button type="button" class="fx-pill active" id="l_fx_customs_btn" data-fx="customs" onclick="setFxMode('lcl','customs')">관세청 고시 (1,338.48)</button>
-        <button type="button" class="fx-pill" id="l_fx_plan_btn" data-fx="plan" onclick="setFxMode('lcl','plan')">사업계획 (1,400)</button>
+        <button type="button" class="fx-pill" id="l_fx_plan_btn" data-fx="plan" onclick="setFxMode('lcl','plan')">사업계획</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('lcl','manual')">직접입력</button>
-        <div class="fx-plan-wrap"><span>계획</span><input id="l_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
+        <div class="fx-plan-wrap"><span>계획</span><input id="l_plan_fx" type="text" data-num="1" inputmode="decimal" value="" placeholder="회사 환율" data-i18n-placeholder="ph.planFx"><span>원</span></div>
         <div class="fx-note" id="l_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD)</div>
       </div>
 
@@ -2564,9 +2564,9 @@
       <div class="fx-bar" id="m_fx_bar">
         <span class="fx-bar-lbl">과세환율 선택</span>
         <button type="button" class="fx-pill active" id="m_fx_customs_btn" data-fx="customs" onclick="setFxMode('cost','customs')">관세청 고시 (1,338.48)</button>
-        <button type="button" class="fx-pill" id="m_fx_plan_btn" data-fx="plan" onclick="setFxMode('cost','plan')">사업계획 (1,400)</button>
+        <button type="button" class="fx-pill" id="m_fx_plan_btn" data-fx="plan" onclick="setFxMode('cost','plan')">사업계획</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('cost','manual')">직접입력</button>
-        <div class="fx-plan-wrap"><span>계획</span><input id="m_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
+        <div class="fx-plan-wrap"><span>계획</span><input id="m_plan_fx" type="text" data-num="1" inputmode="decimal" value="" placeholder="회사 환율" data-i18n-placeholder="ph.planFx"><span>원</span></div>
         <div class="fx-note" id="m_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (수입 과세환율)</div>
       </div>
       <div class="grid-2" style="margin-bottom:9px">
@@ -2705,9 +2705,9 @@
       <div class="fx-bar" id="e_fx_bar">
         <span class="fx-bar-lbl">환율 기준</span>
         <button type="button" class="fx-pill active" id="e_fx_customs_btn" data-fx="customs" onclick="setFxMode('export','customs')">관세청 고시 (1,338.48)</button>
-        <button type="button" class="fx-pill" id="e_fx_plan_btn" data-fx="plan" onclick="setFxMode('export','plan')">사업계획 (1,400)</button>
+        <button type="button" class="fx-pill" id="e_fx_plan_btn" data-fx="plan" onclick="setFxMode('export','plan')">사업계획</button>
         <button type="button" class="fx-pill" data-fx="manual" onclick="setFxMode('export','manual')">직접입력</button>
-        <div class="fx-plan-wrap"><span>계획</span><input id="e_plan_fx" type="text" data-num="1" inputmode="decimal" value="1,400"><span>원</span></div>
+        <div class="fx-plan-wrap"><span>계획</span><input id="e_plan_fx" type="text" data-num="1" inputmode="decimal" value="" placeholder="회사 환율" data-i18n-placeholder="ph.planFx"><span>원</span></div>
         <div class="fx-plan-wrap" id="e_usd_fx_wrap" style="display:none;margin-left:0"><span>운임 USD</span><input id="e_usd_fx" type="text" data-num="1" inputmode="decimal" value="1,340" title="국제운임 USD 환산 환율 (원/USD). 기본값: 관세청 고시 USD + 2원 절사, 수정 가능" data-i18n-title="export.usdFxTitle"><span>원</span></div>
         <div class="fx-note" id="e_fx_note">관세청 고시환율 기간: 2026-12-27 ~ 2027-01-02 (USD 수출환율)</div>
       </div>
@@ -3028,6 +3028,7 @@ const I18N = {
     'ph.exportHs': '품목명/HS코드 검색 (예: 김스낵, 배터리)',
     'ph.issuer': '회사명 / 담당자명 (선택)',
     'ph.auto': '자동',
+    "ph.planFx": "회사 환율",
 
     /* ---------- Pallet tab ---------- */
     'pallet.condTitle': '화물/팔렛트 조건',
@@ -3496,7 +3497,7 @@ const I18N = {
     "cost.vatLblZero": "(면세, 미가공 식료품)",
     "cost.customsLblAuto": "0.2%, 최소 3만원",
     "cost.customsLblManual": "직접 입력",
-    "fx.planLabel": "사업계획 ({v})",
+    "fx.planLabel": "사업계획",
     "fx.customsPill": "관세청 고시 ({v})",
     "fx.manualPill": "직접입력",
     "fx.lockHint": ", 직접입력에서 수정",
@@ -3504,13 +3505,14 @@ const I18N = {
     "fx.wonVal": "{v}원",
     "fx.noteCustoms": "관세청 고시환율 기간: {period}",
     "fx.noteCustomsCur": "관세청 고시환율 기간: {period} ({cur} 수출환율)",
-    "fx.notePlan": "사업계획 고정환율 {v} 적용",
+    "fx.notePlan": "사업계획 환율 {v} 적용, 수정하면 이 브라우저에 자동 저장",
+    "fx.notePlanEmpty": "사업계획 환율 미입력. 입력 전에는 관세청 고시환율로 계산",
     "fx.noteManual": "직접입력 환율",
     "fx.noteManualCur": "직접입력 환율 ({cur})",
     "fx.lockedTitle": "{mode} 적용 중. 수정하려면 '직접입력' 선택",
-    "fx.modePlan": "사업계획 고정환율",
     "fx.modeCustoms": "관세청 고시환율",
     "fx.unlockedTitle": "직접입력 환율 (수정 가능)",
+    "fx.planTitle": "사업계획 환율 (수정 가능, 자동 저장)",
     "fx.usdTitle": "국제운임 USD 환산 환율 (원/USD). 기본값: 관세청 고시 USD + 2원 절사 {v}, 수정 가능",
     "export.fxLbl": "적용 환율 (원/{cur})",
     "export.destDat": "도착지 양하/핸들링비 ({cur}, DAT)",
@@ -5022,6 +5024,7 @@ const I18N = {
     'ph.exportHs': 'Item or HS code (e.g. battery)',
     'ph.issuer': 'Company / contact (optional)',
     'ph.auto': 'Auto',
+    "ph.planFx": "Your rate",
 
     'pallet.condTitle': 'Cargo & pallet conditions',
     'pallet.boxL': 'Box L (cm)',
@@ -5484,7 +5487,7 @@ const I18N = {
     "cost.vatLblZero": "(exempt, unprocessed food)",
     "cost.customsLblAuto": "0.2%, min ₩30,000",
     "cost.customsLblManual": "Manual",
-    "fx.planLabel": "Plan FX ({v})",
+    "fx.planLabel": "Plan FX",
     "fx.customsPill": "Customs official ({v})",
     "fx.manualPill": "Manual",
     "fx.lockHint": ", edit in Manual mode",
@@ -5492,13 +5495,14 @@ const I18N = {
     "fx.wonVal": "₩{v}",
     "fx.noteCustoms": "Official customs FX period: {period}",
     "fx.noteCustomsCur": "Official customs FX period: {period} ({cur} export rate)",
-    "fx.notePlan": "Plan fixed FX {v} applied",
+    "fx.notePlan": "Plan FX {v} applied. Edits are saved in this browser",
+    "fx.notePlanEmpty": "No plan FX entered yet. Using the official customs rate until you enter one",
     "fx.noteManual": "Manual rate",
     "fx.noteManualCur": "Manual rate ({cur})",
     "fx.lockedTitle": "Locked to {mode}. Tap Manual to edit.",
-    "fx.modePlan": "plan fixed FX",
     "fx.modeCustoms": "official customs FX",
     "fx.unlockedTitle": "Manual rate (editable)",
+    "fx.planTitle": "Plan FX (editable, saved automatically)",
     "fx.usdTitle": "USD conversion rate for freight (KRW/USD). Default: customs USD + 2 KRW, floored {v}. Editable",
     "export.fxLbl": "Exchange rate (KRW/{cur})",
     "export.destDat": "Destination unloading & handling ({cur}, DAT)",
@@ -7748,7 +7752,7 @@ var _hsSel = { cost: '', export: '' };
 const STATE_KEY = 'logistics_calc_v4_inputs';
 function saveInputs() {
   try {
-    const data = { m1LinkV: 2, unitSi: true, customsFxUsd: CUSTOMS_FX.USD, palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxRates, usdFxTouched, inputs: {} };
+    const data = { m1LinkV: 2, unitSi: true, customsFxUsd: CUSTOMS_FX.USD, palletMat, palletUse, palletDoubleStack, contMode, looseCalc, palletView, contView, selectedPatternIdx, freightTrip, fxModes, planFxV: 2, planFxRates, usdFxTouched, inputs: {} };
     document.querySelectorAll('input, select').forEach(el => {
       if (!el.id) return;
       data.inputs[el.id] = el.type === 'checkbox' ? el.checked : el.value;
@@ -7792,10 +7796,14 @@ function loadInputs() {
     if (data.palletDoubleStack) palletDoubleStack = data.palletDoubleStack;
     if (data.fxModes) fxModes = { ...fxModes, ...data.fxModes };
     if (data.planFxRates) {
-      // 사업계획 환율은 PLAN_FX가 기본값. 이전 기본값(JPY 900 / CNY 200)으로 저장된 상태만 새 계획값으로 옮긴다.
       const saved = { ...data.planFxRates };
-      if (Number(saved.JPY) === 900) saved.JPY = PLAN_FX.JPY;
-      if (Number(saved.CNY) === 200) saved.CNY = PLAN_FX.CNY;
+      // 예전에는 기본값(USD 1,400 등)이 모든 사용자에게 저장됐다. 사업계획 환율로 쓰고 있던 통화만 남기고 기본값은 지운다.
+      if (data.planFxV !== 2) {
+        const old = { USD: [1400], EUR: [1500], JPY: [920, 900], CNY: [187, 200] };
+        const m = data.fxModes || {};
+        const inUse = c => (c === 'USD' && (m.lcl === 'plan' || m.cost === 'plan')) || (m.export === 'plan' && ((data.inputs && data.inputs.e_cur) || 'USD') === c);
+        Object.keys(old).forEach(c => { if (old[c].includes(Number(saved[c])) && !inUse(c)) delete saved[c]; });
+      }
       planFxRates = { ...planFxRates, ...saved };
     }
     if (typeof data.usdFxTouched === 'boolean') usdFxTouched = data.usdFxTouched;
@@ -10129,43 +10137,53 @@ function calcCost() {
 const CUSTOMS_FX_PERIOD = '2026-12-27 ~ 2027-01-02';
 const CUSTOMS_FX = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
 const EXP_FX_DEFAULT = { USD: 1338.48, EUR: 1430.50, JPY: 827.57, CNY: 199.46 };
-// 사업계획 고정환율: 원가탭에서 '사업계획'을 누르면 이 값으로 고정한다 (EUR은 기존 계획값 유지)
-const PLAN_FX = { USD: 1400, EUR: 1500, JPY: 920, CNY: 187 };
-let planFxRates = { ...PLAN_FX };
+// 사업계획 환율: 회사마다 달라 기본값을 두지 않는다. 사용자가 넣은 값만 통화별로 기억한다(localStorage).
+let planFxRates = {};
 let fxModes = { lcl: 'customs', cost: 'customs', export: 'customs' };
 // 국제운임(USD) 환산 기본 환율 = 관세청 고시 USD + 2원, 소수점 절사. 주간 고시 갱신 스케줄을 따라 자동으로 바뀐다.
 function usdFreightFxDefault() { return Math.floor(CUSTOMS_FX.USD + 2); }
 // 사용자가 '운임 USD'를 직접 고쳤으면 모드/통화를 전환해도 그 값을 지킨다
 let usdFxTouched = false;
 
-function updatePlanPillLabels() {
-  const cur = $('e_cur')?.value || 'USD';
-  const planUsd = planFxRates.USD || PLAN_FX.USD;
-  const planCur = planFxRates[cur] ?? PLAN_FX[cur] ?? planUsd;
-  if ($('l_fx_plan_btn')) $('l_fx_plan_btn').textContent = t('fx.planLabel', { v: fmtInputVal(planUsd) });
-  if ($('m_fx_plan_btn')) $('m_fx_plan_btn').textContent = t('fx.planLabel', { v: fmtInputVal(planUsd) });
-  if ($('e_fx_plan_btn')) $('e_fx_plan_btn').textContent = t('fx.planLabel', { v: fmtInputVal(planCur) });
+function expCur() { return $('e_cur')?.value || 'USD'; }
+function fxCurOf(scope) { return scope === 'export' ? expCur() : 'USD'; }
+function planFxOf(cur) { const v = Number(planFxRates[cur]); return v > 0 ? v : 0; }
+// 사업계획을 골랐어도 입력 전이면 관세청 고시환율로 계산한다
+function fxModeUsed(scope) { return fxModes[scope] === 'plan' && !planFxOf(fxCurOf(scope)) ? 'customs' : fxModes[scope]; }
+// 관세청 고시/사업계획 모드의 적용 환율 칸을 현재 기준값으로 맞춘다 (skipId: 지금 입력 중인 칸)
+function fillFxField(scope, skipId) {
+  const id = { lcl: 'l_fx', cost: 'm_fx', export: 'e_fx' }[scope];
+  const cur = fxCurOf(scope);
+  if (fxModes[scope] === 'manual' || id === skipId || !$(id)) return;
+  setNumInput(id, (fxModes[scope] === 'plan' && planFxOf(cur)) || CUSTOMS_FX[cur] || CUSTOMS_FX.USD);
+}
+// 사업계획 환율을 바꾸면 같은 통화를 쓰는 세 탭의 입력칸, 적용 환율, 결과를 함께 맞춘다
+function setPlanFx(cur, v, srcId) {
+  if (v > 0) planFxRates[cur] = v; else delete planFxRates[cur];
+  ['lcl', 'cost', 'export'].forEach(scope => fillFxField(scope, srcId));
+  syncFxBarUI(srcId);
+  saveInputs(); calcLcl(); calcCost(); calcExport();
 }
 
-// 주 적용 환율(항공·LCL, 수입 과세, 수출 환율)은 '직접입력'에서만 수정할 수 있다.
-// 관세청 고시·사업계획 모드에서는 값을 고정하고 잠금 표시(점선·회색)를 준다. 운임 USD(input#e_usd_fx)는 이 잠금 대상이 아니다.
+// 주 적용 환율(항공·LCL, 수입 과세, 수출 환율)은 '사업계획'과 '직접입력'에서 수정할 수 있다.
+// 관세청 고시 모드에서는 값을 고정하고 잠금 표시(점선·회색)를 준다. 운임 USD(input#e_usd_fx)는 이 잠금 대상이 아니다.
 function applyFxLockUI() {
   [['l_fx', 'lcl'], ['m_fx', 'cost'], ['e_fx', 'export']].forEach(([id, scope]) => {
     const el = $(id);
     if (!el) return;
     const mode = fxModes[scope];
-    const locked = mode !== 'manual';
+    const locked = mode === 'customs';
     el.readOnly = locked;
     el.setAttribute('aria-readonly', locked ? 'true' : 'false');
     el.classList.toggle('fx-locked', locked);
     el.style.opacity = '';
     el.title = locked
-      ? t('fx.lockedTitle', { mode: mode === 'plan' ? t('fx.modePlan') : t('fx.modeCustoms') })
-      : t('fx.unlockedTitle');
+      ? t('fx.lockedTitle', { mode: t('fx.modeCustoms') })
+      : t(mode === 'plan' ? 'fx.planTitle' : 'fx.unlockedTitle');
   });
 }
 
-function syncFxBarUI() {
+function syncFxBarUI(skipId) {
   ['lcl', 'cost', 'export'].forEach(scope => {
     const barId = scope === 'lcl' ? 'l_fx_bar' : (scope === 'cost' ? 'm_fx_bar' : 'e_fx_bar');
     const bar = $(barId);
@@ -10179,26 +10197,27 @@ function syncFxBarUI() {
   if ($('l_fx_customs_btn')) $('l_fx_customs_btn').textContent = usdPill;
   if ($('m_fx_customs_btn')) $('m_fx_customs_btn').textContent = usdPill;
   if ($('e_fx_customs_btn')) $('e_fx_customs_btn').textContent = t('fx.customsPill', { v: fmtInputVal(cVal) });
-  // 사업계획 버튼에도 실제 적용될 고정 환율을 그대로 보여 준다
-  updatePlanPillLabels();
-  // 계획 환율 입력칸은 현재 계획값을 그대로 보여 준다
-  if ($('l_plan_fx')) setNumInput('l_plan_fx', planFxRates.USD || PLAN_FX.USD);
-  if ($('m_plan_fx')) setNumInput('m_plan_fx', planFxRates.USD || PLAN_FX.USD);
-  if ($('e_plan_fx')) setNumInput('e_plan_fx', planFxRates[cur] ?? PLAN_FX[cur] ?? (planFxRates.USD || PLAN_FX.USD));
+  // 사업계획 입력칸은 저장된 값을 보여 주고, 없으면 비워 둔다
+  [['l', 'USD'], ['m', 'USD'], ['e', cur]].forEach(([p, c]) => {
+    if ($(p + '_fx_plan_btn')) $(p + '_fx_plan_btn').textContent = t('fx.planLabel');
+    const id = p + '_plan_fx';
+    if (!$(id) || id === skipId) return;
+    if (planFxOf(c)) setNumInput(id, planFxOf(c)); else $(id).value = '';
+  });
   // 잠금/수정 가능 상태와 안내문을 모드에 맞춘다
   const lockHint = t('fx.lockHint');
   const manualHint = t('fx.manualHint');
-  const planUsdTxt = t('fx.wonVal', { v: fmtInputVal(planFxRates.USD || PLAN_FX.USD) });
-  const planCurTxt = t('fx.wonVal', { v: fmtInputVal(planFxRates[cur] ?? PLAN_FX[cur] ?? PLAN_FX.USD) });
+  const planNote = c => planFxOf(c) ? t('fx.notePlan', { v: t('fx.wonVal', { v: fmtInputVal(planFxOf(c)) }) }) : t('fx.notePlanEmpty');
+  const hint = { customs: lockHint, manual: manualHint, plan: '' };
   const lNote = fxModes.lcl === 'customs' ? t('fx.noteCustoms', { period: CUSTOMS_FX_PERIOD })
-    : (fxModes.lcl === 'plan' ? t('fx.notePlan', { v: planUsdTxt }) : t('fx.noteManual'));
+    : (fxModes.lcl === 'plan' ? planNote('USD') : t('fx.noteManual'));
   const mNote = fxModes.cost === 'customs' ? t('fx.noteCustoms', { period: CUSTOMS_FX_PERIOD })
-    : (fxModes.cost === 'plan' ? t('fx.notePlan', { v: planUsdTxt }) : t('fx.noteManual'));
+    : (fxModes.cost === 'plan' ? planNote('USD') : t('fx.noteManual'));
   const eNote = fxModes.export === 'customs' ? t('fx.noteCustomsCur', { period: CUSTOMS_FX_PERIOD, cur: cur })
-    : (fxModes.export === 'plan' ? t('fx.notePlan', { v: planCurTxt }) : t('fx.noteManualCur', { cur: cur }));
-  if ($('l_fx_note')) $('l_fx_note').textContent = lNote + (fxModes.lcl === 'manual' ? manualHint : lockHint);
-  if ($('m_fx_note')) $('m_fx_note').textContent = mNote + (fxModes.cost === 'manual' ? manualHint : lockHint);
-  if ($('e_fx_note')) $('e_fx_note').textContent = eNote + (fxModes.export === 'manual' ? manualHint : lockHint);
+    : (fxModes.export === 'plan' ? planNote(cur) : t('fx.noteManualCur', { cur: cur }));
+  if ($('l_fx_note')) $('l_fx_note').textContent = lNote + hint[fxModes.lcl];
+  if ($('m_fx_note')) $('m_fx_note').textContent = mNote + hint[fxModes.cost];
+  if ($('e_fx_note')) $('e_fx_note').textContent = eNote + hint[fxModes.export];
   // 결제통화가 USD가 아니면 국제운임(USD)은 별도 USD 환율로 환산되고, 그 환율은 어떤 모드에서도 수정할 수 있다
   if ($('e_usd_fx_wrap')) $('e_usd_fx_wrap').style.display = cur === 'USD' ? 'none' : 'flex';
   if ($('e_usd_fx')) {
@@ -10213,30 +10232,19 @@ function syncFxBarUI() {
 
 function setFxMode(scope, mode) {
   fxModes[scope] = mode;
-  if (scope === 'lcl') {
-    if (mode === 'customs') setNumInput('l_fx', CUSTOMS_FX.USD);
-    else if (mode === 'plan') setNumInput('l_fx', planFxRates.USD || PLAN_FX.USD);
-    syncFxBarUI(); saveInputs(); calcLcl();
-  } else if (scope === 'cost') {
-    if (mode === 'customs') setNumInput('m_fx', CUSTOMS_FX.USD);
-    else if (mode === 'plan') setNumInput('m_fx', planFxRates.USD || PLAN_FX.USD);
-    syncFxBarUI(); saveInputs(); calcCost();
-  } else if (scope === 'export') {
-    const cur = $('e_cur')?.value || 'USD';
-    if (mode === 'customs') setNumInput('e_fx', CUSTOMS_FX[cur] || CUSTOMS_FX.USD);
-    else if (mode === 'plan') setNumInput('e_fx', planFxRates[cur] ?? PLAN_FX[cur] ?? planFxRates.USD ?? PLAN_FX.USD);
-    syncFxBarUI(); saveInputs(); calcExport();
-  }
+  fillFxField(scope);
+  syncFxBarUI(); saveInputs();
+  ({ lcl: calcLcl, cost: calcCost, export: calcExport })[scope]();
+  // 저장된 사업계획 환율이 없으면 바로 입력할 수 있게 입력칸으로 옮긴다
+  if (mode === 'plan' && !planFxOf(fxCurOf(scope))) $({ lcl: 'l_plan_fx', cost: 'm_plan_fx', export: 'e_plan_fx' }[scope])?.focus();
 }
 const EXP_CUR_SYM = { USD: 'USD ', EUR: '€', JPY: '¥', CNY: '¥' };
 const INC_ORDER = ['EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'DAT', 'DAP', 'DDP'];
 
 function onExportCurrencyChange() {
   const cur = $('e_cur').value;
-  setNumInput('e_plan_fx', planFxRates[cur] ?? PLAN_FX[cur] ?? PLAN_FX.USD);
-  if (fxModes.export === 'customs') setNumInput('e_fx', CUSTOMS_FX[cur] || CUSTOMS_FX.USD);
-  else if (fxModes.export === 'plan') setNumInput('e_fx', planFxRates[cur] ?? PLAN_FX[cur] ?? planFxRates.USD ?? PLAN_FX.USD);
-  else setNumInput('e_fx', EXP_FX_DEFAULT[cur] || CUSTOMS_FX.USD);
+  if (fxModes.export === 'manual') setNumInput('e_fx', EXP_FX_DEFAULT[cur] || CUSTOMS_FX.USD);
+  else fillFxField('export');
   syncFxBarUI();
   saveInputs();
   calcExport();
@@ -19447,11 +19455,9 @@ formatAllNumInputs();
 if ($("f_sido").value) { populateOriginSelect(); }
 syncSegUI();
 syncFxBarUI();
-// 관세청 고시 모드일 때는 표시 환율도 고시값으로 맞춘다 (주간 고시 갱신 시 자동 반영)
+// 관세청 고시 모드는 이번 주 고시값, 사업계획 모드는 저장된 사업계획 환율로 맞춘다
 try {
-  if (fxModes.lcl === 'customs') setNumInput('l_fx', CUSTOMS_FX.USD);
-  if (fxModes.cost === 'customs') setNumInput('m_fx', CUSTOMS_FX.USD);
-  if (fxModes.export === 'customs') setNumInput('e_fx', CUSTOMS_FX[$('e_cur')?.value || 'USD'] || CUSTOMS_FX.USD);
+  ['lcl', 'cost', 'export'].forEach(scope => fillFxField(scope));
   // 5번 탭 환율: 지난 고시환율이 저장돼 있으면 이번 주 고시로 바꾸고, 직접 넣은 환율은 그대로 둔다
   if (window._hadSavedInputs && window._savedCustomsFxUsd !== CUSTOMS_FX.USD) {
     ['dm_fx', 'eg_det_fx'].forEach(id => {
@@ -19462,27 +19468,21 @@ try {
 ['l_fx', 'm_fx', 'e_fx'].forEach(id => {
   const scope = id === 'l_fx' ? 'lcl' : (id === 'm_fx' ? 'cost' : 'export');
   $(id)?.addEventListener('input', () => {
-    // 잠긴 모드(관세청 고시·사업계획)에서는 수정이 막히고, '직접입력'을 눌렀을 때만 manual로 바뀐다
+    // 관세청 고시 모드에서는 수정이 막힌다. 사업계획 모드에서 고친 값은 사업계획 환율로 저장한다
     if (!$(id) || $(id).readOnly) return;
+    if (fxModes[scope] === 'plan') {
+      const v = parseNum($(id).value);
+      if (v > 0) setPlanFx(fxCurOf(scope), v, id);
+      return;
+    }
     fxModes[scope] = 'manual'; syncFxBarUI();
   });
+  // 사업계획 모드에서 적용 환율 칸을 비워 두고 나가면 저장된 값으로 되돌린다
+  $(id)?.addEventListener('change', () => { if (!(parseNum($(id).value) > 0)) fillFxField(scope); });
 });
 $('e_usd_fx')?.addEventListener('input', () => { usdFxTouched = true; });
-$('l_plan_fx')?.addEventListener('input', () => {
-  const v = parseNum($('l_plan_fx').value);
-  if (v > 0) { planFxRates.USD = v; if ($('m_plan_fx')) setNumInput('m_plan_fx', v); updatePlanPillLabels(); }
-  if (fxModes.lcl === 'plan' && v > 0) { setNumInput('l_fx', v); calcLcl(); }
-});
-$('m_plan_fx')?.addEventListener('input', () => {
-  const v = parseNum($('m_plan_fx').value);
-  if (v > 0) { planFxRates.USD = v; if ($('l_plan_fx')) setNumInput('l_plan_fx', v); updatePlanPillLabels(); }
-  if (fxModes.cost === 'plan' && v > 0) { setNumInput('m_fx', v); calcCost(); }
-});
-$('e_plan_fx')?.addEventListener('input', () => {
-  const cur = $('e_cur')?.value || 'USD';
-  const v = parseNum($('e_plan_fx').value);
-  if (v > 0) { planFxRates[cur] = v; updatePlanPillLabels(); }
-  if (fxModes.export === 'plan' && v > 0) { setNumInput('e_fx', v); calcExport(); }
+[['l_plan_fx', 'lcl'], ['m_plan_fx', 'cost'], ['e_plan_fx', 'export']].forEach(([id, scope]) => {
+  $(id)?.addEventListener('input', () => setPlanFx(fxCurOf(scope), parseNum($(id).value), id));
 });
 
 document.querySelectorAll('#panel-pallet input, #panel-pallet select').forEach(el => {
@@ -20114,7 +20114,7 @@ function buildTabReportData(tab, opts) {
   }
 
   if (tab === 'lcl') {
-    const fxScopeLbl = fxModes.lcl === 'customs' ? t('report.officialFxShort') : (fxModes.lcl === 'plan' ? t('report.planFxShort') : t('report.manualRate'));
+    const fxScopeLbl = fxModeUsed('lcl') === 'customs' ? t('report.officialFxShort') : (fxModes.lcl === 'plan' ? t('report.planFxShort') : t('report.manualRate'));
     const min1On = $('l_min1') ? $('l_min1').checked : false;
     const lDiffTxt = txt('l_diff');
     const lPctM = txt('l_verdict').match(isEn() ? /([\d.]+)% saved/ : /([\d.]+)% 절감/);
