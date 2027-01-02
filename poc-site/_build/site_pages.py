@@ -86,7 +86,7 @@ NOT_BROKER = ('본 사이트는 관세사/관세법인이 아니며 통관 대�
 # 면책조항. 소개 페이지와 모든 페이지의 면책조항 창이 같은 문구를 쓴다(마지막 문단은 굵게).
 # '고의 또는 중대한 과실' 단서와 '법령이 허용하는 범위'는 약관규제법 제7조 때문에 필요하므로 지우지 않는다.
 DISCLAIMER = [
-    ('본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2026.11 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.',
+    ('본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.',
      'The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.'),
     ('실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.',
      'Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.'),
