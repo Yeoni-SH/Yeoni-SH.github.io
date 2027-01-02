@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>관세율표 보는 법 — HS 구조, 해석 통칙 6개, 세율 종류와 적용 순서</title>
+<meta name="description" content="관세율표의 부/류/호/소호와 HSK 10자리 구조, 품목분류를 정하는 통칙 1~6, 기본/잠정/탄력/협정 세율 읽는 법과 2028년 HS 개정을 키워드로 정리.">
+<meta name="keywords" content="관세율표, HS코드 구조, HS 통칙, 품목분류 통칙, HSK 10자리, 관세율 종류, 품목분류 사전심사, HS 2028 개정, 조정관세 할당관세">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/22-tariff-schedule-hs.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yeonilogi.goatcounter.com/count"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>관세율표 보는 법</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-cost">원가/환율/HS</span>
+      <span class="art-no">가이드 22</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2027-01-02</span>
+    </div>
+    <h1>관세율표 보는 법 — HS 구조, 해석 통칙 6개, 세율 종류와 적용 순서</h1>
+    <p class="art-desc">관세율표의 부/류/호/소호와 HSK 10자리 구조, 품목분류를 정하는 통칙 1~6, 기본/잠정/탄력/협정 세율 읽는 법과 2028년 HS 개정을 키워드로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#관세율표</span><span class="kw">#HS코드 구조</span><span class="kw">#HS 통칙</span><span class="kw">#품목분류 통칙</span><span class="kw">#HSK 10자리</span><span class="kw">#관세율 종류</span></div>
+  </header>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-구조-번호는-왼쪽부터-좁혀-간다">1) 구조 — 번호는 왼쪽부터 좁혀 간다</a></li><li><a href="#sec-2-표를-볼-때-읽는-순서">2) 표를 볼 때 읽는 순서</a></li><li><a href="#sec-3-통칙-6개-번호를-정하는-규칙">3) 통칙 6개 — 번호를 정하는 규칙</a></li><li><a href="#sec-4-세율의-종류">4) 세율의 종류</a></li><li><a href="#sec-5-세율이-여러-개일-때-짧게-보는-순서">5) 세율이 여러 개일 때 — 짧게 보는 순서</a></li><li><a href="#sec-6-번호가-애매하면-품목분류-사전심사">6) 번호가 애매하면 — 품목분류 사전심사</a></li><li><a href="#sec-7-2028년에-번호가-크게-바뀐다">7) 2028년에 번호가 크게 바뀐다</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-구조-번호는-왼쪽부터-좁혀-간다"><h2>1) 구조 — 번호는 왼쪽부터 좁혀 간다</h2><div class="tbl-wrap"><table><thead><tr><th>단계</th><th>자리</th><th>예: 조미김 2008.99-5010</th><th>기준</th></tr></thead><tbody><tr><td>부</td><td>-</td><td>제4부 조제식료품 등</td><td>국제 공통(21개 부)</td></tr><tr><td>류</td><td>2자리</td><td>제20류 채소/과실 등의 조제품</td><td>국제 공통(제97류까지, 제77류는 비어 있음)</td></tr><tr><td>호</td><td>4자리</td><td>2008</td><td>국제 공통</td></tr><tr><td>소호</td><td>6자리</td><td>2008.99</td><td>국제 공통</td></tr><tr><td>HSK</td><td>10자리</td><td>2008.99-5010</td><td><strong>한국 전용</strong></td></tr></tbody></table></div>
+<ul><li>앞 6자리는 세계 공통이라 수출국 번호와 같아야 정상이다. 뒤 4자리는 나라마다 다르다.</li><li>관세율표는 관세법 별표이고, 10자리로 나눈 품목분류표는 정부가 고시한다(관세법 제84조, 시행령 제98조).</li><li><strong>류 순서의 원리</strong>: 앞쪽은 자연 그대로의 물건(동물, 식물), 뒤쪽은 가공이 많이 된 물건(기계, 전자, 차량)이다.</li></ul></section>
+<section class="art-sec" id="sec-2-표를-볼-때-읽는-순서"><h2>2) 표를 볼 때 읽는 순서</h2><ol><li><strong>호의 용어</strong>: 4자리 품명에 내 물건이 들어가는지 본다.</li><li><strong>부와 류의 주(註)</strong>: 포함, 제외, 정의가 적혀 있다. <strong>제목보다 주가 우선</strong>이다.</li><li><strong>소호의 용어와 소호주</strong>: 6자리를 정한다.</li><li><strong>HSK 10자리</strong>: 한국 세분류를 고른다.</li><li><strong>해설서와 분류 사례</strong>: 비슷한 물건을 관세청이 어떻게 분류했는지 확인한다.</li></ol></section>
+<section class="art-sec" id="sec-3-통칙-6개-번호를-정하는-규칙"><h2>3) 통칙 6개 — 번호를 정하는 규칙</h2><div class="tbl-wrap"><table><thead><tr><th>통칙</th><th>핵심 키워드</th><th>쉬운 설명</th></tr></thead><tbody><tr><td>1</td><td>호의 용어와 주가 우선</td><td>부/류의 제목은 참고일 뿐이다. 대부분 여기서 끝난다</td></tr><tr><td>2(가)</td><td>미완성, 미조립</td><td>완성품의 본질적 특성이 있거나 분해된 상태여도 완성품으로 본다</td></tr><tr><td>2(나)</td><td>혼합물, 복합물</td><td>재료를 적은 호에는 다른 재료와 섞인 것도 들어간다</td></tr><tr><td>3(가)</td><td>구체적인 호</td><td>두 호에 걸리면 더 구체적으로 적힌 쪽</td></tr><tr><td>3(나)</td><td><strong>본질적인 특성</strong></td><td>혼합물, 소매용 세트는 핵심 재료나 구성품 기준</td></tr><tr><td>3(다)</td><td>마지막 호</td><td>그래도 안 되면 번호가 가장 뒤인 호</td></tr><tr><td>4</td><td>가장 유사한 물품</td><td>1~3으로 안 될 때만 쓴다</td></tr><tr><td>5</td><td>케이스와 포장</td><td>전용 케이스는 내용물과 함께. 반복 사용하는 용기는 따로</td></tr><tr><td>6</td><td>소호 결정</td><td>같은 단계의 소호끼리만 비교한다</td></tr></tbody></table></div>
+<ul><li><strong>통칙은 순서대로</strong> 적용한다. 통칙 1에서 정해지면 3은 쓰지 않는다.</li><li>육 함량 20%, 소스 동봉 세트처럼 주와 통칙이 실제로 갈리는 식품 사례는 <a href="./08-hsk-classification-food.html">8편</a>에 있다.</li></ul></section>
+<section class="art-sec" id="sec-4-세율의-종류"><h2>4) 세율의 종류</h2><div class="tbl-wrap"><table><thead><tr><th>구분</th><th>세율</th><th>핵심 키워드</th><th>근거</th></tr></thead><tbody><tr><td>국정세율</td><td>기본세율</td><td>관세율표에 적힌 기본값</td><td>관세법 별표</td></tr><tr><td></td><td>잠정세율</td><td>기본세율 대신 일시 적용</td><td>제50조</td></tr><tr><td>탄력관세</td><td>덤핑방지, 상계, 보복, 긴급관세</td><td>불공정 수입, 수입 급증에 추가 부과</td><td>제51조~제68조</td></tr><tr><td></td><td>조정관세</td><td>올림. 국내 산업 보호</td><td>제69조</td></tr><tr><td></td><td>할당관세</td><td>내림(물량 제한 가능). 기본세율에서 최대 40%p</td><td>제71조</td></tr><tr><td></td><td>계절관세</td><td>계절에 따라 올리거나 내림</td><td>제72조</td></tr><tr><td>협정세율</td><td>WTO 양허세율</td><td>회원국산에 적용</td><td>제73조</td></tr><tr><td></td><td>FTA 협정세율</td><td>원산지증명서가 있어야 적용</td><td>FTA 관세특례법</td></tr><tr><td>특례</td><td>용도세율</td><td>정해진 용도로만 쓰는 조건, 사후관리</td><td>제83조</td></tr><tr><td></td><td>합의세율</td><td>여러 물품을 한 번에 가장 높은 세율로</td><td>제82조</td></tr><tr><td></td><td>간이세율</td><td>여행자 휴대품, 우편물, 탁송품</td><td>제81조</td></tr></tbody></table></div>
+<p><strong>세율 단위도 확인한다</strong></p>
+<ul><li><strong>종가세</strong>: 가격 × %. 대부분의 물품</li><li><strong>종량세</strong>: 수량이나 무게 × 금액</li><li><strong>선택세</strong>: 둘 중 정해진 쪽(보통 높은 쪽). 일부 농산물</li></ul></section>
+<section class="art-sec" id="sec-5-세율이-여러-개일-때-짧게-보는-순서"><h2>5) 세율이 여러 개일 때 — 짧게 보는 순서</h2><pre><code>덤핑방지 등 추가관세 (있으면 먼저 적용)
+  → WTO 양허세율 (더 낮을 때)
+    → 조정/할당/계절관세
+      → 최빈개발도상국 특혜세율
+        → 잠정세율
+          → 기본세율
+FTA 협정세율은 원산지 요건을 갖추면 별도로 신청해 적용</code></pre>
+<div class="tbl-wrap"><table><thead><tr><th>상황</th><th>적용 결과</th></tr></thead><tbody><tr><td>냉동 명태, 기본 10%, 조정관세 22%(2027-02-01~10-31)</td><td>기간 안 수입신고는 <strong>22%</strong>, 기간 밖은 10%</td></tr><tr><td>기본 8%, WTO 양허 13%</td><td>양허세율이 더 높으므로 <strong>8%</strong></td></tr><tr><td>기본 8%, FTA 0%, 원산지증명서 없음</td><td><strong>8%</strong>. 증명서를 갖추면 0%</td></tr></tbody></table></div>
+<ul><li>예외와 조문별 순위표는 <a href="./14-customs-act-summary.html">14편</a> 3)에, 협정세율 요건은 <a href="./13-origin-determination-fta.html">13편</a>에 있다.</li></ul></section>
+<section class="art-sec" id="sec-6-번호가-애매하면-품목분류-사전심사"><h2>6) 번호가 애매하면 — 품목분류 사전심사</h2><div class="tbl-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>신청할 수 있는 사람</td><td>수출입하려는 자, 수출할 물품의 제조자, 관세사 등</td></tr><tr><td>시기</td><td><strong>수출입신고 전</strong>. 같은 물품을 이미 신고했으면 반려될 수 있다</td></tr><tr><td>자료</td><td>신청서, 견본, 제조공정과 성분 등 설명자료</td></tr><tr><td>처리 기간</td><td>신청을 받은 날부터 30일(보완, 위원회 심의 기간 제외)</td></tr><tr><td>효력</td><td>분류가 바뀌기 전까지 유효. 세관은 같은 물품에 그대로 적용</td></tr><tr><td>이의</td><td>통지받은 날부터 30일 안에 재심사 신청</td></tr></tbody></table></div>
+<p>근거는 관세법 제86조, 시행령 제106조다. 사전심사 결과대로 2개월 안에 수정신고하면 10% 가산세를 면제받는 길도 있다(제42조의2).</p></section>
+<section class="art-sec" id="sec-7-2028년에-번호가-크게-바뀐다"><h2>7) 2028년에 번호가 크게 바뀐다</h2><ul><li>세계관세기구(WCO)의 <strong>HS 2028</strong>은 2028-01-01에 시행된다. 개정 299건, 6단위 소호 428개 신설, 172개 삭제다.</li><li>주요 변경: 백신 호 신설(3007, 3008), <strong>식이보충제 호 신설(2107)</strong>, 폐플라스틱 세분화, 의료용품 세분화</li><li>건강기능식품, 의약품, 플라스틱 업체는 2027년 안에 품목표를 미리 점검한다. 한국 10자리 번호는 국내 고시가 나온 뒤 확정된다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>수출자가 준 번호를 그대로 쓴다</strong> — 6자리까지만 참고한다. 분류 책임은 수입신고한 쪽이 진다.</li><li><strong>제목만 보고 정한다</strong> — 류의 제목은 법적 효력이 없다. 주의 제외 규정을 꼭 읽는다.</li><li><strong>낮은 세율부터 찾는다</strong> — 번호를 먼저 정하고 세율을 본다. 순서가 거꾸로면 추징 위험이 크다.</li><li><strong>FTA 협정문의 HS 연도를 놓친다</strong> — 협정마다 2012년판, 2017년판 등 기준이 다르다. 현재 번호와 연결해서 본다.</li><li><strong>연초 세율 변경을 놓친다</strong> — 할당관세, 조정관세는 해마다 바뀐다. 1월 1일과 분기 초에 다시 확인한다.</li><li><strong>수입요건을 따로 본다</strong> — 세율이 0%여도 세관장확인 대상이면 허가나 검사를 받아야 통관된다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>수입원가 탭</strong>: 1,000개 품목에서 품명이나 번호로 찾으면 기본세율과 WTO 세율을 비교해 낮은 쪽을 넣는다.</li><li><strong>7. 원산지결정 탭</strong>: 같은 번호의 협정세율과 원산지기준을 확인한다.</li><li><strong>8. 세관장확인 탭</strong>: 10자리로 수입요건 대상 여부를 확인한다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=cost">▶ 수입원가 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=fta">▶ 7. 원산지결정 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=customs">▶ 8. 세관장확인 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. HS코드와 HSK는 다른가요?</summary><div class="faq-a">HS코드는 세계 공통 6자리이고, HSK는 여기에 한국이 4자리를 더한 10자리다. 한국 수입신고에는 HSK를 쓴다.</div></details>
+<details class="faq"><summary>Q. 상대국 세관과 분류가 다르면 어떻게 하나요?</summary><div class="faq-a">수입국 세관의 판단이 그 나라에서 우선한다. 수출자는 분류 근거 자료를 준비하고, 원산지증명서의 6자리가 수입국 분류와 다른지 먼저 확인한다.</div></details>
+<details class="faq"><summary>Q. 분류가 바뀌어 세율이 올라가면 예전 수입분도 추징되나요?</summary><div class="faq-a">사전심사를 받은 물품은 원칙적으로 변경일부터 새 분류를 적용한다. 다만 거짓 자료를 냈다면 소급될 수 있다(제87조). 사전심사를 받지 않고 잘못 신고했다면 부족세액과 가산세를 낸다.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./08-hsk-classification-food.html"><span class="rel-no">08</span><span class="rel-tit">식품/가공품 HS코드 품목분류 실무 포인트<b>Food HS classification</b></span></a><a class="rel-card" href="./13-origin-determination-fta.html"><span class="rel-no">13</span><span class="rel-tit">FTA 원산지결정 실무<b>FTA origin determination</b></span></a><a class="rel-card" href="./14-customs-act-summary.html"><span class="rel-no">14</span><span class="rel-tit">관세법 핵심 요약<b>Customs Act summary</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./21-ocean-freight-indexes.html"><span>← 이전 글</span><b>해상운임 지수 읽는 법</b></a><a class="pn next" href="./23-customs-valuation.html"><span>다음 글 →</span><b>관세평가 실무</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
+    <a href="../contact.html">문의</a>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+  </div></div>
+</body>
+</html>

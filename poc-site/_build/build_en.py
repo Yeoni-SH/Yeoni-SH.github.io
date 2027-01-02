@@ -331,7 +331,7 @@ def build_calc(ko_page):
     j = src.index('<script>', i)
     body = drop_korean_spans(translate_static(src[i:j], ko, en))
     body = body.replace('<body>', '<body class="lang-en">', 1)
-    body = body.replace('Guides (18)', f'Guides ({len(EN_GUIDES)})')
+    body = re.sub(r'Guides \(\d+\)', f'Guides ({len(EN_GUIDES)})', body)
     body = sub_once(body, '<section class="related-guides" id="related_guides"',
                     CALC_INTRO + '<section class="related-guides" id="related_guides"')
     # 영문판에 없는 안전운임 탭은 스크립트 실행 전부터 보이지 않게 한다

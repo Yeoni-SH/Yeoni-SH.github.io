@@ -1001,7 +1001,7 @@
     <a class="sn-brand" href="./index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
     <div class="sn-links">
       <a href="./index.html" class="sn-calc active"><span class="k">계산기</span><span class="e">Calculator</span></a>
-      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(18)</span><span class="e">Guides (18)</span></a>
+      <a href="./guides/index.html" class="sn-guides"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
       <a href="./about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
     </div>
   </div>
@@ -23066,20 +23066,25 @@ document.addEventListener('DOMContentLoaded', function () { if (getActiveTabName
 "15":{t:"UCP 600 신용장통일규칙 핵심 요약", e:"UCP 600 letters of credit"},
 "16":{t:"인코텀즈® 2020 11개 조건/CISG 요약", e:"Incoterms 2020 & CISG rules"},
 "17":{t:"해상보험/공동해손 규범 요약", e:"Marine insurance & general average"},
-"18":{t:"국제운송 협약 요약", e:"Carriage conventions & liability"}
+"18":{t:"국제운송 협약 요약", e:"Carriage conventions & liability"},
+"19":{t:"컨테이너 종류 총정리", e:"Container types"},
+"20":{t:"선사 종류와 포워더 연결 구조", e:"Carriers & forwarders"},
+"21":{t:"해상운임 지수 읽는 법", e:"Ocean freight & dry bulk indexes"},
+"22":{t:"관세율표 보는 법", e:"Korean tariff schedule & HS"},
+"23":{t:"관세평가 실무", e:"Customs valuation"}
   };
   var LC_TAB_GUIDES = {
     pallet: ['01', '02', '09'],
-    container: ['01', '02', '11'],
-    lcl: ['02', '03', '11', '16', '17', '18'],
-    vgm: ['02', '07', '11'],
+    container: ['01', '02', '11', '19'],
+    lcl: ['02', '03', '11', '16', '17', '18', '20', '21'],
+    vgm: ['02', '07', '11', '19'],
     freight: ['07', '09', '12'],
-    surcharge: ['04', '06', '12'],
-    fta: ['05', '08', '13'],
-    customs: ['05', '08', '14'],
+    surcharge: ['04', '06', '12', '20'],
+    fta: ['05', '08', '13', '22'],
+    customs: ['05', '08', '14', '22'],
     truck: ['01', '02', '07'],
-    cost: ['05', '10', '13', '14', '16', '17'],
-    export: ['04', '06', '10', '15', '16', '17']
+    cost: ['05', '10', '13', '14', '16', '17', '21', '22', '23'],
+    export: ['04', '06', '10', '15', '16', '17', '20', '21']
   };
   var LC_SLUGS = { '01': '01-pallet-loading-guide', '02': '02-container-cbm-reefer', '03': '03-air-cw-vs-sea-lcl', '04': '04-incoterms-2020-cost', '05': '05-import-landed-cost-tax', '06': '06-export-quote-margin', '07': '07-safe-trucking-freight', '08': '08-hsk-classification-food', '09': '09-wood-pallet-ispm15', '10': '10-customs-fx-vs-spot', '11': '11-lcl-vs-fcl-switch', '12': '12-cost-request-checklist', '13': '13-origin-determination-fta', '14': '14-customs-act-summary', '15': '15-ucp600-letter-of-credit', '16': '16-incoterms-cisg-rules', '17': '17-marine-insurance-general-average', '18': '18-carriage-conventions-liability' };
   var LC_TAB_LABEL = { pallet: ['1. 팔렛트', 'Pallet'], container: ['2. 컨테이너', 'Container'], lcl: ['9. AIR vs LCL', 'AIR vs LCL'], vgm: ['6. VGM', 'VGM'], freight: ['4. 안전운임', 'Trucking'], surcharge: ['5. D&D', 'D&D'], fta: ['7. 원산지결정', 'Origin'], customs: ['8. 세관장확인', 'Korea Check'], truck: ['3. 화물차', 'Truck'], cost: ['수입원가', 'Import Cost'], export: ['수출원가', 'Export Price'] };

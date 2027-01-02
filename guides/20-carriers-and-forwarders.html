@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>선사 종류와 포워더 연결 구조 — 얼라이언스, 계약 방식, Master B/L과 House B/L</title>
+<meta name="description" content="원양/근해 선사와 2027년 얼라이언스 현황, 포워더가 선사와 화주를 잇는 방식, Master/House B/L 차이와 견적, 사고 때 유의사항을 키워드로 정리.">
+<meta name="keywords" content="선사 종류, 해운 얼라이언스 2027, 포워더 역할, Master B/L House B/L 차이, NVOCC, 콘솔 LCL, FAK 운임, 선사 직계약, 국제물류주선업">
+<style>
+
+  :root {
+    --bg:#F3F6FA; --surface:#FFFFFF; --surface-2:#EBF1F7; --result-bg:#EFF5FC; --result-border:#C3D5EB;
+    --ink:#0F2236; --ink-2:#4A6078; --ink-3:#6E86A0; --line:#D5E0EC;
+    --brand:#0E4A82; --brand-2:#1B6EC2; --accent:#0D9488; --warn:#D97706; --good:#059669; --bad:#DC2626;
+    --radius:14px;
+    --mono:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0B1420; --surface:#121F30; --surface-2:#1A2B42; --result-bg:#17273C; --result-border:#2D4666;
+      --ink:#EDF3FA; --ink-2:#94ACC5; --ink-3:#7E96B0; --line:#263B56; --brand:#3B82F6; --brand-2:#60A5FA; --accent:#2DD4BF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; word-break:keep-all; overflow-x:hidden; }
+  a { color:var(--brand-2); }
+  /* ---- site nav ---- */
+  .site-nav { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(15,34,54,.06); }
+  .site-nav-in { max-width:1060px; margin:0 auto; padding:9px 16px; display:flex; align-items:center;
+    justify-content:space-between; gap:10px; }
+  .sn-brand { font-weight:800; font-size:14.5px; color:var(--ink); text-decoration:none; letter-spacing:-.02em;
+    display:flex; align-items:center; gap:7px; min-width:0; white-space:nowrap; }
+  .sn-logo { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px;
+    background:var(--brand); color:#fff; font-size:13px; flex-shrink:0; }
+  .sn-links { display:flex; gap:4px; flex-shrink:0; }
+  .sn-links a { font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    padding:6px 11px; border-radius:999px; white-space:nowrap; }
+  .sn-links a.active { background:var(--brand); color:#fff; }
+  .sn-links a:not(.active):hover { background:var(--surface-2); color:var(--ink); }
+  /* lang visibility (계산기 index는 body.lang-en 토글에 따름, 그 외 페이지는 .k 기본 표시) */
+  .e { display:none; }
+  body.lang-en .site-nav .k, body.lang-en .site-footer .k, body.lang-en .modal-card .k, body.lang-en .footer-i18n .k { display:none; }
+  body.lang-en .site-nav .e, body.lang-en .site-footer .e, body.lang-en .modal-card .e, body.lang-en .footer-i18n .e { display:inline; }
+  /* ---- footer ---- */
+  .site-footer { border-top:1px solid var(--line); background:var(--surface); margin-top:26px; }
+  .sf-in { max-width:1060px; margin:0 auto; padding:16px; font-size:13px; color:var(--ink-2); }
+  .sf-in a { color:var(--ink-2); text-decoration:none; }
+  .sf-in a:hover { color:var(--brand-2); text-decoration:underline; }
+  .sf-copy { margin-top:7px; font-size:12px; color:var(--ink-3); }
+  /* ---- modal ---- */
+  .modal-bg { position:fixed; inset:0; background:rgba(9,20,33,.55); z-index:100; display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .modal-bg[hidden] { display:none; }
+  .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px;
+    max-width:520px; width:100%; padding:20px 22px; position:relative; max-height:80vh; overflow:auto; }
+  .modal-card h3 { margin:0 0 10px; font-size:16px; }
+  .modal-card p { margin:0; font-size:13px; color:var(--ink-2); }
+  .modal-card p + p { margin-top:8px; }
+  .modal-x { position:absolute; top:10px; right:12px; border:none; background:var(--surface-2); color:var(--ink-2);
+    width:28px; height:28px; border-radius:8px; cursor:pointer; font-size:13px; }
+  @media (max-width:560px) {
+    .sn-brand .k, .sn-brand .e { display:none; }
+    .sn-links a { padding:6px 8px; font-size:12px; }
+  }
+
+  .page-wrap { max-width:860px; margin:0 auto; padding:18px 16px 8px; }
+  .crumb { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
+  .crumb a { color:var(--ink-3); text-decoration:none; }
+  .crumb a:hover { color:var(--brand-2); }
+  .art-head { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 16px;
+    box-shadow:0 1px 3px rgba(15,34,54,.04); }
+  .art-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+  .chip-loading { background:#E3EEFB; color:#1B6EC2; }
+  .chip-freight { background:#E0F5F2; color:#0D9488; }
+  .chip-cost { background:#FDF0E0; color:#D97706; }
+  .chip-law { background:#EFE9FB; color:#6D4BC3; }
+  .art-no { font-size:12px; color:var(--ink-3); font-weight:700; }
+  .art-date { font-size:12px; color:var(--ink-3); }
+  .art-head h1 { font-size:18px; line-height:1.35; margin:2px 0 8px; letter-spacing:-.02em; }
+  .art-head .kw { font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:2px 8px; border-radius:6px; }
+  .art-head .g-kws { display:flex; flex-wrap:wrap; gap:5px; }
+  .art-desc { margin:0; font-size:13px; color:var(--ink-2); }
+  /* TOC */
+  .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin:14px 0; }
+  .toc-tit { font-size:12px; font-weight:800; color:var(--ink-2); margin-bottom:6px; }
+  .toc ol { margin:0; padding-left:0; list-style:none; font-size:13px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--brand-2); text-decoration:underline; }
+  /* article body */
+  .art-body { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 20px; margin-top:14px; }
+  .art-sec { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+  .art-sec:last-child { border-bottom:none; }
+  .art-sec h2 { font-size:16px; margin:4px 0 10px; letter-spacing:-.02em; padding-left:10px; border-left:4px solid var(--brand); }
+  .art-body h3 { font-size:14.5px; margin:14px 0 6px; }
+  .art-body p, .art-body li { font-size:14.5px; color:var(--ink); }
+  .art-body ul, .art-body ol { padding-left:20px; }
+  .art-body li { margin-bottom:6px; }
+  .art-body code { font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+  pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:13px; line-height:1.55; }
+  .callout { background:var(--result-bg); border:1px solid var(--result-border); border-radius:12px; padding:12px 15px;
+    font-size:13px; color:var(--ink); margin:10px 0 14px; }
+  .tbl-wrap { overflow-x:auto; margin:10px 0 16px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; }
+  /* FAQ */
+  .faq { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--surface); }
+  .faq summary { cursor:pointer; font-weight:700; font-size:13px; padding:11px 14px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq[open] summary { color:var(--brand); }
+  .faq-a { padding:0 14px 12px; font-size:13px; color:var(--ink-2); }
+  /* calculator CTA */
+  .calc-cta-box { background:var(--result-bg); border:1.5px solid var(--result-border); border-radius:12px;
+    padding:13px 15px; margin:12px 0 16px; }
+  .calc-cta-tit { font-size:13px; font-weight:800; color:var(--brand); margin-bottom:9px; }
+  .calc-cta { display:inline-block; margin:0 8px 8px 0; background:var(--brand); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .calc-cta:hover { background:var(--brand-2); }
+  /* related */
+  .rel-sec h2, .pn-nav h2 { font-size:14.5px; margin:22px 0 10px; }
+  .rel-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .rel-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px;
+    text-decoration:none; display:flex; gap:9px; align-items:center; }
+  .rel-card:hover { border-color:var(--brand-2); }
+  .rel-no { font-family:var(--mono); font-weight:800; font-size:13px; color:var(--brand-2); }
+  .rel-tit { display:flex; flex-direction:column; font-size:13px; color:var(--ink); min-width:0; }
+  .rel-tit b { font-size:11px; color:var(--ink-3); font-weight:600; }
+  @media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+  /* prev/next */
+  .pn-nav { display:flex; justify-content:space-between; gap:10px; margin:20px 0 0; }
+  .pn { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    text-decoration:none; color:var(--ink); min-width:0; }
+  .pn.next { text-align:right; }
+  .pn span { display:block; font-size:11px; color:var(--ink-3); }
+  .pn b { font-size:13px; }
+  .pn:hover { border-color:var(--brand-2); }
+</style>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://yeonilogi.com/guides/20-carriers-and-forwarders.html">
+<meta property="og:image" content="https://yeonilogi.com/og-cover.svg">
+<!-- seo:end -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5990051991007008"
+     crossorigin="anonymous"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yeonilogi.goatcounter.com/count"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-in">
+    <a class="sn-brand" href="../index.html"><span class="sn-logo">▦</span><span class="k">물류/관세 실무 계산기</span><span class="e">Logistics &amp; Customs Calculator</span></a>
+    <div class="sn-links">
+      <a href="../index.html" class="sn-calc"><span class="k">계산기</span><span class="e">Calculator</span></a>
+      <a href="../guides/index.html" class="sn-guides active"><span class="k">실무 가이드(23)</span><span class="e">Guides (23)</span></a>
+      <a href="../about.html" class="sn-about"><span class="k">소개/이용안내</span><span class="e">About</span></a>
+      <a class="sn-lang" href="../en/guides/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</nav>
+<div class="page-wrap">
+  <nav class="crumb"><a href="../index.html">홈</a> › <a href="./index.html">실무 가이드</a> › <span>선사 종류와 포워더 연결 구조</span></nav>
+  <header class="art-head">
+    <div class="art-meta-row">
+      <span class="chip chip-freight">운임/항공/LCL</span>
+      <span class="art-no">가이드 20</span>
+      <span class="art-date">기준일 2026-12-20, 갱신일 2027-01-02</span>
+    </div>
+    <h1>선사 종류와 포워더 연결 구조 — 얼라이언스, 계약 방식, Master B/L과 House B/L</h1>
+    <p class="art-desc">원양/근해 선사와 2027년 얼라이언스 현황, 포워더가 선사와 화주를 잇는 방식, Master/House B/L 차이와 견적, 사고 때 유의사항을 키워드로 정리.</p>
+    <div class="g-kws" style="margin-top:9px"><span class="kw">#선사 종류</span><span class="kw">#해운 얼라이언스 2027</span><span class="kw">#포워더 역할</span><span class="kw">#Master B/L House B/L 차이</span><span class="kw">#NVOCC</span><span class="kw">#콘솔 LCL</span></div>
+  </header>
+  <main class="art-body">
+  <nav class="toc"><div class="toc-tit">목차</div><ol><li><a href="#sec-1-선사의-종류">1) 선사의 종류</a></li><li><a href="#sec-2-얼라이언스-배를-함께-쓰는-선사-묶음">2) 얼라이언스 — 배를 함께 쓰는 선사 묶음</a></li><li><a href="#sec-3-포워더는-선사와-어떻게-연결되나">3) 포워더는 선사와 어떻게 연결되나</a></li><li><a href="#sec-4-master-b-l과-house-b-l">4) Master B/L과 House B/L</a></li><li><a href="#sec-5-포워더를-고를-때-비교할-것">5) 포워더를 고를 때 비교할 것</a></li><li><a href="#sec-현장-주의점">현장 주의점</a></li><li><a href="#sec-계산기에서-바로-확인하기">계산기에서 바로 확인하기</a></li></ol></nav>
+  <section class="art-sec" id="sec-1-선사의-종류"><h2>1) 선사의 종류</h2><div class="tbl-wrap"><table><thead><tr><th>구분</th><th>핵심 키워드</th><th>예</th></tr></thead><tbody><tr><td>정기선(컨테이너선)</td><td>정해진 항로와 일정, 공표 운임</td><td>MSC, 머스크, HMM</td></tr><tr><td>부정기선(벌크선)</td><td>화물 따라 운항, 용선 계약</td><td>철광석, 석탄, 곡물 운송 선사</td></tr><tr><td>원양 선사</td><td>미주, 유럽 등 장거리, 대형선</td><td>HMM, ONE, 에버그린</td></tr><tr><td>근해 선사(인트라 아시아)</td><td>한중일, 동남아, 짧은 운항, 잦은 배편</td><td>고려해운, 장금상선, 남성해운, SITC</td></tr><tr><td>피더 선사</td><td>큰 항구와 작은 항구를 연결</td><td>X-Press Feeders, Unifeeder</td></tr></tbody></table></div>
+<ul><li>해운법도 <strong>외항 정기</strong>와 <strong>외항 부정기</strong> 화물운송사업을 나눈다(제23조). 컨테이너는 정기, 벌크는 부정기로 이해하면 쉽다.</li></ul></section>
+<section class="art-sec" id="sec-2-얼라이언스-배를-함께-쓰는-선사-묶음"><h2>2) 얼라이언스 — 배를 함께 쓰는 선사 묶음</h2><div class="tbl-wrap"><table><thead><tr><th>얼라이언스</th><th>선사</th><th>계약 기간</th></tr></thead><tbody><tr><td>제미나이</td><td>머스크, 하파그로이드</td><td>2025년 2월 시작</td></tr><tr><td>오션</td><td>CMA CGM, COSCO, OOCL, 에버그린</td><td>2032년까지</td></tr><tr><td>프리미어</td><td>ONE, <strong>HMM</strong>, 양밍</td><td>2030년까지</td></tr><tr><td>독자 운항</td><td>MSC, ZIM 등</td><td>프리미어와 MSC는 아시아-유럽 일부 선복을 교환</td></tr></tbody></table></div>
+<p><strong>선복량 순위(Alphaliner, 2027-01-02)</strong></p>
+<div class="tbl-wrap"><table><thead><tr><th>순위</th><th>선사</th><th>점유율</th></tr></thead><tbody><tr><td>1</td><td>MSC</td><td>21.6%</td></tr><tr><td>2</td><td>머스크</td><td>13.4%</td></tr><tr><td>3</td><td>CMA CGM</td><td>13.1%</td></tr><tr><td>4</td><td>COSCO 그룹</td><td>10.5%</td></tr><tr><td>5</td><td>하파그로이드</td><td>6.9%</td></tr><tr><td>6</td><td>ONE</td><td>6.4%</td></tr><tr><td>7</td><td>에버그린</td><td>5.9%</td></tr><tr><td>8</td><td><strong>HMM</strong></td><td>3.0%</td></tr><tr><td>9</td><td>양밍</td><td>2.2%</td></tr><tr><td>10</td><td>ZIM</td><td>2.0%</td></tr></tbody></table></div>
+<ul><li>얼라이언스는 배를 함께 쓸 뿐 <strong>운임은 선사마다 따로 정한다.</strong> HMM에 부킹해도 실제로는 ONE이나 양밍 배에 실릴 수 있다.</li><li>하파그로이드의 ZIM 인수는 이스라엘 정부 승인이 남아 있다(2026년 12월 수정 제안). 확정되면 순위가 바뀐다.</li><li>프리미어의 2027년 새 항로는 4~5월에 걸쳐 바뀐다. 이 시기에는 기항지와 소요일을 다시 확인한다.</li></ul></section>
+<section class="art-sec" id="sec-3-포워더는-선사와-어떻게-연결되나"><h2>3) 포워더는 선사와 어떻게 연결되나</h2><p>포워더의 법적 이름은 <strong>국제물류주선업자</strong>다. 자기 이름과 계산으로 남의 배와 창고를 이용해 수출입 물류를 주선하며, 시/도에 등록해야 한다(물류정책기본법 제2조, 제43조. 법인은 자본금 3억 원 이상).</p>
+<div class="tbl-wrap"><table><thead><tr><th>연결 방식</th><th>흐름</th><th>맞는 화주</th></tr></thead><tbody><tr><td>선사 직계약</td><td>화주 → 선사</td><td>물량이 크고 꾸준한 대형 화주</td></tr><tr><td>포워더 이용(FCL)</td><td>화주 → 포워더 → 선사</td><td>대부분의 중소 화주</td></tr><tr><td>혼적(LCL)</td><td>여러 화주 → 포워더 → 콘솔사 → 선사</td><td>컨테이너를 못 채우는 소량 화주</td></tr><tr><td>지정 포워더(노미)</td><td>상대방이 정한 포워더 사용</td><td>FOB 수출, CIF 수입에서 흔함</td></tr></tbody></table></div>
+<p><strong>운임 계약 키워드</strong></p>
+<ul><li><strong>스팟</strong>: 그때그때 시세. 내릴 때 유리하고 성수기에 자리가 밀린다.</li><li><strong>장기계약(S/C)</strong>: 정한 물량과 운임. 시장이 오를 때 방어가 된다. 해운법은 3개월 이상 장기운송계약에 최소 물량과 유류비 변동 협의 조항을 넣게 한다(제29조의2).</li><li><strong>FAK</strong>: 품목 구분 없이 같은 운임. 포워더가 여러 화주를 묶을 때 쓴다.</li><li><strong>NAC</strong>: 특정 화주 이름으로 받은 운임. 다른 화주 화물에는 쓸 수 없다.</li></ul></section>
+<section class="art-sec" id="sec-4-master-b-l과-house-b-l"><h2>4) Master B/L과 House B/L</h2><div class="tbl-wrap"><table><thead><tr><th>구분</th><th>Master B/L</th><th>House B/L</th></tr></thead><tbody><tr><td>발행</td><td>선사</td><td>포워더</td></tr><tr><td>송하인</td><td>수출지 포워더</td><td>실제 수출자</td></tr><tr><td>수하인</td><td>수입지 포워더</td><td>실제 수입자(신용장이면 은행 지시식)</td></tr><tr><td>쓰임</td><td>선사와 포워더 사이 정산, 인도</td><td>화주의 대금 결제, 통관, 화물 인도</td></tr></tbody></table></div>
+<p>수입 화물은 이 순서로 풀린다.</p>
+<ol><li>수입자가 House B/L을 포워더에 낸다(서렌더나 해상화물운송장이면 원본 생략).</li><li>포워더가 Master B/L로 선사와 정산한다.</li><li>화물인도지시서(D/O)가 나온다.</li><li>통관과 운송을 마치고 컨테이너를 반납한다.</li></ol>
+<ul><li><strong>중간에 한 곳이라도 정산이 막히면 D/O가 늦어지고 체화료가 쌓인다.</strong></li></ul></section>
+<section class="art-sec" id="sec-5-포워더를-고를-때-비교할-것"><h2>5) 포워더를 고를 때 비교할 것</h2><div class="tbl-wrap"><table><thead><tr><th>항목</th><th>확인할 질문</th></tr></thead><tbody><tr><td>항로 강점</td><td>이 구간을 매주 몇 대 보내나, 주로 어느 선사를 쓰나</td></tr><tr><td>견적 범위</td><td>해상운임, 할증료, 양쪽 항구 비용, 내륙까지 다 들어 있나</td></tr><tr><td>유효기간</td><td>언제 선적분까지인가, 할증료 인상은 어떻게 반영하나</td></tr><tr><td>무료 기간</td><td>체화/반납 지연 무료 일수가 며칠인가</td></tr><tr><td>책임</td><td>배상책임보험에 가입했나, 한도는 얼마인가</td></tr><tr><td>현지 파트너</td><td>도착지 대리점이 어디인가</td></tr></tbody></table></div>
+<ul><li>선사는 운임과 요금을 공표할 의무가 있다(해운법 제28조). 견적이 지나치게 높거나 낮으면 공표 운임과 비교한다.</li></ul></section>
+<section class="art-sec" id="sec-현장-주의점"><h2>현장 주의점</h2><ul><li><strong>해상운임만 싼 견적</strong> — 도착지 부대비에서 만회하는 경우가 있다. 문 앞까지 총액으로 비교한다.</li><li><strong>FOB 수출에서 상대방 지정 포워더</strong> — B/L 없이 화물을 내주는 사고에 주의한다. 처음 거래하는 포워더는 등록 여부와 B/L 발행 주체를 확인한다.</li><li><strong>사고가 나면 B/L 발행인부터</strong> — House B/L을 받았다면 1차 청구 상대는 포워더다. 통지 기한과 배상 한도는 <a href="./18-carriage-conventions-liability.html">18편</a>을 본다.</li><li><strong>신용장 거래의 House B/L</strong> — 신용장이 포워더 발행 B/L을 받지 않을 수 있다. 개설 전에 조건을 확인한다.</li><li><strong>포워더에 운임을 냈는데 선사가 화물을 안 준다</strong> — 포워더가 선사에 정산하지 않은 경우다. 신용이 불안한 곳에 큰 금액을 미리 맡기지 않는다.</li><li><strong>부킹이 밀린다(롤오버)</strong> — 성수기에는 싼 운임부터 밀린다. 납기가 급하면 선적 보장 조건을 따로 묻는다.</li></ul></section>
+<section class="art-sec" id="sec-계산기에서-바로-확인하기"><h2>계산기에서 바로 확인하기</h2><ul><li><strong>9. AIR vs LCL 탭</strong>: 포워더가 준 LCL 운임과 부대비를 넣어 항공과 비교한다.</li><li><strong>5. D&amp;D 탭</strong>: 선사나 포워더가 제시한 무료 기간과 요율로 체화료를 미리 계산한다.</li><li><strong>수출원가 탭</strong>: 인코텀즈별로 포워더 견적의 어느 항목이 내 부담인지 나눠 넣는다.</li></ul>
+<div class="calc-cta-box"><div class="calc-cta-tit">이 가이드의 계산, 계산기에서 그대로 확인하세요</div><a class="calc-cta" href="../index.html?tab=lcl">▶ 9. AIR vs LCL 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=surcharge">▶ 5. D&amp;D 탭에서 바로 해보기</a><a class="calc-cta" href="../index.html?tab=export">▶ 수출원가 탭에서 바로 해보기</a></div></section>
+<section class="art-sec" id="sec-faq"><h2>FAQ</h2><details class="faq"><summary>Q. 선사와 직접 계약하면 무조건 싼가요?</summary><div class="faq-a">아니다. 물량이 적으면 여러 화주를 묶은 포워더 운임이 더 낮은 경우가 많다. 직계약은 물량 약속을 지킬 수 있을 때 유리하다.</div></details>
+<details class="faq"><summary>Q. 포워더와 관세사는 어떻게 다른가요?</summary><div class="faq-a">포워더는 운송을 주선하고, 관세사는 수출입신고를 대리한다. 한 회사가 창구를 맡아도 통관 업무는 관세사가 한다.</div></details>
+<details class="faq"><summary>Q. NVOCC는 포워더와 같은 말인가요?</summary><div class="faq-a">비슷하지만 초점이 다르다. NVOCC는 배 없이 자기 B/L을 발행하고 운송인 책임을 지는 사업자를 뜻한다. 한국의 포워더는 대부분 House B/L을 발행하므로 이 역할을 함께 한다.</div></details></section>
+  </main>
+  <section class="rel-sec">
+    <h2>같이 보면 좋은 글</h2>
+    <div class="rel-grid"><a class="rel-card" href="./18-carriage-conventions-liability.html"><span class="rel-no">18</span><span class="rel-tit">국제운송 협약 요약<b>Carriage conventions & liability</b></span></a><a class="rel-card" href="./21-ocean-freight-indexes.html"><span class="rel-no">21</span><span class="rel-tit">해상운임 지수 읽는 법<b>Ocean freight & dry bulk indexes</b></span></a><a class="rel-card" href="./12-cost-request-checklist.html"><span class="rel-no">12</span><span class="rel-tit">포워더/공급사에 수출입원가 자료 요청할 때 빠뜨리기 쉬운 체크리스트<b>Cost request checklist</b></span></a></div>
+  </section>
+  <nav class="pn-nav"><a class="pn prev" href="./19-container-types.html"><span>← 이전 글</span><b>컨테이너 종류 총정리</b></a><a class="pn next" href="./21-ocean-freight-indexes.html"><span>다음 글 →</span><b>해상운임 지수 읽는 법</b></a></nav>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <a href="../index.html">계산기</a> /
+    <a href="../guides/index.html">실무 가이드</a> /
+    <a href="../about.html">소개/이용안내</a> /
+    <a href="#" data-modal="disc">면책조항</a> /
+    <a href="../privacy.html">개인정보처리방침</a> /
+    <a href="../contact.html">문의</a>
+    <div class="sf-copy">본 사이트는 관세사/관세법인이 아니며 통관 대행, 개별 자문을 제공하지 않습니다.</div>
+    <div class="sf-copy">© Made by Yeoni</div>
+  </div>
+</footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal]');
+    if (opener) {
+      e.preventDefault();
+      var m = document.getElementById('modal_' + opener.getAttribute('data-modal'));
+      if (m) { m.hidden = false; }
+      return;
+    }
+    if (e.target.closest('[data-close]')) {
+      var bg = e.target.closest('.modal-bg');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-bg')) {
+      e.target.hidden = true;
+    }
+  });
+})();
+</script>
+  <div class="modal-bg" id="modal_disc" hidden><div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <h3><span class="k">면책조항</span><span class="e">Disclaimer</span></h3>
+    <p><span class="k">본 계산기와 실무 가이드는 무료로 제공하는 참고용 자료이며, 법률, 세무, 통관 자문이 아닙니다. 계산 결과는 입력값과 게시 시점의 기준 데이터(관세청 고시환율, 2027.01 안전운임 고시 등)에 따르며, 정확성, 완전성, 최신성을 보증하지 않습니다.</span><span class="e">The calculator and guides are free reference material and are not legal, tax or customs advice. Results depend on your entries and on the data available when the page was published. We do not guarantee that they are accurate, complete or up to date.</span></p>
+    <p><span class="k">실제 거래, 통관, 계약 전에는 관세청, 국토교통부, 선사, 포워더의 최신 공고와 공식 세율을 반드시 재확인하시기 바랍니다. 계산 결과를 사용할지는 이용자가 판단하고 그 책임도 이용자에게 있습니다.</span><span class="e">Before any transaction, customs entry or contract, confirm current rates and rules with customs, your carrier or your forwarder. Whether to use the results is your own decision and responsibility.</span></p>
+    <p><b><span class="k">본 계산기와 가이드의 이용으로 생긴 손해(추징 세액, 가산세, 운임 차액 등)와 거래 상대방 등 제3자와의 분쟁, 소송에 대해, 운영자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 인한 책임은 그러하지 않습니다.</span><span class="e">To the extent permitted by law, the operator is not liable for losses (such as additional duties, penalties or freight differences) or for disputes or lawsuits with third parties that arise from using the calculator or guides. This does not exclude liability for the operator's intentional misconduct or gross negligence.</span></b></p>
+  </div></div>
+</body>
+</html>
